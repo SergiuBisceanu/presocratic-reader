@@ -602,3 +602,9 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
  .reader-page .reader-tools-panel a{text-decoration:none}
 }
 .reader-body .transmission{scroll-margin-top:var(--reader-offset,80px)}
+
+/* Semitic textual witnesses retain their reading direction. */
+.original-text:lang(ar), .original-text:lang(he), .original-text:lang(syr) { direction: rtl; text-align: start; }
+@font-face { font-family: "Noto Sans Syriac"; src: url("/fonts/NotoSansSyriac.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+.original-text:lang(syr) { font-family: "Noto Sans Syriac", "Estrangelo Edessa", sans-serif; line-height: 1.9; }
+.original-text .restored-word { white-space: nowrap; }

@@ -9,11 +9,11 @@ Historical German translations by Hermann Diels (1906/1922), Victor Ryssel, Hein
 
 Original-language passages follow identified historical editions, chiefly Diels 1903, 1906, 1912 and 1922, with other ancient authors’ editions identified per passage. Sources were checked under the ordinary life-plus-70 term and the separate historical-publication screen. Any separately stated digital transcription licence remains applicable.
 
-Cardo (David J. Perry), EB Garamond and Inter are used under SIL Open Font License 1.1. Full font licences are in fonts.
+Cardo (David J. Perry), EB Garamond, Inter and Noto Sans Syriac are used under SIL Open Font License 1.1. Full font licences are in fonts.
 
 This file does not grant a separate public licence to the interface source code.
 
-The reading collection admits references with a reusable historical translation published before 1950. Labelled AI English readings (2026) supplement those editions. They were prepared from the cited text and comparison edition and are offered under CC BY-SA 4.0 where applicable. The publication date is an editorial cutoff, not itself evidence of public-domain status. No worldwide legal guarantee is claimed.
+Historical translations are included when their reuse terms permit it. Labelled AI translations into English (2026) follow the source text paired with each passage. The notes identify the edition, any comparison translation and three translation checks. These new renderings are available under CC BY-SA 4.0 where applicable.
 
 DESIGN REFERENCE
 The reading layout takes its design cues from John H. Boyer’s Plato Reader and Greek Drama Reader. The Presocratic Reader is an independent project by Sergiu Alexandru Bîsceanu.

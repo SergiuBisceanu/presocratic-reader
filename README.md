@@ -2,9 +2,9 @@
 
 By Sergiu Alexandru Bîsceanu.
 
-Read the early Greek philosophers in Diels–Kranz order. Each historical translation is paired with its original and its edition. Search English translations by wording or paraphrase, compare editions, or select a Greek word for its LSJ entry. The ancient-source directory connects passages to the authors and works that preserve them.
+Read the early Greek philosophers in Diels–Kranz order. Each reading pairs a source text with English and identifies the edition. Search English translations by wording or paraphrase, compare editions, or select a Greek word for its LSJ entry. The ancient-source directory connects passages to the authors and works that preserve them.
 
-Every included DK reference has English. Historical English editions appear first when available. AI translations are labelled, with the comparison edition and three per-passage checks in the notes. German, French, Italian and Spanish editions remain selectable. Corrections and source enquiries are welcome through this repository’s Issues.
+Every included DK reference has English. Complete historical English editions appear first when available. A complete reading opens ahead of a historical excerpt. AI translations are labelled, with the source edition and three per-passage checks in the notes. The coverage register links editorial referrals and documents rejected attributions. German, French, Italian and Spanish editions remain selectable. Corrections and source enquiries are welcome through this repository’s Issues.
 
 [Read the site](https://sergiubisceanu.github.io/presocratic-reader/) · [Texts and licences](site/attribution/index.html) · [Third-party notices](site/licences.txt)
 
