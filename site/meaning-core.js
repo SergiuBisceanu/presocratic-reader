@@ -1,4 +1,4 @@
-// Semantic retrieval only: every returned word comes from a published translation.
+// Semantic retrieval only: every returned word comes from the indexed reading.
 export const MEANING_DIMENSIONS = 384;
 // Conservative development-set gate; cosine similarity is not a probability.
 export const MEANING_THRESHOLD = 0.53;

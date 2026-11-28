@@ -21,16 +21,19 @@ function correspondenceMarkup(witness) {
 function witnessMarkup(w, base) {
  const author = w.authorId ? `<a href="${esc(ancientSourceLink(w.authorId, base))}">${esc(w.author)}</a>` : esc(w.author);
  const location = [w.work ? '<cite>' + esc(w.work) + '</cite>' : '', esc(displayLocator(w.locator))].filter(Boolean).join(' · ');
+ const citedPassage = location && w.sourceUrl
+  ? `<a href="${esc(safeUrl(w.sourceUrl))}" target="_blank" rel="noopener noreferrer">${location} ↗</a>`
+  : location;
  const scope = scopeLabel(w.scope);
  const context = (w.contextEvidence || []).map(item => '<p>' + esc(item.excerpt) + '</p>').join('');
- const evidence = `<details class="transmission-evidence"><summary>Edition citation</summary><p>${esc(w.citation)}</p>${context}${correspondenceMarkup(w)}${w.sourceUrl ? link(w.sourceUrl, 'Cited edition') : ''}</details>`;
+ const evidence = `<details class="transmission-evidence"><summary>Edition citation</summary><p>${esc(w.citation)}</p>${context}${correspondenceMarkup(w)}${!location && w.sourceUrl ? link(w.sourceUrl, 'Cited edition') : ''}</details>`;
  const passage = w.parallelUrl ? '<p>' + link(w.parallelUrl, 'Read the source in Greek and English') + '</p>' : '';
  let excerpt = '';
  if (w.excerpt) {
   const x = w.excerpt;
   excerpt = `<details class="transmission-evidence"><summary>Greek excerpt</summary><blockquote lang="${esc(x.lang)}">${esc(x.text)}</blockquote><p>${link(x.url, x.edition)} · ${link('https://www.perseus.tufts.edu/', 'Perseus Digital Library')} · ${link(x.licenceUrl, x.licence)}</p></details>`;
  }
- return `<li><strong>${author}</strong>${location ? '<p>' + location + '</p>' : ''}${scope ? '<small>' + esc(scope) + '</small>' : ''}${w.note ? '<p>' + esc(w.note) + '</p>' : ''}${passage}${excerpt}${evidence}</li>`;
+ return `<li><strong>${author}</strong>${citedPassage ? '<p>' + citedPassage + '</p>' : ''}${scope ? '<small>' + esc(scope) + '</small>' : ''}${w.note ? '<p>' + esc(w.note) + '</p>' : ''}${passage}${excerpt}${evidence}</li>`;
 }
 
 export function transmissionMarkup(entry, optionId, base = import.meta.url) {
