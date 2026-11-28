@@ -173,6 +173,24 @@ def validate_reader_data(output):
         if options != set(record.get('options', {})) or passage['defaultTranslationId'] != record.get('defaultTranslationId'):
             raise ValueError('Source records disagree with the editions for ' + passage['id'])
 
+    for passage in fragments:
+        options_by_id = {o['id']: o for o in passage['translations']}
+        for option in passage['translations']:
+            reading = option['reading']
+            if reading.get('translationKind') != 'ai':
+                continue
+            review = reading.get('translationReview', {})
+            comparison = options_by_id.get(review.get('comparisonId'), {})
+            historical = comparison.get('reading', {}).get('fallbackTranslation') or {}
+            checks = review.get('checks', [])
+            if (option['language'] != 'en' or reading.get('translator') != 'AI translation'
+                    or not reading.get('english') or not reading.get('sourceUrl')
+                    or not historical or review.get('url') != historical.get('sourceUrl')
+                    or review.get('language') != comparison.get('language')
+                    or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
+                    or len(set(checks)) != 3):
+                raise ValueError('Incomplete AI translation provenance for ' + passage['id'])
+
     editions = {(f['id'], t['id']) for f in fragments for t in f['translations']}
     if editions != {(row['fragmentId'], row['optionId']) for row in credits} or len(credits) != len(editions):
         raise ValueError('The attribution register does not match the reading editions.')

@@ -13,7 +13,7 @@ Cardo (David J. Perry), EB Garamond and Inter are used under SIL Open Font Licen
 
 This file does not grant a separate public licence to the interface source code.
 
-Current selection: only translations published before 1950 and admitted by the exact-source rights review are included. The publication date is an editorial cutoff, not itself evidence of public-domain status. No worldwide legal guarantee is claimed.
+The reading collection admits references with a reusable historical translation published before 1950. Labelled AI English readings (2026) supplement those editions. They were prepared from the cited text and comparison edition and are offered under CC BY-SA 4.0 where applicable. The publication date is an editorial cutoff, not itself evidence of public-domain status. No worldwide legal guarantee is claimed.
 
 DESIGN REFERENCE
 The reading layout takes its design cues from John H. Boyer’s Plato Reader and Greek Drama Reader. The Presocratic Reader is an independent project by Sergiu Alexandru Bîsceanu.
