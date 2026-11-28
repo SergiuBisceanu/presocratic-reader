@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
-ROOT_FILES = {'index.html', 'app.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'style.css', 'favicon.svg', 'robots.txt',
+ROOT_FILES = {'index.html', 'app.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
               'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
@@ -50,7 +50,7 @@ class HomeOrigin(HTMLParser):
 
 def local_url(value, base_path):
     if value == '/' or value.startswith(LOCAL_PREFIXES) or value in (
-            '/app.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
+            '/app.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
         return base_path + value[1:]
     return value
 
@@ -216,6 +216,25 @@ def validate_reader_data(output):
         if (set(chapter['includedIds']) != ids & included or set(chapter['withheldIds']) != ids & separate
                 or chapter['includedCount'] != len(ids & included) or chapter['withheldCount'] != len(ids & separate)):
             raise ValueError('Chapter coverage disagrees with the reader for ' + str(chapter['chapter']))
+
+    historical_review = json.loads((data / 'historical-english-review.json').read_bytes())
+    reviews = historical_review['entries']
+    if len({r['id'] for r in reviews}) != len(reviews) or len(reviews) != historical_review['summary']['references']:
+        raise ValueError('Duplicate or missing references in the historical English review.')
+    passages = {f['id']: f for f in fragments}
+    for row in reviews:
+        passage = passages[row['id']]
+        english = {o['id']: o['reading'] for o in passage['translations'] if o['language'] == 'en'}
+        if not any(r.get('translationKind') == 'ai' for r in english.values()):
+            raise ValueError('Missing original AI edition for ' + row['id'])
+        for edition in row['editions']:
+            reading = english[edition['optionId']]
+            if (reading.get('translationKind') != 'published' or not reading.get('translationNotes')
+                    or edition['sourceUrl'] != reading.get('translationSourceUrl')
+                    or (edition['extent'] == 'excerpt') != bool(reading.get('partialTranslation'))):
+                raise ValueError('Historical English review disagrees with ' + row['id'])
+        if row['externalEditions'] != passage.get('externalEnglishEditions', []):
+            raise ValueError('Historical English links disagree with ' + row['id'])
 
     editions = {(f['id'], t['id']) for f in fragments for t in f['translations']}
     if editions != {(row['fragmentId'], row['optionId']) for row in credits} or len(credits) != len(editions):

@@ -48,7 +48,7 @@ function dictionaryCandidates(dictionary, form) {
 function defaultOriginal(fragment) {
   const options = (fragment.translations || []).filter(option => option?.reading && typeof option.id === 'string' && (option.reading.english || option.reading.fallbackTranslation?.text || fragment.english || fragment.fallbackTranslation?.text));
   const option = options.find(item => item.id === fragment.defaultTranslationId) || options[0];
-  return {reading:option ? {...fragment, ...option.reading} : fragment, translationId:option?.id || ''};
+  return {reading:fragment, translationId:option?.id || ''};
 }
 function passageCompare(a, b) {
   return a.chapter - b.chapter || String(a.number).localeCompare(String(b.number), 'en', {numeric:true}) || a.id.localeCompare(b.id, 'en', {numeric:true});
