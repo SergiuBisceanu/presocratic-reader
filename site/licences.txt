@@ -42,3 +42,5 @@ https://github.com/PerseusDL/canonical-greekLit
 https://www.dfhg-project.org/
 
 Changes include alignment of published translations, corrected boundaries, cross-references, and documented attribution corrections. Per-passage notes and source links accompany the reading text.
+
+Historical English additions are individually credited in the translation register. The passage-by-passage historical English review identifies each source and the extent of its quotation. Links to other editions are bibliographical references.
