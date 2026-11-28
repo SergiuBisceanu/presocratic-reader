@@ -94,7 +94,7 @@ if(typeof document!=='undefined'){
   };
   const openDictionary=button=>{
    activeRequest++;origin=button;lastFull=false;title.textContent='Greek dictionary';title.lang='en';input.value='';
-   content.innerHTML='<p>Enter a Greek word or dictionary headword. Accents are optional. You can also enter the first few letters to find headwords.</p>';
+   content.innerHTML='<p>Enter a headword, inflected form, or the first few letters. Accents are optional.</p>';
    content.setAttribute('aria-busy','false');updateWordNav();openDialog();input.focus({preventScroll:true});
   };
   const load=()=>dataset?Promise.resolve(dataset):(pending??=fetch(new URL('./data/lsj.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Dictionary unavailable');return r.json()}).then(data=>{if(!data.entries||!data.forms||!data.foldedForms)throw new Error('Dictionary incomplete');dataset=data;return data}).catch(e=>{pending=null;throw e}));
@@ -140,29 +140,42 @@ if(typeof document!=='undefined'){
    catch{if(request===activeRequest)content.innerHTML='<p class="lsj-status" role="status">The dictionary could not load. Check your connection and try again.</p><button class="lsj-retry" type="button">Try again</button>';}
    finally{if(request===activeRequest)content.setAttribute('aria-busy','false');}
   };
-  function enhance(){
-   observer.disconnect();
-   for(const scope of readingRoots.flatMap(root=>[...root.querySelectorAll(scopes)])){
-    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
-    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('button,a,script,style,.source-label,sup'))nodes.push(walker.currentNode);
-    let hasTabStop=!!scope.querySelector('.greek-word[tabindex="0"]');
-    for(const node of nodes){
-     const text=node.nodeValue,matches=greekTokens(text);if(!matches.length)continue;
-     const fragment=document.createDocumentFragment();let cursor=0;
-     for(const match of matches){
-      fragment.append(document.createTextNode(text.slice(cursor,match.index)));
-      const button=document.createElement('button');button.type='button';button.className='greek-word';button.textContent=match[0];button.dataset.greekWord=match[0];button.title='Look up in LSJ';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','lsj-dialog');button.tabIndex=hasTabStop?-1:0;hasTabStop=true;
-      fragment.append(button);cursor=match.index+match[0].length;
-     }
-     fragment.append(document.createTextNode(text.slice(cursor)));node.replaceWith(fragment);
+  // Keep large chapters as ordinary text until a passage approaches the viewport.
+  function enhance(scope){
+   const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
+   while(walker.nextNode())if(!walker.currentNode.parentElement.closest('button,a,script,style,.source-label,sup'))nodes.push(walker.currentNode);
+   let hasTabStop=!!scope.querySelector('.greek-word[tabindex="0"]');
+   for(const node of nodes){
+    const text=node.nodeValue,matches=greekTokens(text);if(!matches.length)continue;
+    const fragment=document.createDocumentFragment();let cursor=0;
+    for(const match of matches){
+     fragment.append(document.createTextNode(text.slice(cursor,match.index)));
+     const button=document.createElement('button');button.type='button';button.className='greek-word';button.textContent=match[0];button.dataset.greekWord=match[0];button.title='Look up in LSJ';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','lsj-dialog');button.tabIndex=hasTabStop?-1:0;hasTabStop=true;
+     fragment.append(button);cursor=match.index+match[0].length;
     }
+    fragment.append(document.createTextNode(text.slice(cursor)));node.replaceWith(fragment);
    }
-   for(const root of readingRoots)observer.observe(root,{childList:true,subtree:true});
-   if(readingRoots.some(root=>root.querySelector('.greek-word')))load().catch(()=>{});
   }
-  let scheduled=false;
-  const observer=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;enhance()})}});
-  enhance();
+  const nearby=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(!entry.isIntersecting)continue;
+    nearby.unobserve(entry.target);
+    if(entry.target.isConnected)enhance(entry.target);
+   }
+  },{rootMargin:'600px 0px'});
+  function trackScopes(node,attached){
+   if(node.nodeType!==Node.ELEMENT_NODE||node.matches('.greek-word'))return;
+   const items=node.matches(scopes)?[node]:node.querySelectorAll(scopes);
+   for(const item of items)attached?nearby.observe(item):nearby.unobserve(item);
+  }
+  const observer=new MutationObserver(mutations=>{
+   for(const mutation of mutations){
+    if(mutation.target.closest?.(scopes))continue;
+    mutation.removedNodes.forEach(node=>trackScopes(node,false));
+    mutation.addedNodes.forEach(node=>trackScopes(node,true));
+   }
+  });
+  for(const root of readingRoots){trackScopes(root,true);observer.observe(root,{childList:true,subtree:true});}
   document.addEventListener('click',event=>{
    const opener=event.target.closest('[data-action="dictionary"]');
    if(opener){openDictionary(opener);return;}
