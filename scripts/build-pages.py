@@ -182,14 +182,40 @@ def validate_reader_data(output):
             review = reading.get('translationReview', {})
             comparison = options_by_id.get(review.get('comparisonId'), {})
             historical = comparison.get('reading', {}).get('fallbackTranslation') or {}
+            if review.get('basis') == 'source edition':
+                source_matches = (bool(reading.get('greek')) and bool(review.get('edition'))
+                                  and review.get('url') == reading.get('sourceUrl')
+                                  and review.get('language') == reading.get('originalLanguage')
+                                  and bool(transmission[passage['id']]['options'][option['id']].get('witnesses')))
+            else:
+                source_matches = (bool(historical) and review.get('url') == historical.get('sourceUrl')
+                                  and review.get('language') == comparison.get('language'))
             checks = review.get('checks', [])
             if (option['language'] != 'en' or reading.get('translator') != 'AI translation'
                     or not reading.get('english') or not reading.get('sourceUrl')
-                    or not historical or review.get('url') != historical.get('sourceUrl')
-                    or review.get('language') != comparison.get('language')
+                    or not source_matches
                     or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
                     or len(set(checks)) != 3):
                 raise ValueError('Incomplete AI translation provenance for ' + passage['id'])
+
+    coverage = json.loads((data / 'coverage.json').read_bytes())
+    inventory = json.loads((data / 'untranslated-fragments.json').read_bytes())
+    included = {f['id'] for f in fragments}
+    separate = {r['id'] for r in inventory['entries']}
+    expected = {i for chapter in coverage['chapters'] for i in chapter['expectedIds']}
+    if (len(included) != len(fragments) or len(separate) != len(inventory['entries'])
+            or included & separate or included | separate != expected
+            or inventory['entries'] != coverage['untranslatedEntries']
+            or set(coverage['missingEnglishIds']) != separate):
+        raise ValueError('Reader and separate inventory records do not account for the expected DK references.')
+    for row in inventory['entries']:
+        if not row.get('reason') or not row.get('originalSourceUrl') or (row.get('targetId') and row['targetId'] not in included):
+            raise ValueError('Incomplete evidence for separate reference ' + row['id'])
+    for chapter in coverage['chapters']:
+        ids = set(chapter['expectedIds'])
+        if (set(chapter['includedIds']) != ids & included or set(chapter['withheldIds']) != ids & separate
+                or chapter['includedCount'] != len(ids & included) or chapter['withheldCount'] != len(ids & separate)):
+            raise ValueError('Chapter coverage disagrees with the reader for ' + str(chapter['chapter']))
 
     editions = {(f['id'], t['id']) for f in fragments for t in f['translations']}
     if editions != {(row['fragmentId'], row['optionId']) for row in credits} or len(credits) != len(editions):
