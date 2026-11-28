@@ -68,14 +68,15 @@
 .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
 .comparison-panel{min-width:0}
 .comparison-panel>label{display:flex;flex-direction:column;gap:8px;font:12px/1.5 var(--sans);color:var(--muted);margin-bottom:19px}
-.comparison-panel select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:9px 30px 9px 11px;font:16px/1.4 var(--sans);color:var(--ink)}
+.comparison-panel select{text-overflow:ellipsis;width:100%;min-width:0;max-width:100%;min-height:44px;padding:9px 30px 9px 11px;font:16px/1.4 var(--sans);color:var(--ink)}
 .comparison-original{padding:16px 0;border-top:1px solid var(--rule)}
 .comparison-translation{padding:17px 0 10px;border-top:1px solid var(--rule)}
 .comparison-original .original-text{font:400 22px/1.7 var(--greek,var(--serif));overflow-wrap:anywhere}
 .comparison-translation .translation-text{font:500 23px/1.72 var(--serif);overflow-wrap:anywhere}
 #info-content .comparison-original p,#info-content .comparison-translation p{margin:0 0 .75em}
 #info-content .comparison-credit{font:12px/1.75 var(--sans);color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}
-.comparison-panel button:not(.greek-word){min-height:44px;margin-top:10px;padding:8px 12px;border:1px solid var(--rule);border-radius:3px;font:12px/1.5 var(--sans);color:var(--accent)}
+.comparison-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.comparison-panel button:not(.greek-word){min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:3px;font:12px/1.5 var(--sans);color:var(--accent)}
 .comparison-panel button:not(.greek-word):hover{background:var(--hover)}
 .comparison-panel .verse{white-space:pre-line}
 
