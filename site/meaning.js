@@ -10,8 +10,8 @@ export function meaningLink(hit,base=import.meta.url){
  const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',base);if(hit.translationId)url.searchParams.set('translation',hit.translationId);url.hash=hit.id;return url.href;
 }
 export function meaningResults(result){
- if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">No sufficiently close passage was found among the included English translations. Try a shorter description, or use <button type="button" class="text-link" data-action="search">ordinary text search</button>.</p>';
- return result.matches.map(hit=>`<article class="meaning-hit"><header><a class="meaning-ref" href="${esc(meaningLink(hit))}">${esc(hit.author)} · ${esc(hit.reference||'DK '+hit.id.replaceAll('-',' '))} →</a><span>Possible match</span></header><blockquote class="meaning-excerpt" lang="en">${hit.start>0?'…':''}${esc(hit.text)}${hit.end<hit.sourceTextLength?'…':''}</blockquote><p class="meaning-credit">${esc(hit.credit)}</p><a class="text-link" href="${esc(meaningLink(hit))}">Read the passage &amp; its sources →</a></article>`).join('');
+ if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">No close English match. Try a shorter phrase or <button type="button" class="text-link" data-action="search">ordinary text search</button>.</p>';
+ return result.matches.map(hit=>`<article class="meaning-hit"><header><a class="meaning-ref" href="${esc(meaningLink(hit))}">${esc(hit.author)} · ${esc(hit.reference||'DK '+hit.id.replaceAll('-',' '))} →</a></header><blockquote class="meaning-excerpt" lang="en">${hit.start>0?'…':''}${esc(hit.text)}${hit.end<hit.sourceTextLength?'…':''}</blockquote><p class="meaning-credit">${esc(hit.credit)}</p></article>`).join('');
 }
 
 if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]')){
@@ -30,7 +30,7 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
    if(message.type==='error'){activeWorker.terminate();worker=null;showError();return;}
    if(message.type!=='result')return;
    progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find possible matches';
-   status.textContent=message.status==='zero'||!message.matches?.length?'Zero matches found':`${message.matches.length} possible match${message.matches.length===1?'':'es'}`;
+   status.textContent=message.status==='zero'||!message.matches?.length?'No matches':`${message.matches.length} possible match${message.matches.length===1?'':'es'}`;
    results.innerHTML=meaningResults(message);
   });
   worker.addEventListener('error',()=>{if(worker!==activeWorker)return;activeWorker.terminate();worker=null;showError();});

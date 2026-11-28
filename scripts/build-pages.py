@@ -1,5 +1,6 @@
 """Build the approved static assets for their configured Pages address."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -134,13 +135,20 @@ TEXT_SUFFIXES.add('.bib')
 
 
 class PageLinks(HTMLParser):
-    def __init__(self):
+    def __init__(self, path):
         super().__init__()
+        self.path = path
         self.links, self.ids, self.canonical = [], set(), None
+
+    def handle_data(self, text):
+        if '\ufffd' in text:
+            raise ValueError(f'Invalid text character in {self.path}, line {self.getpos()[0]}')
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if attrs.get('id'):
+            if attrs['id'] in self.ids:
+                raise ValueError(f'Duplicate anchor {attrs["id"]!r} in {self.path}')
             self.ids.add(attrs['id'])
         for field in ('href', 'src', 'poster', 'action'):
             if attrs.get(field):
@@ -149,10 +157,51 @@ class PageLinks(HTMLParser):
             self.canonical = attrs.get('href')
 
 
+def validate_reader_data(output):
+    data = output / 'data'
+    corpus = (data / 'corpus.json').read_bytes()
+    fragments = json.loads(corpus)['fragments']
+    originals = json.loads((data / 'originals.json').read_bytes())['fragments']
+    transmission = json.loads((data / 'transmission.json').read_bytes())['entries']
+    credits = json.loads((data / 'attribution.json').read_bytes())['translations']
+    index = json.loads((data / 'meaning-index.json').read_bytes())
+    vectors = (data / 'meaning-vectors.bin').read_bytes()
+
+    for passage in fragments + originals:
+        record = transmission.get(passage['id'], {})
+        options = {option['id'] for option in passage['translations']}
+        if options != set(record.get('options', {})) or passage['defaultTranslationId'] != record.get('defaultTranslationId'):
+            raise ValueError('Source records disagree with the editions for ' + passage['id'])
+
+    editions = {(f['id'], t['id']) for f in fragments for t in f['translations']}
+    if editions != {(row['fragmentId'], row['optionId']) for row in credits} or len(credits) != len(editions):
+        raise ValueError('The attribution register does not match the reading editions.')
+
+    english = {(f['id'], t['id']): t['reading']['english'] for f in fragments if not f.get('aliasOf')
+               for t in f['translations'] if t['language'] == 'en'}
+    indexed = set()
+    for chunk in index['chunks']:
+        key = (chunk['id'], chunk['translationId'])
+        text = english.get(key)
+        # The browser records offsets in UTF-16 code units.
+        start, end = 2 * chunk['start'], 2 * chunk['end']
+        if text is None or text.encode('utf-16-le')[start:end] != chunk['text'].encode('utf-16-le'):
+            raise ValueError('An English search excerpt differs from its edition: ' + chunk['id'])
+        indexed.add(key)
+    if indexed != set(english):
+        raise ValueError('The English paraphrase index is missing translations.')
+    if (index['corpusSha256'] != hashlib.sha256(corpus).hexdigest()
+            or index['vectorSha256'] != hashlib.sha256(vectors).hexdigest()
+            or len(vectors) != len(index['chunks']) * index['dimensions'] * 4):
+        raise ValueError('Rebuild the English search index for this corpus.')
+
+
 def validate_output(output, origin, base_path):
+    if (output / 'app.js').is_file():
+        validate_reader_data(output)
     pages = {}
     for path in output.rglob('*.html'):
-        page = PageLinks()
+        page = PageLinks(path.relative_to(output))
         page.feed(path.read_text())
         pages[path.relative_to(output)] = page
     checked = 0

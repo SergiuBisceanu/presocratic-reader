@@ -1,37 +1,97 @@
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=value=>/^https?:\/\//.test(value||'')?value:'#';
-const scopeLabel=value=>({'selected-reading':'Citation in the selected reading.','supporting-source-record':'Citation in a linked historical source record.'})[value]||'';
-const reference=value=>/^\d+\s/.test(value||'')?'DK '+value:value;
-const norm=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-export function ancientSourceLink(id,base=import.meta.url){const url=new URL('./sources/',base);url.searchParams.set('source',id);return url.href;}
-const correspondenceMarkup=w=>{
- const evidence=Array.isArray(w.concordanceEvidence)?w.concordanceEvidence:w.concordanceEvidence?[w.concordanceEvidence]:[];
- return (w.concordanceNote?'<p>'+esc(w.concordanceNote)+'</p>':'')+(evidence.length?'<details class="transmission-correspondence"><summary>Passage correspondence</summary>'+evidence.map(item=>'<p>'+esc(item.excerpt)+'</p>').join('')+'</details>':'');
-};
-export function transmissionMarkup(entry,optionId){
- const option=entry?.options?.[optionId]||(!optionId?entry?.options?.[entry.defaultTranslationId]:null);
- if(!option)return '<p class="transmission-note">A source citation has not yet been identified for this reading. Consult the passage’s source notes below.</p>';
- const witnesses=option.witnesses||[];
- const body=witnesses.length?'<ul class="transmission-witnesses">'+witnesses.map(w=>`<li><strong>${w.authorId?`<a href="${esc(ancientSourceLink(w.authorId))}">${esc(w.author)}</a>`:esc(w.author)}</strong>${w.work||w.locator?`<p>${w.work?'<cite>'+esc(w.work)+'</cite>':''}${w.work&&w.locator?' · ':''}${esc(w.locator)}</p>`:''}<details class="transmission-evidence"><summary>Citation in the source record</summary><p>${esc(w.citation)}</p>${w.contextEvidence?.length?'<p>Preceding citation(s)</p><ul>'+w.contextEvidence.map(context=>'<li>'+esc(context.excerpt)+'</li>').join('')+'</ul>':''}${correspondenceMarkup(w)}${w.sourceUrl?`<a href="${esc(safeUrl(w.sourceUrl))}" target="_blank" rel="noopener noreferrer">Check the source record ↗</a>`:''}</details>${w.note?`<p class="transmission-note">${esc(w.note)}</p>`:''}${w.scope?`<p class="transmission-note">${esc(scopeLabel(w.scope))}</p>`:''}</li>`).join('')+'</ul>':'<p class="transmission-note">A source citation has not yet been identified for this reading.</p>';
- return body+(option.note?`<p class="transmission-note">${esc(option.note)}</p>`:'')+(option.edition?`<p class="transmission-edition"><strong>Original-text edition</strong><br>${esc(option.edition.description)}${option.edition.url?`<br><a href="${esc(safeUrl(option.edition.url))}" target="_blank" rel="noopener noreferrer">Open the historical edition ↗</a>`:''}</p>`:'');
+const scopeLabel = scope => scope === 'supporting-source-record' ? 'Supporting edition' : '';
+const displayLocator = value => String(value || '').replace(/\s+([,.;)])/g, '$1').trim();
+const reference = value => /^\d+\s/.test(value || '') ? 'DK ' + value : value;
+const norm = value => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const link = (url, label) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+
+export function ancientSourceLink(id, base = import.meta.url) {
+ const url = new URL('./sources/', base);
+ url.searchParams.set('source', id);
+ return url.href;
 }
-export function sourcePassageLink(p,entry,authors,base=import.meta.url){
- const author=authors.get(Number(p.chapter||entry?.chapter));if(!author)return null;
- const url=new URL('./read/'+encodeURIComponent(author.slug)+'/',base);if(p.translationId)url.searchParams.set('translation',p.translationId);url.hash=p.id;return url.href;
+
+function correspondenceMarkup(witness) {
+ const items = [witness.concordanceEvidence || []].flat();
+ const note = witness.concordanceNote ? '<p>' + esc(witness.concordanceNote) + '</p>' : '';
+ return note + (items.length ? '<details><summary>Passage correspondence</summary>' + items.map(item => '<p>' + esc(item.excerpt) + '</p>').join('') + '</details>' : '');
 }
-export function sourceGroups(data,authors,{query='',chapter='',source=''}={}){
- const q=norm(query.trim());
- return (data.sources||[]).filter(s=>(!source||s.id===source)&&(!q||norm(s.name).includes(q))).map(s=>{
-  const passages=(s.passages||[]).filter(p=>(!chapter||Number(p.chapter)===Number(chapter))&&data.entries[p.id]&&sourcePassageLink(p,data.entries[p.id],authors));
-  const preferred=new Map();
-  const rank=p=>(p.translationId&&p.translationId===data.entries[p.id].defaultTranslationId?2:0)+(p.scope==='selected-reading'?1:0);
-  for(const passage of passages){const previous=preferred.get(passage.id);if(!previous||rank(passage)>rank(previous))preferred.set(passage.id,passage);}
-  const unique=[...preferred.values()].sort((a,b)=>Number(a.chapter)-Number(b.chapter)||a.id.localeCompare(b.id,'en',{numeric:true,sensitivity:'base'}));
-  return {...s,passages:unique};
- }).filter(s=>s.passages.length).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+
+function witnessMarkup(w, base) {
+ const author = w.authorId ? `<a href="${esc(ancientSourceLink(w.authorId, base))}">${esc(w.author)}</a>` : esc(w.author);
+ const location = [w.work ? '<cite>' + esc(w.work) + '</cite>' : '', esc(displayLocator(w.locator))].filter(Boolean).join(' · ');
+ const scope = scopeLabel(w.scope);
+ const context = (w.contextEvidence || []).map(item => '<p>' + esc(item.excerpt) + '</p>').join('');
+ const evidence = `<details class="transmission-evidence"><summary>Edition citation</summary><p>${esc(w.citation)}</p>${context}${correspondenceMarkup(w)}${w.sourceUrl ? link(w.sourceUrl, 'Cited edition') : ''}</details>`;
+ const passage = w.parallelUrl ? '<p>' + link(w.parallelUrl, 'Read the source in Greek and English') + '</p>' : '';
+ let excerpt = '';
+ if (w.excerpt) {
+  const x = w.excerpt;
+  excerpt = `<details class="transmission-evidence"><summary>Greek excerpt</summary><blockquote lang="${esc(x.lang)}">${esc(x.text)}</blockquote><p>${link(x.url, x.edition)} · ${link('https://www.perseus.tufts.edu/', 'Perseus Digital Library')} · ${link(x.licenceUrl, x.licence)}</p></details>`;
+ }
+ return `<li><strong>${author}</strong>${location ? '<p>' + location + '</p>' : ''}${scope ? '<small>' + esc(scope) + '</small>' : ''}${w.note ? '<p>' + esc(w.note) + '</p>' : ''}${passage}${excerpt}${evidence}</li>`;
 }
-export function sourceDirectoryMarkup(groups,data,authors,expand=false){
- return groups.map(group=>`<details class="source-group" id="source-${esc(group.id)}" ${expand?'open':''}><summary><strong>${esc(group.name)}</strong><span>${group.passages.length} passage${group.passages.length===1?'':'s'}</span></summary><ul class="source-passages">${group.passages.map(p=>`<li><a href="${esc(sourcePassageLink(p,data.entries[p.id],authors))}">${esc(authors.get(Number(p.chapter))?.name)} · ${esc(reference(p.reference||data.entries[p.id]?.reference||p.id))}</a>${p.scope?`<small>${esc(scopeLabel(p.scope))}</small>`:''}</li>`).join('')}</ul></details>`).join('');
+
+export function transmissionMarkup(entry, optionId, base = import.meta.url) {
+ const option = entry?.options?.[optionId || entry?.defaultTranslationId];
+ const witnesses = option?.witnesses || [];
+ const witnessList = witnesses.length ? '<ul class="transmission-witnesses">' + witnesses.map(w => witnessMarkup(w, base)).join('') + '</ul>' : '<p class="transmission-note">Witness unidentified.</p>';
+ const body = witnessList + (option?.note ? '<p>' + esc(option.note) + '</p>' : '');
+ if (!option?.edition) return body;
+ const description = option.edition.description || 'Original-text edition';
+ return body + `<details class="transmission-edition"><summary>Original-text edition</summary><p>${esc(description)}</p>${option.edition.url ? link(option.edition.url, 'Open edition') : ''}</details>`;
+}
+
+export function sourcePassageLink(p, entry, authors, base = import.meta.url) {
+ const author = authors.get(Number(p.chapter || entry?.chapter));
+ if (!author) return null;
+ const url = new URL('./read/' + encodeURIComponent(author.slug) + '/', base);
+ if (p.translationId) url.searchParams.set('translation', p.translationId);
+ url.searchParams.set('witness', '1');
+ url.hash = p.id;
+ return url.href;
+}
+
+function witnessLocations(entry, passage, source) {
+ const witnesses = entry.options[passage.translationId || entry.defaultTranslationId]?.witnesses || [];
+ return [...new Set(witnesses.filter(w => w.authorId === source).map(w => [w.work, displayLocator(w.locator)].filter(Boolean).join(' · ')).filter(Boolean))];
+}
+
+export function sourceGroups(data, authors, {query = '', chapter = '', source = ''} = {}) {
+ const dk = query.trim().match(/^(?:dk\s*)?(\d+)\s*[-.]?\s*([bs])\s*[-.]?\s*(\d+[a-z]?)$/i);
+ const exactId = dk && norm(dk.slice(1).join('-'));
+ const words = exactId ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
+ const groups = [];
+ for (const s of data.sources || []) {
+  if (source && s.id !== source) continue;
+  const preferred = new Map();
+  for (const p of s.passages || []) {
+   const e = data.entries[p.id], author = authors.get(Number(p.chapter));
+   if (!e || !author || (exactId && norm(p.id) !== exactId) || (chapter && Number(p.chapter) !== Number(chapter))) continue;
+   const locations = witnessLocations(e, p, s.id);
+   const fields = norm([s.name, author.name, reference(p.reference || e.reference), p.id, ...locations].join(' '));
+   if (words.some(word => !fields.includes(word))) continue;
+   const rank = (p.translationId === e.defaultTranslationId ? 2 : 0) + (p.scope === 'selected-reading' ? 1 : 0);
+   const previous = preferred.get(p.id);
+   if (!previous || rank > previous.rank) preferred.set(p.id, {...p, locations, rank});
+  }
+  const passages = [...preferred.values()].sort((a, b) => Number(a.chapter) - Number(b.chapter) || a.id.localeCompare(b.id, 'en', {numeric:true, sensitivity:'base'}));
+  if (passages.length) groups.push({...s, passages});
+ }
+ return groups.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+}
+
+export function sourceDirectoryMarkup(groups, data, authors, expand = false, base = import.meta.url) {
+ return groups.map(group => {
+  const links = group.passages.map(p => {
+   const entry = data.entries[p.id], author = authors.get(Number(p.chapter));
+   const location = p.locations || witnessLocations(entry, p, group.id);
+   const detail = [...location, scopeLabel(p.scope)].filter(Boolean).join(' · ');
+   return `<li><a href="${esc(sourcePassageLink(p, entry, authors, base))}">${esc(author.name)} · ${esc(reference(p.reference || entry.reference || p.id))}</a>${detail ? '<small>' + esc(detail) + '</small>' : ''}</li>`;
+  }).join('');
+  return `<details class="source-group" id="source-${esc(group.id)}" ${expand ? 'open' : ''}><summary><strong>${esc(group.name)}</strong><span>${group.passages.length} passage${group.passages.length === 1 ? '' : 's'}</span></summary><ul class="source-passages">${links}</ul></details>`;
+ }).join('');
 }
 
 if(typeof document!=='undefined'){
@@ -39,6 +99,7 @@ if(typeof document!=='undefined'){
  const load=()=>data?Promise.resolve(data):(pending??=fetch(new URL('./data/transmission.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Source records unavailable');return r.json();}).then(value=>{if(!value.entries||!Array.isArray(value.sources))throw Error('Source records incomplete');data=value;return value;}).catch(error=>{pending=null;throw error;}));
  async function fill(details){
   const id=details.dataset.transmissionId,option=details.dataset.transmissionOption||'',target=details.querySelector('.transmission-content');if(!target)return;
+  if (target.querySelector('.transmission-edition, .transmission-witnesses')) return;
   target.setAttribute('aria-busy','true');
   try{const records=await load();if(details.isConnected&&details.dataset.transmissionId===id&&(details.dataset.transmissionOption||'')===option)target.innerHTML=transmissionMarkup(records.entries[id],option);}
   catch{target.innerHTML='<p>The source record could not load.</p><button type="button" data-transmission-retry>Try again</button>';}
@@ -53,7 +114,7 @@ if(typeof document!=='undefined'){
   function render(save=true){
    const groups=sourceGroups(data,authors,{query:input.value,chapter:select.value,source}),count=new Set(groups.flatMap(s=>s.passages.map(p=>p.id))).size;
    status.textContent=`${groups.length} source${groups.length===1?'':'s'} · ${count} linked passage${count===1?'':'s'}`;
-   directory.innerHTML=sourceDirectoryMarkup(groups,data,authors,!!source||groups.length===1)||'<p class="source-empty">No source records match these filters.</p>';
+   directory.innerHTML=sourceDirectoryMarkup(groups,data,authors,!!source||groups.length===1||(input.value.trim()&&count<=12))||'<p class="source-empty">No source records match these filters.</p>';
    if(source)status.innerHTML+=` · <a href="${esc(new URL('./sources/',import.meta.url).href)}">All sources</a>`;
    if(save){const url=new URL(location.href);url.search='';if(input.value.trim())url.searchParams.set('q',input.value.trim());if(select.value)url.searchParams.set('chapter',select.value);if(source)url.searchParams.set('source',source);history.replaceState(null,'',url.href);}
   }
@@ -65,7 +126,14 @@ if(typeof document!=='undefined'){
     const chapters=[...new Set(records.sources.flatMap(s=>s.passages.map(p=>p.chapter)))].sort((a,b)=>a-b);
     select.innerHTML='<option value="">All thinkers</option>'+chapters.filter(ch=>authors.has(ch)).map(ch=>`<option value="${ch}">DK ${ch} · ${esc(authors.get(ch).name)}</option>`).join('');
     select.value=chapter;render(filtersEdited);
-   }catch{status.textContent='The source records could not load.';directory.innerHTML='<button type="button" id="source-retry">Try again</button>';document.getElementById('source-retry').addEventListener('click',initialize);}
+   } catch {
+    status.textContent = 'Filtering is unavailable. Browse the sources below. ';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', initialize, {once:true});
+    status.append(retry);
+   }
   }
   input.addEventListener('input',()=>{source='';filtersEdited=true;clearTimeout(timer);timer=setTimeout(()=>{if(authors)render();},100);});
   select.addEventListener('change',()=>{chapter=select.value;filtersEdited=true;if(authors)render();});initialize();

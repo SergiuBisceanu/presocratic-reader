@@ -2,6 +2,18 @@
 
 By Sergiu Alexandru Bîsceanu.
 
-A reader for the Presocratic fragments in Diels–Kranz order, pairing original-language witnesses with published historical translations. English is preferred; German, French, Italian and Spanish extend the selection where English is unavailable. The reader includes Greek-word lookup in LSJ, text and concordance searches, translation comparison, and notes on the surviving sources. Its aim is to bring the wider corpus within reach, including material useful to readers of several languages.
+Read the early Greek philosophers in Diels–Kranz order. Each historical translation is paired with its original and its edition. Search English translations by wording or paraphrase, compare editions, or select a Greek word for its LSJ entry. The ancient-source directory connects passages to the authors and works that preserve them.
 
-Translations, editions, digital sources and artwork are credited in the reader. See [texts and licences](site/attribution/index.html) and [third-party notices](site/licences.txt). Corrections and source enquiries are welcome through this repository’s Issues.
+English is preferred. German, French, Italian and Spanish editions extend the selection. Corrections and source enquiries are welcome through this repository’s Issues.
+
+[Read the site](https://sergiubisceanu.github.io/presocratic-reader/) · [Texts and licences](site/attribution/index.html) · [Third-party notices](site/licences.txt)
+
+## Local preview
+
+From the repository root, run `python3 -m http.server --directory site` and open [localhost:8000](http://localhost:8000/). The reading pages also include the texts, alternate editions and source notes as static HTML.
+
+To check a release, build into a new or empty directory. The build verifies internal links, fragment anchors, translation credits, source records and the English search index.
+
+```sh
+python3 scripts/build-pages.py --base-url https://sergiubisceanu.github.io/presocratic-reader/ --output _site
+```
