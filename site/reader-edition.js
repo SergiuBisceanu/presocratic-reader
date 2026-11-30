@@ -18,7 +18,14 @@ export function readingForOption(fragment, option) {
   const reading = {...fragment};
   for (const key of translationFields) {
     if (Object.hasOwn(edition, key)) reading[key] = edition[key];
+    else if (option.id !== fragment.defaultTranslationId) delete reading[key];
   }
+  // Some edition units have passage-wide notes in addition to the notes of
+  // their default translator. Only the passage-wide notes follow every edition.
+  const defaultEdition = fragment.translations?.find(item => item.id === fragment.defaultTranslationId);
+  const defaultNotes = defaultEdition?.reading?.notes || [];
+  const commonNotes = (fragment.notes || []).filter(note => !defaultNotes.includes(note));
+  reading.notes = [...new Set([...commonNotes, ...(edition.notes || [])])];
   reading.witnessEnglish = edition.witnessEnglish || null;
   reading.editionScopeNote = edition.editionScopeNote || null;
   reading.translationForm = edition.translationForm || null;

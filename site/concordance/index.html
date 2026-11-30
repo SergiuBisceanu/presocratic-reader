@@ -32,7 +32,7 @@
     <nav aria-label="Main navigation">
       <a href="/catalogue/" class="nav-catalogue">Thinkers</a>
       <a href="/sources/" class="nav-attribution">Ancient sources</a>
-      <button class="plain" data-action="search" aria-label="Search the collection"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="search-word">Search</span><kbd>⌘ K</kbd></button>
+      <button class="plain" data-action="search" aria-label="Search the collection"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="search-word">Search</span><kbd>Ctrl/⌘ K</kbd></button>
       <button class="icon" data-action="bookmarks" aria-label="Saved fragments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
       <button class="icon" data-action="theme" aria-label="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg></button>
     </nav>
@@ -40,14 +40,13 @@
   <main id="main" tabindex="-1"><div class="research-shell" data-research-page data-collection="./data/corpus.json">
   <header class="research-heading">
     <h1>Greek concordance</h1>
-    <p>Trace Greek words and phrases across thinkers.</p>
   </header>
   <form id="research-form" class="research-form">
     <div class="research-query-row">
       <label for="research-query">Greek word or phrase<input id="research-query" type="search" lang="grc" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="λόγος" aria-describedby="research-query-note"></label>
       <button type="submit">Find passages</button>
     </div>
-    <p id="research-query-note" class="research-query-note">Accents are optional. Headword search includes inflected forms.</p>
+    <p id="research-query-note" class="research-query-note">Includes inflected forms. Accents are optional. Leave blank to filter by grammar.</p>
     <div class="research-controls">
       <label>Search by<select id="research-mode"><option value="lemma">Headword</option><option value="surface">Word as written</option><option value="phrase">Exact word sequence</option><option value="repeated">Recurring phrases</option></select></label>
       <label>Thinker<select id="research-chapter"><option value="">All thinkers</option></select></label>
@@ -60,7 +59,7 @@
       <label>Voice<select id="research-voice"><option value="">Any voice</option><option value="act">Active</option><option value="mid">Middle</option><option value="pass">Passive</option><option value="mp">Middle/passive</option></select></label>
       <label>Gender<select id="research-gender"><option value="">Any gender</option><option value="masc">Masculine</option><option value="fem">Feminine</option><option value="neut">Neuter</option></select></label>
     </div></details>
-    <div class="research-options"><label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include forms with more than one possible headword</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
+    <div class="research-options"><label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include forms with multiple possible headwords</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
   </form>
   <div class="research-examples" role="group" aria-label="Example searches"><span>Try</span><button lang="grc" data-research-example="λόγος">λόγος</button><button lang="grc" data-research-example="φύσις">φύσις</button><button lang="grc" data-research-example="νοῦς">νοῦς</button><button lang="grc" data-research-example="ψυχή">ψυχή</button><button data-research-repeated>Recurring phrases</button></div>
   <p id="research-status" class="research-status" role="status" aria-live="polite">Opening the concordance…</p>
@@ -68,15 +67,15 @@
   <div id="research-author-counts" class="research-author-counts" role="group" aria-label="Results by thinker"></div>
   <div id="research-results" class="research-results" tabindex="-1"></div>
   <nav id="research-pagination" class="research-pagination" aria-label="Concordance result pages" hidden></nav>
-  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the original shown at each DK reference. Headword and grammar searches use possible dictionary analyses. Search by written form or phrase to include unrecognised words.</p><p>Phrase matches ignore case and accents and stop at sentence breaks and omissions. Filtering recurring phrases by thinker keeps the counts for the whole collection.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
+  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the original at each DK reference. Headword and grammar searches use dictionary analyses. Written-form and phrase searches also include unrecognised words.</p><p>Phrases ignore case and accents and stop at sentence breaks or omissions. Recurring-phrase counts cover the whole collection, even when filtered by thinker.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
 </div>
 <noscript><style>.research-form,.research-options,.research-examples,#research-status{display:none}</style><p class="research-shell">The concordance requires JavaScript. <a href="/catalogue/">Browse the reading texts</a>.</p></noscript>
 </main>
-  <div id="site-footer"><footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts &amp; Licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu</span></footer></div>
+  <div id="site-footer"><footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu</span></footer></div>
   <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
     <form method="dialog" class="dialog-top"><h2 id="search-title">Search the collection</h2><button class="icon" aria-label="Close search">×</button></form>
-    <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="global-search" type="search" autocomplete="off" maxlength="200" placeholder="A word, a thinker, or 22 B 50" aria-label="Search texts or DK reference" aria-describedby="search-hint" aria-controls="search-results"></div>
-    <p class="search-hint" id="search-hint">All languages. Greek accents are optional.</p>
+    <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="global-search" type="search" autocomplete="off" maxlength="200" placeholder="Word, thinker or DK 22 B 50" aria-label="Search texts or DK reference" aria-describedby="search-hint" aria-controls="search-results"></div>
+    <p class="search-hint" id="search-hint">Greek accents are optional.</p>
     <p class="search-research-link"><a href="/find/">Find a saying</a> · <a href="/concordance/">Greek concordance</a></p>
     <div class="search-filters"><label for="search-scope">Texts</label><select id="search-scope"><option value="all">All collections</option><option value="english">English translations</option><option value="reading">Reading collection</option><option value="witnesses">Diels 1922</option></select></div>
     <p id="search-status" class="result-count" role="status" aria-live="polite"></p>
@@ -91,6 +90,6 @@
     <p class="lsj-credit">LSJ (1940) · Perseus Digital Library · <a href="/attribution/#dictionary">Sources &amp; licences</a></p>
   </dialog>
   <div id="toast" class="toast" role="status"></div>
-  <noscript><style>.masthead button,.site-footer button,.home-action[data-action],.index-tools,.dictionary-tip{display:none}</style><div class="noscript">Search, dictionary lookup and bookmarks require JavaScript.</div></noscript>
+  <noscript><style>.masthead button,.site-footer button,.home-action[data-action],.index-tools,.dictionary-tip{display:none}</style></noscript>
 </body>
 </html>

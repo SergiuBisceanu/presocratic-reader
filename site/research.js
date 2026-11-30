@@ -61,7 +61,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     $('#research-ambiguity-label').hidden = mode!=='lemma';
     $('#research-cross-label').hidden = mode!=='repeated';
     form.querySelector('button[type=submit]').textContent = mode==='repeated'?'Browse phrases':'Find passages';
-    $('#research-query-note').textContent = mode==='repeated' ? 'Browse repeated sequences of three or four words. Enter Greek to narrow the list.' : mode==='phrase' ? 'Matches whole words in order, without crossing sentence breaks. Accents are optional.' : mode==='surface' ? 'Matches this whole written form. Accents are optional.' : 'Includes inflected forms. Leave the word empty to search by grammatical filters alone.';
+    $('#research-query-note').textContent = mode==='repeated' ? 'Enter Greek to narrow the recurring three- and four-word phrases.' : mode==='phrase' ? 'Matches words in order within a sentence. Accents are optional.' : mode==='surface' ? 'Matches the whole written form. Accents are optional.' : 'Includes inflected forms. Accents are optional. Leave blank to filter by grammar.';
   }
   function restoreUrl() {
     const params = new URLSearchParams(location.search);
@@ -102,7 +102,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     status.textContent=found.error||`${found.totalOccurrences.toLocaleString('en-GB')} occurrence${found.totalOccurrences===1?'':'s'} in ${found.totalPassages.toLocaleString('en-GB')} passage${found.totalPassages===1?'':'s'}.`;
     $('#research-author-counts').innerHTML=found.authors.length>1?'<details class="research-distribution"><summary>Occurrences by thinker ('+found.authors.length+')</summary><div>'+found.authors.map(a=>`<button type="button" data-research-chapter="${a.chapter}">${esc(a.author)} <span>${a.occurrences}</span></button>`).join('')+'</div></details>':'';
     const suggestions=found.queryCandidates.length>1?found.queryCandidates:!found.results.length&&found.mode==='lemma'?suggestLemmas(index,found.query):[];
-    $('#research-suggestions').innerHTML=suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Possible headwords — choose one to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passages</button>`).join(''):'';
+    $('#research-suggestions').innerHTML=suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
     results.innerHTML=found.results.map(hit=>{
       const forms=[...new Map(hit.matches.map(m=>[m.form+'|'+m.lemmas.join(','),m])).values()];
       return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a><span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span></header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches)}</p>${forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(other headwords are possible)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
@@ -110,7 +110,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     pagination(found.totalPassages);
   }
   function renderPhrases(found) {
-    status.textContent=found.error||`${found.totalPhrases.toLocaleString('en-GB')} recurring word sequences.`;
+    status.textContent=found.error||`${found.totalPhrases.toLocaleString('en-GB')} recurring word sequence${found.totalPhrases===1?'':'s'}.`;
     $('#research-suggestions').innerHTML='';$('#research-author-counts').innerHTML='';
     results.innerHTML=found.results.map(p=>`<button type="button" class="research-phrase" data-research-phrase="${esc(p.phrase)}"><strong lang="grc">${esc(p.phrase)}</strong><span>${p.occurrences} occurrences · ${p.passages} passages · ${p.authors.length} thinker${p.authors.length===1?'':'s'}</span></button>`).join('')||(found.error?'':'<p class="research-empty">No recurring phrases match these filters.</p>');
     pagination(found.totalPhrases);
@@ -127,7 +127,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       const options=readControls();
       const grammatical=Object.values(options.grammar).some(Boolean)&&(options.mode==='lemma'||options.mode==='surface');
       if(!options.query&&options.mode!=='repeated'&&!grammatical){
-        status.textContent=`${collection.greekCount.toLocaleString('en-GB')} passages with Greek text. Choose a word or a search above.`;
+        status.textContent=`${collection.greekCount.toLocaleString('en-GB')} passages with Greek text.`;
         results.innerHTML='';$('#research-pagination').hidden=true;$('#research-suggestions').innerHTML='';$('#research-author-counts').innerHTML='';
       }else{
         await loadIndex(collection);
@@ -146,8 +146,8 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       if(focus)results.focus({preventScroll:true});
     }catch(error){
       if(current!==request)return;
-      status.textContent='The concordance could not load. The reading pages remain available.';
-      results.innerHTML='<button type="button" data-research-retry>Try again</button>';
+      status.textContent='The concordance could not load.';
+      results.innerHTML='<button type="button" data-research-retry>Try again</button> · <a href="/catalogue/">Browse thinkers</a>';
     }finally{if(current===request)results.setAttribute('aria-busy','false');}
   }
   form.addEventListener('submit',event=>{event.preventDefault();offset=0;lemmaId='';run();});

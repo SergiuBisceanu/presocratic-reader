@@ -3,33 +3,80 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {findEdition,readingForOption,readerSearchFields} from '../site/reader-edition.js';
 
+// A selector that changed the underlying fragment in place could otherwise appear
+// to agree with its own mutated "expected" value.
+function freezeTree(value) {
+  if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
+  for (const child of Object.values(value)) freezeTree(child);
+  return Object.freeze(value);
+}
+
+const editionFields = new Set([
+  'english','englishHtml','englishCredit','englishNotice','translator','translationEdition',
+  'translationSourceUrl','translationLicense','translationLicenseUrl','translationNotes',
+  'partialTranslation','fallbackTranslation','translationScope','translationSources','translationSourceUrls',
+  'editionScopeNote','translationForm','translationKind','translationReview','witnessEnglish','notes'
+]);
+
 for (const file of ['corpus', 'originals']) {
-  test(`Translation selection preserves the original in ${file}`, () => {
+  test(`Each edition preserves the entire passage and displays its own translation in ${file}`, () => {
     const url = new URL(`../site/data/${file}.json`, import.meta.url);
     const {fragments} = JSON.parse(readFileSync(url, 'utf8'));
     for (const fragment of fragments) {
+      freezeTree(fragment);
+      const sharedFields = Object.keys(fragment).filter(key => !editionFields.has(key));
       for (const option of fragment.translations) {
         const reading = readingForOption(fragment, option);
         const id = fragment.id + ' / ' + option.id;
-        for (const key of ['greek', 'greekHtml', 'originalLanguage', 'originalLabel',
-          'originalNotice', 'sourceDossier', 'sourceUrl', 'sourceDescription', 'originalLicense']) {
-          assert.equal(reading[key], fragment[key], id + ' changed ' + key);
-        }
+        for (const key of sharedFields) assert.equal(reading[key], fragment[key], id + ' changed ' + key);
         assert.equal(reading.selectedTranslationId, option.id, id);
-        const text = reading.english || reading.fallbackTranslation?.text;
-        const expected = option.reading.english || option.reading.fallbackTranslation?.text;
-        assert.equal(text, expected, id);
+        if (option.language === 'en') {
+          assert.equal(reading.english, option.reading.english, id);
+          assert.equal(reading.englishHtml, option.reading.englishHtml, id);
+        } else {
+          assert.ok(!reading.english, id + ' retained English from another edition');
+          assert.equal(reading.fallbackTranslation.language, option.language, id);
+          assert.equal(reading.fallbackTranslation, option.reading.fallbackTranslation, id);
+        }
       }
     }
   });
 }
 
+test('A different edition can change its notes and licence but never the historical witness', () => {
+  const historical = {id:'human-de', language:'de', reading:{
+    greek:'another original', greekHtml:'<p>another original</p>', originalLanguage:'de',
+    sourceUrl:'https://edition.example/', originalFacsimile:null, sourceDossier:null,
+    witnessContext:null, translationIntermediary:null, originalEditorialNotes:[],
+    notes:['Historical edition note'], fallbackTranslation:{language:'de', text:'Eine Übersetzung'}
+  }};
+  const fragment = freezeTree({
+    greek:'canonical original', greekHtml:'<p>canonical original</p>', originalLanguage:'syr',
+    sourceUrl:'https://source.example/', originalFacsimile:{credit:'Printed Syriac'},
+    sourceDossier:{greek:'Greek parallel'}, witnessContext:{greek:'full Syriac witness'},
+    translationIntermediary:{language:'de'}, originalEditorialNotes:['Transcription note'],
+    english:'English edition', englishHtml:'<p>English edition</p>', translationLicenseUrl:'https://default.example/rights',
+    notes:['Passage note','Default translator note'], defaultTranslationId:'default',
+    translations:[{id:'default', language:'en', reading:{english:'English edition', notes:['Default translator note']}},historical]
+  });
+  const result = readingForOption(fragment, historical);
+  for (const key of ['greek','greekHtml','originalLanguage','sourceUrl','originalFacsimile','sourceDossier',
+    'witnessContext','translationIntermediary','originalEditorialNotes']) assert.equal(result[key], fragment[key]);
+  assert.equal(result.english, undefined);
+  assert.equal(result.englishHtml, undefined);
+  assert.equal(result.translationLicenseUrl, undefined);
+  assert.deepEqual(result.notes, ['Passage note','Historical edition note']);
+  assert.deepEqual(readingForOption(fragment, fragment.translations[0]).notes, fragment.notes);
+});
+
 test('Quoted words can be located in order in the full source', () => {
-  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const fragments = ['corpus', 'originals'].flatMap(name =>
+    JSON.parse(readFileSync(new URL(`../site/data/${name}.json`, import.meta.url))).fragments);
   const normalize = text => text.replace(/\s+/gu, ' ').trim();
   for (const fragment of fragments) {
     const context = fragment.witnessContext;
     if (!context) continue;
+    assert.ok(Array.isArray(context.parts) && context.parts.length, fragment.id + ' missing source intervals');
     let offset = 0;
     for (const part of context.parts) {
       const start = context.greek.indexOf(part, offset);
