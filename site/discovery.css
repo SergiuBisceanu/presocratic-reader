@@ -132,3 +132,12 @@
  .source-passages li,.coverage-table-wrap tr{break-inside:avoid}
  .coverage-downloads{display:none}
 }
+
+@media screen {
+  .source-browser-controls, .meaning-form {
+    background: var(--surface);
+    padding-inline: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+}

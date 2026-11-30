@@ -27,6 +27,10 @@ The four historical artworks and their museum reproductions retain public-domain
 https://creativecommons.org/publicdomain/mark/1.0/
 https://creativecommons.org/publicdomain/zero/1.0/
 
+SYRIAC SOURCE FACSIMILES
+Agnes Smith Lewis, Catalogue of the Syriac MSS. in the Convent of S. Catharine on Mount Sinai (London, 1894), pp. 33–35. The figures reproduce the printed text of Sinai Syriac 16. The saying and its attribution are shown separately. Public-domain edition.
+https://archive.org/details/catalogueofsyria00lewiuoft/page/33/mode/1up
+
 GREEK DICTIONARY
 Henry George Liddell and Robert Scott, A Greek-English Lexicon, revised and augmented throughout by Sir Henry Stuart Jones with Roderick McKenzie (Oxford: Clarendon Press, 1940).
 Text provided under a CC BY-SA license by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities.
@@ -46,3 +50,6 @@ https://www.dfhg-project.org/
 Changes include alignment of published translations, corrected boundaries, cross-references, and documented attribution corrections. Per-passage notes and source links accompany the reading text.
 
 Historical English additions are individually credited in the translation register. The passage-by-passage historical English review identifies each source and the extent of its quotation. Links to other editions are bibliographical references.
+
+Paul de Lagarde, Analecta Syriaca (Leipzig, 1858), p. 178, lines 24–25. Printed Syriac witness of the saying attributed to Protagoras, reproduced from the Universitäts- und Landesbibliothek Bonn. Public domain. https://digitale-sammlungen.ulb.uni-bonn.de/content/pageview/65498
+Julius Lippert, ed., Ibn al-Qifṭī, Taʾrīkh al-ḥukamāʾ (Leipzig, 1903), p. 182. Entry heading and opening notice on Democritus. Public domain. https://archive.org/download/TarikhAlHukama/Tarikh_al_Hukama.pdf#page=342

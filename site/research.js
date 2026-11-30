@@ -79,7 +79,8 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
   }
   function passageUrl(hit) {
     const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',import.meta.url);
-    if(hit.translationId)url.searchParams.set('translation',hit.translationId);
+    // The Greek is common to every edition. Keep the reader’s chosen translation.
+    url.searchParams.set('show','original');
     url.hash=hit.id;
     return url.href;
   }

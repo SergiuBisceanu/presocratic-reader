@@ -128,3 +128,12 @@
 .search-research-link a{display:inline-block;min-height:36px;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
 
 .alternate-translation .translation-text{min-width:0;overflow-wrap:anywhere}
+
+@media screen {
+  .research-form {
+    background: var(--surface);
+    padding-inline: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+}
