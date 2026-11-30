@@ -13,7 +13,7 @@ export function meaningLink(hit,base=import.meta.url){
  url.searchParams.set('show','translation');url.hash=hit.id;return url.href;
 }
 export function meaningResults(result){
- if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">No close English match. Try a shorter phrase or <button type="button" class="text-link" data-action="search">ordinary text search</button>.</p>';
+ if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">Try a shorter phrase or <button type="button" class="text-link" data-action="search">search by wording</button>.</p>';
  return result.matches.map(hit=>`<article class="meaning-hit"><header><a class="meaning-ref" href="${esc(meaningLink(hit))}">${esc(hit.author)} · ${esc(hit.reference||'DK '+hit.id.replaceAll('-',' '))} →</a></header><blockquote class="meaning-excerpt" lang="en">${hit.start>0?'…':''}${esc(hit.text)}${hit.end<hit.sourceTextLength?'…':''}</blockquote><p class="meaning-credit">${esc(hit.credit)}</p></article>`).join('');
 }
 
@@ -25,19 +25,19 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
   try { history.replaceState({...history.state, meaningSearch:search},''); } catch { /* History storage is optional. */ }
  }
  function showResult(result) {
-  progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find possible matches';
-  status.textContent=result.status==='zero'||!result.matches?.length?'No matches':`${result.matches.length} possible match${result.matches.length===1?'':'es'}`;
+  progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';
+  status.textContent=result.status==='zero'||!result.matches?.length?'No close English match.':`${result.matches.length} possible match${result.matches.length===1?'':'es'}`;
   results.innerHTML=meaningResults(result);
  }
- function showUnsupported(){status.textContent='Remembered-saying search is unavailable in this browser.';results.innerHTML='<p>Try another browser, or use <button type="button" class="text-link" data-action="search">word and DK-reference search</button>, which covers every available language.</p>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').disabled=true;}
- function showError(){status.textContent='Search could not finish in this browser.';results.innerHTML='<p>Please try again. Ordinary text search remains available.</p><button type="button" data-meaning-retry>Try again</button>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find possible matches';}
+ function showUnsupported(){status.textContent='This browser cannot run paraphrase search.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or DK reference</button></p>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').disabled=true;}
+ function showError(){status.textContent='Search could not finish in this browser.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or DK reference</button></p><button type="button" data-meaning-retry>Try again</button>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';}
  function getWorker(){
   if(worker)return worker;
   worker=new Worker(new URL('./meaning-worker.js',import.meta.url),{type:'module'});
   const activeWorker=worker;
   worker.addEventListener('message',event=>{
    const message=event.data;if(worker!==activeWorker||message.requestId!==requestId)return;
-   if(message.type==='progress'){status.textContent=message.stage==='searching'?'Comparing passages…':'Preparing the local search…';return;}
+   if(message.type==='progress'){status.textContent=message.stage==='searching'?'Comparing passages…':'Preparing search…';return;}
    if(message.type==='error'){activeWorker.terminate();worker=null;showError();return;}
    if(message.type!=='result')return;
    showResult(message);
@@ -49,8 +49,8 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
  function search(){
   if(!supported){showUnsupported();return;}
   const query=input.value.trim();requestId++;remember(null);
-  if(!usableMeaningQuery(query)){status.textContent='Add a distinctive word or phrase to search for.';results.innerHTML='';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find possible matches';input.focus();return;}
-  currentQuery=query;results.innerHTML='';results.setAttribute('aria-busy','true');progress.hidden=false;status.textContent='Preparing the local search…';form.querySelector('button[type=submit]').textContent='Searching…';
+  if(!usableMeaningQuery(query)){status.textContent='Enter a distinctive word or phrase.';results.innerHTML='';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';input.focus();return;}
+  currentQuery=query;results.innerHTML='';results.setAttribute('aria-busy','true');progress.hidden=false;status.textContent='Preparing search…';form.querySelector('button[type=submit]').textContent='Searching…';
   try{getWorker().postMessage({type:'search',requestId,query});}catch{worker?.terminate();worker=null;showError();}
  }
  form.addEventListener('submit',event=>{event.preventDefault();search();});
@@ -58,7 +58,7 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
   const example=event.target.closest('[data-meaning-example]');if(example){input.value=example.dataset.meaningExample;search();}
   if(event.target.closest('[data-meaning-retry]')){if(!input.value.trim())input.value=currentQuery;search();}
  });
- window.addEventListener('pagehide',()=>{worker?.terminate();worker=null;if(!progress.hidden){requestId++;progress.hidden=true;results.setAttribute('aria-busy','false');status.textContent='Search paused. Submit the phrase again to continue.';form.querySelector('button[type=submit]').textContent='Find possible matches';}});
+ window.addEventListener('pagehide',()=>{worker?.terminate();worker=null;if(!progress.hidden){requestId++;progress.hidden=true;results.setAttribute('aria-busy','false');status.textContent='Search paused. Submit the phrase again to continue.';form.querySelector('button[type=submit]').textContent='Find matches';}});
  const saved=history.state?.meaningSearch;
  if(supported&&saved?.result&&typeof saved.query==='string'){input.value=saved.query;currentQuery=saved.query;showResult(saved.result);}
  else if(!supported)showUnsupported();

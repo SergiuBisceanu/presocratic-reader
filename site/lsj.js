@@ -94,7 +94,7 @@ if(typeof document!=='undefined'){
   };
   const openDictionary=button=>{
    activeRequest++;origin=button;lastFull=false;title.textContent='Greek dictionary';title.lang='en';input.value='';
-   content.innerHTML='<p>Enter a headword, inflected form, or the first few letters. Accents are optional.</p>';
+   content.innerHTML='<p>Enter a headword, an inflected form or a few initial letters. Accents are optional.</p>';
    content.setAttribute('aria-busy','false');updateWordNav();openDialog();input.focus({preventScroll:true});
   };
   const load=()=>dataset?Promise.resolve(dataset):(pending??=fetch(new URL('./data/lsj.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Dictionary unavailable');return r.json()}).then(data=>{if(!data.entries||!data.forms||!data.foldedForms)throw new Error('Dictionary incomplete');dataset=data;return data}).catch(e=>{pending=null;throw e}));

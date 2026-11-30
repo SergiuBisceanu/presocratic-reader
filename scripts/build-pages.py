@@ -7,8 +7,10 @@ import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, urljoin, unquote
+from urllib.parse import urlsplit, urljoin, unquote, parse_qs
 import xml.etree.ElementTree as ET
+
+from static_originals import validate_static_originals
 
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
@@ -163,6 +165,7 @@ def validate_reader_data(output, base_path='/'):
     corpus = (data / 'corpus.json').read_bytes()
     fragments = json.loads(corpus)['fragments']
     originals = json.loads((data / 'originals.json').read_bytes())['fragments']
+    validate_static_originals(output, fragments + originals)
     source_register = json.loads((data / 'transmission.json').read_bytes())
     transmission = source_register['entries']
     credits = json.loads((data / 'attribution.json').read_bytes())['translations']
@@ -371,8 +374,13 @@ def validate_output(output, origin, base_path):
             if not destination.is_file() or output not in destination.resolve().parents:
                 raise ValueError('Missing or unsafe local link: ' + value)
             if url.fragment and destination.suffix == '.html':
-                if unquote(url.fragment) not in pages[destination.relative_to(output)].ids:
+                anchors = pages[destination.relative_to(output)].ids
+                fragment = unquote(url.fragment)
+                if fragment not in anchors:
                     raise ValueError('Missing fragment anchor: ' + value)
+                for edition in parse_qs(url.query).get('translation', []):
+                    if f'edition-{fragment}-{edition}' in anchors:
+                        raise ValueError('Link the static translation in its own disclosure: ' + value)
             checked += 1
     locations = [node.text for node in ET.parse(output / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     expected = {origin + base_path + str(page).removesuffix('index.html') for page in pages}

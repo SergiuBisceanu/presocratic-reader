@@ -119,7 +119,7 @@ if(typeof document!=='undefined'){
   input.value=(params.get('q')||'').slice(0,100);
   function render(save=true){
    const groups=sourceGroups(data,authors,{query:input.value,chapter:select.value,source}),count=new Set(groups.flatMap(s=>s.passages.map(p=>p.id))).size;
-   status.textContent=`${groups.length} source${groups.length===1?'':'s'} · ${count} linked passage${count===1?'':'s'}`;
+   status.textContent=`${groups.length} source${groups.length===1?'':'s'} · ${count.toLocaleString('en-GB')} linked passage${count===1?'':'s'}`;
    directory.innerHTML=sourceDirectoryMarkup(groups,data,authors,!!source||groups.length===1||(input.value.trim()&&count<=12))||'<p class="source-empty">No source records match these filters.</p>';
    if(source)status.innerHTML+=` · <a href="${esc(new URL('./sources/',import.meta.url).href)}">All sources</a>`;
    if(save){const url=new URL(location.href);url.search='';if(input.value.trim())url.searchParams.set('q',input.value.trim());if(select.value)url.searchParams.set('chapter',select.value);if(source)url.searchParams.set('source',source);history.replaceState(null,'',url.href);}
@@ -138,7 +138,7 @@ if(typeof document!=='undefined'){
     status.textContent = 'Filtering is unavailable. Browse the sources below. ';
     const retry = document.createElement('button');
     retry.type = 'button';
-    retry.textContent = 'Retry';
+    retry.textContent = 'Try again';
     retry.addEventListener('click', initialize, {once:true});
     status.append(retry);
    } finally {initializing=false;}
