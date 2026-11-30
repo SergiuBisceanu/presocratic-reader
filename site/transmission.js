@@ -9,6 +9,7 @@ const link = (url, label) => `<a href="${esc(safeUrl(url))}" target="_blank" rel
 export function ancientSourceLink(id, base = import.meta.url) {
  const url = new URL('./sources/', base);
  url.searchParams.set('source', id);
+ url.hash = 'source-' + id;
  return url.href;
 }
 
@@ -52,7 +53,8 @@ export function sourcePassageLink(p, entry, authors, base = import.meta.url) {
  const url = new URL('./read/' + encodeURIComponent(author.slug) + '/', base);
  if (p.translationId) url.searchParams.set('translation', p.translationId);
  url.searchParams.set('witness', '1');
- url.hash = p.id;
+ url.hash = p.translationId && p.translationId !== entry?.defaultTranslationId
+  ? 'edition-' + p.id + '-' + p.translationId : p.id;
  return url.href;
 }
 
@@ -63,7 +65,7 @@ function witnessLocations(entry, passage, source) {
 
 export function sourceGroups(data, authors, {query = '', chapter = '', source = ''} = {}) {
  const dk = query.trim().match(/^(?:dk\s*)?(\d+)\s*[-.]?\s*([bs])\s*[-.]?\s*(\d+[a-z]?)$/i);
- const exactId = dk && norm(dk.slice(1).join('-'));
+ const exactId = dk && norm([Number(dk[1]), dk[2], dk[3].replace(/^0+(?=\d)/, '')].join('-'));
  const words = exactId ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
  const groups = [];
  for (const s of data.sources || []) {
@@ -112,7 +114,8 @@ if(typeof document!=='undefined'){
  document.addEventListener('click',event=>{const retry=event.target.closest('[data-transmission-retry]');if(retry)fill(retry.closest('.transmission'));});
  if(document.querySelector('[data-sources-page]')){
   const input=document.getElementById('source-filter'),select=document.getElementById('source-thinker'),status=document.getElementById('source-status'),directory=document.getElementById('source-directory');
-  const params=new URLSearchParams(location.search);let source=params.get('source')||'',chapter=params.get('chapter')||'',filtersEdited=false,authors,timer;
+  const params=new URLSearchParams(location.search),source=params.get('source')||'';
+  let chapter=params.get('chapter')||'',filtersEdited=false,authors,timer,initializing=false;
   input.value=(params.get('q')||'').slice(0,100);
   function render(save=true){
    const groups=sourceGroups(data,authors,{query:input.value,chapter:select.value,source}),count=new Set(groups.flatMap(s=>s.passages.map(p=>p.id))).size;
@@ -122,6 +125,8 @@ if(typeof document!=='undefined'){
    if(save){const url=new URL(location.href);url.search='';if(input.value.trim())url.searchParams.set('q',input.value.trim());if(select.value)url.searchParams.set('chapter',select.value);if(source)url.searchParams.set('source',source);history.replaceState(null,'',url.href);}
   }
   async function initialize(){
+   if(initializing)return;
+   initializing=true;
    status.textContent='Opening the source records…';
    try{
     const [records,catalogue]=await Promise.all([load(),fetch(new URL('./data/catalogue.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();})]);
@@ -136,9 +141,12 @@ if(typeof document!=='undefined'){
     retry.textContent = 'Retry';
     retry.addEventListener('click', initialize, {once:true});
     status.append(retry);
-   }
+   } finally {initializing=false;}
   }
-  input.addEventListener('input',()=>{source='';filtersEdited=true;clearTimeout(timer);timer=setTimeout(()=>{if(authors)render();},100);});
-  select.addEventListener('change',()=>{chapter=select.value;filtersEdited=true;if(authors)render();});initialize();
+  function applyFilters(){if(authors)render();else initialize();}
+  input.addEventListener('input',()=>{filtersEdited=true;clearTimeout(timer);timer=setTimeout(applyFilters,100);});
+  select.addEventListener('change',()=>{chapter=select.value;filtersEdited=true;clearTimeout(timer);applyFilters();});
+  // Browsing the complete directory needs only the groups already in the HTML.
+  if(source||chapter||input.value||!directory.querySelector('.source-group'))initialize();
  }
 }

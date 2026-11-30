@@ -137,3 +137,22 @@ test('Syriac facsimiles retain their German intermediary as a separately searcha
   const repeat={...reading,witnessEnglish:{language:'de',text:intermediary.text}};
   assert.equal(readerSearchFields(fragment,option,repeat)['intermediary-translation'],undefined);
 });
+
+test('An English edition reused for the same witness has the same selected text', () => {
+  const load = name => JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url))).fragments;
+  const witnessKey = option => JSON.stringify([option.id, option.reading.sourceUrl, option.reading.greek]);
+  const byEdition = new Map();
+  for (const fragment of load('corpus').filter(f => !f.aliasOf)) {
+    for (const option of fragment.translations) {
+      if (option.language === 'en') byEdition.set(witnessKey(option), option.reading.english);
+    }
+  }
+  for (const fragment of load('originals')) {
+    for (const option of fragment.translations) {
+      const key = witnessKey(option);
+      if (byEdition.has(key)) {
+        assert.equal(option.reading.english, byEdition.get(key), fragment.id + ' / ' + option.id);
+      }
+    }
+  }
+});

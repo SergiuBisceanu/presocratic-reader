@@ -23,22 +23,32 @@ export function researchExcerpt(text, matches, radius = 100) {
 if (typeof document !== 'undefined' && document.querySelector('[data-research-page]')) {
   const $ = selector => document.querySelector(selector);
   const form = $('#research-form'), results = $('#research-results'), status = $('#research-status');
-  let index, pending, request = 0, lemmaId = '', offset = 0;
+  let index, collectionRequest, indexRequest, request = 0, lemmaId = '', offset = 0;
   const readJson = async path => {
     const response = await fetch(new URL(path,import.meta.url));
     if (!response.ok) throw new Error('Concordance data could not load.');
     return response.json();
   };
-  const load = () => index ? Promise.resolve(index) : (pending ??= Promise.all([
-    readJson('./data/corpus.json'),readJson('./data/lsj.json'),readJson('./data/catalogue.json')
-  ]).then(([corpus,dictionary,catalogue]) => {
-    index = createResearchIndex(corpus.fragments,dictionary,catalogue.entries);
-    const chapters = new Map(index.passages.filter(p=>p.tokens.length).map(p=>[p.chapter,p.author]));
-    const current = $('#research-chapter').value || new URLSearchParams(location.search).get('chapter');
-    $('#research-chapter').innerHTML = '<option value="">All thinkers</option>' + [...chapters].sort((a,b)=>a[0]-b[0]).map(([chapter,author])=>`<option value="${chapter}">DK ${chapter} · ${esc(author)}</option>`).join('');
-    if (chapters.has(Number(current))) $('#research-chapter').value = current;
-    return index;
-  }).catch(error=>{pending=null;throw error;}));
+  function loadCollection() {
+    return collectionRequest ??= Promise.all([
+      readJson($('[data-research-page]').dataset.collection), readJson('./data/catalogue.json')
+    ]).then(([corpus, catalogue]) => {
+      const passages = corpus.fragments.filter(f => !f.aliasOf && !f.originalEdition);
+      const greek = passages.filter(f => /(?=\p{L})\p{Script=Greek}/u.test(f.greek || ''));
+      const chapters = new Set(greek.map(f => Number(f.chapter)));
+      const authors = catalogue.entries.filter(a => chapters.has(Number(a.dk))).sort((a,b) => a.dk-b.dk);
+      const select = $('#research-chapter');
+      const current = select.value || new URLSearchParams(location.search).get('chapter');
+      select.innerHTML = '<option value="">All thinkers</option>' + authors.map(a => `<option value="${a.dk}">DK ${a.dk} · ${esc(a.name)}</option>`).join('');
+      if (chapters.has(Number(current))) select.value = current;
+      return {passages, authors, greekCount:greek.length};
+    }).catch(error => {collectionRequest=null;throw error;});
+  }
+  function loadIndex(collection) {
+    return indexRequest ??= readJson('./data/lsj.json').then(dictionary => {
+      index=createResearchIndex(collection.passages,dictionary,collection.authors);
+    }).catch(error => {indexRequest=null;throw error;});
+  }
 
   function readControls() {
     return {mode:$('#research-mode').value, query:$('#research-query').value.trim(), chapter:$('#research-chapter').value,
@@ -102,14 +112,14 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
   function renderPhrases(found) {
     status.textContent=found.error||`${found.totalPhrases.toLocaleString('en-GB')} recurring word sequences.`;
     $('#research-suggestions').innerHTML='';$('#research-author-counts').innerHTML='';
-    results.innerHTML=found.results.map(p=>`<button type="button" class="research-phrase" data-research-phrase="${esc(p.phrase)}"><strong lang="grc">${esc(p.phrase)}</strong><span>${p.occurrences} occurrences · ${p.passages} passages · ${p.authors.length} thinkers</span></button>`).join('')||'<p class="research-empty">No recurring phrases match these filters.</p>';
+    results.innerHTML=found.results.map(p=>`<button type="button" class="research-phrase" data-research-phrase="${esc(p.phrase)}"><strong lang="grc">${esc(p.phrase)}</strong><span>${p.occurrences} occurrences · ${p.passages} passages · ${p.authors.length} thinker${p.authors.length===1?'':'s'}</span></button>`).join('')||(found.error?'':'<p class="research-empty">No recurring phrases match these filters.</p>');
     pagination(found.totalPhrases);
   }
   async function run({save=true,focus=false}={}) {
     const current=++request;
     modeControls();status.textContent=index?'Searching…':'Opening the concordance…';results.setAttribute('aria-busy','true');
     try {
-      await load();
+      const collection=await loadCollection();
       if(current!==request)return;
       // Let the loading message paint before indexing recurring sequences.
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -117,16 +127,20 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       const options=readControls();
       const grammatical=Object.values(options.grammar).some(Boolean)&&(options.mode==='lemma'||options.mode==='surface');
       if(!options.query&&options.mode!=='repeated'&&!grammatical){
-        status.textContent=`${index.stats.greekPassages.toLocaleString('en-GB')} passages with Greek text. Choose a word or a search above.`;
+        status.textContent=`${collection.greekCount.toLocaleString('en-GB')} passages with Greek text. Choose a word or a search above.`;
         results.innerHTML='';$('#research-pagination').hidden=true;$('#research-suggestions').innerHTML='';$('#research-author-counts').innerHTML='';
-      }else if(options.mode==='repeated'){
-        let found=repeatedPhrases(index,{...options,minWords:3,maxWords:4});
-        if(offset>=found.totalPhrases&&offset){offset=0;found=repeatedPhrases(index,{...options,offset:0,minWords:3,maxWords:4});}
-        renderPhrases(found);
       }else{
-        let found=searchResearch(index,options);
-        if(offset>=found.totalPassages&&offset){offset=0;found=searchResearch(index,{...options,offset:0});}
-        renderHits(found);
+        await loadIndex(collection);
+        if(current!==request)return;
+        if(options.mode==='repeated'){
+          let found=repeatedPhrases(index,{...options,minWords:3,maxWords:4});
+          if(offset>=found.totalPhrases&&offset){offset=0;found=repeatedPhrases(index,{...options,offset:0,minWords:3,maxWords:4});}
+          renderPhrases(found);
+        }else{
+          let found=searchResearch(index,options);
+          if(offset>=found.totalPassages&&offset){offset=0;found=searchResearch(index,{...options,offset:0});}
+          renderHits(found);
+        }
       }
       if(save)writeUrl();
       if(focus)results.focus({preventScroll:true});
