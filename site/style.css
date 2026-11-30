@@ -632,3 +632,6 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
   .diels-facsimile:not([open]), .witness-context:not([open]) { display: none; }
   .diels-facsimile img { max-height: 75vh; object-fit: contain; }
 }
+
+.chapter-language { display: grid; gap: .45rem; padding: .65rem .75rem; border-bottom: 1px solid var(--rule); }
+.chapter-language select { width: 100%; min-width: 0; padding: .45rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); font: inherit; }
