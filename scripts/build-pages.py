@@ -151,7 +151,7 @@ class PageLinks(HTMLParser):
             if attrs['id'] in self.ids:
                 raise ValueError(f'Duplicate anchor {attrs["id"]!r} in {self.path}')
             self.ids.add(attrs['id'])
-        for field in ('href', 'src', 'poster', 'action'):
+        for field in ('href', 'src', 'poster', 'action', 'data-chapter-src'):
             if attrs.get(field):
                 self.links.append(attrs[field])
         if tag == 'link' and attrs.get('rel') == 'canonical':
@@ -331,6 +331,21 @@ def validate_reader_data(output, base_path='/'):
         raise ValueError('Rebuild the English search index for this corpus.')
 
 
+def build_concordance_collection(output):
+    collection = json.loads((output / 'data/corpus.json').read_bytes())['fragments']
+    fields = ('id', 'chapter', 'number', 'dk', 'displayReference', 'defaultTranslationId', 'greek')
+    originals = [{key: passage[key] for key in fields if key in passage}
+                 for passage in collection if not passage.get('aliasOf') and not passage.get('originalEdition')]
+    target = output / 'data/concordance.json'
+    target.write_text(json.dumps({'fragments': originals}, ensure_ascii=False, separators=(',', ':')))
+    page = output / 'concordance/index.html'
+    html = page.read_text()
+    collection_attr = 'data-collection="./data/corpus.json"'
+    if html.count(collection_attr) != 1:
+        raise ValueError('Missing concordance collection on the published page.')
+    page.write_text(html.replace(collection_attr, 'data-collection="./data/concordance.json"'))
+
+
 def validate_output(output, origin, base_path):
     if (output / 'app.js').is_file():
         validate_reader_data(output, base_path)
@@ -384,6 +399,35 @@ def validate_output(output, origin, base_path):
     print(json.dumps(dict(pages=len(pages), internalLinks=checked, url=origin + base_path)))
 
 
+def write_chapter_files(output, base_path):
+    """Give each reader page just its own editions and the counts for chapter navigation."""
+    data = output / 'data'
+    chapters = {}
+    for source, field in [('corpus', 'fragments'), ('originals', 'originals')]:
+        for passage in json.loads((data / (source + '.json')).read_bytes())['fragments']:
+            if passage.get('aliasOf'):
+                continue
+            chapter = chapters.setdefault(passage['chapter'], {'fragments': [], 'originals': []})
+            chapter[field].append(passage)
+    sizes = {key: len(rows['fragments']) or len(rows['originals']) for key, rows in chapters.items()}
+    (data / 'chapters').mkdir()
+    catalogue = json.loads((data / 'catalogue.json').read_bytes())['entries']
+    for thinker in catalogue:
+        chapter = chapters.get(thinker['dk'])
+        if chapter is None:
+            continue
+        slug = thinker['slug']
+        filename = 'data/chapters/' + slug + '.json'
+        payload = dict(chapter, chapter=thinker['dk'], sizes=sizes)
+        (output / filename).write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')))
+        page = output / 'read' / slug / 'index.html'
+        markup = page.read_text()
+        body = '<body class="reader-page">'
+        if markup.count(body) != 1:
+            raise ValueError('Missing chapter page body for ' + slug)
+        page.write_text(markup.replace(body, '<body class="reader-page" data-chapter-src="' + base_path + filename + '">'))
+
+
 def build(base_url, destination):
     if not base_url or base_url.strip() != base_url:
         raise ValueError('PAGES_BASE_URL must be supplied by the configured GitHub Pages environment.')
@@ -426,6 +470,7 @@ def build(base_url, destination):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     if is_reader:
+        write_chapter_files(destination, base_path)
         # Local facsimile paths acquire the Pages project prefix during export.
         corpus_path = Path('data/corpus.json')
         index_path = Path('data/meaning-index.json')
@@ -438,6 +483,8 @@ def build(base_url, destination):
             index['corpusSha256'] = release_hash
             (destination / index_path).write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
     (destination / '.nojekyll').write_text('')
+    if is_reader:
+        build_concordance_collection(destination)
     validate_output(destination, origin, base_path)
 
 

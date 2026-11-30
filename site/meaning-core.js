@@ -6,6 +6,11 @@ const clean = text => String(text ?? '').normalize('NFKD').toLowerCase().replace
 const stop = new Set('a an and are as at be been being but by can could did do does for from had has have he her him his how i if in into is it its me my no not of on one or our she so than that the their them then there these they this those through to too was we were what when where which who why will with would you your'.split(' '));
 const words = text => clean(text).split(' ').filter(word=>word.length>2&&!stop.has(word));
 
+export function usableMeaningQuery(query) {
+  const normalized = clean(query);
+  return normalized.length >= 4 && normalized.length <= 600 && words(query).length > 0;
+}
+
 export function chunkTranslations(fragments, authors=[], {maxWords=90, overlap=25}={}) {
   const byChapter=new Map(authors.map(author=>[Number(author.dk),author])),chunks=[],seen=new Set();
   for(const fragment of fragments){
@@ -59,7 +64,7 @@ export function chunkTranslations(fragments, authors=[], {maxWords=90, overlap=2
 
 export function rankMeaning(index, queryVector, query, {limit=6,threshold=MEANING_THRESHOLD}={}) {
   const normalized=clean(query),tokens=words(query);
-  if(normalized.length<4 || normalized.length>600 || !tokens.length)return {status:'zero',matches:[],reason:'insufficient-query'};
+  if(!usableMeaningQuery(query))return {status:'zero',matches:[],reason:'insufficient-query'};
   if(!queryVector || queryVector.length!==MEANING_DIMENSIONS || [...queryVector].some(value=>!Number.isFinite(value)))throw new TypeError('Invalid query embedding.');
   if(!Array.isArray(index?.chunks) || !index.chunks.length || index.vectors?.length!==index.chunks.length*MEANING_DIMENSIONS)throw new TypeError('Incomplete search index.');
   const queryNorm=Math.sqrt(queryVector.reduce((sum,value)=>sum+value*value,0));
