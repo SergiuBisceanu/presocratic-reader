@@ -53,10 +53,16 @@ test('Every revised AI reading and every printed Diels plate has a source', () =
     for (const fragment of fragments) {
       const options = fragment.translations;
       assert.equal(new Set(options.map(option => option.id)).size, options.length, fragment.id);
-      for (const {id, reading} of options) {
+      for (const {id, language, reading} of options) {
         if (reading.translationKind === 'ai') {
-          assert.ok(reading.translationReview.revision?.trim(), id);
-          assert.equal(reading.translator, 'AI translation', id);
+          const review = reading.translationReview;
+          assert.equal(review.checks.length, 3, id);
+          assert.equal(new Set(review.checks).size, 3, id);
+          assert.ok(review.url && review.edition, id);
+          const translation = language === 'en' ? reading : reading.fallbackTranslation;
+          assert.equal(translation.translator, 'AI translation', id);
+          if (language === 'en') assert.ok(review.revision?.trim(), id);
+          else assert.ok(reading.translationSources.some(source => source.url && source.passage), id);
         }
         if (reading.fallbackTranslation?.translator === 'Hermann Diels') {
           assert.ok(reading.fallbackTranslation.text.trim() && reading.fallbackTranslation.sourceUrl, id);

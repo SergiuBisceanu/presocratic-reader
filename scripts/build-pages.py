@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin, unquote
@@ -162,7 +163,8 @@ def validate_reader_data(output):
     corpus = (data / 'corpus.json').read_bytes()
     fragments = json.loads(corpus)['fragments']
     originals = json.loads((data / 'originals.json').read_bytes())['fragments']
-    transmission = json.loads((data / 'transmission.json').read_bytes())['entries']
+    source_register = json.loads((data / 'transmission.json').read_bytes())
+    transmission = source_register['entries']
     credits = json.loads((data / 'attribution.json').read_bytes())['translations']
     index = json.loads((data / 'meaning-index.json').read_bytes())
     vectors = (data / 'meaning-vectors.bin').read_bytes()
@@ -173,7 +175,19 @@ def validate_reader_data(output):
         if options != set(record.get('options', {})) or passage['defaultTranslationId'] != record.get('defaultTranslationId'):
             raise ValueError('Source records disagree with the editions for ' + passage['id'])
 
-    for passage in fragments:
+    edition_sources = {(witness['authorId'], key, option_id)
+                       for key, entry in transmission.items()
+                       for option_id, option in entry['options'].items()
+                       for witness in option['witnesses']}
+    directory_sources = {(source['id'], passage['id'], passage['translationId'])
+                         for source in source_register['sources'] for passage in source['passages']}
+    if edition_sources != directory_sources:
+        raise ValueError('The ancient-source directory disagrees with the individual editions.')
+    linked_entries = {key for _, key, _ in edition_sources}
+    if len(linked_entries) != source_register['summary']['identifiedEntries']:
+        raise ValueError('The number of entries with identified sources disagrees with the directory.')
+
+    for passage in fragments + originals:
         options_by_id = {o['id']: o for o in passage['translations']}
         for option in passage['translations']:
             reading = option['reading']
@@ -181,24 +195,43 @@ def validate_reader_data(output):
                 continue
             review = reading.get('translationReview', {})
             comparison = options_by_id.get(review.get('comparisonId'), {})
-            historical = comparison.get('reading', {}).get('fallbackTranslation') or {}
+            compared = comparison.get('reading', {})
+            historical = compared.get('fallbackTranslation') or {
+                'sourceUrl': compared.get('translationSourceUrl'), 'text': compared.get('english')
+            }
             if review.get('basis') == 'source edition':
                 source_matches = (bool(reading.get('greek')) and bool(review.get('edition'))
                                   and review.get('url') == reading.get('sourceUrl')
                                   and review.get('language') == reading.get('originalLanguage')
                                   and bool(transmission[passage['id']]['options'][option['id']].get('witnesses')))
             else:
-                source_matches = (bool(historical) and review.get('url') == historical.get('sourceUrl')
+                source_matches = (bool(historical.get('text')) and compared.get('translationKind') != 'ai'
+                                  and review.get('url') == historical.get('sourceUrl')
                                   and review.get('language') == comparison.get('language'))
             checks = review.get('checks', [])
-            if (option['language'] != 'en' or reading.get('translator') != 'AI translation'
-                    or not reading.get('english') or not reading.get('sourceUrl')
+            english = option['language'] == 'en'
+            translation = reading if english else (reading.get('fallbackTranslation') or {})
+            text = translation.get('english' if english else 'text')
+            cited = reading.get('translationSources') or []
+            documented = (bool(review.get('revision')) if english else
+                          any(source.get('url') and source.get('passage') for source in cited))
+            if (translation.get('translator') != 'AI translation' or not text or not documented
+                    or not reading.get('sourceUrl')
                     or not source_matches
-                    or not review.get('revision') or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
+                    or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
                     or len(set(checks)) != 3):
                 raise ValueError('Incomplete AI translation provenance for ' + passage['id'])
 
     coverage = json.loads((data / 'coverage.json').read_bytes())
+    counts = Counter(language for passage in fragments
+                     for language in {option['language'] for option in passage['translations']})
+    summary = coverage['summary']
+    if counts != Counter(summary['availableTranslationEntries']):
+        raise ValueError('Language coverage disagrees with the editions in the reader.')
+    english_units = sum(any(option['language'] == 'en' for option in passage['translations'])
+                        for passage in originals)
+    if english_units != summary['sourceEditionUnitsWithEnglish']:
+        raise ValueError('English coverage disagrees with the Diels source selection.')
     inventory = json.loads((data / 'untranslated-fragments.json').read_bytes())
     included = {f['id'] for f in fragments}
     separate = {r['id'] for r in inventory['entries']}
