@@ -5,6 +5,13 @@ const translationFields = [
   'partialTranslation', 'fallbackTranslation', 'translationScope', 'translationSources', 'translationSourceUrls'
 ];
 
+// A merged edition keeps its previous IDs for saved choices and published links.
+export function findEdition(options, key) {
+  if (!key) return undefined;
+  return options.find(option => option.id === key)
+    || options.find(option => option.aliases?.includes(key));
+}
+
 export function readingForOption(fragment, option) {
   if (!option) return fragment;
   const edition = option.reading;
@@ -19,4 +26,38 @@ export function readingForOption(fragment, option) {
   reading.translationKind = edition.translationKind || (option.language === 'en' ? 'published' : 'historical');
   reading.selectedTranslationId = option.id;
   return reading;
+}
+
+export function intermediaryTranslation(intermediary,reading){
+  const full=reading.witnessEnglish;
+  if(!full?.text)return null;
+  const sameLanguage=(full.language||'en')===(intermediary.language||'de');
+  return sameLanguage&&full.text===intermediary.text?null:full;
+}
+
+// Keep a search match attached to the disclosure that actually contains the words.
+export function readerSearchFields(fragment, option, reading=readingForOption(fragment,option)) {
+  const fields={};
+  function add(kind,text,language) {
+    if (text) fields[kind]={text,language:language==='mixed'?'mul':language};
+  }
+  add('translation',reading.english||reading.fallbackTranslation?.text,reading.english?'en':reading.fallbackTranslation?.language);
+  add('original',fragment.greek,fragment.originalLanguage||'grc');
+  const intermediary=fragment.translationIntermediary;
+  const context=!intermediary&&fragment.witnessContext;
+  if(intermediary){
+    add('intermediary',intermediary.text,intermediary.language||'de');
+    const full=intermediaryTranslation(intermediary,reading);
+    add('intermediary-translation',full?.text,full?.language||'en');
+  }
+  add('context',context?.greek,context?.originalLanguage||'grc');
+  if (context) add('context-translation',reading.witnessEnglish?.text,reading.witnessEnglish?.language||'en');
+  const dossier=fragment.sourceDossier;
+  if(dossier&&(!intermediary||dossier.originalLanguage!==intermediary.language))add('dossier',dossier.greek,dossier.originalLanguage||'grc');
+  const edition=option?.reading;
+  if (edition?.greek && (!intermediary||edition.originalLanguage!==intermediary.language) && edition.greek!==fragment.greek && edition.greek!==context?.greek) {
+    add('edition',edition.greek,edition.originalLanguage||'grc');
+  }
+  add('gloss',reading.lexicalGloss?.englishGloss,'en');
+  return fields;
 }

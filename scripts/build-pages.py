@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
-ROOT_FILES = {'index.html', 'app.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
+ROOT_FILES = {'index.html', 'app.js', 'theme.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
               'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
@@ -51,7 +51,7 @@ class HomeOrigin(HTMLParser):
 
 def local_url(value, base_path):
     if value == '/' or value.startswith(LOCAL_PREFIXES) or value in (
-            '/app.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
+            '/app.js', '/theme.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
         return base_path + value[1:]
     return value
 
@@ -158,7 +158,7 @@ class PageLinks(HTMLParser):
             self.canonical = attrs.get('href')
 
 
-def validate_reader_data(output):
+def validate_reader_data(output, base_path='/'):
     data = output / 'data'
     corpus = (data / 'corpus.json').read_bytes()
     fragments = json.loads(corpus)['fragments']
@@ -170,10 +170,40 @@ def validate_reader_data(output):
     vectors = (data / 'meaning-vectors.bin').read_bytes()
 
     for passage in fragments + originals:
+        facsimile = passage.get('originalFacsimile')
+        if facsimile:
+            parts = facsimile.get('parts', [])
+            if not parts or not facsimile.get('sourceUrl') or not facsimile.get('credit'):
+                raise ValueError('Incomplete witness facsimile for ' + passage['id'])
+            for part in parts + facsimile.get('rubric', []):
+                image = part.get('image', '')
+                target = (output / image.removeprefix(base_path)).resolve()
+                if (not image.startswith(base_path + 'art/') or output.resolve() not in target.parents
+                        or not target.is_file() or not part.get('alt')
+                        or part.get('width', 0) <= 0 or part.get('height', 0) <= 0):
+                    raise ValueError('Invalid witness image for ' + passage['id'] + ': ' + image)
         record = transmission.get(passage['id'], {})
         options = {option['id'] for option in passage['translations']}
         if options != set(record.get('options', {})) or passage['defaultTranslationId'] != record.get('defaultTranslationId'):
             raise ValueError('Source records disagree with the editions for ' + passage['id'])
+
+        public_ids = set()
+        for option in passage['translations']:
+            key = passage['id'] + ' / ' + option['id']
+            identifiers = [option['id'], *option.get('aliases', [])]
+            if any(not identifier or identifier in public_ids for identifier in identifiers) or len(set(identifiers)) != len(identifiers):
+                raise ValueError('Ambiguous edition link for ' + key)
+            public_ids.update(identifiers)
+            reading = option['reading']
+            fallback = reading.get('fallbackTranslation') or {}
+            language = 'en' if reading.get('english') else fallback.get('language')
+            if language != option['language'] or not (reading.get('english') or fallback.get('text') or '').strip():
+                raise ValueError('Translation text and language disagree for ' + key)
+            if fallback and bool(fallback.get('partial')) != bool(reading.get('partialTranslation')):
+                raise ValueError('Inconsistent excerpt label for ' + key)
+            witnesses = record['options'][option['id']].get('witnesses', [])
+            if not any(w.get('authorId') and w.get('sourceUrl') and w.get('citation') for w in witnesses):
+                raise ValueError('Missing ancient-source citation for ' + key)
 
     edition_sources = {(witness['authorId'], key, option_id)
                        for key, entry in transmission.items()
@@ -269,9 +299,18 @@ def validate_reader_data(output):
         if row['externalEditions'] != passage.get('externalEnglishEditions', []):
             raise ValueError('Historical English links disagree with ' + row['id'])
 
-    editions = {(f['id'], t['id']) for f in fragments for t in f['translations']}
+    readings = {(f['id'], t['id']): t['reading'] for f in fragments for t in f['translations']}
+    editions = set(readings)
     if editions != {(row['fragmentId'], row['optionId']) for row in credits} or len(credits) != len(editions):
         raise ValueError('The attribution register does not match the reading editions.')
+    for row in credits:
+        reading = readings[row['fragmentId'], row['optionId']]
+        fallback = reading.get('fallbackTranslation') or {}
+        if (row['translator'] != (fallback.get('translator') or reading.get('translator'))
+                or row['edition'] != (fallback.get('edition') or reading.get('translationEdition'))
+                or row['sourceUrl'] != (fallback.get('sourceUrl') or reading.get('translationSourceUrl'))
+                or row['originalSourceUrl'] != reading.get('sourceUrl')):
+            raise ValueError('Edition credit differs from the text for ' + row['fragmentId'] + ' / ' + row['optionId'])
 
     english = {(f['id'], t['id']): t['reading']['english'] for f in fragments if not f.get('aliasOf')
                for t in f['translations'] if t['language'] == 'en'}
@@ -294,7 +333,7 @@ def validate_reader_data(output):
 
 def validate_output(output, origin, base_path):
     if (output / 'app.js').is_file():
-        validate_reader_data(output)
+        validate_reader_data(output, base_path)
     pages = {}
     for path in output.rglob('*.html'):
         page = PageLinks(path.relative_to(output))

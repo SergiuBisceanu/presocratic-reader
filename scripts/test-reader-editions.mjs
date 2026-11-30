@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {readingForOption} from '../site/reader-edition.js';
+import {findEdition,readingForOption,readerSearchFields} from '../site/reader-edition.js';
 
 for (const file of ['corpus', 'originals']) {
   test(`Translation selection preserves the original in ${file}`, () => {
@@ -78,4 +78,62 @@ test('Every revised AI reading and every printed Diels plate has a source', () =
       }
     }
   }
+});
+
+test('Full context, edition witnesses and independent source dossiers stay searchable', () => {
+  const fragment={greek:'short quotation',originalLanguage:'grc',
+    witnessContext:{greek:'complete Greek source',originalLanguage:'mixed'},
+    sourceDossier:{greek:'another Latin witness',originalLanguage:'la'}};
+  const option={id:'fr-test',language:'fr',reading:{english:null,
+    fallbackTranslation:{language:'fr',text:'une traduction'},
+    witnessEnglish:{text:'translated source context',language:'en'},
+    greek:'different Greek edition',originalLanguage:'grc'}};
+  const fields=readerSearchFields(fragment,option);
+  assert.deepEqual(fields.original,{text:fragment.greek,language:'grc'});
+  assert.deepEqual(fields.translation,{text:'une traduction',language:'fr'});
+  assert.deepEqual(fields.context,{text:'complete Greek source',language:'mul'});
+  assert.deepEqual(fields['context-translation'],{text:'translated source context',language:'en'});
+  assert.deepEqual(fields.edition,{text:'different Greek edition',language:'grc'});
+  assert.deepEqual(fields.dossier,{text:'another Latin witness',language:'la'});
+  delete option.reading.greek;
+  assert.deepEqual(readerSearchFields(fragment,option).dossier,fields.dossier);
+  option.reading.greek=fragment.witnessContext.greek;
+  assert.equal(readerSearchFields(fragment,option).edition,undefined);
+});
+
+
+test('Retired translation IDs resolve to the surviving edition', () => {
+  const options=[{id:'fr-first'},{id:'fr-new',aliases:['fr-old','fr-older']}];
+  for(const key of ['fr-new','fr-old','fr-older'])assert.equal(findEdition(options,key),options[1]);
+  assert.equal(findEdition(options,'unrelated'),undefined);
+  for(const file of ['corpus','originals']){
+    const {fragments}=JSON.parse(readFileSync(new URL('../site/data/'+file+'.json',import.meta.url)));
+    for(const fragment of fragments){
+      const keys=fragment.translations.flatMap(option=>[option.id,...(option.aliases||[])]);
+      assert.equal(new Set(keys).size,keys.length,fragment.id+' ambiguous edition identifier');
+      for(const option of fragment.translations){
+        for(const alias of option.aliases||[])assert.equal(findEdition(fragment.translations,alias),option,alias);
+      }
+    }
+  }
+});
+
+
+test('Syriac facsimiles retain their German intermediary as a separately searchable translation', () => {
+  const originalFacsimile={credit:'Agnes Smith Lewis · 1894',parts:[{image:'/art/syriac/example.webp'}]};
+  const intermediary={text:'Deutscher Beispieltext',language:'de'};
+  const fragment={greek:'',originalLanguage:'syr',originalFacsimile,translationIntermediary:intermediary,
+    sourceDossier:{greek:intermediary.text,originalLanguage:'de'}};
+  const option={id:'en-test',language:'en',reading:{english:'English saying.',greek:intermediary.text,
+    originalLanguage:'de',witnessEnglish:{text:'The fuller English account.',language:'en'}}};
+  const reading=readingForOption(fragment,option),fields=readerSearchFields(fragment,option,reading);
+  assert.equal(reading.originalFacsimile,originalFacsimile);
+  assert.equal(reading.originalLanguage,'syr');
+  assert.equal(fields.original,undefined);
+  assert.equal(fields.dossier,undefined);
+  assert.equal(fields.edition,undefined);
+  assert.deepEqual(fields.intermediary,{text:intermediary.text,language:'de'});
+  assert.deepEqual(fields['intermediary-translation'],{text:'The fuller English account.',language:'en'});
+  const repeat={...reading,witnessEnglish:{language:'de',text:intermediary.text}};
+  assert.equal(readerSearchFields(fragment,option,repeat)['intermediary-translation'],undefined);
 });

@@ -1,4 +1,4 @@
-import {readingForOption} from './reader-edition.js';
+import {findEdition,readingForOption,readerSearchFields,intermediaryTranslation} from './reader-edition.js';
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,10 +46,10 @@ const briefs = {
  89:['','Anonymous writer','An anonymous argument preserved by Iamblichus in his Protrepticus.'],
  90:['Δισσοὶ λόγοι','Anonymous','Opposing arguments on good and bad, just and unjust, and other contested distinctions.']
 };
-const state = {ready:false,artworks:[],authors:[],fragments:[],originals:[],byId:new Map(),byChapter:new Map(),originalByChapter:new Map(),prefs:readStore('preferences',{theme:'night',view:'both',size:22,focus:false}),bookmarks:new Set(readStore('bookmarks',[]).filter(id=>typeof id==='string')),positions:readStore('positions',{}),currentAuthor:null,currentFragments:[],currentId:null,currentEdition:'parallel',translationSelections:readStore('translations',{}),coverage:null,observer:null,layoutObserver:null,toastTimer:null,searchTimer:null};
+const state = {ready:false,artworks:[],authors:[],fragments:[],originals:[],byId:new Map(),byChapter:new Map(),originalByChapter:new Map(),prefs:readStore('preferences',{theme:null,view:'both',size:22,focus:false}),bookmarks:new Set(readStore('bookmarks',[]).filter(id=>typeof id==='string')),positions:readStore('positions',{}),currentAuthor:null,currentFragments:[],currentId:null,currentEdition:'parallel',translationSelections:readStore('translations',{}),coverage:null,observer:null,layoutObserver:null,toastTimer:null,searchTimer:null};
 
 if (!state.translationSelections || typeof state.translationSelections !== 'object' || Array.isArray(state.translationSelections)) state.translationSelections = {};
-state.prefs.theme=['night','paper'].includes(state.prefs.theme)?state.prefs.theme:'night';
+state.prefs.theme=['night','paper'].includes(state.prefs.theme)?state.prefs.theme:null;
 state.prefs.view=['both','greek','english'].includes(state.prefs.view)?state.prefs.view:'both';
 state.prefs.size=Number.isFinite(state.prefs.size)?Math.min(32,Math.max(17,state.prefs.size)):22;
 state.prefs.focus=state.prefs.focus===true;
@@ -57,14 +57,41 @@ function readSearchDraft(){try{const draft=JSON.parse(sessionStorage.getItem('pr
 function saveSearchDraft(query,scope){try{sessionStorage.setItem('presocratic.search',JSON.stringify({query,scope}))}catch{}}
 
 if((state.prefs.typographyVersion||0)<3){if([18,20,23].includes(state.prefs.size))state.prefs.size=22;state.prefs.typographyVersion=3;savePrefs()}
-if(!state.prefs.paletteVersion){state.prefs.theme='night';state.prefs.paletteVersion=1;savePrefs()}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyPreferences());
 
 function savePrefs(){writeStore('preferences',state.prefs)}
-function applyPreferences(){document.documentElement.dataset.theme=state.prefs.theme;document.querySelector('meta[name=theme-color]')?.setAttribute('content',state.prefs.theme==='night'?'#21211f':'#f6f3eb');document.documentElement.style.setProperty('--text-size',Math.min(32,Math.max(17,state.prefs.size||22))+'px');document.body.classList.toggle('focus-mode',!!state.prefs.focus&&!!state.currentAuthor);$('.masthead [data-action=theme]')?.setAttribute('aria-label',state.prefs.theme==='night'?'Switch to paper theme':'Switch to dark theme')}
+function applyPreferences(){
+ const theme = window.applyReaderTheme(state.prefs.theme);
+ document.documentElement.style.setProperty('--text-size', Math.min(32, Math.max(17, state.prefs.size || 22)) + 'px');
+ document.body.classList.toggle('focus-mode', !!state.prefs.focus && !!state.currentAuthor);
+ const toggle = $('.masthead [data-action=theme]');
+ if (toggle) {
+   toggle.setAttribute('aria-label', theme === 'night' ? 'Switch to light theme' : 'Switch to dark theme');
+   toggle.innerHTML = theme === 'night'
+     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>'
+     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg>';
+ }
+}
 function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('visible');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('visible'),2500)}
 function routeFor(a,f){return '/read/'+a.slug+'/'+(f?'#'+encodeURIComponent(f):'')}
-function fragmentLink(base,option=selectedTranslation(base)){const path=routeFor(authorFor(base.chapter),base.id),at=path.indexOf('#');return option?.id?path.slice(0,at)+'?translation='+encodeURIComponent(option.id)+path.slice(at):path}
-function applyLinkTranslation(id){if(!location.search?.includes('translation='))return;const base=state.byId.get(id);if(!base)return;const option=new URLSearchParams(location.search).get('translation');if(translationOptions(base).some(t=>t.id===option)){state.translationSelections[base.id]=option;const article=document.getElementById(base.id);if(article?.dataset.fragment&&article.dataset.translation!==option)refreshFragment(base)}}
+function fragmentLink(base, option=selectedTranslation(base), {context='',show='',witness=false}={}) {
+ const path=routeFor(authorFor(base.chapter),base.id), at=path.indexOf('#'), query=new URLSearchParams();
+ if(option?.id)query.set('translation',option.id);
+ if(context)query.set('context',context);
+ if(show)query.set('show',show);
+ if(witness)query.set('witness','1');
+ return query.size?path.slice(0,at)+'?'+query+path.slice(at):path;
+}
+function applyLinkTranslation(id){
+ const url=new URL(location.href),key=url.searchParams.get('translation'),base=state.byId.get(id);
+ if(!key||!base)return;
+ const option=findEdition(translationOptions(base),key);
+ if(!option)return;
+ if(key!==option.id){url.searchParams.set('translation',option.id);history.replaceState(history.state,'',url)}
+ state.translationSelections[base.id]=option.id;
+ const article=document.getElementById(base.id);
+ if(article?.dataset.fragment&&article.dataset.translation!==option.id)refreshFragment(base);
+}
 function savedPosition(a){const id=state.positions[a.slug],f=typeof id==='string'&&state.byId.get(id);return f?.chapter===a.dk?f:null}
 function resumeLink(a,id){const saved=savedPosition(a);if(id||!saved||saved.id===state.currentFragments[0]?.id)return '';return `<a class="resume-reading" href="${routeFor(a,saved.id)}">Resume at ${esc(saved.displayReference||'DK '+saved.dk)} <span aria-hidden="true">→</span></a>`}
 function authorFor(ch){return state.authors.find(a=>a.dk===Number(ch))}
@@ -124,13 +151,48 @@ function modernText(f){return f.english||f.fallbackTranslation?.text||''}
 function languageName(code){return ({en:'English',de:'German',fr:'French',it:'Italian',es:'Spanish',pt:'Portuguese'})[code]||code}
 function shortCredit(translator,edition){return [translator,edition?.match(/\b(?:1[4-9]|20)\d{2}\b/)?.[0]].filter(Boolean).join(' · ')}
 const translationLanguageOrder=['en','de','fr','it','es','pt'];
-function translationOptions(f){return Array.isArray(f.translations)?f.translations.filter(t=>t&&typeof t.id==='string'&&t.reading&&modernText({...f,...t.reading})):[]}
+const optionCache=new WeakMap();
+function translationOptions(fragment){
+ if(!optionCache.has(fragment)){
+  const stored=Array.isArray(fragment.translations)?fragment.translations:[];
+  const options=stored.filter(option=>option&&typeof option.id==='string'&&option.reading&&modernText({...fragment,...option.reading}));
+  optionCache.set(fragment,options);
+ }
+ return optionCache.get(fragment);
+}
+function facsimileImages(parts){
+ return (parts||[]).filter(part=>part.image).map(part=>{
+  const alt=esc(part.alt||'Printed witness'),image=esc(part.image);
+  const size=part.width>0&&part.height>0?` width="${Number(part.width)}" height="${Number(part.height)}"`:'';
+  return `<a href="${image}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image · ${alt}"><img src="${image}"${size} alt="${alt}" loading="lazy" decoding="async"></a>`;
+ }).join('');
+}
+function originalMarkup(fragment){
+ const record=fragment.originalFacsimile,images=record&&facsimileImages(record.parts);
+ const text=fragment.greek?textMarkup(fragment,'greek'):'';
+ if(!images)return text||`<p class="unavailable-text" lang="en">${esc(fragment.originalNotice||'See the source notes for this editorial reference.')}</p>`;
+ const pages=[...new Set(record.parts.map(part=>part.page).filter(Boolean))];
+ const location=pages.length?' · '+(pages.length===1?'p. ':'pp. ')+pages.join(', '):'';
+ const source=record.sourceUrl||fragment.sourceUrl,credit=esc((record.credit||'Printed witness')+location);
+ const caption=source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${credit} ↗</a>`:credit;
+ const rubric=facsimileImages(record.rubric);
+ const note=record.attributionNote?`<p>${esc(record.attributionNote)}</p>`:'';
+ const attribution=note||rubric?`<details class="facsimile-attribution"><summary>Manuscript attribution</summary>${note}${rubric?`<div class="facsimile-rubric">${rubric}</div>`:''}</details>`:'';
+ const plate=`<figure class="original-facsimile" lang="en" dir="ltr"><div class="facsimile-text">${images}</div><figcaption class="facsimile-credit">${caption}</figcaption></figure>`+(attribution?`<div lang="en" dir="ltr">${attribution}</div>`:'');
+ return text?text+`<details class="printed-witness" lang="en" dir="ltr"><summary>Printed witness</summary>${plate}</details>`:plate;
+}
 function fullSourceContext(fragment, reading) {
- const context = fragment.witnessContext;
- if (!context) return '';
- const full = reading.witnessEnglish;
- const language = markupLanguage(context.originalLanguage) || 'grc';
- const translation = full ? `<div class="witness-text" lang="${esc(full.language || 'en')}">${safeTextHtml(full.html,full.text)}<span class="source-label" lang="en">${esc(full.translator)}</span></div>` : '';
+ const context=fragment.witnessContext,intermediary=fragment.translationIntermediary;
+ if(!context&&!intermediary)return '';
+ const full=intermediary?intermediaryTranslation(intermediary,reading):reading.witnessEnglish;
+ if(intermediary){
+  const language=markupLanguage(intermediary.language)||'de',name=languageName(language);
+  const translation=full?`<div class="witness-text intermediary-translation" lang="${esc(full.language||'en')}"><span class="source-label" lang="en">${esc(languageName(full.language||'en'))} translation of the intermediary${full.translator?' · '+esc(full.translator):''}</span>${safeTextHtml(full.html,full.text)}</div>`:'';
+  const link=intermediary.sourceUrl?`<p class="intermediary-source"><a href="${esc(intermediary.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(name)} edition ↗</a></p>`:'';
+  return `<details class="translation-intermediary"><summary>${esc(name)} intermediary</summary>${intermediary.note?`<p>${esc(intermediary.note)}</p>`:''}<div class="witness-text intermediary-text" lang="${esc(language)}">${safeTextHtml(intermediary.html,intermediary.text)}</div>${translation}${link}</details>`;
+ }
+ const language=markupLanguage(context.originalLanguage)||'grc';
+ const translation=full?`<div class="witness-text" lang="${esc(full.language||'en')}">${safeTextHtml(full.html,full.text)}<span class="source-label" lang="en">${esc(full.translator)}</span></div>`:'';
  return `<details class="witness-context"><summary>Full source context</summary><p>${esc(context.note)}</p><div class="witness-text" lang="${esc(language)}">${textMarkup(context,'greek')}</div>${translation}</details>`;
 }
 function editionScope(reading) {
@@ -146,23 +208,50 @@ function dielsInPrint(fragment) {
 }
 function editionWitness(fragment, option) {
  const witness = option?.reading;
+ if (fragment.translationIntermediary&&witness?.originalLanguage===fragment.translationIntermediary.language) return '';
  if (fragment.witnessContext && witness?.greek === fragment.witnessContext.greek && witness.sourceUrl === fragment.sourceUrl) return '';
  if (!witness?.greek || (witness.greek === fragment.greek && witness.sourceUrl === fragment.sourceUrl)) return '';
  const language = markupLanguage(witness.originalLanguage) || 'grc';
  return `<details class="edition-witness"><summary>Original used in this edition</summary><div class="witness-text" lang="${esc(language)}">${textMarkup({...fragment,...witness},'greek')}</div>${witness.sourceUrl?`<p><a href="${esc(witness.sourceUrl)}" target="_blank" rel="noopener noreferrer">Edition source ↗</a></p>`:''}${witness.originalLicense?`<p>${esc(witness.originalLicense)}</p>`:''}</details>`;
 }
-function selectedTranslation(f,id,stored=true){const options=translationOptions(f);const saved=stored&&state.translationSelections&&typeof state.translationSelections==='object'?state.translationSelections[f.id]:null;return options.find(t=>t.id===(id||saved))||options.find(t=>t.id===f.defaultTranslationId)||options[0]}
+function selectedTranslation(f,id,stored=true){const options=translationOptions(f);const saved=stored&&state.translationSelections&&typeof state.translationSelections==='object'?state.translationSelections[f.id]:null;return findEdition(options,id||saved)||findEdition(options,f.defaultTranslationId)||options[0]}
 function readingFor(f,id){return readingForOption(f,selectedTranslation(f,id))}
 function defaultReading(f){return readingForOption(f,selectedTranslation(f,null,false))}
 function translationLanguage(f){return f.english?'en':f.fallbackTranslation?.language||''}
 function translationLabel(f,option,full=false){const r=readingForOption(f,option),t=!r.english&&r.fallbackTranslation;const translator=t?.translator||r.translator||r.englishCredit;const edition=t?.edition||r.translationEdition;const credit=full?[translator,edition].filter(Boolean).join(' · '):shortCredit(translator,edition);return [languageName(option?.language||translationLanguage(r)),credit].filter(Boolean).join(' — ')+(r.translationForm==='lexical gloss'?' (lexical gloss)':'')}
-function editionLabels(f,options){
- const short=options.map(option=>translationLabel(f,option));
- return short.map((label,index)=>short.indexOf(label)===short.lastIndexOf(label)?label:translationLabel(f,options[index],true));
+function editionLabels(fragment,options){
+ const short=options.map(option=>translationLabel(fragment,option));
+ const labels=short.map((label,i)=>short.indexOf(label)===short.lastIndexOf(label)?label:translationLabel(fragment,options[i],true));
+ return labels.map((label,i)=>{
+  if(labels.indexOf(label)===labels.lastIndexOf(label))return label;
+  const reading=options[i].reading,scope=reading.translationScope||reading.fallbackTranslation?.scope;
+  if(scope)return short[i]+' — '+scope;
+  const number=labels.slice(0,i+1).filter(value=>value===label).length;
+  return label+' · '+number;
+ });
 }
 function translationControl(f){const options=translationOptions(f),selected=selectedTranslation(f),label=f.displayReference||'DK '+f.dk;if(options.length>1){const labels=editionLabels(f,options);return `<select class="translation-select" data-translation-select="${esc(f.id)}" aria-label="Translation and edition for ${esc(label)}" title="${esc(translationLabel(f,selected,true))}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${t.id===selected.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select>`}const r=readingForOption(f,selected),language=selected?.language||translationLanguage(r);return language?`<span class="translation-available" title="${esc(translationLabel(f,selected,true))}">${esc(languageName(language))}</span>`:''}
-function chooseTranslation(id,translationId,{render=true,focus=false}={}){const f=state.byId.get(id);if(!f||!translationOptions(f).some(t=>t.id===translationId))return false;if(!state.translationSelections||typeof state.translationSelections!=='object'||Array.isArray(state.translationSelections))state.translationSelections={};state.translationSelections[f.id]=translationId;writeStore('translations',state.translationSelections);if(render)refreshFragment(f,focus);if(focus&&state.currentAuthor?.dk===f.chapter)history.replaceState(null,'',fragmentLink(f,selectedTranslation(f)));return true}
-function refreshFragment(f,focus=false,observe=true){const old=document.getElementById(f.id);if(!old?.classList.contains('fragment'))return;if(observe)state.observer?.disconnect();const top=focus?old.getBoundingClientRect().top:0,target=old.classList.contains('target'),open=new Map(['.transmission','.fragment-notes','.witness-context','.diels-facsimile'].map(selector=>[selector,!!old.querySelector(selector)?.open]));const template=document.createElement('template');template.innerHTML=fragmentCard(f);const next=template.content.firstElementChild;const original=old.querySelector('.parallel-text > .original-text');if(original)next.querySelector('.parallel-text > .original-text').replaceWith(original);old.replaceWith(next);next.classList.toggle('target',target);for(const [selector,isOpen] of open){const panel=next.querySelector(selector);if(panel)panel.open=isOpen;}if(focus){next.querySelector('[data-translation-select]')?.focus({preventScroll:true});window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'})}if(observe)observeFragments()}
+function chooseTranslation(id,translationId,{render=true,focus=false}={}){
+ const fragment=state.byId.get(id);
+ const option=fragment&&findEdition(translationOptions(fragment),translationId);
+ if(!option)return false;
+ const previous=selectedTranslation(fragment);
+ if(focus&&state.currentAuthor?.dk===fragment.chapter&&previous.id!==option.id){
+  const oldUrl=new URL(location.href),same=oldUrl.hash==='#'+encodeURIComponent(fragment.id);
+  if(same&&!oldUrl.searchParams.has('translation')){
+   oldUrl.searchParams.set('translation',previous.id);
+   history.replaceState(history.state,'',oldUrl);
+  }
+  const nextUrl=new URL(fragmentLink(fragment,option),location.href);
+  if(same&&oldUrl.searchParams.get('witness')==='1')nextUrl.searchParams.set('witness','1');
+  history.pushState(null,'',nextUrl);
+ }
+ state.translationSelections[fragment.id]=option.id;
+ writeStore('translations',state.translationSelections);
+ if(render)refreshFragment(fragment,focus);
+ return true;
+}
+function refreshFragment(f,focus=false,observe=true){const old=document.getElementById(f.id);if(!old?.classList.contains('fragment'))return;if(observe)state.observer?.disconnect();const top=focus?old.getBoundingClientRect().top:0,target=old.classList.contains('target'),open=new Map(['.transmission','.fragment-notes','.witness-context','.diels-facsimile','.translation-intermediary','.source-dossier','.edition-witness','.translation-review'].map(selector=>[selector,!!old.querySelector(selector)?.open]));const template=document.createElement('template');template.innerHTML=fragmentCard(f);const next=template.content.firstElementChild;const original=old.querySelector('.parallel-text > .original-text');if(original)next.querySelector('.parallel-text > .original-text').replaceWith(original);old.replaceWith(next);next.classList.toggle('target',target);for(const [selector,isOpen] of open){const panel=next.querySelector(selector);if(panel)panel.open=isOpen;}if(focus){next.querySelector('[data-translation-select]')?.focus({preventScroll:true});window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'})}if(observe)observeFragments()}
 function chapterLanguageMenu(fragments) {
  const counts = new Map();
  for (const fragment of fragments) {
@@ -219,12 +308,12 @@ function externalEnglish(f) {
  const links=editions.map(e=>`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.translator+' · '+e.year+' · '+e.locator)} ↗</a>`);
  return '<p class="external-english"><strong>English in other editions</strong> · '+links.join(' · ')+'</p>';
 }
-function copyReadingText(f){const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${f.displayReference||'DK '+f.dk}`,f.greek||f.originalNotice||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)||'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
+function copyReadingText(f){const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${f.displayReference||'DK '+f.dk}`,f.greek||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)||'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
 function partialLabel(f){return f.english&&f.partialTranslation?'PARTIAL ENGLISH':!f.english&&f.fallbackTranslation?.partial?'PARTIAL '+languageName(f.fallbackTranslation.language).toUpperCase():''}
 function fallbackMarkup(f){const t=f.fallbackTranslation;return t?`${safeTextHtml(t.html,t.text)}`:''}
 function lexicalNotes(f){const g=f.lexicalGloss;return g?`<p><strong>Historical English lexical gloss</strong></p><p><span lang="grc">${esc(g.dictionaryHeadword)}</span> — “${esc(g.englishGloss)}”. Cited form: <span lang="grc">${esc(g.quotedGreekForm)}</span>. ${esc(g.senseCitation)}</p>${g.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<p>${esc(g.scope)}</p><p>${esc(g.sourceCredit)}. ${esc(g.sourceEdition)}. <a href="${esc(g.sourceUrl)}" target="_blank" rel="noopener noreferrer">Historical dictionary ↗</a>. ${esc(g.sourceLicense)}.</p>`:''}
 function fallbackNotes(f){const t=f.fallbackTranslation;return t?`${(t.notes||[]).map(n=>`<p>${esc(n)}</p>`).join('')}<p>${languageName(t.language)}: ${esc(t.translator)} · ${esc(t.edition)} <a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationKind==='ai'?'Translation method':'Published translation'} ↗</a></p><p>${esc(t.license)}${t.licenseUrl?` · <a href="${esc(t.licenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}${t.copyrightNotice?' · '+esc(t.copyrightNotice):''}</p>`:''}
-function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=f.displayReference||'DK '+f.dk;const notes=[...(f.notes||[]),...(f.originalEditorialNotes||[])];if(f.editorialNote)notes.push(f.editorialNote);if(f.translationNotes)notes.push(...(Array.isArray(f.translationNotes)?f.translationNotes:[f.translationNotes]));if(f.authenticityNote)notes.push(f.authenticityNote);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${routeFor(state.currentAuthor,f.id)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-tools">${translationControl(base)}${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button><button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="Save fragment">${icons.bookmark}</button></div></div><div class="parallel-text"><div class="original-text" lang="${lang}">${f.greek?textMarkup(f,'greek'):`<p class="unavailable-text" lang="en">${esc(f.originalNotice||'An editorial reference; see the source notes.')}</p>`}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':fallback?fallbackMarkup(f):textMarkup(f,'english')}<span class="source-label" lang="en">${f.translationForm==='lexical gloss'?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${typeof f.translationScope==='string'&&f.translationScope?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${f.crossReferences?.length?`<p>Related passages: ${f.crossReferences.map(id=>{const target=state.byId.get(id);return target?`<a href="${routeFor(authorFor(target.chapter),id)}">${esc(target.displayReference||'DK '+target.dk)}</a>`:''}).join(' · ')}</p>`:''}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier?`<details><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details></div></article>`}
+function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=f.displayReference||'DK '+f.dk;const notes=[...(f.notes||[]),...(f.originalEditorialNotes||[])];if(f.editorialNote)notes.push(f.editorialNote);if(f.translationNotes)notes.push(...(Array.isArray(f.translationNotes)?f.translationNotes:[f.translationNotes]));if(f.authenticityNote)notes.push(f.authenticityNote);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-tools">${translationControl(base)}${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button><button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="Save fragment">${icons.bookmark}</button></div></div><div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':fallback?fallbackMarkup(f):textMarkup(f,'english')}<span class="source-label" lang="en">${f.translationForm==='lexical gloss'?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${typeof f.translationScope==='string'&&f.translationScope?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${f.crossReferences?.length?`<p>Related passages: ${f.crossReferences.map(id=>{const target=state.byId.get(id);return target?`<a href="${routeFor(authorFor(target.chapter),id)}">${esc(target.displayReference||'DK '+target.dk)}</a>`:''}).join(' · ')}</p>`:''}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details></div></article>`}
 function artworkFigure(a){const art=state.artworks.find(x=>x.chapter===a.dk);if(!art)return '';return `<figure class="author-art" data-artwork="${esc(art.id)}"><a href="${esc(art.image)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(art.title)} by ${esc(art.artist)}, larger image (opens in a new tab)"><img src="${esc(art.thumbnail)}" width="${art.width}" height="${art.height}" alt="${esc(art.alt)}" decoding="async"></a><figcaption><span>${esc(art.artist)} · ${esc(art.date)}</span><a href="/attribution/#art-${esc(art.id)}">Artwork &amp; source</a></figcaption></figure>`}
 function renderReader(a,id){
  state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';state.currentFragments=state.currentEdition==='original'?getOriginals(a.dk):getFragments(a.dk);state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
@@ -264,10 +353,22 @@ function setReadingPosition(id,remember=true){
  if(state.positions[state.currentAuthor.slug]!==id){state.positions[state.currentAuthor.slug]=id;writeStore('positions',state.positions)}
  if(state.lastSavedId!==id){writeStore('last',{chapter:state.currentAuthor.dk,id});state.lastSavedId=id}
 }
-function jumpTo(id,update=true){const el=document.getElementById(id);if(!el)return;state.awaitingResume=false;$$('.fragment.target').forEach(x=>x.classList.remove('target'));el.classList.add('target');el.scrollIntoView({behavior:'instant',block:'start'});setReadingPosition(id);if(update)history.replaceState(null,'',routeFor(state.currentAuthor,id));}
+function jumpTo(id,update=true){const el=document.getElementById(id);if(!el)return;state.awaitingResume=false;$$('.fragment.target').forEach(x=>x.classList.remove('target'));el.classList.add('target');el.scrollIntoView({behavior:'instant',block:'start'});setReadingPosition(id);if(update){const href=fragmentLink(state.byId.get(id));if(new URL(href,location.href).href!==location.href)history.pushState(null,'',href)}}
 function stepFragment(direction){const i=state.currentFragments.findIndex(f=>f.id===state.currentId),next=i+direction;if(next>=0&&next<state.currentFragments.length)jumpTo(state.currentFragments[next].id,true)}
 function preserveReadingLayout(change){const el=state.currentId&&document.getElementById(state.currentId),top=el?.getBoundingClientRect().top;state.observer?.disconnect();change();const after=el?.getBoundingClientRect().top;if(el?.isConnected)window.scrollBy({top:after-top,behavior:'instant'});requestAnimationFrame(()=>observeFragments())}
-function setView(view,preservePosition=true){if(!['both','greek','english'].includes(view))return;const preserve=preservePosition?state.currentId:null;state.prefs.view=view;const body=$('.reader-body');if(body){body.classList.remove('view-both','view-greek','view-english');body.classList.add('view-'+view)}$$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));savePrefs();if(preserve)requestAnimationFrame(()=>jumpTo(preserve,false))}
+function displayView(view){
+ const body=$('.reader-body');
+ if(body){body.classList.remove('view-both','view-greek','view-english');body.classList.add('view-'+view)}
+ $$('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+}
+function setView(view){
+ if(!['both','greek','english'].includes(view))return;
+ preserveReadingLayout(()=>{
+  displayView(view);state.prefs.view=view;savePrefs();
+  const url=new URL(location.href);
+  if(url.searchParams.has('show')){url.searchParams.delete('show');history.replaceState(history.state,'',url)}
+ });
+}
 // Print the selected texts with their inline editorial and source notes. Only
 // disclosures opened here are restored afterwards, including when printing is
 // cancelled. These hooks also apply to the browser's own Print command.
@@ -290,7 +391,7 @@ function comparisonPanel(base,side){
  const options=translationOptions(base),sameLanguage=options.every(t=>t.language===option.language);
  const labels=editionLabels(base,options).map(label=>sameLanguage?label.replace(/^[^—]+ — /,''):label);
  const label=side==='left'?'First edition':'Second edition';
- return `<section class="comparison-panel"><label>${label}<select data-comparison-side="${side}" aria-label="${label}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${option.id===t.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select></label><div class="comparison-translation"><p class="eyebrow">${esc(languageName(option.language))}${reading.translationReview?' · AI translation':''}</p><div class="translation-text" lang="${esc(option.language)}">${fallback?fallbackMarkup(reading):textMarkup(reading,'english')}</div></div>${editionScope(reading)}<p class="comparison-credit">${esc(translationLabel(base,option,true))}${partialLabel(reading)?'<br>'+esc(reading.translationScope||partialLabel(reading)):''}</p><div class="comparison-actions"><a class="text-link" href="${fragmentLink(base,option)}" data-close-dialog>Open edition &amp; sources →</a><button class="text-link" data-comparison-copy="${side}">Copy text &amp; citation</button></div></section>`;
+ return `<section class="comparison-panel"><label>${label}<select data-comparison-side="${side}" aria-label="${label}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${option.id===t.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select></label><div class="comparison-translation"><p class="eyebrow">${esc(languageName(option.language))}${reading.translationReview?' · AI translation':''}</p><div class="translation-text" lang="${esc(option.language)}">${fallback?fallbackMarkup(reading):textMarkup(reading,'english')}</div></div>${editionScope(reading)}<p class="comparison-credit">${esc(translationLabel(base,option,true))}${partialLabel(reading)?'<br>'+esc(reading.translationScope||partialLabel(reading)):''}</p><div class="comparison-actions"><a class="text-link" href="${esc(fragmentLink(base,option,{show:'translation',witness:true}))}" data-translation-id="${esc(option.id)}" data-fragment-id="${esc(base.id)}" data-close-dialog>Open edition &amp; sources →</a><button class="text-link" data-comparison-copy="${side}">Copy text &amp; citation</button></div></section>`;
 }
 function renderComparison(focusSide){
  const base=state.byId.get(state.comparison?.id);if(!base)return;
@@ -304,7 +405,7 @@ function renderComparison(focusSide){
   }
  }
  const language=markupLanguage(base.originalLanguage) || 'grc';
- const original=base.greek?textMarkup(base,'greek'):'<p>'+esc(base.originalNotice)+'</p>';
+ const original=originalMarkup(base);
  $('#info-content').innerHTML='<details class="comparison-original"><summary>View original</summary><div class="original-text" lang="'+esc(language)+'">'+original+'</div></details><div class="comparison-grid">'+comparisonPanel(base,'left')+comparisonPanel(base,'right')+'</div>';
 }
 function openComparison(base){
@@ -403,21 +504,26 @@ function matchesReference(base,ref){
 const searchCache=new WeakMap();
 function searchVariants(base){
  if(searchCache.has(base))return searchCache.get(base);
- const options=translationOptions(base),variants=(options.length?options:[null]).map(option=>{
-  const f=readingForOption(base,option),fields={};
-  for(const [kind,text] of Object.entries({translation:modernText(f),original:base.greek,dossier:option?.reading.greek!==base.greek?option?.reading.greek:base.sourceDossier?.greek,gloss:f.lexicalGloss?.englishGloss})){if(text)fields[kind]={text,value:searchText(text)}}
+ const options=translationOptions(base),folded=new Map();
+ const variants=(options.length?options:[null]).map(option=>{
+  const f=readingForOption(base,option),sources=readerSearchFields(base,option,f),fields={};
+  for(const [kind,field] of Object.entries(sources)){
+   if(!folded.has(field.text))folded.set(field.text,searchText(field.text));
+   fields[kind]={...field,value:folded.get(field.text)};
+  }
   return {f,option,fields};
  });
  searchCache.set(base,variants);return variants;
 }
 function searchReading(base,nq,reference,language=''){
  if(!nq&&!reference)return null;
- const variants=searchVariants(base).filter(v=>!language||translationLanguage(v.f)===language);
+ const variants=searchVariants(base).filter(v=>!language||translationLanguage(v.f)===language||
+  !reference&&(v.fields.intermediary?.language===language||v.fields['intermediary-translation']?.language===language));
  if(!variants.length)return null;
  const selected=selectedTranslation(base),first=variants.find(v=>v.option?.id===selected?.id)||variants[0];
  const ordered=[first,...variants.filter(v=>v!==first)];
  if(reference)return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
- for(const kind of (language?['translation']:['translation','original','dossier','gloss']))for(const variant of ordered){const field=variant.fields[kind];if(field?.value.includes(nq))return {...variant,kind,text:field.text}}
+ for(const kind of (language?['translation','intermediary','intermediary-translation']:['translation','original','context','context-translation','intermediary','intermediary-translation','dossier','edition','gloss']))for(const variant of ordered){const field=variant.fields[kind];if(field&&(!language||field.language===language)&&field.value.includes(nq))return {...variant,kind,text:field.text,language:field.language}}
  if(!language&&searchText(base.displayReference||base.dk||'').includes(nq))return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
  return null;
 }
@@ -427,7 +533,7 @@ function searchCollection(query,scope='all'){
  const namedThinker=language&&state.authors.find(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>name&&searchText(name)===nq));
  const reference=referenceQuery(q)||(namedThinker?{chapter:namedThinker.dk,section:namedThinker.dk>=89?'S':'B',number:null}:null);
  if(!/[\p{L}\p{N}]/u.test(nq))return {q,reference,authors:[],hits:[],valid:false};
- const authors=reference||language?[]:state.authors.filter(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>searchText(name).includes(nq)));
+ const authors=reference||language||scope==='witnesses'?[]:state.authors.filter(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>searchText(name).includes(nq)));
  const texts=scope==='reading'?state.fragments:scope==='witnesses'?state.originals:[...state.fragments,...state.originals];
  const hits=[];
  for(const base of texts){if(reference&&!matchesReference(base,reference))continue;const hit=searchReading(base,nq,reference,language);if(hit)hits.push(hit)}
@@ -440,13 +546,16 @@ function searchPage(result,page=0){const entries=searchEntries(result),pages=Mat
 function renderSearchPage(page=0,focus=false){
  const result=state.searchResult,{q,reference,authors,hits}=result,paged=searchPage(result,page);state.searchPage=paged.page;
  const witnessCount=hits.filter(h=>h.f.originalEdition).length,readingCount=hits.length-witnessCount;
- const counts=[authors.length?authors.length+' thinker'+(authors.length===1?'':'s'):null,readingCount+' reading passage'+(readingCount===1?'':'s'),witnessCount?witnessCount+' source witness'+(witnessCount===1?'':'es'):null].filter(Boolean);
  const scope=$('#search-scope').value;
+ const counts=[authors.length?authors.length+' thinker'+(authors.length===1?'':'s'):null,scope==='witnesses'?null:readingCount+' reading passage'+(readingCount===1?'':'s'),witnessCount||scope==='witnesses'?witnessCount+' source witness'+(witnessCount===1?'':'es'):null].filter(Boolean);
  $('#search-status').textContent=(result.valid?counts.join(' · '):'Enter a word, a name, or a DK reference.')+(state.originalsUnavailable&&$('#search-scope').value!=='reading'?' · Diels 1922 could not load; results cover the reading collection only.':'');
  $('#search-results').innerHTML=paged.items.map(hit=>{
   if(hit.author){const a=hit.author,available=avail(a);return `<a class="result" data-close-dialog href="${available?routeFor(a):'/coverage/#chapter-'+a.dk}"><div class="result-ref">${available?'THINKER':'INVENTORY'} · DK ${a.dk} · ${available?availableLabel(a):'No included entries · See coverage'}</div><p>${highlight(a.name,q)}</p></a>`}
   const {f,option,kind,text}=hit,a=authorFor(f.chapter),label=f.displayReference||'DK '+f.dk;
-  return `<a class="result" data-close-dialog data-fragment-id="${esc(f.id)}" data-search-kind="${kind}" ${option?`data-translation-id="${esc(option.id)}"`:''} href="${fragmentLink(f,option)}"><div class="result-ref">${esc(a.name)} · ${esc(label)}${modernText(f)?' · '+esc(translationLabel(f,option)):''}${kind==='dossier'?' · Additional witness in source notes':kind==='gloss'?' · Historical lexical gloss in source notes':''}</div><p ${kind==='original'||kind==='dossier'?`lang="${esc(kind==='dossier'?f.sourceDossier?.originalLanguage||'grc':f.originalLanguage||'grc')}"`:kind==='translation'?`lang="${esc(translationLanguage(f))}"`:''}>${reference?esc(excerpt(text,'')):highlight(excerpt(text,q),q)}</p></a>`;
+  const section=searchSections[kind],language=hit.language||translationLanguage(f)||markupLanguage(f.originalLanguage);
+  const show=kind==='original'?'original':kind==='translation'||kind==='reference'&&searchLanguage(scope)?'translation':'';
+  const credit=['translation','reference','edition'].includes(kind)&&modernText(f)?translationLabel(f,option):'';
+  return `<a class="result" data-close-dialog data-fragment-id="${esc(f.id)}" data-search-kind="${kind}" ${option?`data-translation-id="${esc(option.id)}"`:''} href="${esc(fragmentLink(f,option,{context:section?kind:'',show}))}"><div class="result-ref">${esc(a.name)} · ${esc(label)}${credit?' · '+esc(credit):''}${section?' · '+esc(section.label):kind==='original'?' · Original text':''}</div><p lang="${esc(language)}">${reference?esc(excerpt(text,'')):highlight(excerpt(text,q),q)}</p></a>`;
  }).join('')||(!result.valid?'':searchLanguage(scope)?`<div class="no-results">No ${esc(languageName(searchLanguage(scope)))} translation matches this search. <button class="text-link" data-action="search-all">Search all texts</button>${scope==='english'&&reference&&authorFor(reference.chapter)?.sourceLabel?.startsWith('Freeman,')?` · <a href="${esc(authorFor(reference.chapter).sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</div>`:result.withheld?.length?`<div class="no-results">${esc(result.withheld[0].reason)} <a data-close-dialog href="/coverage/#untranslated-${esc(result.withheld[0].id)}">See the source record ↗</a></div>`:reference&&$('#search-scope').value==='witnesses'?'<div class="no-results">DK references use the reading edition. Choose All collections or Reading collection above.</div>':'<div class="no-results">No matches. Try a shorter phrase, an unaccented Greek form, or a reference such as 22 B 50.</div>');
  const nav=$('#search-pagination');nav.hidden=paged.pages===1;
  nav.innerHTML=paged.pages>1?`<button data-search-page="${paged.page-1}" ${paged.page===0?'disabled':''} aria-label="Previous search results">← Previous</button><span>${paged.page*SEARCH_PAGE_SIZE+1}–${Math.min((paged.page+1)*SEARCH_PAGE_SIZE,paged.total)} of ${paged.total.toLocaleString('en-GB')}</span><button data-search-page="${paged.page+1}" ${paged.page===paged.pages-1?'disabled':''} aria-label="Next search results">Next →</button>`:'';
@@ -463,22 +572,29 @@ function renderSearch(q){
  }
  state.searchResult=searchCollection(q,$('#search-scope').value);renderSearchPage();
 }
-function rememberSearchTarget(link){
- state.prefs.view='both';savePrefs();
- try{sessionStorage.setItem('presocratic.searchTarget',JSON.stringify({id:link.dataset.fragmentId,kind:link.dataset.searchKind}))}catch{}
-}
+const searchSections={
+ intermediary:{label:'German intermediary',selector:'.translation-intermediary'},
+ 'intermediary-translation':{label:'Translation of the intermediary',selector:'.translation-intermediary',part:'.intermediary-translation'},
+ context:{label:'Full source context',selector:'.witness-context'},
+ 'context-translation':{label:'Full source in translation',selector:'.witness-context'},
+ dossier:{label:'Additional original-language witness',selector:'.source-dossier'},
+ edition:{label:'Original used in this edition',selector:'.edition-witness'},
+ gloss:{label:'Historical lexical gloss in source notes',selector:'.fragment-notes'}
+};
 function openLinkedPassage(id){
- revealSearchTarget(id);
+ const query=new URLSearchParams(location.search),context=query.get('context'),show=query.get('show');
+ const view=state.prefs.view||'both';
+ displayView((show==='original'&&view==='english')||(show==='translation'&&view==='greek')?'both':view);
  jumpTo(id,false);
- if(new URLSearchParams(location.search).get('witness')==='1'){
-  const sources=document.getElementById(id)?.querySelector('.transmission');
-  if(sources){sources.open=true;sources.scrollIntoView({behavior:'instant',block:'start'})}
+ const selector=query.get('witness')==='1'?'.transmission':Object.hasOwn(searchSections,context)?searchSections[context].selector:'';
+ if(!selector)return;
+ const section=document.getElementById(id)?.querySelector(selector);
+ if(!section)return;
+ for(let detail=section;detail;detail=detail.parentElement?.closest('details'))detail.open=true;
+ if(!show||context){
+  const part=searchSections[context]?.part;
+  (part&&section.querySelector(part)||section).scrollIntoView({behavior:'instant',block:'start'});
  }
-}
-function revealSearchTarget(id){
- let target;try{target=JSON.parse(sessionStorage.getItem('presocratic.searchTarget'));sessionStorage.removeItem('presocratic.searchTarget')}catch{}
- if(target?.id!==id||!['dossier','gloss'].includes(target.kind))return;
- const fragment=document.getElementById(id);fragment?.querySelectorAll('.fragment-notes, .fragment-notes details').forEach(d=>d.open=true);
 }
 function showOriginalLoadError(a,id){
  state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;state.currentFragments=[];state.currentId=null;state.currentEdition='original-unavailable';
@@ -496,15 +612,17 @@ function resolveEditionAnchor(id,author){
  for(const passage of state.byId.values()){
   if(passage.chapter!==author.dk || !key.startsWith(passage.id+'-'))continue;
   const optionId=key.slice(passage.id.length+1);
-  const option=translationOptions(passage).find(o=>o.id===optionId);
+  const option=findEdition(translationOptions(passage),optionId);
   if(option){
-   history.replaceState(null,'',fragmentLink(passage,option));
+   const url=new URL(location.href);
+   url.searchParams.set('translation',option.id);url.hash=passage.id;
+   history.replaceState(history.state,'',url);
    return passage.id;
   }
  }
  return id;
 }
-function handleRoute(){$('#contents-dialog')?.close();const legacy=location.hash.startsWith('#/');let parts=(legacy?location.hash.slice(2):location.pathname.replace(/^\/|\/$/g,'')).split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});if(!legacy&&parts[0]==='read'&&location.hash)parts.push((()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return location.hash.slice(1)}})());if(legacy){const a=parts[0]==='read'&&state.authors.find(a=>a.slug===parts[1]);const target=a?routeFor(a,parts.slice(2).join('/')||undefined):parts[0]==='catalogue'?'/catalogue/':parts[0]==='coverage'?'/coverage/':'/';location.replace(target);return} if(parts[0]==='read'){const a=state.authors.find(a=>a.slug===parts[1]);if(a){let id=resolveEditionAnchor(parts.slice(2).join('/'),a);id=state.byId.get(id)?.id||id;if(state.originalsUnavailable&&id.startsWith('ogl-')){showOriginalLoadError(a,id);return}applyLinkTranslation(id);if(id&&(state.coverage?.untranslatedEntries||[]).some(g=>g.id===id)){location.replace('/coverage/#untranslated-'+encodeURIComponent(id));return}if(!avail(a)){location.replace('/coverage/#chapter-'+a.dk);return}if(state.currentAuthor?.dk===a.dk&&(!id||state.currentFragments.some(f=>f.id===id))){state.renderId=(state.renderId||0)+1;if(id){openLinkedPassage(id)}else window.scrollTo(0,0);observeFragments();$('.reader-sidebar')?.classList.remove('open');return}renderReader(a,id);return}}
+function handleRoute(){$('#contents-dialog')?.close();const legacy=location.hash.startsWith('#/');let parts=(legacy?location.hash.slice(2):location.pathname.replace(/^\/|\/$/g,'')).split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});if(!legacy&&parts[0]==='read'&&location.hash)parts.push((()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return location.hash.slice(1)}})());if(legacy){const a=parts[0]==='read'&&state.authors.find(a=>a.slug===parts[1]);const target=a?routeFor(a,parts.slice(2).join('/')||undefined):parts[0]==='catalogue'?'/catalogue/':parts[0]==='coverage'?'/coverage/':'/';location.replace(target);return} if(parts[0]==='read'){const a=state.authors.find(a=>a.slug===parts[1]);if(a){let id=resolveEditionAnchor(parts.slice(2).join('/'),a);id=state.byId.get(id)?.id||id;if(state.originalsUnavailable&&id.startsWith('ogl-')){showOriginalLoadError(a,id);return}applyLinkTranslation(id);if(id&&(state.coverage?.untranslatedEntries||[]).some(g=>g.id===id)){location.replace('/coverage/#untranslated-'+encodeURIComponent(id));return}if(!avail(a)){location.replace('/coverage/#chapter-'+a.dk);return}if(state.currentAuthor?.dk===a.dk&&(id?state.currentFragments.some(f=>f.id===id):state.currentEdition===(getFragments(a.dk).length?'parallel':'original'))){state.renderId=(state.renderId||0)+1;if(id){openLinkedPassage(id)}else window.scrollTo(0,0);observeFragments();$('.reader-sidebar')?.classList.remove('open');return}renderReader(a,id);return}}
  if(['find','sources'].includes(parts[0])){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode','attribution-document','research-page');document.body.classList.add(parts[0]==='find'?'meaning-page':'sources-page');$('#site-footer').innerHTML=footer();applyPreferences();return}
  if(parts[0]==='concordance'){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode','attribution-document');document.body.classList.add('research-page');$('#site-footer').innerHTML=footer();applyPreferences();return}
  if(parts[0]==='attribution'){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode');document.body.classList.add('attribution-document');$('#site-footer').innerHTML=footer();applyPreferences();return}
@@ -512,11 +630,23 @@ function handleRoute(){$('#contents-dialog')?.close();const legacy=location.hash
 }
 document.addEventListener('click',async e=>{
  if(e.target.closest('.skip')){e.preventDefault();$('#main').focus();$('#main').scrollIntoView();return}const action=e.target.closest('[data-action]');if(action)action.closest('.reader-tools-menu')?.removeAttribute('open');const view=e.target.closest('[data-view]');const close=e.target.closest('[data-close-dialog]');const suggestion=e.target.closest('[data-search-suggestion]');
- if(close?.dataset.searchKind){rememberSearchTarget(close);setView('both',false)}
- if(close?.dataset.translationId)chooseTranslation(close.dataset.fragmentId,close.dataset.translationId);
- if(close){$$('dialog[open]').forEach(d=>d.close());if(close.pathname===location.pathname&&close.hash===location.hash){handleRoute()}}
- const localLink=e.target.closest('a[href]');if(localLink&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0&&(!localLink.target||localLink.target==='_self')&&localLink.origin===location.origin&&localLink.pathname===location.pathname&&localLink.search===location.search&&localLink.hash&&state.currentAuthor){let linkedId;try{linkedId=decodeURIComponent(localLink.hash.slice(1))}catch{}if(state.byId.has(linkedId)){e.preventDefault();if(localLink.href!==location.href)history.pushState(null,'',localLink.href);handleRoute();const destination=document.getElementById(linkedId);if(destination){destination.setAttribute('tabindex','-1');destination.focus({preventScroll:true})}return}}
-
+ const localLink=e.target.closest('a[href]');
+ const follow=localLink&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0&&(!localLink.target||localLink.target==='_self');
+ if(close&&(!localLink||follow)){
+  if(close.dataset.translationId)chooseTranslation(close.dataset.fragmentId,close.dataset.translationId,{render:false});
+  $$('dialog[open]').forEach(dialog=>dialog.close());
+ }
+ if(follow&&state.currentAuthor&&localLink.origin===location.origin&&localLink.pathname===location.pathname&&localLink.hash){
+  let id;try{id=decodeURIComponent(localLink.hash.slice(1))}catch{}
+  if(state.byId.has(id)){
+   e.preventDefault();
+   if(localLink.href!==location.href)history.pushState(null,'',localLink.href);
+   handleRoute();
+   const target=document.getElementById(state.byId.get(id).id);
+   if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}
+   return;
+  }
+ }
  const page=e.target.closest('[data-search-page]');if(page&&state.searchResult){clearTimeout(state.searchTimer);renderSearchPage(Number(page.dataset.searchPage),true);return}
  if(suggestion){$('#global-search').value=suggestion.dataset.searchSuggestion;renderSearch(suggestion.dataset.searchSuggestion);return}
  if(view){setView(view.dataset.view);return}
@@ -540,7 +670,7 @@ document.addEventListener('click',async e=>{
    }
    break;
   }
-  case 'theme':state.prefs.theme=state.prefs.theme==='night'?'paper':'night';applyPreferences();savePrefs();break;
+  case 'theme':state.prefs.theme=document.documentElement.dataset.theme==='night'?'paper':'night';applyPreferences();savePrefs();break;
   case 'save':saveFragment(id);break;
   case 'compare':if(base)openComparison(base);break;
   case 'copy-link':if(base)await copy(location.origin+fragmentLink(base),'Fragment and translation link copied');break;
@@ -555,7 +685,13 @@ document.addEventListener('click',async e=>{
   case 'reader-top':window.scrollTo({top:0,behavior:'instant'});break;
  }
 });
-document.addEventListener('change',e=>{const comparison=e.target.closest('[data-comparison-side]');if(comparison&&state.comparison){state.comparison[comparison.dataset.comparisonSide]=comparison.value;renderComparison(comparison.dataset.comparisonSide);return}const select=e.target.closest('[data-translation-select]');if(select)chooseTranslation(select.dataset.translationSelect,select.value,{focus:true})});
+document.addEventListener('change',e=>{const comparison=e.target.closest('[data-comparison-side]');if(comparison&&state.comparison){
+ const side=comparison.dataset.comparisonSide,other=side==='left'?'right':'left';
+ const prior=state.comparison[side],swap=comparison.value===state.comparison[other];
+ state.comparison[side]=comparison.value;
+ if(swap){state.comparison[other]=prior;renderComparison(other)}
+ renderComparison(side);return
+}const select=e.target.closest('[data-translation-select]');if(select)chooseTranslation(select.dataset.translationSelect,select.value,{focus:true})});
 $('#global-search').addEventListener('input',e=>{clearTimeout(state.searchTimer);if(!e.isComposing)state.searchTimer=setTimeout(()=>renderSearch(e.target.value),100)});
 $('#global-search').addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();renderSearch(e.target.value);$('#search-results a.result, #search-results .no-results a')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();renderSearch(e.target.value);$('#search-results a.result, #search-results .no-results a')?.focus()}});
 $('#search-scope').addEventListener('change',()=>renderSearch($('#global-search').value));
@@ -603,6 +739,12 @@ function loadCollection(){
    if(!map.has(f.chapter))map.set(f.chapter,[]);
    map.get(f.chapter).push(f);
   }
+  let migrated=false;
+  for(const [id,key] of Object.entries(state.translationSelections)){
+   const fragment=state.byId.get(id),option=fragment&&findEdition(fragment.translations||[],key);
+   if(option&&key!==option.id){state.translationSelections[id]=option.id;migrated=true}
+  }
+  if(migrated)writeStore('translations',state.translationSelections);
   for(const fs of state.byChapter.values())fs.sort((a,b)=>String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
   state.ready=true;
   if(document.body.classList.contains('reader-page')||location.hash.startsWith('#/'))handleRoute();

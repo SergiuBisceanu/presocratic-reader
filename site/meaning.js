@@ -7,7 +7,8 @@ export function supportsMeaningSearch(runtime=globalThis){
 }
 
 export function meaningLink(hit,base=import.meta.url){
- const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',base);if(hit.translationId)url.searchParams.set('translation',hit.translationId);url.hash=hit.id;return url.href;
+ const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',base);if(hit.translationId)url.searchParams.set('translation',hit.translationId);
+ url.searchParams.set('show','translation');url.hash=hit.id;return url.href;
 }
 export function meaningResults(result){
  if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">No close English match. Try a shorter phrase or <button type="button" class="text-link" data-action="search">ordinary text search</button>.</p>';

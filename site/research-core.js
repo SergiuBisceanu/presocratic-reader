@@ -1,3 +1,5 @@
+import {findEdition} from './reader-edition.js';
+
 // Search the default originals in the included reading collection.
 // Morpheus/LSJ mappings supply candidates, never contextual disambiguation.
 // This module has no DOM, network, storage or corpus mutation side effects.
@@ -47,7 +49,7 @@ function dictionaryCandidates(dictionary, form) {
 }
 function defaultOriginal(fragment) {
   const options = (fragment.translations || []).filter(option => option?.reading && typeof option.id === 'string' && (option.reading.english || option.reading.fallbackTranslation?.text || fragment.english || fragment.fallbackTranslation?.text));
-  const option = options.find(item => item.id === fragment.defaultTranslationId) || options[0];
+  const option = findEdition(options,fragment.defaultTranslationId) || options[0];
   return {reading:fragment, translationId:option?.id || ''};
 }
 function passageCompare(a, b) {
