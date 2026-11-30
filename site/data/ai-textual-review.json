@@ -2,17 +2,17 @@
   "reviewedOn": "2026-11-30",
   "scope": "AI translations in the DK and supplementary Diels selections. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation.",
   "summary": {
-    "editionPlacements": 879,
-    "distinctEditions": 851,
+    "editionPlacements": 881,
+    "distinctEditions": 853,
     "distinctEditionsByLanguage": {
       "en": 592,
-      "es": 90,
-      "pt": 169
+      "es": 91,
+      "pt": 170
     },
     "placementsByLanguage": {
       "en": 620,
-      "pt": 169,
-      "es": 90
+      "pt": 170,
+      "es": 91
     }
   },
   "entries": [
@@ -4946,7 +4946,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:33/",
       "witnesses": [
         {
-          "citation": "———",
+          "citation": "Clement of Alexandria, Stromata V.116",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:33/"
         }
       ],
@@ -4978,7 +4978,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:33/",
       "witnesses": [
         {
-          "citation": "———",
+          "citation": "Clement of Alexandria, Stromata V.116",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:33/"
         }
       ],
@@ -5010,7 +5010,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:34/",
       "witnesses": [
         {
-          "citation": "———",
+          "citation": "Clement of Alexandria, Stromata V.116",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:34/"
         }
       ],
@@ -5042,7 +5042,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:34/",
       "witnesses": [
         {
-          "citation": "———",
+          "citation": "Clement of Alexandria, Stromata V.116",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:34/"
         }
       ],
@@ -5234,7 +5234,7 @@
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/68/mode/1up",
       "witnesses": [
         {
-          "citation": "——",
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.1",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:41/"
         }
       ],
@@ -5266,7 +5266,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:42/",
       "witnesses": [
         {
-          "citation": "——",
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.1",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:42/"
         }
       ],
@@ -5298,7 +5298,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:43/",
       "witnesses": [
         {
-          "citation": "—— 2",
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.2",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:43/"
         }
       ],
@@ -5330,7 +5330,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:44/",
       "witnesses": [
         {
-          "citation": "——",
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.2",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:44/"
         }
       ],
@@ -12731,7 +12731,7 @@
       "edition": "pt-8d84a0c1543dc",
       "language": "pt",
       "sourceLanguage": "grc",
-      "sourceEdition": "https://forage.com/presocratics/fragments/#68B53",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up",
       "witnesses": [
         {
           "citation": "— 19",
@@ -12747,10 +12747,14 @@
           }
         ]
       },
-      "finding": "The witness gives two contrasts. Diels’s selected German covers the first sentence only.",
-      "changes": [],
-      "originalSha256": "123b1b1d6c7c3194199be93345f622d3747144ae3daf94fecfe307bb7823ecbe",
-      "translationSha256": "d4ac50599684cb9ec18017f4ffcbae21d8496c464b73b4a267badcbe5676d436",
+      "finding": "Diels prints the contrast between learning an argument and living by reason as B53. Bridgman’s sentence 19 ends at the same place.",
+      "changes": [
+        "translation",
+        "original",
+        "notes"
+      ],
+      "originalSha256": "f25cfcd3c4f63c6f413df1dcad1388d55b053e724808da096126e33db82a09ef",
+      "translationSha256": "7a36490b5d08422061a4781483d0b9fdda81f20460e04e3eacb491cd530f57d1",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=pt-8d84a0c1543dc#edition-68-B-53-pt-8d84a0c1543dc",
       "comparison": {
         "translator": "William Bridgman",
@@ -12763,7 +12767,7 @@
       "edition": "es-bb119b1994e8b",
       "language": "es",
       "sourceLanguage": "grc",
-      "sourceEdition": "https://forage.com/presocratics/fragments/#68B53",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up",
       "witnesses": [
         {
           "citation": "— 19",
@@ -12779,15 +12783,95 @@
           }
         ]
       },
-      "finding": "The witness gives two contrasts. Diels’s selected German covers the first sentence only.",
-      "changes": [],
-      "originalSha256": "123b1b1d6c7c3194199be93345f622d3747144ae3daf94fecfe307bb7823ecbe",
-      "translationSha256": "f5a7bc9f85aef257efff7c5448e4be8c35ba9162fe6285bdfd901f6e2a9ef778",
+      "finding": "Diels prints the contrast between learning an argument and living by reason as B53. Bridgman’s sentence 19 ends at the same place.",
+      "changes": [
+        "translation",
+        "original",
+        "notes"
+      ],
+      "originalSha256": "f25cfcd3c4f63c6f413df1dcad1388d55b053e724808da096126e33db82a09ef",
+      "translationSha256": "e91a528a47a204cb82b0d6d1d47c42a951e8197bf3a9d3a36acfc4496130f8e3",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=es-bb119b1994e8b#edition-68-B-53-es-bb119b1994e8b",
       "comparison": {
         "translator": "William Bridgman",
         "edition": "Translations from the Greek (London: printed for W. Bridgman by R. Wilks, 1804), The Golden Sentences of Democrates, sentence 19, pp. 49.",
         "url": "https://archive.org/details/bub_gb_rM4TAAAAYAAJ"
+      }
+    },
+    {
+      "passage": "68-B-53a",
+      "edition": "pt-ai-reader-68-b-53a",
+      "language": "pt",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Democrates, Golden Sentences 20 (Bridgman)",
+          "url": "https://archive.org/details/bub_gb_rM4TAAAAYAAJ"
+        },
+        {
+          "citation": "Stobaeus, Anthology II.15.33",
+          "url": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-53a",
+            "url": "https://archive.org/details/diefragmenteder02diel/page/75/mode/1up"
+          }
+        ]
+      },
+      "finding": "Diels and Bridgman print a separate saying here. The same people perform the most shameful deeds and practise the finest speeches.",
+      "changes": [
+        "new edition"
+      ],
+      "originalSha256": "4eb83ffcb24c20872ded964f6500099b4885cb9d62fbe74e20708df877d16927",
+      "translationSha256": "e123764aebf4ee6304e7375c24115b4cb8d5d2dca0cf8e6c1ea43bcfa7f65fae",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=pt-ai-reader-68-b-53a#edition-68-B-53a-pt-ai-reader-68-b-53a",
+      "comparison": {
+        "translator": "Hermann Diels",
+        "edition": "Hermann Diels, Die Fragmente der Vorsokratiker, 3rd ed., 1912, vol. 2, p. 75",
+        "url": "https://archive.org/details/diefragmenteder02diel/page/75/mode/1up"
+      }
+    },
+    {
+      "passage": "68-B-53a",
+      "edition": "es-ai-reader-68-b-53a",
+      "language": "es",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Democrates, Golden Sentences 20 (Bridgman)",
+          "url": "https://archive.org/details/bub_gb_rM4TAAAAYAAJ"
+        },
+        {
+          "citation": "Stobaeus, Anthology II.15.33",
+          "url": "https://archive.org/details/diefragmentederv01dieluoft/page/400/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-53a",
+            "url": "https://archive.org/details/diefragmenteder02diel/page/75/mode/1up"
+          }
+        ]
+      },
+      "finding": "Diels and Bridgman print a separate saying here. The same people perform the most shameful deeds and practise the finest speeches.",
+      "changes": [
+        "new edition"
+      ],
+      "originalSha256": "4eb83ffcb24c20872ded964f6500099b4885cb9d62fbe74e20708df877d16927",
+      "translationSha256": "1913abc3fcff95e6c11e6c8160b8a29f771b9d3aa9b588864a6d793e76db4566",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=es-ai-reader-68-b-53a#edition-68-B-53a-es-ai-reader-68-b-53a",
+      "comparison": {
+        "translator": "Hermann Diels",
+        "edition": "Hermann Diels, Die Fragmente der Vorsokratiker, 3rd ed., 1912, vol. 2, p. 75",
+        "url": "https://archive.org/details/diefragmenteder02diel/page/75/mode/1up"
       }
     },
     {
@@ -14630,7 +14714,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:123/",
       "witnesses": [
         {
-          "citation": "— δείκελον:",
+          "citation": "Etymologicum Genuinum (anonymous), Etymologicum Genuinum s.v. δείκελον",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:123/"
         }
       ],
@@ -14936,7 +15020,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:131/",
       "witnesses": [
         {
-          "citation": "— ἀπάτητον:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἀπάτητον",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:131/"
         }
       ],
@@ -14968,7 +15052,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:132/",
       "witnesses": [
         {
-          "citation": "— ἀσκαληρές:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἀσκαληρές",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:132/"
         }
       ],
@@ -15000,7 +15084,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:133/",
       "witnesses": [
         {
-          "citation": "— βροχμώδης:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. βροχμώδης",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:133/"
         }
       ],
@@ -15032,7 +15116,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:134/",
       "witnesses": [
         {
-          "citation": "— βρόχος:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. βρόχος",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:134/"
         }
       ],
@@ -15064,7 +15148,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:135/",
       "witnesses": [
         {
-          "citation": "— δεξαμεναί:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. δεξαμεναί",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:135/"
         }
       ],
@@ -15096,7 +15180,7 @@
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/409/mode/1up",
       "witnesses": [
         {
-          "citation": "— δυοχοῖ:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. δυοχοῖ",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:136/"
         }
       ],
@@ -15128,7 +15212,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:137/",
       "witnesses": [
         {
-          "citation": "— συγγονή:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. συγγονή",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:137/"
         }
       ],
@@ -15160,7 +15244,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:138/",
       "witnesses": [
         {
-          "citation": "— ἀμειψικοσμίη:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἀμειψικοσμίη",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:138/"
         }
       ],
@@ -15192,7 +15276,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:139/",
       "witnesses": [
         {
-          "citation": "— ἀμειψιρυσμεῖν:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἀμειψιρυσμεῖν",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:139/"
         }
       ],
@@ -15253,7 +15337,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:140/",
       "witnesses": [
         {
-          "citation": "— εὐεστώ:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. εὐεστώ",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:140/"
         }
       ],
@@ -15285,7 +15369,7 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:141/",
       "witnesses": [
         {
-          "citation": "— ἰδέα:",
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἰδέα",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:141/"
         }
       ],
@@ -19593,7 +19677,7 @@
       "edition": "en-ai-reader-82-b-16",
       "language": "en",
       "sourceLanguage": "grc",
-      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/gorgias-leontini-nature-nonbeing-eme-ab.grc.md?plain=1#L154",
+      "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/265/mode/1up",
       "witnesses": [
         {
           "citation": "Aristotle, Rhetoric, 3.3, 1406b4",
@@ -19605,13 +19689,20 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/265/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 265. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "Aristotle transmits two distinct expressions. The parenthesis about trembling explains pale, while the second line sets sowing against reaping.",
-      "changes": [],
-      "originalSha256": "dc0049e417e2c298f4dcc555b4819d1c73f6f9420158e3962ce86458823e0ffb",
-      "translationSha256": "b7bd50709c2c0bdf1ec9f1d03927621690b7e0efba9400078f56be91ee160d40",
+      "finding": "Aristotle quotes two metaphors. Diels’s 1922 running text has pale and bloodless; his apparatus also records trembling. The printed variant and Aristotle’s criticism are kept with the fuller context.",
+      "changes": [
+        "translation",
+        "original",
+        "notes"
+      ],
+      "originalSha256": "1a5684854be1219b2c353385fa78296cfc0b96d968e441c2fbfe74454a0b2496",
+      "translationSha256": "3f9288f6c993c569bb59704f2b79b8471fe22efb1203c2403caba6b3aaf76be6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?translation=en-ai-reader-82-b-16#edition-82-B-16-en-ai-reader-82-b-16",
       "contextOriginalSha256": "ff01e384cec0712e0306772c15265f956e80dbc0a0f22d33d8050cce8ff373fd",
-      "contextTranslationSha256": "3096c20045a6aaaef38b2051e1c952c6e8ba83809c04485a84d46547bbfeb8f4"
+      "contextTranslationSha256": "3096c20045a6aaaef38b2051e1c952c6e8ba83809c04485a84d46547bbfeb8f4",
+      "additionalSources": [
+        "https://www.greek-language.gr/digitalResources/ancient_greek/library/browse.html?page=75&text_id=77"
+      ]
     },
     {
       "passage": "82-B-22",
