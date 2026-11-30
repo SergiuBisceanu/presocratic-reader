@@ -4,7 +4,7 @@ By Sergiu Alexandru Bîsceanu.
 
 Read the early Greek philosophers in Diels–Kranz order. Switching translations keeps the passage’s original text in place. Where an edition used a different witness or translated an excerpt, its source is available in the notes. Search English translations by wording or paraphrase, compare editions, or select a Greek word for its LSJ entry. The ancient-source directory connects passages to the authors and works that preserve them.
 
-Every included DK reference has English. Complete historical English editions appear first when available. A complete reading opens ahead of a historical excerpt. AI translations are labelled, with the source edition and three per-passage checks in the notes. The coverage register links editorial referrals and documents rejected attributions. German, French, Italian and Spanish editions remain selectable. Corrections and source enquiries are welcome through this repository’s Issues.
+Every included DK reference has English. Published translations can be compared side by side. AI translations have three source checks and a passage-specific editorial note. Where a quotation can be isolated, the original and translation open on the quoted words. **Full source context** restores the preserving author’s account. Diels’s German appears among the editions when transcribed. **Diels in print** opens the documented page for other entries.
 
 [Read the site](https://sergiubisceanu.github.io/presocratic-reader/) · [Texts and licences](site/attribution/index.html) · [Third-party notices](site/licences.txt)
 

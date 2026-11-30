@@ -149,9 +149,19 @@ if(typeof document!=='undefined'){
     const text=node.nodeValue,matches=greekTokens(text);if(!matches.length)continue;
     const fragment=document.createDocumentFragment();let cursor=0;
     for(const match of matches){
-     fragment.append(document.createTextNode(text.slice(cursor,match.index)));
+     const before=text.slice(cursor,match.index);
+     const opening=before.match(/[([{«“‘⟨〈〈]+$/u)?.[0] || '';
+     const end=match.index+match[0].length;
+     const closing=text.slice(end).match(/^[.,;:!?··…’)”»〉⟩〉\]\}]+/u)?.[0] || '';
+     fragment.append(document.createTextNode(before.slice(0,before.length-opening.length)));
      const button=document.createElement('button');button.type='button';button.className='greek-word';button.textContent=match[0];button.dataset.greekWord=match[0];button.title='Look up in LSJ';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','lsj-dialog');button.tabIndex=hasTabStop?-1:0;hasTabStop=true;
-     fragment.append(button);cursor=match.index+match[0].length;
+     if(opening || closing){
+      const unit=document.createElement('span');
+      unit.className='word-unit';
+      unit.append(opening,button,closing);
+      fragment.append(unit);
+     }else fragment.append(button);
+     cursor=end+closing.length;
     }
     fragment.append(document.createTextNode(text.slice(cursor)));node.replaceWith(fragment);
    }

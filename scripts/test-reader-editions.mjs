@@ -23,3 +23,53 @@ for (const file of ['corpus', 'originals']) {
     }
   });
 }
+
+test('Quoted words can be located in order in the full source', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const normalize = text => text.replace(/\s+/gu, ' ').trim();
+  for (const fragment of fragments) {
+    const context = fragment.witnessContext;
+    if (!context) continue;
+    let offset = 0;
+    for (const part of context.parts) {
+      const start = context.greek.indexOf(part, offset);
+      assert.ok(start >= offset, fragment.id + ' quotation is outside its source');
+      offset = start + part.length;
+    }
+    assert.equal(normalize(fragment.greek), normalize(context.parts.join(' ')), fragment.id);
+    assert.ok(context.note && context.sourceUrl, fragment.id);
+    assert.ok(fragment.translations.some(o => o.reading.witnessEnglish?.text), fragment.id);
+    for (const option of fragment.translations) {
+      const reading = readingForOption(fragment, option);
+      assert.equal(reading.witnessEnglish, option.reading.witnessEnglish || null, option.id);
+      assert.equal(reading.editionScopeNote, option.reading.editionScopeNote || null, option.id);
+    }
+  }
+});
+
+test('Every revised AI reading and every printed Diels plate has a source', () => {
+  for (const file of ['corpus', 'originals']) {
+    const {fragments} = JSON.parse(readFileSync(new URL('../site/data/'+file+'.json', import.meta.url)));
+    for (const fragment of fragments) {
+      const options = fragment.translations;
+      assert.equal(new Set(options.map(option => option.id)).size, options.length, fragment.id);
+      for (const {id, reading} of options) {
+        if (reading.translationKind === 'ai') {
+          assert.ok(reading.translationReview.revision?.trim(), id);
+          assert.equal(reading.translator, 'AI translation', id);
+        }
+        if (reading.fallbackTranslation?.translator === 'Hermann Diels') {
+          assert.ok(reading.fallbackTranslation.text.trim() && reading.fallbackTranslation.sourceUrl, id);
+        }
+      }
+      const record = fragment.dielsReference;
+      const hasDiels = options.some(o => o.reading.fallbackTranslation?.translator === 'Hermann Diels');
+      assert.ok(hasDiels || record, fragment.id + ' has no Diels edition evidence');
+      if (record) assert.ok(record.note && record.sourceUrl, fragment.id);
+      if (record?.plate) {
+        assert.match(record.plate.image, /^\/art\/diels\/[\w-]+\/\d+\.webp$/);
+        assert.ok(record.plate.label, fragment.id);
+      }
+    }
+  }
+});

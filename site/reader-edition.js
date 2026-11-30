@@ -12,6 +12,8 @@ export function readingForOption(fragment, option) {
   for (const key of translationFields) {
     if (Object.hasOwn(edition, key)) reading[key] = edition[key];
   }
+  reading.witnessEnglish = edition.witnessEnglish || null;
+  reading.editionScopeNote = edition.editionScopeNote || null;
   reading.translationForm = edition.translationForm || null;
   reading.translationReview = edition.translationReview || null;
   reading.translationKind = edition.translationKind || (option.language === 'en' ? 'published' : 'historical');

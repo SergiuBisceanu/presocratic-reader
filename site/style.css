@@ -350,6 +350,7 @@ dialog::backdrop{background:#16151299;backdrop-filter:blur(4px)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dictionary-tip{font:12px/1.5 var(--sans);color:var(--muted);margin:0 0 12px}
 .greek-word{display:inline;position:static;border:0;border-radius:2px;padding:0;margin:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.word-unit{white-space:nowrap}
 .greek-word:hover{color:var(--ink);background:var(--hover);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:.18em}
 .greek-word:focus-visible{outline:2px solid var(--accent);outline-offset:3px;background:var(--hover)}
 .lsj-dialog{width:min(600px,calc(100vw - 36px));max-width:none;max-height:85dvh;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);overflow:auto}
@@ -608,3 +609,26 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 @font-face { font-family: "Noto Sans Syriac"; src: url("/fonts/NotoSansSyriac.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
 .original-text:lang(syr) { font-family: "Noto Sans Syriac", "Estrangelo Edessa", sans-serif; line-height: 1.9; }
 .original-text .restored-word { white-space: nowrap; }
+
+.witness-context, .diels-facsimile { color: var(--ink); }
+.witness-context > summary, .diels-facsimile > summary {
+  font: 600 .78rem/1.5 var(--sans);
+  cursor: pointer;
+}
+.witness-context[open], .diels-facsimile[open] {
+  margin-block: .5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--rule);
+}
+.witness-context > p, .diels-facsimile > p, .edition-scope-note, .diels-facsimile figcaption {
+  font: .84rem/1.5 var(--sans);
+}
+.witness-context .witness-text { max-width: 70ch; margin-block: .75rem; }
+.diels-facsimile figure { margin: 1rem 0; }
+.diels-facsimile img { display: block; max-width: 100%; width: 48rem; height: auto; }
+.diels-facsimile figcaption { margin-top: .4rem; }
+.parallel-text .edition-scope-note { margin: .6rem 0 0; }
+@media print {
+  .diels-facsimile:not([open]), .witness-context:not([open]) { display: none; }
+  .diels-facsimile img { max-height: 75vh; object-fit: contain; }
+}
