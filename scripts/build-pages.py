@@ -194,7 +194,7 @@ def validate_reader_data(output):
             if (option['language'] != 'en' or reading.get('translator') != 'AI translation'
                     or not reading.get('english') or not reading.get('sourceUrl')
                     or not source_matches
-                    or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
+                    or not review.get('revision') or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)
                     or len(set(checks)) != 3):
                 raise ValueError('Incomplete AI translation provenance for ' + passage['id'])
 
@@ -353,6 +353,18 @@ def build(base_url, destination):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+    if is_reader:
+        # Local facsimile paths acquire the Pages project prefix during export.
+        corpus_path = Path('data/corpus.json')
+        index_path = Path('data/meaning-index.json')
+        source_hash = hashlib.sha256((source / corpus_path).read_bytes()).hexdigest()
+        index = json.loads((destination / index_path).read_bytes())
+        if index['corpusSha256'] != source_hash:
+            raise ValueError('Rebuild the English search index for this source corpus.')
+        release_hash = hashlib.sha256((destination / corpus_path).read_bytes()).hexdigest()
+        if release_hash != source_hash:
+            index['corpusSha256'] = release_hash
+            (destination / index_path).write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
     (destination / '.nojekyll').write_text('')
     validate_output(destination, origin, base_path)
 
