@@ -48,3 +48,50 @@ test('Published collation identifies the exact original and translation of each 
   assert.equal(review.summary.editionPlacements, review.entries.length);
   assert.equal(review.summary.distinctEditions, editions.size);
 });
+
+test('The two reviews cover every displayed passage and identify its historical texts', () => {
+  const historical = data('historical-textual-review');
+  const passages = new Map([...data('corpus').fragments, ...data('originals').fragments]
+    .filter(fragment => !fragment.aliasOf).map(fragment => [fragment.id, fragment]));
+  const covered = new Set(data('ai-textual-review').entries.map(row => row.passage));
+  const historicalIds = new Set();
+  let placements = 0;
+  for (const row of historical.entries) {
+    const fragment = passages.get(row.passage);
+    assert.ok(fragment && !historicalIds.has(row.passage), row.passage);
+    historicalIds.add(row.passage);
+    covered.add(row.passage);
+    assert.equal(row.originalSha256, digest(fragment.greek), row.passage);
+    assert.equal(row.sourceEdition, fragment.sourceUrl, row.passage);
+    if (fragment.witnessContext) assert.equal(row.contextOriginalSha256, digest(fragment.witnessContext.greek), row.passage);
+    assert.ok(row.finding && row.witnesses.length && row.witnesses.every(w => w.url && w.citation), row.passage);
+    const editions = new Map(row.editions.map(v => [v.edition, v]));
+    assert.equal(editions.size, row.editions.length, row.passage);
+    for (const option of fragment.translations) {
+      const reading = option.reading;
+      if (reading.translationKind === 'ai') continue;
+      const edition = editions.get(option.id);
+      assert.ok(edition, row.passage + '/' + option.id);
+      assert.equal(edition.translationSha256, digest(reading.english || reading.fallbackTranslation.text), option.id);
+      assert.equal(edition.editionOriginalSha256 || row.originalSha256, digest(reading.greek || fragment.greek), option.id);
+      assert.equal(edition.source, reading.fallbackTranslation?.sourceUrl || reading.translationSourceUrl, option.id);
+      assert.equal(edition.extent === 'excerpt', Boolean(reading.partialTranslation), option.id);
+      editions.delete(option.id);
+      placements++;
+    }
+    assert.equal(editions.size, 0, row.passage);
+    if (row.diels.status === 'transcribed') {
+      for (const record of row.diels.editions) {
+        const german = fragment.translations.find(o => o.id === record.edition)?.reading.fallbackTranslation;
+        assert.equal(german?.translator, 'Hermann Diels', row.passage);
+        assert.equal(german?.sourceUrl, record.url, row.passage);
+      }
+    } else {
+      assert.equal(row.diels.status, fragment.dielsReference?.status, row.passage);
+      assert.equal(row.diels.sourceUrl, fragment.dielsReference?.sourceUrl, row.passage);
+    }
+  }
+  assert.equal(placements, historical.summary.editionPlacements);
+  assert.equal(historicalIds.size, historical.summary.passages);
+  assert.deepEqual(covered, new Set(passages.keys()));
+});
