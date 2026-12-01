@@ -55,7 +55,7 @@ class HomeOrigin(HTMLParser):
             self.origin = parsed.scheme + '://' + parsed.netloc
 
 def local_url(value, base_path):
-    if value == '/' or value.startswith(LOCAL_PREFIXES) or value in (
+    if value == '/' or value.startswith(LOCAL_PREFIXES) or value.partition('?')[0] in (
             '/app.js', '/theme.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
         return base_path + value[1:]
     return value
