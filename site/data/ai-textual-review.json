@@ -146,9 +146,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/175/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 175. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-17",
+            "url": "https://archive.org/download/MN40088ucmf_0/MN40088ucmf_0.pdf#page=48"
+          }
+        ]
       },
       "finding": "Petelia specifies a spring on the left to avoid, another fed by Memory to approach, first-person speech to its guards, then second-person ἀνάξεις. The English retains the switch and the restored final line.",
       "changes": [],
@@ -193,9 +197,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/176/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 176. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-18",
+            "url": "https://archive.org/download/MN40088ucmf_0/MN40088ucmf_0.pdf#page=49"
+          }
+        ]
       },
       "finding": "Thurii 641.1 repeats the line about stepping onto the crown. The change to second person in θεὸς δ’ ἔσηι and back to the first in ἔπετον is preserved. The thunderbolt line is incomplete.",
       "changes": [],
@@ -217,9 +225,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/176/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 176. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-19",
+            "url": "https://archive.org/download/MN40088ucmf_0/MN40088ucmf_0.pdf#page=49"
+          }
+        ]
       },
       "finding": "Thurii 641.2’s speaker has paid a penalty and petitions Persephone. The uncertainty at ἐδαμάσατο and the break before the thunderbolt must remain.",
       "changes": [],
@@ -241,9 +253,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/176/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 176. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-19a",
+            "url": "https://archive.org/download/MN40088ucmf_0/MN40088ucmf_0.pdf#page=51"
+          }
+        ]
       },
       "finding": "This tablet moves from third-person ἔρχεται to first-person ἔχω and ends by naming Caecilia in direct address. The syntax of Διὸς τέκος and its addressee are open.",
       "changes": [],
@@ -265,9 +281,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/177/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 177. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-20",
+            "url": "https://archive.org/download/MN40088ucmf_0/MN40088ucmf_0.pdf#page=49"
+          }
+        ]
       },
       "finding": "The imperatives and second-person forms send the initiate rightward. The comparison with a kid falling into milk is second person in this tablet, unlike 641.1.",
       "changes": [],
@@ -288,9 +308,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/177/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 177. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-1-b-21",
+            "url": "https://archive.org/download/einorphischerdem00diel/einorphischerdem00diel.pdf#page=10"
+          }
+        ]
       },
       "finding": "The sequence names Victories, Fortunes and Fate and ends in a seven-day fast. γάννυα is obscure, and the faulty syntax about seven nights or daytime does not support a fluent reconstruction.",
       "changes": [],
@@ -1289,9 +1313,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/202/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 202. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-7-b-1",
+            "url": "https://archive.org/details/archivfrgeschi01steiuoft/page/12/mode/1up"
+          }
+        ]
       },
       "finding": "The names Zas and Chthonia precede the naming of Gē. The last verb is present and γέρας accounts for the gift of honour.",
       "changes": [],
@@ -2495,9 +2523,13 @@
         }
       ],
       "diels": {
-        "status": "later-edition-translation",
-        "sourceUrl": "https://archive.org/details/diefragmenteder001/page/90/mode/1up",
-        "note": "Diels–Kranz, vol. I, p. 90. The revised edition gives a German rendering of the nozzle. Diels’s 1912 edition prints the phrase in Aëtius’s reports (p. 19)."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-12-b-4",
+            "url": "https://archive.org/details/archivfrgeschi10steiuoft/page/229/mode/1up"
+          }
+        ]
       },
       "finding": "Only πρηστῆρος αὐλός is quoted. It can evoke a blast, bellows or blowing tube. Burnet’s bellows is a defensible different construal; the Sun is not named in the words themselves.",
       "changes": [],
@@ -9198,9 +9230,13 @@
         }
       ],
       "diels": {
-        "status": "catalogue-title",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/58/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 58. Diels lists this Greek book title without a separate German title in the translation block."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-4b",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/10/mode/1up"
+          }
+        ]
       },
       "finding": "The great ordering of the world is a single title and has the explicit contrast with μικρός in B4c.",
       "changes": [],
@@ -9370,9 +9406,13 @@
         }
       ],
       "diels": {
-        "status": "catalogue-title",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/59/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 59. Diels lists this Greek book title without a separate German title in the translation block."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-5e",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/10/mode/1up"
+          }
+        ]
       },
       "finding": "νοῦ denotes mind or intellect. Hicks’s Reason is compatible with the title.",
       "changes": [],
@@ -19525,9 +19565,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/246/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 246. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-82-b-5",
+            "url": "https://archive.org/details/sitzungsberichte1884deut/page/351/mode/1up"
+          }
+        ]
       },
       "finding": "The distinction between solar and fire light concerns reflection, particle fineness and continuity. The bracketed interpolated question belongs to this witness’s text; the attribution near the end is qualified.",
       "changes": [],
@@ -20019,9 +20063,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/279/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 279. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-85-b-1",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/280/mode/1up"
+          }
+        ]
       },
       "finding": "The political speaker contrasts goodwill of the leader with suffering by citizens, then external war with civil conflict. The return to ancestral constitutions is an argument by common ground, ending at a marked break.",
       "changes": [],
@@ -24919,9 +24967,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/332/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 332. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-89-s-7",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/333/mode/1up"
+          }
+        ]
       },
       "finding": "All sixteen subdivisions are present. Trust permits money to circulate; distrust makes people hoard it. War, faction and tyranny follow in the argument. Its close distinguishes restoring law from forcibly taking it away.",
       "changes": [

@@ -3,9 +3,9 @@
   "scope": "Passages that had only historical translations at the start of this collation, including supplementary source editions. Each finding is tied to the ancient text, the historical editions and the status of Diels’s German. The AI translation review covers the other passages.",
   "summary": {
     "passages": 831,
-    "editionPlacements": 2589,
+    "editionPlacements": 2595,
     "editionsByLanguage": {
-      "de": 594,
+      "de": 600,
       "en": 1171,
       "es": 54,
       "fr": 437,
@@ -1091,9 +1091,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/190/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 190. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-3-b-4",
+            "url": "https://archive.org/details/sitzungsberichte1891deut/page/400/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -1115,6 +1119,14 @@
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n200/mode/1up",
           "translationSha256": "1014f9ffca8177d46e0b61ef4a531a094697ed4cce8cd81faf48a08c54021efd",
           "editionOriginalSha256": "d0643837095f112dad9045cd12284260a694575483c26d23d36475aabc686063"
+        },
+        {
+          "edition": "de-hermann-diels-3-b-4",
+          "language": "de",
+          "source": "https://archive.org/details/sitzungsberichte1891deut/page/400/mode/1up",
+          "translationSha256": "e593d09f7a1b85f1ad695efafdd9849b0e7752daf1c3c9a596e359324b8bf285",
+          "editionOriginalSha256": "35f77663c01ca4d066d3ec1d68b3309c1c199aa49d5d94ee3950866119ebfff8",
+          "extent": "excerpt"
         }
       ]
     },
@@ -1209,9 +1221,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/191/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 191. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-3-b-10",
+            "url": "https://archive.org/details/sitzungsberichte1891deut/page/398/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -1226,6 +1242,14 @@
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n202/mode/1up",
           "translationSha256": "65309708544155394a3d8df42dacef088c42a4533465ed5fca5120bea220bba9",
           "editionOriginalSha256": "bb0eeee68c647ece13171754e5ddd2866ab4703eab52d8befe93f7413d977270"
+        },
+        {
+          "edition": "de-hermann-diels-3-b-10",
+          "language": "de",
+          "source": "https://archive.org/details/sitzungsberichte1891deut/page/398/mode/1up",
+          "translationSha256": "9710c9fe303ea76c5877543347a4e0f0180f0a5b2d23f244a510d0e1ca55b3ae",
+          "editionOriginalSha256": "a7e267eba98aa7ef95d08daf298e5c832abf531b04c82d21b84b838799006ccd",
+          "extent": "excerpt"
         }
       ]
     },
@@ -1629,9 +1653,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/202/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 202. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-7-b-2",
+            "url": "https://archive.org/details/sitzungsberichte1897deutsch/page/148/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -1646,6 +1674,12 @@
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n212/mode/1up",
           "translationSha256": "365457dcf97c2ba5ff291e44a901228d4c546223ea9bd6f2a808e200b1da1e88",
           "editionOriginalSha256": "2c7f113861cda33e882c76ef9cbad96083b94f4c428dad21613cbf17b6909c49"
+        },
+        {
+          "edition": "de-hermann-diels-7-b-2",
+          "language": "de",
+          "source": "https://archive.org/details/sitzungsberichte1897deutsch/page/148/mode/1up",
+          "translationSha256": "6d52b2c332481ca7fdcbac99cf8f4b7542cb1fb8a56d57fe780493eb1f4e6ee9"
         }
       ]
     },
@@ -25536,8 +25570,7 @@
           "edition": "de-hermann-diels-68-b-5",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv02dieluoft/page/58/mode/1up",
-          "translationSha256": "85882af9868cf4f0cd8c71bf8351bd5f3c0fb03afa0441c71c855310e2e62894",
-          "editionOriginalSha256": "9649d48137d393b2f3cd8cdbf0167776b49bc21188c0d2f31655bcda649c12c4",
+          "translationSha256": "74d18808badbf4f27013dca749f48e04cb641b6133fda23c4f40dae751ac0767",
           "extent": "excerpt"
         }
       ]
@@ -30631,9 +30664,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/229/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 229. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-80-b-4",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/229/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -30673,6 +30710,14 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n267/mode/1up",
           "translationSha256": "83bc8d03eff136541b760c4871e23569b8b8c695f2a37a05f9b8a9907e3358b2"
+        },
+        {
+          "edition": "de-hermann-diels-80-b-4",
+          "language": "de",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/229/mode/1up",
+          "translationSha256": "e28908014c418ba6c428a46c63f06194568db2b3428a93b2152a728f38d15c58",
+          "editionOriginalSha256": "5205e3f5b21dc73147721d9d6a5de9355bf991599aa43d54cc71654871d0160d",
+          "extent": "excerpt"
         }
       ]
     },
@@ -31958,9 +32003,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/275/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 275. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-84-b-9",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/94/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -31974,6 +32023,14 @@
           "language": "es",
           "source": "https://www.filosofia.org/cla/pla/img/azf11203.pdf",
           "translationSha256": "04bd7f2c9bdcb9d0bfd5cf21b23d6cca93ae2b9fd78b380cfa568aa544184cc9"
+        },
+        {
+          "edition": "de-hermann-diels-84-b-9",
+          "language": "de",
+          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/94/mode/1up",
+          "translationSha256": "27ba45c674ac1bfd75a08db249a5b14f2fbdfde178a14e74ad1efe13847af5cd",
+          "editionOriginalSha256": "efa3658c25be6c6b69332bb84a7c81bf8cc59f2f1ffe456b77cee35928a479e7",
+          "extent": "excerpt"
         }
       ]
     },
@@ -35009,7 +35066,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/#ogl-3-10",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:10/",
       "originalSha256": "ed547cfe888b4b8733660b441430cdae2740671d2ed8217ecc56d80522f64727",
-      "finding": "Plutarch’s Solon reports Epimenides’ purification and his reaction on seeing Munichia. Diels’s German preface identifies Epimenides rather than supplying his words.",
+      "finding": "Plutarch reports the purification of Athens and the saying about Munichia. Diels translates the saying in his 1891 study of Epimenides.",
       "witnesses": [
         {
           "citation": "PLUT. Sol. 12",
@@ -35017,9 +35074,13 @@
         }
       ],
       "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/191/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 191. The source is printed in the appendix without a parallel German translation by Diels."
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-ogl-3-10",
+            "url": "https://archive.org/details/sitzungsberichte1891deut/page/398/mode/1up"
+          }
+        ]
       },
       "editions": [
         {
@@ -35027,6 +35088,14 @@
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/674/pg674-images.html",
           "translationSha256": "9e30600d5c203d4854863009324a60b963cbeee706d61937bea76f31ca82b377"
+        },
+        {
+          "edition": "de-hermann-diels-ogl-3-10",
+          "language": "de",
+          "source": "https://archive.org/details/sitzungsberichte1891deut/page/398/mode/1up",
+          "translationSha256": "9710c9fe303ea76c5877543347a4e0f0180f0a5b2d23f244a510d0e1ca55b3ae",
+          "editionOriginalSha256": "a7e267eba98aa7ef95d08daf298e5c832abf531b04c82d21b84b838799006ccd",
+          "extent": "excerpt"
         }
       ]
     },
