@@ -923,3 +923,11 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 /* Old fragment and edition links still reach their inventory note without JavaScript. */
 .inventory-forward { display: none; }
 .inventory-forward:target, .inventory-forward:has(:target) { display: block; }
+
+.chapter-translation-index { margin: .7rem 0; }
+.chapter-translation-index > summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.chapter-language-group { border-bottom: 1px solid var(--rule); }
+.chapter-language-group > summary { cursor: pointer; padding: .65rem 0; }
+.chapter-language-group > summary small { margin-inline-start: .65em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chapter-language-links { display: flex; flex-wrap: wrap; gap: .25rem .4rem; padding: 0 0 .65rem; }
+.chapter-language-links a { min-width: 2rem; padding: .35rem; text-align: center; font-variant-numeric: tabular-nums; }

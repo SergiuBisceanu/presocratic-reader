@@ -68,3 +68,41 @@ export function readerSearchFields(fragment, option, reading=readingForOption(fr
   add('gloss',reading.lexicalGloss?.englishGloss,'en');
   return fields;
 }
+
+export const translationLanguages = {
+  en: 'English', de: 'German', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese'
+};
+
+export function isDielsEdition(option) {
+  return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
+}
+
+export function editionForLanguage(fragment, language, remembered) {
+  const options = fragment.translations.filter(option =>
+    language === 'diels' ? isDielsEdition(option) : option.language === language
+  );
+  if (remembered && options.includes(remembered)) return remembered;
+  const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
+  const candidates = complete.length ? complete : options;
+  return candidates.find(option => option.reading.translationKind !== 'ai') || candidates[0];
+}
+
+// Relative edition URLs also work in the static reader under a project subpath.
+export function chapterTranslationIndex(fragments) {
+  const groups = {...translationLanguages, diels: 'Hermann Diels · German'};
+  const escape = value => String(value).replace(/[&<>"']/g, ch =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
+  return Object.entries(groups).map(([code, name]) => {
+    const links = [];
+    for (const fragment of fragments) {
+      const edition = editionForLanguage(fragment, code);
+      if (!edition) continue;
+      const anchor = edition.id === fragment.defaultTranslationId ? fragment.id : 'edition-' + fragment.id + '-' + edition.id;
+      const href = '?translation=' + encodeURIComponent(edition.id) + '#' + encodeURIComponent(anchor);
+      const reference = fragment.displayReference || 'DK ' + fragment.dk;
+      links.push('<a data-close-dialog href="' + escape(href) + '" aria-label="' + escape(reference + ' · ' + name) + '">' + escape(fragment.number) + '</a>');
+    }
+    if (!links.length) return '';
+    return '<details class="chapter-language-group"><summary><span>' + name + '</span><small>' + links.length + '</small></summary><div class="chapter-language-links">' + links.join(' ') + '</div></details>';
+  }).join('');
+}

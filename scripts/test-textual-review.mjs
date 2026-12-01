@@ -129,3 +129,23 @@ test('Catalogue titles leave the reading and search collections while attested w
   for (const id of ['11-B-1', '68-B-0b', '80-B-8a']) assert.ok(register.has(id), id);
   for (const id of ['31-B-97', '68-B-13']) assert.ok(passages.has(id) && search.has(id), id);
 });
+
+test('Gorgias B1 keeps the two reports by Isocrates separate', () => {
+  const fragment = data('corpus').fragments.find(f => f.id === '82-B-1');
+  const helen = 'οὐδὲν τῶν ὄντων ἔστιν';
+  const antidosis = 'παντελῶς οὐδέν';
+  assert.equal(fragment.greek, helen);
+  assert.deepEqual(fragment.witnessContext.parts, [helen]);
+  assert.ok(fragment.witnessContext.greek.includes(helen));
+  assert.ok(!fragment.witnessContext.greek.includes(antidosis));
+  assert.ok(fragment.sourceDossier.greek.includes(antidosis));
+  assert.notEqual(fragment.witnessContext.sourceUrl, fragment.sourceDossier.sourceUrl);
+
+  const readings = fragment.translations.map(option => option.reading);
+  const ai = readings.find(reading => reading.translationKind === 'ai');
+  assert.equal(ai.english, 'Nothing exists.');
+  assert.equal(fragment.english, ai.english);
+  assert.ok(readings.some(reading => reading.translator === 'Joshua Dinsdale'));
+  assert.ok(fragment.originalEditorialNotes.some(note => note.includes('Norlin') && note.includes('Antidosis')));
+  for (const reading of readings) assert.equal(reading.greek, helen);
+});
