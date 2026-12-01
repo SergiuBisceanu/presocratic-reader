@@ -183,3 +183,16 @@ test('Philodemus’s objections to Nausiphanes remain available with the full so
   assert.ok(!fragment.greek.includes(opening));
   assert.equal(fragment.originalLabel, 'Indirect report');
 });
+
+test('Chapter appendices distinguish cited words, dictionary headings and rival attributions', () => {
+  const {entries} = data('lexical-witnesses');
+  const democritus = readFileSync(new URL('../site/read/democritus/index.html', import.meta.url), 'utf8');
+  assert.equal(entries['28-B-15a'].attribution, 'named');
+  assert.equal(entries['68-B-122a'].kind, 'report');
+  assert.equal(entries['31-B-97'].attribution, 'indirect');
+  assert.equal(entries['87-B-114'].attribution, 'uncertain');
+  assert.equal(entries['22-B-129'].attribution, 'named');
+  assert.equal(entries['31-B-154b'].attribution, 'reassigned');
+  assert.ok(democritus.includes('class="witness-evidence" data-group="testimony"'));
+  assert.ok(!democritus.includes('Only the noun is transmitted.'));
+});

@@ -1,0 +1,55 @@
+.coverage-extent h3 {
+  margin: 1.3rem 0 .35rem;
+  color: var(--ink);
+  font: 600 .95rem/1.4 var(--sans);
+}
+
+.coverage-extent h3,
+.coverage-extent details,
+#chapter-inventory {
+  scroll-margin-top: 6rem;
+}
+
+.coverage-extent p {
+  max-width: 78ch;
+}
+
+.coverage-extent a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.coverage-extent details {
+  max-width: 44rem;
+}
+
+.coverage-extent summary {
+  display: list-item;
+  color: var(--accent);
+}
+
+.coverage-extent summary strong {
+  font: 600 .88rem/1.5 var(--sans);
+}
+
+.coverage-extent details[open] summary {
+  margin-bottom: .7rem;
+}
+
+.coverage-extent blockquote {
+  margin: .9rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--rule);
+}
+
+.coverage-extent blockquote p {
+  margin: .4rem 0;
+  color: var(--ink);
+  font: 1.1rem/1.6 var(--serif);
+}
+
+.coverage-extent blockquote footer {
+  margin-top: .5rem;
+  color: var(--muted);
+  font: .78rem/1.5 var(--sans);
+}
