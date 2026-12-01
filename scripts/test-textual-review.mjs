@@ -95,3 +95,21 @@ test('The two reviews cover every displayed passage and identify its historical 
   assert.equal(historicalIds.size, historical.summary.passages);
   assert.deepEqual(covered, new Set(passages.keys()));
 });
+
+
+test('Coverage and both review registers distinguish Diels from other German translators', () => {
+  const canon = data('corpus').fragments;
+  const passages = new Map([...canon, ...data('originals').fragments].map(f => [f.id, f]));
+  function editions(fragment) {
+    return fragment.translations.filter(o =>
+      o.language === 'de' && o.reading.fallbackTranslation?.translator === 'Hermann Diels'
+    ).map(o => o.id).sort();
+  }
+  assert.equal(data('coverage').summary.dielsGermanEntries, canon.filter(f => editions(f).length).length);
+  for (const register of ['ai-textual-review', 'historical-textual-review']) {
+    for (const row of data(register).entries) {
+      const expected = editions(passages.get(row.passage));
+      assert.deepEqual((row.diels.editions || []).map(o => o.edition).sort(), expected, row.passage);
+    }
+  }
+});

@@ -217,13 +217,28 @@ function fullSourceContext(fragment, reading) {
 function editionScope(reading) {
  return reading.editionScopeNote ? '<p class="edition-scope-note" lang="en">'+esc(reading.editionScopeNote)+'</p>' : '';
 }
+const dielsPrintLabels = {
+ 'no-parallel-translation': 'No parallel German',
+ 'catalogue-title': 'Untranslated title',
+ 'other-translator': 'German by another translator',
+ 'later-edition-translation': 'German in a later edition',
+ 'later-edition-reference': 'Later edition',
+ 'cross-reference': 'Cross-reference',
+ 'editorial-notice': 'Editorial note'
+};
+function isDielsEdition(option) {
+ return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
+}
 function dielsInPrint(fragment) {
  const record = fragment.dielsReference;
  if (!record) return '';
  const link = record.sourceUrl ? `<a href="${esc(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open the printed edition ↗</a>` : '';
+ const label = translationOptions(fragment).some(isDielsEdition) ? '' : dielsPrintLabels[record.status];
+ const related = record.related;
+ const commentary = related ? `<p class="diels-related">${esc(related.note)} <a href="${esc(related.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(related.label)} ↗</a></p>` : '';
  const plate = record.plate;
  const figure = plate ? `<figure><a href="${esc(plate.image)}"><img loading="lazy" decoding="async" src="${esc(plate.image)}" alt="${esc(plate.label)}"></a><figcaption>${esc(plate.label)}</figcaption></figure>` : '';
- return `<details class="diels-facsimile"><summary>Diels in print</summary><p>${esc(record.note)}</p>${link}${figure}</details>`;
+ return `<details class="diels-facsimile"><summary>Diels in print${label ? ' · ' + label : ''}</summary><p>${esc(record.note)}</p>${link}${figure}${commentary}</details>`;
 }
 function editionWitness(fragment, option) {
  const witness = option?.reading;
@@ -273,15 +288,19 @@ function chooseTranslation(id,translationId,{render=true,focus=false}={}){
 function refreshFragment(f,focus=false,observe=true){const old=document.getElementById(f.id);if(!old?.classList.contains('fragment'))return;if(observe)state.observer?.disconnect();const top=focus?old.getBoundingClientRect().top:0,target=old.classList.contains('target'),open=new Map(['.transmission','.fragment-notes','.witness-context','.diels-facsimile','.translation-intermediary','.source-dossier','.edition-witness','.translation-review'].map(selector=>[selector,!!old.querySelector(selector)?.open]));const template=document.createElement('template');template.innerHTML=fragmentCard(f);const next=template.content.firstElementChild;const original=old.querySelector('.parallel-text > .original-text');if(original)next.querySelector('.parallel-text > .original-text').replaceWith(original);old.replaceWith(next);next.classList.toggle('target',target);for(const [selector,isOpen] of open){const panel=next.querySelector(selector);if(panel)panel.open=isOpen;}if(focus){next.querySelector('[data-translation-select]')?.focus({preventScroll:true});window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'})}if(observe)observeFragments()}
 function chapterLanguageMenu(fragments) {
  const counts = new Map();
+ let dielsCount = 0;
  for (const fragment of fragments) {
-  const available = new Set(translationOptions(fragment).map(option => option.language));
+  const options = translationOptions(fragment);
+  if (options.some(isDielsEdition)) dielsCount++;
+  const available = new Set(options.map(option => option.language));
   for (const language of available) counts.set(language, (counts.get(language) || 0) + 1);
  }
  if (counts.size < 2) return '';
  const choices = translationLanguageOrder.filter(language => counts.has(language)).map(language =>
   `<option value="${language}">${languageName(language)} (${counts.get(language)})</option>`
  );
- return `<label class="chapter-language">Chapter language<select id="chapter-language"><option value="">Choose a language…</option>${choices.join('')}</select></label>`;
+ const diels = dielsCount ? `<optgroup label="Translator"><option value="diels">Hermann Diels · German (${dielsCount})</option></optgroup>` : '';
+ return `<label class="chapter-language">Chapter translation<select id="chapter-language"><option value="">Choose a translation…</option><optgroup label="Language">${choices.join('')}</optgroup>${diels}</select></label>`;
 }
 function applyChapterLanguage(language) {
  const passage = state.byId.get(state.currentId);
@@ -289,11 +308,11 @@ function applyChapterLanguage(language) {
  let count = 0;
  state.observer?.disconnect();
  for (const fragment of state.currentFragments) {
-  const options = translationOptions(fragment).filter(option => option.language === language);
+  const options = translationOptions(fragment).filter(option => language === 'diels' ? isDielsEdition(option) : option.language === language);
   if (!options.length) continue;
   count++;
   const current = selectedTranslation(fragment);
-  if (current?.language === language && state.translationSelections[fragment.id] === current.id) continue;
+  if (options.includes(current) && state.translationSelections[fragment.id] === current.id) continue;
   const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
   const choices = complete.length ? complete : options;
   const chosen = choices.find(option => option.reading.translationKind !== 'ai') || choices[0];
@@ -308,7 +327,7 @@ function applyChapterLanguage(language) {
   history.replaceState(null, '', fragmentLink(passage));
  }
  observeFragments();
- toast(`${languageName(language)} selected for ${count} ${count===1?'passage':'passages'}.`);
+ toast(`${language === 'diels' ? 'Hermann Diels' : languageName(language)} selected for ${count} ${count===1?'passage':'passages'}.`);
 }
 function translationAvailability(){const supplied=state.coverage?.summary.availableTranslationEntries;if(supplied&&typeof supplied==='object')return supplied;const counts={};for(const f of state.fragments){const options=translationOptions(f),languages=new Set(options.length?options.map(t=>t.language):[translationLanguage(f)].filter(Boolean));for(const language of languages)counts[language]=(counts[language]||0)+1}return counts}
 function availableLanguageCodes(){const counts=translationAvailability();return [...translationLanguageOrder,...Object.keys(counts).filter(k=>!translationLanguageOrder.includes(k))].filter(k=>counts[k]>0)}
@@ -503,7 +522,7 @@ function renderCoverage(){
 }
 function help(){openInfo('Reading guide',`
  <p><strong>DK 22 B 50</strong> means chapter 22 (Heraclitus), section B, fragment 50. Chapters 89–90 use section numbers, such as DK 90 §5.</p>
- <h3>Read and compare</h3><p>Choose an edition beside the passage or a chapter language in <strong>Reading tools</strong>. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
+ <h3>Read and compare</h3><p>Choose an edition beside the passage. In <strong>Reading tools</strong>, select a language or Hermann Diels for the chapter. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
  <h3>Find a passage</h3><p>Search by wording, thinker or DK reference. The <a href="/concordance/" data-close-dialog>Greek concordance</a> finds inflected forms. <a href="/find/" data-close-dialog>Find a saying</a> matches an English paraphrase.</p>
  <h3>Look up Greek</h3><p>Select a Greek word to look it up. On a keyboard, Tab to the Greek, move with ← or → and press Enter.</p>
  <h3>Keep a passage</h3><p>Bookmarks stay in this browser. Share a link to the selected edition or copy the text with its citation. Print from <strong>Reading tools</strong>.</p>
