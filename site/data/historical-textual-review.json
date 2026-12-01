@@ -952,11 +952,23 @@
       "passage": "7-B-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/#7-B-4",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up",
-      "originalSha256": "9d1d41d7db5d6cf3523ea10d27e3b95bec6ffa6929fe812c11021347aff01ed2",
-      "finding": "Origen’s report of Celsus preserves the name of the ocean, Ogenos. Philo of Byblos, quoted by Eusebius, names Ophioneus and the Ophionidae. The three authors’ accounts of the battles, theology and crowns remain in the full source.",
+      "originalSha256": "50292f2426b53d60e8636ccfc768fd2aa1d71a16e00efbe005713de347a82e1c",
+      "finding": "Philo of Byblos, quoted by Eusebius, names Ophion and the Ophionidae. The full source also preserves Ogenos, the name for Ocean in the account transmitted by Celsus and Origen.",
       "witnesses": [
         {
+          "citation": "Eusebius of Caesarea, Preparation for the Gospel, 1.10.50 (quoting Philo of Byblos)",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up"
+        },
+        {
+          "citation": "Philo of Byblos, Phoenician History, in Eusebius, Preparation 1.10.50",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up"
+        },
+        {
           "citation": "ORIG. c. Cels. VI 42",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up"
+        },
+        {
+          "citation": "Tertullian, On the Crown, 7",
           "url": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up"
         }
       ],
@@ -969,14 +981,14 @@
         {
           "edition": "en-d22ceed8360ebfa5",
           "language": "en",
-          "source": "https://ccel.org/ccel/s/schaff/anf04/cache/anf04.txt",
-          "translationSha256": "efc261cd1ea0bb0f3c0c6e65e3e9fcde31331b46fb219943e8567ca3f9bfa48b"
+          "source": "https://www.tertullian.org/fathers/eusebius_pe_01_book1.htm",
+          "translationSha256": "539dda429ab072b813475a4f3f4da49052f8a1fef837ac324443144df5fa0fb4"
         },
         {
           "edition": "it-735e45c109eca5cd",
           "language": "it",
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n212/mode/1up",
-          "translationSha256": "db1815953211ddb80a92bd3ba10b57deb96c57531ef825754e33c697830020b1",
+          "translationSha256": "f5dfe7d7afbc98ba7a4409ffc6fa9365f9ab4974556fd65f65be2339c03a04e3",
           "editionOriginalSha256": "db6d6634e69aab37534454822347ebde1b0b4b4326f7842433899a5001002844"
         }
       ],
@@ -986,7 +998,7 @@
       "passage": "7-B-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/#7-B-5",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up",
-      "originalSha256": "cf830abfa1c0027e68314649adec7c26bc448d0680f11a807b0a1eac07f99086",
+      "originalSha256": "c436a9cdeb6af33dd289a6334b2978d67805029a4bdf9c67f44122fb38ce7e83",
       "finding": "Origen distinguishes Celsus’s interpretation of Homer from the quotation of Pherecydes on Tartarus.",
       "witnesses": [
         {
@@ -1011,10 +1023,10 @@
           "language": "it",
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n213/mode/1up",
           "translationSha256": "2968c42c3bbc18968d01cf9f9b8e6378a3ed9553f22bcc1bb86c740e91d299f6",
-          "editionOriginalSha256": "2cca0d56e19b0ce5d0876be8a167d0abe726ede1b7edda53ab240d9913d24318"
+          "editionOriginalSha256": "61f600f22dfcb343639197be4c8544b88067489a764d19fb77b3bc4f98e09fc6"
         }
       ],
-      "contextOriginalSha256": "e85d9156d517f660fb52b1530585926749e72c9c94f23250a53629840701cd5a"
+      "contextOriginalSha256": "1f83a610d5714894f40e92c3c23ffdc47a11518c2df0f741e77170569cec073b"
     },
     {
       "passage": "7-B-12",
@@ -1686,8 +1698,8 @@
       "passage": "21-B-20",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/#21-B-20",
       "sourceEdition": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml",
-      "originalSha256": "45796faa0a1a44683ff6e415f9eeebf3f4d1993a43bed51a0d7e61b85c16479e",
-      "finding": "Hicks and the displayed Greek give 154 as hearsay. Diels’s shorter 150 belongs to his own presentation; it must not be silently harmonized.",
+      "originalSha256": "07e063babb5128d9b59b0422f0b342d0c802425409b7d892f4402d2d987c27cd",
+      "finding": "Xenophanes reports the age at which Epimenides died and says he heard the figure from others. The Greek gives 154. Diels’s German gives 150.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers, 1.111",
@@ -1708,7 +1720,7 @@
           "edition": "en-c49a36702488334e",
           "language": "en",
           "source": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_I#mwBQg",
-          "translationSha256": "3cd6b9ebca50a427df425360ec6b321b0233f01029e4fe2dbc8ff9557683e329"
+          "translationSha256": "1d0ebea552eb43d0b1e1561f6de8ae92e3de7f1abec52399244d1caed7dbdfa6"
         },
         {
           "edition": "de-hermann-diels-21-b-20",
@@ -1717,7 +1729,8 @@
           "translationSha256": "063877df5c9c2c2cfc26a5267086682cc5783e393ccd871ec4315b8ec7bc8d2c",
           "extent": "excerpt"
         }
-      ]
+      ],
+      "contextOriginalSha256": "45796faa0a1a44683ff6e415f9eeebf3f4d1993a43bed51a0d7e61b85c16479e"
     },
     {
       "passage": "21-B-22",
@@ -3134,8 +3147,8 @@
       "passage": "22-B-46",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-46",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:46/",
-      "originalSha256": "0866f91c08b7b72b9d72db7c9a197b3a86e9d71efdc57f1d6f24cdb8b5d061ee",
-      "finding": "Diogenes Laertius reports the two claims in indirect speech. The verb “he said” belongs to his account.",
+      "originalSha256": "9f58a8a8d7a84ebf2be09b31945bb2adeb00491ac04b13e34a35903e40c30a55",
+      "finding": "Diogenes Laertius presents the two claims in reported speech.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.7",
@@ -3156,13 +3169,13 @@
           "edition": "en-d5f0f99b2e5ee696",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_55",
-          "translationSha256": "f34b20de4d51b58ce29c5ee18a67aaacc446e8b24b320bf1154bc04a1dd7613a"
+          "translationSha256": "876b8eb53666824f6bc472fbb9ab4f9a555901fed3cae7b49d43ae14273afba4"
         },
         {
           "edition": "de-hermann-diels-22-b-46",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/86/mode/1up",
-          "translationSha256": "19b3a451e63904552be59f3130b9730d7c05867c82f1c77e5613842690469c86"
+          "translationSha256": "3bd7af76269db92070e79eab2c16fb74339cf408346f968f3316ad2b8074ac9e"
         },
         {
           "edition": "fr-5265e3503227e",
@@ -3175,13 +3188,13 @@
           "edition": "it-9afc7adda296a",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/127/mode/1up",
-          "translationSha256": "8ba9891a9704e13aeb7b26257db5b5eaca12a85995abf38f31bc862c401993a4"
+          "translationSha256": "298844d8d6118129a235e3ed3c8a5286af778b1a285b181815a4221e2fbfea88"
         },
         {
           "edition": "es-f8e251c915321",
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n240/mode/1up",
-          "translationSha256": "db40230f65b8ca5a4c1807986bbb10a968c4b7b1e0890804e9f082bb3c975ddf"
+          "translationSha256": "025958ce348ac528497ba825bd38845933ec67dd31c543e7601cda5ef7a0508a"
         }
       ],
       "contextOriginalSha256": "9f0e090eb0ff21cbceebd336baa90897f321417e835415c2ce7584d00b5af684"
@@ -4322,7 +4335,7 @@
       "passage": "22-B-66",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-66",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:66/",
-      "originalSha256": "e57a3035f8aec22a886dd3a86e4ffcdfeeab4f0331e580bec5d6d8a252d2789d",
+      "originalSha256": "4cb6afaf2fa7e3809ae005284f8427a5d17ea4927bf663114eb2fea71b2639be",
       "finding": "Hippolytus inserts “he says” in the sentence on fire. The full source retains his attribution.",
       "witnesses": [
         {
@@ -4377,7 +4390,7 @@
           "translationSha256": "81c7ae3c1ea37412852f8b3d1ebb0d522bec512e1ee4dc3b972893420895e605"
         }
       ],
-      "contextOriginalSha256": "4804a4dfd0db3d2f2dfb0aa20b66d9d916bb5ce051b1234773af4bf32d4227d1"
+      "contextOriginalSha256": "b6ef9c3f7f17fe63aa8b6ee8f1d04511527456bc2735299e9345fcbf9132c56e"
     },
     {
       "passage": "22-B-67",
@@ -5812,8 +5825,8 @@
       "passage": "22-B-95",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-95",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:95/",
-      "originalSha256": "572f4d26ff41c1eb3db8a41014f27b94caa7abb252e2d6e16e7b0eef0f2e873b",
-      "finding": "Concealment of ignorance becomes hard at leisure and over wine. The transmitted word ἔργον qualifies this difficulty.",
+      "originalSha256": "8d8add748501543908d32f5658709e379e262b9fee9b98c94227956a8d9a2f8b",
+      "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
           "citation": "Plut. Sympos. III pr. 1 p. 644 F",
@@ -6344,8 +6357,8 @@
       "passage": "22-B-104",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-104",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:104/",
-      "originalSha256": "9e23aad67a94492e1e49f1756aff6a852b6e835f53237794e16249af4ffa3193",
-      "finding": "Following singers and taking the crowd as teacher precedes the many/few judgment. One French alternative supplies only the opening question.",
+      "originalSha256": "7a7f28100e69c20f65cf90dff6da6d60916bfba0c317705915b7682b9d6b07ce",
+      "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
           "citation": "Procl. in Alc. I p. 525, 21",
@@ -6447,8 +6460,8 @@
       "passage": "22-B-107",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-107",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:107/",
-      "originalSha256": "7150dce8d35de3fa8995684d63386e384eca521b1939c59a5551d18c76842331",
-      "finding": "Sight and hearing are poor witnesses for persons with ‘barbarian souls.’ Renderings emphasize either language comprehension or lack of understanding.",
+      "originalSha256": "26b3c88646d53e558ebec1da4b2eda94e87f2d06281ad927560068430e240db6",
+      "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
           "citation": "Sext. Emp. VII 126",
@@ -6607,8 +6620,8 @@
       "passage": "22-B-110",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-110",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:110/",
-      "originalSha256": "575a820f59c0a2fd1b659bbc50552a8f6e6e75baf44f4eb8ee0dd552df70799d",
-      "finding": "The expression γίνεσθαι ὁκόσα θέλουσιν admits a literal reading as becoming what one wants; the English construes desired events as coming about.",
+      "originalSha256": "98fbbd13e8ec00689d124cdc2b31591df3140113111ac1d3d4e17e590a3a447d",
+      "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
           "citation": "— — 176",
@@ -8097,8 +8110,8 @@
       "passage": "23-B-14",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-14",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:14/",
-      "originalSha256": "7a0db9079b2c84b471a7e0a5638cdde150b1701faffb67b78a0e4f131a1a4aa0",
-      "finding": "Aristotle invokes Epicharmus in explaining the difficulty of reasoning well from bad premises, then comments on an immediate error. The reporting clause remains visible.",
+      "originalSha256": "5bbf5b6cc06a0e2837f9208438baed5dea9c8c852c964ce236bcb65691b59cfb",
+      "finding": "In Metaphysics XIII.9 Aristotle introduces the saying by discussing false premises. Diels sets only the concluding remark in quotation marks.",
       "witnesses": [
         {
           "citation": "Arist. Metaph. M9. 1068a 16",
@@ -8119,15 +8132,16 @@
           "edition": "en-56c06d9f5d3dad61",
           "language": "en",
           "source": "https://archive.org/details/metaphysicsofari00aris/page/n423/mode/1up",
-          "translationSha256": "20f60c996ea7bab468af88d7d47836844b64933b5bbf1d861666b424fc293ce6"
+          "translationSha256": "0398b01e8f12aed69ffaffabec7d3d975bea38dda423e67c455f3148439bb8fd"
         },
         {
           "edition": "de-1725abfc85ed945d",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/93/mode/1up",
-          "translationSha256": "5be4310042c62ee322139544cc1b81040d22577dde22d76e9c31f276824c0034"
+          "translationSha256": "a25d9642242a82cd21d38338484327d25915b68b8ca30d974ae5731b325dbd07"
         }
-      ]
+      ],
+      "contextOriginalSha256": "7a0db9079b2c84b471a7e0a5638cdde150b1701faffb67b78a0e4f131a1a4aa0"
     },
     {
       "passage": "23-B-16",
@@ -8870,8 +8884,8 @@
       "passage": "23-B-61",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-61",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:61/",
-      "originalSha256": "2106fd0641dfbf253b2fd18fe3a30b86b388001232d6cd50a536a65a4bbb127b",
-      "finding": "Pliny’s Latin hanc refers to cabbage. Its identification in brackets is editorial; the translated prescription attributes application to the plant.",
+      "originalSha256": "25c04160f80f19f230c1f75fb18d29827ccdd80f4e5ddb46a924d3071729be03",
+      "finding": "Pliny reports a use attributed to Epicharmus. “It” refers to cabbage.",
       "witnesses": [
         {
           "citation": "Plin. nat. h. xx 89",
@@ -8900,14 +8914,15 @@
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/99/mode/1up",
           "translationSha256": "dde42588c2aa20c14938e888e92b30fc151883674ceb254e7e1a888c27c694dd"
         }
-      ]
+      ],
+      "contextOriginalSha256": "2106fd0641dfbf253b2fd18fe3a30b86b388001232d6cd50a536a65a4bbb127b"
     },
     {
       "passage": "23-B-62",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-62",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:62/",
-      "originalSha256": "4f9c22b8583e3efa4ec7a3352001a78cea9d4b20caf0b3fdde3765a530c3cae0",
-      "finding": "This Pliny passage distinguishes topical application and ingestion and mentions silphium and vinegar. The subject ‘wild cabbage’ is editorially supplied in Latin.",
+      "originalSha256": "881a2cede18a03a3546b7e32f4313343d5b5da6d37d22389bfe6472c82d394d1",
+      "finding": "Bostock and Riley translate Pliny’s indirect account. The full source retains his attribution to Epicharmus.",
       "witnesses": [
         {
           "citation": "— — 94",
@@ -8928,15 +8943,16 @@
           "edition": "en-2b0481c23c696e23",
           "language": "en",
           "source": "https://www.gutenberg.org/files/61113/61113-h/61113-h.htm#Page_240",
-          "translationSha256": "8383b274dd676836585bb72821f7e66c577f177cd950c2efbe3ec96ff69771d9"
+          "translationSha256": "086373fce39a1f16bef5b56045a75851c93907b656c880bcdbcccc704027328c"
         },
         {
           "edition": "de-1fc89a051353a80c",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/99/mode/1up",
-          "translationSha256": "d57f786090794db62eb823d7a70339a25dd82622090fd9d43fc66e87a4aec2b0"
+          "translationSha256": "b5438da18c16dd22d1da0735fa0e3a9a0b143fc305006aa1bc5a4a84910e8487"
         }
-      ]
+      ],
+      "contextOriginalSha256": "4f9c22b8583e3efa4ec7a3352001a78cea9d4b20caf0b3fdde3765a530c3cae0"
     },
     {
       "passage": "24-B-1",
@@ -13004,7 +13020,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/#31-B-43",
       "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_176",
       "originalSha256": "a502febe2186963adab05b7e9588fc3ba886f8619d2464855d0b618c424d6ab5",
-      "finding": "The full printed rendering is preserved with the edition. The reading gives the words corresponding to the surviving fragment.",
+      "finding": "This edition continues the sentence beyond the surviving verse shown here.",
       "witnesses": [
         {
           "citation": "Plut. de fac. lun. 929 E .",
@@ -13037,19 +13053,19 @@
           "edition": "de-hermann-diels-31-b-43",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/243/mode/1up",
-          "translationSha256": "f7997302fa1ac51d89225d7e123bfebb952f332faf3c950b257417d924ef33e8"
+          "translationSha256": "46154f085eb6e644bc634d604480e089c6a531f38133d9eda58ba86c5797d4c0"
         },
         {
           "edition": "fr-58a373a08a656",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#247",
-          "translationSha256": "323dfd6a3b46f202b1de2c6d9fefad30c7f62f3b1e07d5e384cf1c90b9eda06a"
+          "translationSha256": "40fdc70ac9959254cf15a4237e427ab599b06569a132100991098ea5349a4a45"
         },
         {
           "edition": "it-e31a7dce83ff0",
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/436/mode/1up",
-          "translationSha256": "c7438cf64930a6e65585b907a7a38cd5e7aa3d6fe100cb169e9f4c18a7ad47f6"
+          "translationSha256": "7192c95baa753a8f88d1317a4587919eadb5be35e527021350a267dc27017c8d"
         }
       ]
     },
@@ -19953,11 +19969,15 @@
       "passage": "40-B-1",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/polyclitus/#40-B-1",
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/229/mode/1up",
-      "originalSha256": "f14e6527114f1c6a6652a4320d93186145c93bcbda64bbc6b6066ad8241c91cb",
-      "finding": "Plutarch preserves the saying about the clay and the fingernail twice, in Progress in Virtue and Table Talk. Both forms are shown in source order.",
+      "originalSha256": "1af4fa5a073d7bc62140cf541d213a7533d7c5f1713b5de2f131b1133eb4372f",
+      "finding": "This form comes from Plutarch’s Progress in Virtue 17. Table Talk 2.3.2 gives the second form in the source drawer.",
       "witnesses": [
         {
-          "citation": "Plutarch, Progress in virtue 17, 86a; Table Talk 2.3.2, 636c",
+          "citation": "Plutarch, On Progress in Virtue, 17, 86a",
+          "url": "https://www.gutenberg.org/cache/epub/78147/pg78147-images.html"
+        },
+        {
+          "citation": "Plutarch, Table Talk, 2.3.2, 636c",
           "url": "https://www.gutenberg.org/cache/epub/78147/pg78147-images.html"
         }
       ],
@@ -19975,7 +19995,7 @@
           "edition": "en-0ff91df039034b46",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/78147/pg78147-images.html",
-          "translationSha256": "dd1a97ab1649f0e9e789da640ef41a9d1ce6ed46f0c7bed0af25a798f47b9d93"
+          "translationSha256": "72b96b12bc233bfcb19da324a8dec43a7523f665c70d1482c6dd8fe84a668cc3"
         },
         {
           "edition": "de-hermann-diels-40-b-1",
@@ -19985,7 +20005,7 @@
           "extent": "excerpt"
         }
       ],
-      "contextOriginalSha256": "86213d4b23f55f85e8ff536abf1e5bf9712b4a2fe6dc1674f3df9273aef40492"
+      "contextOriginalSha256": "529f73210ae6dd735962b3c6d5e6d9219f5c2c3e8724ad9a8656cf735c0a0587"
     },
     {
       "passage": "44-B-1",
@@ -21447,7 +21467,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/#59-B-4",
       "sourceEdition": "https://forage.com/presocratics/fragments/#59B4",
       "originalSha256": "41d72e5092a3209239bc32b2d4b520ebcd4742a924763243093441c08189cd0e",
-      "finding": "Burnet and Diels cover the separated portions of the Simplician testimony. Tannery’s displayed selection begins and ends at its stated reduced extent.",
+      "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
           "citation": "Simpl. Phys. 8 r 34, 29. 33 v 156, 2. 33 v 157, 9.",
@@ -21476,7 +21496,7 @@
           "edition": "en-b9c72e4d6de65c61",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/6/7/0/9/67097/67097-h/67097-h.htm#An.4",
-          "translationSha256": "ae0d40a8ddbc00e435d594b1581af2836ee75c89a8520a0922b78925dfac120c"
+          "translationSha256": "82457750bd3c74be10077c6ff276c2c9afbdcc9ed40dc5646b029f2f7ab9be2e"
         },
         {
           "edition": "de-hermann-diels-59-b-4",
@@ -28214,7 +28234,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/#82-B-7",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/248/mode/1up",
       "originalSha256": "fb6fe43a27948903c44e960060cadebc4c33b254cce9ac0b73bf956aabcf25e5",
-      "finding": "The address names the men of Greece. The indefinite “many” are those who admire them.",
+      "finding": "The Italian takes the people praised in the third person and addresses the Greeks separately.",
       "witnesses": [
         {
           "citation": "ARISTOT. Rhet. Γ 14. 1414b 29",
@@ -28237,8 +28257,7 @@
           "edition": "it-51e2f2a87b9081bb",
           "language": "it",
           "source": "https://archive.org/details/bub_gb_Gnvqsm7IBA4C/page/n414/mode/1up",
-          "translationSha256": "35dfa2ea8c53aa926407a170ff6dfe94931303c903076146c816c0a94ee6bcf8",
-          "editionOriginalSha256": "dbf012a57603dd9194c462c87f8e418793ecfeb0848b4851907cc32ebf41f3cc"
+          "translationSha256": "597ea258ee1ed6c267f817a5cb0f12735df9bc81afa70edf4a10f0e042f7e0c9"
         }
       ],
       "contextOriginalSha256": "dbf012a57603dd9194c462c87f8e418793ecfeb0848b4851907cc32ebf41f3cc"
@@ -28275,7 +28294,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/#82-B-10",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/249/mode/1up",
       "originalSha256": "f0347cebf52f521c359889d9ae70ecac2893dfe869899580361787642181bfd4",
-      "finding": "The surviving phrase addresses Elis and calls it fortunate.",
+      "finding": "The author of On the Sublime gives these as the opening words of Gorgias’ eulogy of the Eleans.",
       "witnesses": [
         {
           "citation": "Aristotle, Rhetoric, 3.14, 1416a1",
@@ -28298,8 +28317,7 @@
           "edition": "fr-c4eb87e5647d9625",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Rhétorique_(trad._Ruelle)/Livre_III/Chapitre_14",
-          "translationSha256": "881efc0097b98396279305700f73b4d2495acfe1df8e332aee06f135788bb9b0",
-          "editionOriginalSha256": "42d22c7ce380b807e1db7bd52c3ee8280b8f105cd3c7aceafe741b1ee7a106cc"
+          "translationSha256": "cf7dfedad5b3bab4e765798ffbfc9dc8e5c4057dd043f5139a64370795f87910"
         }
       ],
       "contextOriginalSha256": "42d22c7ce380b807e1db7bd52c3ee8280b8f105cd3c7aceafe741b1ee7a106cc"
@@ -28374,8 +28392,8 @@
       "passage": "82-B-17",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/#82-B-17",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/265/mode/1up",
-      "originalSha256": "0af57f4f3c89ab1c311b8b6ee2541b13995efd0af03808c5a634e8de873ceb0b",
-      "finding": "Aristotle uses a sequence from Achilles through Peleus and Aeacus to explain Gorgias’s inexhaustibility as a speaker.",
+      "originalSha256": "18cdaa74dba6a5fba17b88fef41b4509cc660e6ca98fcfdb0fb27ee155195f1f",
+      "finding": "Aristotle illustrates Gorgias’s boast with examples of his own.",
       "witnesses": [
         {
           "citation": "Aristotle, Rhetoric, 3.17, 1418a32 ff.",
@@ -28392,9 +28410,10 @@
           "edition": "en-c4f720d3a227892a",
           "language": "en",
           "source": "https://polyglotta.uio.no/index.php?cid=705780&mid=1715988&page=fulltext&vid=510&view=fulltext#6801609bi",
-          "translationSha256": "3ada1e48326f8707b28e3361ed51bcb53acd287d08bf334e72a3bfb2e2ead0e4"
+          "translationSha256": "419baebb6a39c3c32cefefa43926e1b549764a6fa264f76859738e9123e58772"
         }
-      ]
+      ],
+      "contextOriginalSha256": "0af57f4f3c89ab1c311b8b6ee2541b13995efd0af03808c5a634e8de873ceb0b"
     },
     {
       "passage": "82-B-19",
@@ -28459,8 +28478,8 @@
       "passage": "82-B-21",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/#82-B-21",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/265/mode/1up",
-      "originalSha256": "69edd9338031b58b46b9da80b489279bd5cf58f4109f9bdf6582b7758d56d800",
-      "finding": "Plutarch objects to requiring just services while being prepared to perform unjust ones for a friend.",
+      "originalSha256": "3433ec57988fb0b2250d2c9db63f8cd1944666f68236261363b2b086607ec53c",
+      "finding": "Plutarch rejects this account of what friends owe one another. The injunction in his own voice belongs to the surrounding passage.",
       "witnesses": [
         {
           "citation": "Plutarch, How to Tell a Flatterer from a Friend, 23, 64c",
@@ -28477,9 +28496,10 @@
           "edition": "en-1db68b5bc1a551c1",
           "language": "en",
           "source": "https://www.gutenberg.org/files/78147/78147-h/78147-h.htm#Page_134",
-          "translationSha256": "410f52583a447088f40605b97965b5b1e23c44ea9dcc8ea64f4f018a1760b53c"
+          "translationSha256": "fdb93a6913a646df762775fb7486b6ce63221a1524f443074cfc321888353f2b"
         }
-      ]
+      ],
+      "contextOriginalSha256": "69edd9338031b58b46b9da80b489279bd5cf58f4109f9bdf6582b7758d56d800"
     },
     {
       "passage": "82-B-23",
@@ -28545,8 +28565,8 @@
       "passage": "84-B-2",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/prodicus/#84-B-2",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:2/",
-      "originalSha256": "59e49ca5f8b3ee6b00ac81c24afffaeec011009e9f2c8a70d6744cce5ba1e2ef",
-      "finding": "Xenophon presents the Choice of Heracles as a remembered version. Vice and Virtue speak in turn; the closing sentence says Prodicus’s own diction was grander.",
+      "originalSha256": "87fc223054e2ff13d5afb28d5d190b13b2851012a454072d3e6e109f3467ee8d",
+      "finding": "Socrates retells Prodicus’s story in Xenophon, Memorabilia II.1.21–33. His opening explanation and his remark at §34 about Prodicus’s grander language are in the full source.",
       "witnesses": [
         {
           "citation": "XENOPH. Mem. II 1, 21—34",
@@ -28567,9 +28587,10 @@
           "edition": "en-03340a8fba9797e1",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/1177/pg1177-images.html",
-          "translationSha256": "ff059efa92f4040c9c3e6930fcf22058dcc81769db50e376717d0e23385f78f8"
+          "translationSha256": "2aeba7d48e22909387a792b35f50b51bf80e12e2698e5de12a19a8f60ea3684d"
         }
-      ]
+      ],
+      "contextOriginalSha256": "59e49ca5f8b3ee6b00ac81c24afffaeec011009e9f2c8a70d6744cce5ba1e2ef"
     },
     {
       "passage": "84-B-4",
@@ -30895,8 +30916,8 @@
       "passage": "ogl-22-46",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#ogl-22-46",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:46/",
-      "originalSha256": "0866f91c08b7b72b9d72db7c9a197b3a86e9d71efdc57f1d6f24cdb8b5d061ee",
-      "finding": "Diogenes Laertius reports the two claims in indirect speech. The verb “he said” belongs to his account.",
+      "originalSha256": "9f58a8a8d7a84ebf2be09b31945bb2adeb00491ac04b13e34a35903e40c30a55",
+      "finding": "Diogenes Laertius presents the two claims in reported speech.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.7",
@@ -30917,13 +30938,13 @@
           "edition": "en-d5f0f99b2e5ee696",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_55",
-          "translationSha256": "f34b20de4d51b58ce29c5ee18a67aaacc446e8b24b320bf1154bc04a1dd7613a"
+          "translationSha256": "876b8eb53666824f6bc472fbb9ab4f9a555901fed3cae7b49d43ae14273afba4"
         },
         {
           "edition": "de-hermann-diels-ogl-22-46",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/86/mode/1up",
-          "translationSha256": "19b3a451e63904552be59f3130b9730d7c05867c82f1c77e5613842690469c86"
+          "translationSha256": "3bd7af76269db92070e79eab2c16fb74339cf408346f968f3316ad2b8074ac9e"
         },
         {
           "edition": "fr-5265e3503227e",
@@ -30936,13 +30957,13 @@
           "edition": "it-9afc7adda296a",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/127/mode/1up",
-          "translationSha256": "8ba9891a9704e13aeb7b26257db5b5eaca12a85995abf38f31bc862c401993a4"
+          "translationSha256": "298844d8d6118129a235e3ed3c8a5286af778b1a285b181815a4221e2fbfea88"
         },
         {
           "edition": "es-f8e251c915321",
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n240/mode/1up",
-          "translationSha256": "db40230f65b8ca5a4c1807986bbb10a968c4b7b1e0890804e9f082bb3c975ddf"
+          "translationSha256": "025958ce348ac528497ba825bd38845933ec67dd31c543e7601cda5ef7a0508a"
         }
       ],
       "contextOriginalSha256": "9f0e090eb0ff21cbceebd336baa90897f321417e835415c2ce7584d00b5af684"

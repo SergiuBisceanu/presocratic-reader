@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {findEdition,readingForOption,readerSearchFields} from '../site/reader-edition.js';
 
@@ -215,4 +217,28 @@ test('An English edition reused for the same witness has the same selected text'
       }
     }
   }
+});
+
+test('Chapter indexes link to the available language and the exact printed edition', async () => {
+  const {chapterTranslationIndex, editionForLanguage} = await import('../site/reader-edition.js');
+  const make = (id, language, reading={}) => ({id,language,reading});
+  const ai = make('ai','en',{translationKind:'ai'});
+  const whole = make('whole','en');
+  const excerpt = make('excerpt','en',{partialTranslation:true});
+  const other = make('other','de',{fallbackTranslation:{translator:'Another translator'}});
+  const diels = make('diels-de','de',{fallbackTranslation:{translator:'Hermann Diels', partial:true}});
+  const f = {id:'sample',dk:'1 B 2',number:'2',defaultTranslationId:whole.id,translations:[excerpt,ai,whole,other,diels]};
+  assert.equal(editionForLanguage(f,'en'),whole);
+  assert.equal(editionForLanguage(f,'en',ai),ai);
+  assert.equal(editionForLanguage(f,'diels'),diels);
+  assert.equal(editionForLanguage(f,'pt'),undefined);
+  const links=chapterTranslationIndex([f]);
+  assert.match(links,/\?translation=whole#sample"/);
+  assert.match(links,/\?translation=diels-de#edition-sample-diels-de"/);
+  assert.doesNotMatch(links,/Portuguese|translation=excerpt/);
+});
+
+test('Every chapter has a current translation index without JavaScript', () => {
+  const script = fileURLToPath(new URL('sync-translation-index.mjs', import.meta.url));
+  execFileSync(process.execPath, [script, '--check']);
 });

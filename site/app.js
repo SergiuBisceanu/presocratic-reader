@@ -1,4 +1,4 @@
-import {findEdition,readingForOption,readerSearchFields,intermediaryTranslation} from './reader-edition.js';
+import {findEdition,readingForOption,readerSearchFields,intermediaryTranslation,translationLanguages,isDielsEdition,editionForLanguage,chapterTranslationIndex} from './reader-edition.js';
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -174,9 +174,9 @@ function safeTextHtml(html,text){if(!html)return '<p>'+esc(text||'')+'</p>';cons
 function textMarkup(f,side){let html=safeTextHtml(f[side+'Html'],f[side]);if(f.sourceId==='forage')html=html.replace(/(<p>)\s*\/\s*/g,'$1').replace(/\s+\/\s*/g,'<br>');return html}
 
 function modernText(f){return f.english||f.fallbackTranslation?.text||''}
-function languageName(code){return ({en:'English',de:'German',fr:'French',it:'Italian',es:'Spanish',pt:'Portuguese'})[code]||code}
+function languageName(code){return translationLanguages[code]||code}
 function shortCredit(translator,edition){return [translator,edition?.match(/\b(?:1[4-9]|20)\d{2}\b/)?.[0]].filter(Boolean).join(' · ')}
-const translationLanguageOrder=['en','de','fr','it','es','pt'];
+const translationLanguageOrder=Object.keys(translationLanguages);
 const optionCache=new WeakMap();
 function translationOptions(fragment){
  if(!optionCache.has(fragment)){
@@ -234,9 +234,6 @@ const dielsPrintLabels = {
  'cross-reference': 'Cross-reference',
  'editorial-notice': 'Editorial note'
 };
-function isDielsEdition(option) {
- return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
-}
 function dielsInPrint(fragment) {
  const record = fragment.dielsReference;
  if (!record) return '';
@@ -316,14 +313,11 @@ function applyChapterLanguage(language) {
  let count = 0;
  state.observer?.disconnect();
  for (const fragment of state.currentFragments) {
-  const options = translationOptions(fragment).filter(option => language === 'diels' ? isDielsEdition(option) : option.language === language);
-  if (!options.length) continue;
-  count++;
   const current = selectedTranslation(fragment);
-  if (options.includes(current) && state.translationSelections[fragment.id] === current.id) continue;
-  const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
-  const choices = complete.length ? complete : options;
-  const chosen = choices.find(option => option.reading.translationKind !== 'ai') || choices[0];
+  const remembered = state.translationSelections[fragment.id] === current?.id ? current : null;
+  const chosen = editionForLanguage(fragment, language, remembered);
+  if (!chosen) continue;
+  count++;
   if (current?.id === chosen.id) continue;
   state.translationSelections[fragment.id] = chosen.id;
   refreshFragment(fragment, false, false);
@@ -381,7 +375,7 @@ function renderReader(a,id){
  state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';state.currentFragments=state.currentEdition==='original'?getOriginals(a.dk):getFragments(a.dk);state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
  document.title=a.name+' · The Presocratic Reader';document.body.classList.remove('home-page','attribution-document');document.body.classList.add('reader-page');$('.progress')?.remove();$('.reading-position')?.remove();document.body.insertAdjacentHTML('beforeend','<div class="progress" aria-hidden="true"><span></span></div><nav class="reading-position" aria-label="Passage navigation"><button data-action="previous-fragment" aria-label="Previous fragment" title="Previous fragment (K)">←</button><span class="reading-location" aria-live="off"></span><button data-action="next-fragment" aria-label="Next fragment" title="Next fragment (J)">→</button></nav>');
  const n=state.currentFragments.length,b=briefs[a.dk]||[],art=artworkFigure(a);const choices=getFragments(a.dk).length&&getOriginals(a.dk).length?`<select class="edition-select" id="edition-select" aria-label="Text edition"><option value="parallel" ${state.currentEdition==='parallel'?'selected':''}>Reading collection</option><option value="original" ${state.currentEdition==='original'?'selected':''}>Diels 1922</option></select>`:'';
- $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art?`<p class="reader-summary">${esc(authorSummary(a))}</p>`:''}<div class="coverage-line">${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-english">English passages</button></div>${resumeLink(a,id)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a):emptyAuthor(a)}</div></div>`;
+ $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art?`<p class="reader-summary">${esc(authorSummary(a))}</p>`:''}<div class="coverage-line">${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a):emptyAuthor(a)}</div></div>`;
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
@@ -801,7 +795,9 @@ document.addEventListener('click',async e=>{
  if(!action)return;const id=action.dataset.id,base=id&&state.byId.get(id),f=base&&readingFor(base);
  switch(action.dataset.action){
   case 'search':openSearch();break;
-  case 'chapter-english':if(state.currentAuthor){openSearch();$('#search-scope').value='english';$('#global-search').value='DK '+state.currentAuthor.dk;renderSearch($('#global-search').value)}break;
+  case 'chapter-translations':
+   if(state.currentAuthor)openInfo(state.currentAuthor.name+' · Translations',chapterTranslationIndex(state.currentFragments));
+   break;
   case 'search-all':$('#search-scope').value='all';renderSearch($('#global-search').value);$('#global-search').focus();break;
   case 'reload':location.reload();break;
   case 'about':about();break;

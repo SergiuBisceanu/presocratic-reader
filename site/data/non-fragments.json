@@ -3719,6 +3719,56 @@
       "category": "indirect-testimony",
       "reason": "The separately displayed 1922 witness gives the same evidence. The witness relates a myth, identifies a parent or reports a custom attributed to Musaeus without reproducing lines by him.",
       "originalSourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/183/mode/1up"
+    },
+    {
+      "id": "7-B-11",
+      "chapter": 7,
+      "author": "Pherecydes",
+      "reference": "DK 7 B 11",
+      "collection": "DK",
+      "category": "indirect-testimony",
+      "reason": "The grammarian cites Pherecydes, Democritus and Hecataeus for an Ionic nominative. No example from their writings appears in the passage.",
+      "originalSourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/205/mode/1up"
+    },
+    {
+      "id": "21-B-4",
+      "chapter": 21,
+      "author": "Xenophanes",
+      "reference": "DK 21 B 4",
+      "collection": "DK",
+      "category": "indirect-testimony",
+      "reason": "Pollux lists rival accounts of the first coinage, attributing the Lydian claim to Xenophanes. He gives no wording from a work by Xenophanes.",
+      "originalSourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/xenophanes-colophon-symposium-piety-beu-ad.grc.md?plain=1#L42"
+    },
+    {
+      "id": "31-B-153a",
+      "chapter": 31,
+      "author": "Empedocles",
+      "reference": "DK 31 B 153a",
+      "collection": "DK",
+      "category": "indirect-testimony",
+      "reason": "The carrier says that Empedocles hints in the Purifications at the alleged seven-week period of formation. No wording of the poem is quoted.",
+      "originalSourceUrl": "https://forage.com/presocratics/fragments/#31B153a"
+    },
+    {
+      "id": "31-B-160",
+      "chapter": 31,
+      "author": "Empedocles",
+      "reference": "DK 31 B 160",
+      "collection": "DK",
+      "category": "indirect-testimony",
+      "reason": "Michael Italicus composed these illustrative Byzantine verses himself. Diels identifies their author on p. 282. They exemplify an interpretation of Empedocles without quoting his poem.",
+      "originalSourceUrl": "https://archive.org/details/diefragmentederv01diel_0/page/282/mode/1up"
+    },
+    {
+      "id": "23-B-59",
+      "chapter": 23,
+      "author": "Epicharmus",
+      "reference": "DK 23 B 59",
+      "collection": "DK",
+      "category": "indirect-testimony",
+      "reason": "Censorinus, On the Birthday 7.6, reports that almost everyone who followed Epicharmus denied eighth-month birth. The plural verb belongs to those later authorities. He supplies no quotation or identifiable technical term from Epicharmus.",
+      "originalSourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:59/"
     }
   ]
 }
