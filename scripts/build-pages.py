@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 from static_originals import validate_static_originals
 from parmenides_poem import render as parmenides_poem
+from empedocles_papyri import render as empedocles_papyri, chapter_with_parallels
 from witness_evidence import sync as sync_witness_evidence
 
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
@@ -466,6 +467,10 @@ def build(base_url, destination):
     destination = Path(destination).resolve()
     if (source / 'app.js').is_file():
         sync_witness_evidence(check=True)
+        chapter = (source / 'read/empedocles/index.html').read_text()
+        if (chapter != chapter_with_parallels(chapter)
+                or (source / 'read/empedocles/papyri/index.html').read_text() != empedocles_papyri()):
+            raise ValueError('Run scripts/empedocles_papyri.py to refresh the papyrus reader.')
         if (source / 'read/parmenides/poem/index.html').read_text() != parmenides_poem():
             raise ValueError('Run scripts/parmenides_poem.py to refresh the collected poem.')
     if destination == root or destination == source or source in destination.parents or destination in source.parents:

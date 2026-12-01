@@ -955,3 +955,6 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 .chapter-appendices { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .65rem; }
 .chapter-appendices a { color: var(--muted); font: .8rem/1.5 var(--sans); text-underline-offset: .2em; }
 .chapter-appendices a:hover { color: var(--accent); }
+
+.papyrus-parallels { margin: 0 0 .75rem; color: var(--muted); font: .81rem/1.5 var(--sans); }
+.papyrus-parallels a { color: var(--accent); text-underline-offset: .2em; }

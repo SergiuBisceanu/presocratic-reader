@@ -1,0 +1,922 @@
+{
+  "strasbourg": {
+    "witness": "Strasbourg",
+    "title": "The Strasbourg papyrus",
+    "inventory": "P.Strasb. gr. inv. 1665–1666",
+    "description": "Two consecutive columns of On Nature and ten further groups of pieces survive. The largest preserves part of the argument about how many things arise from one, followed by examples from living things.",
+    "orderNote": "The two columns of a are consecutive. The arrangement a, c, f, d, b, e follows Janko’s proposed order. Several intervals are lost, and scholars disagree about the position of b. The smallest pieces have no established position.",
+    "sources": [
+      {
+        "label": "Martin & Primavesi · first edition (1999)",
+        "url": "https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT%3Aoai%3Adipot.ulb.ac.be%3A2013/16335/Details"
+      },
+      {
+        "label": "BNU Strasbourg · plates of ensembles a–k",
+        "url": "https://empedocles.org/#Strasbourg-Fragments-Gallery"
+      },
+      {
+        "label": "Janko · text, apparatus and proposed sequence",
+        "url": "https://ancphil.lsa.umich.edu/-/downloads/faculty/janko/empedocles-nature.pdf"
+      },
+      {
+        "label": "Trépanier · an alternative reconstruction of d, b and f",
+        "url": "https://www.research.ed.ac.uk/en/publications/empedocles-on-the-origin-of-plants-p-strasb-gr-inv-1665-1666-sect/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "a-i",
+        "title": "a · Column I",
+        "note": "The right edge of nine verses survives. Simplicius supplies the sense of lines 1–5 (B17.31–35). Aristotle quotes lines 8–9 (compare B21.9–10). Brackets distinguish words or letters supplied from those parallels. The first hand in line 6 has a first-person plural verb. A correction changes its ending.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[εἴτε γὰρ ἐφθείροντο διαμπερές, οὐκ ἂν ἔ]τ̣’ ἦσα[ν,]",
+            "en": "[For if they were forever passing away, they would no longer] be."
+          },
+          {
+            "n": "2",
+            "grc": "[τοῦτο δ’ ἐπαυξήσειε τὸ πᾶν τί κε καὶ πό]θ̣ε̣ν̣ ἐ̣λ̣[θόν;]",
+            "en": "[What could increase the whole, and where would it] come [from]?"
+          },
+          {
+            "n": "3",
+            "grc": "[πῇ δέ κε κἠξαπόλοιτο, ἐπεὶ τῶνδ’ οὐδ]ὲ̣ν ἔρ̣η̣[μον;]",
+            "en": "[And how could it perish, since nothing is] empty [of these]?"
+          },
+          {
+            "n": "4",
+            "grc": "[ἀλλ’ αὐτὰ ἔστιν ταῦτα, δι’ ἀλλήλων] γ̣ε θέοντα",
+            "en": "[These very things exist, and] as they run [through one another],"
+          },
+          {
+            "n": "5",
+            "grc": "[γίγνεται ἄλλοτε ἄλλα καὶ ἠνεκέ]ς αἰὲν ὁμοῖα.",
+            "en": "[they become different things at different times, yet remain] always alike."
+          },
+          {
+            "n": "6",
+            "grc": "[… συνερχό]μεθ’ εἰς ἕνα κ̣ό̣σμον,",
+            "en": "[…] we [come together] into one world,"
+          },
+          {
+            "n": "7",
+            "grc": "[… πλέ]ον’ ἐξ ἑνὸς εἶναι,",
+            "en": "[…] many to come from one,"
+          },
+          {
+            "n": "8",
+            "grc": "[ἐξ ὧν πάνθ’ ὅσα τ’ ἦν ὅσα τ’ ἔσθ’ ὅ]σα τ’ ἔσσετ’ ὀπ̣ίσσω,",
+            "en": "[from which came all that was, all that is, and] all that will be hereafter,"
+          },
+          {
+            "n": "9",
+            "grc": "[δένδρεά τ’ ἐβλάστησε καὶ ἀνέρες] ἠδὲ γυναῖκες,",
+            "en": "[trees sprang forth, and men] and women,"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/14.jpeg"
+          },
+          {
+            "label": "Simplicius · On Aristotle’s Physics 158–159",
+            "url": "https://archive.org/details/simpliciiinarist09simp/page/158/mode/1up"
+          },
+          {
+            "label": "Aristotle · Metaphysics 1000a29–32",
+            "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg025.perseus-grc2:3/"
+          }
+        ],
+        "related": [
+          {
+            "label": "Parallel quotation · DK 31 B17",
+            "url": "/read/empedocles/#31-B-17"
+          },
+          {
+            "label": "Parallel quotation · DK 31 B21",
+            "url": "/read/empedocles/#31-B-21"
+          }
+        ]
+      },
+      {
+        "id": "a-ii",
+        "title": "a · Column II",
+        "note": "The next column preserves parts of all thirty lines. The marginal gamma beside its last line marks the third hundred verses. Lines 1–2 continue the quotation at B21. Simplicius preserves a close parallel to lines 19–20 at B35.4–5. Line 3 can also begin “in every direction.” At line 8 the torn letter after δια has been read as either μ or λ. The plural in line 17 has competing interpretations.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[θ]ῆρ[έ]ς τ’ οἰων[οί τε ὑ]δατοθ̣[ρέμμονες ἰχθῦς]",
+            "en": "wild beasts and birds [and water-nurtured fish],"
+          },
+          {
+            "n": "2",
+            "grc": "[κ]αί τε θεοὶ δολιχά[ιων]ες τιμῇσ[ι φέριστοι].",
+            "en": "and the long-lived gods, [highest] in honor."
+          },
+          {
+            "n": "3",
+            "grc": "[ἐ]ν τῇ δ’ ἀΐσσοντα [διαμπ]ε̣ρὲς οὐδ[…]",
+            "en": "and in her, darting [continually], no […]"
+          },
+          {
+            "n": "4",
+            "grc": "[π]υ̣κνῇσιν δίνῃσ̣[ι …] τ̣◦ […]",
+            "en": "[…] in close-packed whirls […]"
+          },
+          {
+            "n": "5",
+            "grc": "[ν]ω̣λ̣εμές, οὐδέ πο[τε …]",
+            "en": "[…] without respite, and never […]"
+          },
+          {
+            "n": "6",
+            "grc": "[πολλ]οὶ δ’ αἰῶνες π̣ρότερ[οι …]",
+            "en": "[…] many ages earlier […]"
+          },
+          {
+            "n": "7",
+            "grc": "[…] τ̣ούτων μετ̣αβῆνα̣[ι …]",
+            "en": "[…] of these […] to change […]"
+          },
+          {
+            "n": "8",
+            "grc": "[…]ντῃ δ’ ἀΐσσο̣ν̣[τ]α̣ δια◦[…]",
+            "en": "[…] darting […]"
+          },
+          {
+            "n": "9",
+            "grc": "[…]τε γὰρ ἠέλιος τ̣[…] ◦ν◦ […]",
+            "en": "[…] for the sun […]"
+          },
+          {
+            "n": "10",
+            "grc": "[…]μῇ τῇδε γ̣έμο̣υ̣[…]",
+            "en": "[…] in this […] full […]"
+          },
+          {
+            "n": "11",
+            "grc": "[…]τε τι τῶν ἄλλω̣ν […]",
+            "en": "[…] anything of the others […]"
+          },
+          {
+            "n": "12",
+            "grc": "[…]λ̣ὰ̣ μεταλλάσσο̣ν̣[…]ε̣ι̣ κύκλῳ̣ […]",
+            "en": "[…] changing […] in a circle […]"
+          },
+          {
+            "n": "13",
+            "grc": "[…]τε μὲν γὰρ γαῖ’ α̣[…]ά̣τη θέει ἠέλ̣[…]",
+            "en": "[…] for the earth […] runs […] the sun […]"
+          },
+          {
+            "n": "14",
+            "grc": "[…] τόσην δὴ κα[ὶ ν]ῦν ἐπ’ ἀνδράσι τ[…]",
+            "en": "[…] so great even now among men […]"
+          },
+          {
+            "n": "15",
+            "grc": "[…]ύ̣τως τάδ[ε π]άντα δι’ ἀλλήλων […]",
+            "en": "[…] thus all these through one another […]"
+          },
+          {
+            "n": "16",
+            "grc": "[…]ους τ’ ἄλλ[…]ν̣ε̣ τ̣όπους πλαγ[…]",
+            "en": "[…] other […] places […] wandering […]"
+          },
+          {
+            "n": "17",
+            "grc": "[…] μ̣ε̣σάτους τ̣’ […]ρ̣χόμεθ’ ἓν μ̣[…]",
+            "en": "[…] the middle […] we come […] one […]"
+          },
+          {
+            "n": "18",
+            "grc": "[…]ε̣ δὴ Νεῖκος […]πέρβατα βέν[θεα …]",
+            "en": "[…] Strife […] depths […]"
+          },
+          {
+            "n": "19",
+            "grc": "δ[ίνη]ς, ἐν δὲ μέσ̣[ῃ] Φ[ιλ]ότης στρ̣οφά̣[λιγγι γένηται],",
+            "en": "of the [vortex], and Love [arises] in the midst of the whirl,"
+          },
+          {
+            "n": "20",
+            "grc": "ἐν [τῇ] δὴ τάδε πάν̣τα συνέρχεται ἓν [μόνον εἶναι].",
+            "en": "In [her] all these come together to be one [alone]."
+          },
+          {
+            "n": "21",
+            "grc": "[…]δ̣ε δ’ ὅπως μὴ μοῦνον ἀν’ οὔατα […]",
+            "en": "[…] so that [it may reach] more than your ears […]"
+          },
+          {
+            "n": "22",
+            "grc": "[…] μευ ἀμφὶς ἐό̣ντα κλύων […]η̣μερτ[…]",
+            "en": "[…] hearing from me […] on either side […] true […]"
+          },
+          {
+            "n": "23",
+            "grc": "[…]ξ̣ω σοι καὶ ἀν’ ὄσσ’ ἵνα μείζονι σώμ̣[ατι …]",
+            "en": "[…] to you, before your eyes as well, so that with a greater body […]"
+          },
+          {
+            "n": "24",
+            "grc": "[π]ρῶτον μὲν ξύνοδόν τε διάπτυξίν τ̣[ε …]",
+            "en": "first the coming together and the unfolding […]"
+          },
+          {
+            "n": "25",
+            "grc": "ὅ̣σ̣[σ]α τε νῦν ἔτι λοιπὰ πέλει τούτοιο τ[…]",
+            "en": "and all that still remains of this […]"
+          },
+          {
+            "n": "26",
+            "grc": "τοῦ̣το μὲν […] θηρῶν ὀριπλάγκτων ἄγ̣[…]",
+            "en": "this […] of wild beasts that roam the mountains […]"
+          },
+          {
+            "n": "27",
+            "grc": "τοῦτο δ’ ἀ[…]πω̣ν δίδυμον φῦμα […]",
+            "en": "and this […] the twofold offspring [of humans] […]"
+          },
+          {
+            "n": "28",
+            "grc": "ῥιζοφόρων γ̣έννημα καὶ ἀμπελοβάμ[…]",
+            "en": "the offspring of rooted things, and what climbs the vine […]"
+          },
+          {
+            "n": "29",
+            "grc": "ἐκ τῶν ἀψευδῆ κόμισαι φρενὶ δείγματα μ[ύθων]·",
+            "en": "from these take to heart true evidence for my [words]."
+          },
+          {
+            "n": "30",
+            "grc": "ὄψει γὰρ ξύνοδόν τε διάπτυξίν τε γενέθλ̣[ης …]",
+            "en": "For you will see the coming together and unfolding of a generation […]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/14.jpeg"
+          },
+          {
+            "label": "Ben Cartlidge · disputed letter in a(ii)8",
+            "url": "https://ora.ox.ac.uk/objects/uuid%3A4ff7a79a-5e78-48ed-8069-b87e4d5f78d7/files/m3c9b70ffbde35a9f438a7e7c154a4599"
+          },
+          {
+            "label": "Simplicius · On Aristotle’s Physics 159",
+            "url": "https://archive.org/details/simpliciiinarist09simp/page/159/mode/1up"
+          }
+        ],
+        "related": [
+          {
+            "label": "Parallel quotation · DK 31 B21",
+            "url": "/read/empedocles/#31-B-21"
+          },
+          {
+            "label": "Parallel quotation · DK 31 B35",
+            "url": "/read/empedocles/#31-B-35"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "title": "c · Mortal limbs",
+        "note": "This piece overlaps B20, quoted by Simplicius. Janko places it after a(ii). The bracketed verse at line 5 survives in Simplicius alone. In line 3 the papyrus first had a first-person verb. A second hand changed the ending. The boats on wings in line 8 are birds.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…]ά̣κτορα μη[…]",
+            "en": "[…] bringing about […]"
+          },
+          {
+            "n": "2",
+            "grc": "[τοῦτο μὲν ἂμ βροτέων μ]ελέων ἀρ̣[ιδείκετον ὄγκον·]",
+            "en": "[This is plain in the mass of mortal] limbs."
+          },
+          {
+            "n": "3",
+            "grc": "[ἄλλοτε μὲν Φιλότητι συν]ερχόμεθ’ ε[ἰς ἓν ἅπαντα]",
+            "en": "[At one time, through Love,] we come together [all into one],"
+          },
+          {
+            "n": "4",
+            "grc": "[γυῖα, τὰ σῶμα λέλογχε, βίου θάλ]λ̣ο̣ντος [ἐν ἀκμῇ·]",
+            "en": "[the limbs that fall to the body’s share when life] flourishes [at its height]."
+          },
+          {
+            "n": "5",
+            "grc": "[ἄλλοτε δ’ αὖτε κακῇσι διατμηθέντ’ ἐρίδεσσι]",
+            "en": "[At another time, cut apart by cruel strife,]"
+          },
+          {
+            "n": "6",
+            "grc": "[πλάζεται ἄνδιχ’ ἕκαστα περὶ] ῥη[γμῖνι βίοιο.]",
+            "en": "[each wanders apart at the] breakers [of life]."
+          },
+          {
+            "n": "7",
+            "grc": "[ὡς δ’ αὔτως θάμνοισι καὶ ἰχ]θύ̣[σιν ὑδρομελάθροις]",
+            "en": "[So too with shrubs and] fish [that dwell in water],"
+          },
+          {
+            "n": "8",
+            "grc": "[θηρσί τ’ ὀρειλεχέεσσιν ἰδὲ πτ]ε̣ρ̣ο̣[βάμοσι κύμβαις.]",
+            "en": "[with beasts that sleep in the hills and boats that travel] on wings."
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/4.jpeg"
+          },
+          {
+            "label": "Simplicius · On Aristotle’s Physics 1124.12",
+            "url": "https://archive.org/details/inaristotelesphy10simp/page/1124/mode/1up"
+          }
+        ],
+        "related": [
+          {
+            "label": "Parallel quotation · DK 31 B20",
+            "url": "/read/empedocles/#31-B-20"
+          }
+        ]
+      },
+      {
+        "id": "f-i",
+        "title": "f · Column I",
+        "note": "A sliver to the left of the column division spans six lines and preserves four endings. The Greek at line 2 could be the end of “echo.” Lines 3–4 carry no securely readable letters.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] μ̣ι̣ […]",
+            "en": "[…]"
+          },
+          {
+            "n": "2",
+            "grc": "[…]χω",
+            "en": "[…]"
+          },
+          {
+            "n": "3",
+            "grc": "[…]",
+            "en": "[…]"
+          },
+          {
+            "n": "4",
+            "grc": "[…]",
+            "en": "[…]"
+          },
+          {
+            "n": "5",
+            "grc": "[…]σι",
+            "en": "[…]"
+          },
+          {
+            "n": "6",
+            "grc": "[…]α̣ι̣",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ],
+        "gapBefore": "Four verses are lost here in Janko’s reconstruction."
+      },
+      {
+        "id": "d-f",
+        "title": "d and f · Death and generation",
+        "note": "At lines 15–18, the beginnings on f(ii) are set alongside the ends on d in Janko’s reconstruction. Line 19 has two traces above the line on d. The last three beginnings belong to f(ii) alone. Porphyry preserves a parallel for lines 5–6; the papyrus reads “claws” where his text has “lips.”",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[ἄν]διχ’ ἀπ’ ἀλλήλω[ν] π̣εσέ̣[ει]ν̣ καὶ π̣[ότ]μ̣ον ἐπισπ̣εῖν,",
+            "en": "to fall apart from one another and meet one’s fate,"
+          },
+          {
+            "n": "2",
+            "grc": "[πό]λλ’ ἀεκαζομέν[ο]ισιν ἀ[να]γκα[ίης …] ὑ̣πὸ λυγρῆς,",
+            "en": "very unwillingly, under bitter compulsion,"
+          },
+          {
+            "n": "3",
+            "grc": "[…]πο[…]ένοις· Φιλίην δὲ […]η̣ν̣ […]ν̣ νῦν ἔχουσιν·",
+            "en": "[…] yet now possessing […] Love […]"
+          },
+          {
+            "n": "4",
+            "grc": "[ἅρ]π̣υιαι θανάτοιο πάλοισ̣[…]ονται·",
+            "en": "the Harpies […] with the lots of death […]"
+          },
+          {
+            "n": "5",
+            "grc": "[οἴ]μ̣οι, ὅτ’ οὐ πρόσθεν με δ[ιώλεσε νη]λεὲς ἦμαρ,",
+            "en": "Alas, that a pitiless day did not [destroy] me sooner,"
+          },
+          {
+            "n": "6",
+            "grc": "[πρὶν] χηλαῖσ̣[ι σχέ]τ̣λι’ ἔργα βορ̣[ᾶς πέρι μητίσασθαι.]",
+            "en": "[before I contrived] cruel deeds with my claws for food."
+          },
+          {
+            "n": "7",
+            "grc": "[…]ὲ μάτη[ν …]τῳ γε νό̣[…]ε̣υσα παρειάς,",
+            "en": "[…] in vain […] I [wet] my cheeks,"
+          },
+          {
+            "n": "8",
+            "grc": "[…]ν̣ούμε[…] πολυβεν̣θ[…] ὀΐω,",
+            "en": "[…] of great depth […] I think,"
+          },
+          {
+            "n": "9",
+            "grc": "[…] ἐθέλουσι παρέσσε[ται …]ε̣α θυμῷ·",
+            "en": "[…] willing […] will be there […] in the heart."
+          },
+          {
+            "n": "10",
+            "grc": "[ἡ]μεῖς δὲ λόγων ἐπιβ[ήσομ]εθ’ αὖθις",
+            "en": "But we shall return to our account"
+          },
+          {
+            "n": "11",
+            "grc": "[…]ε δὴ συνετύγχανε φ[λογ]μὸς ἀτειρής",
+            "en": "[…] when the unyielding flame met […]"
+          },
+          {
+            "n": "12",
+            "grc": "[…]ι̣ς ἀνάγων π[…]λυπήμ[…]α κρᾶσιν,",
+            "en": "[…] bringing up […] a grievous mixture,"
+          },
+          {
+            "n": "13",
+            "grc": "[…]α̣ φυτάλμια τεκνώθ̣[η]σ̣αν,",
+            "en": "[…] fruitful […] were begotten,"
+          },
+          {
+            "n": "14",
+            "grc": "[…]ν̣ ἔτι λείψανα δέρκεται Ἠ̣ώς,",
+            "en": "[…] Dawn still sees the remains."
+          },
+          {
+            "n": "15",
+            "grc": "ὁππότ̣[…] ε̣ὶ̣ς τόπον ἐσχάτιο̣[ν …]ῃ,",
+            "en": "when […] to the outermost place […]"
+          },
+          {
+            "n": "16",
+            "grc": "δὴ τό[…]γ̣ῇ καὶ ἀϋτῇ",
+            "en": "then […] and with a cry"
+          },
+          {
+            "n": "17",
+            "grc": "θεσπε[…]μ̣ῶνα λαχόντα",
+            "en": "wondrous […] having received as their lot […]"
+          },
+          {
+            "n": "18",
+            "grc": "χο̣[…]υτο πέρι χθών.",
+            "en": "[…] earth round about."
+          },
+          {
+            "n": "19",
+            "grc": "ὡς δ’ […] ◦◦ […]",
+            "en": "and as […]"
+          },
+          {
+            "n": "20",
+            "grc": "χαλ[…]",
+            "en": "[…]"
+          },
+          {
+            "n": "21",
+            "grc": "αιδ̣ε̣[…]",
+            "en": "[…]"
+          },
+          {
+            "n": "22",
+            "grc": "τ̣η[…]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/15.jpeg"
+          },
+          {
+            "label": "Porphyry · On Abstinence 2.31",
+            "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2034.tlg003.1st1K-grc1:2/"
+          }
+        ],
+        "related": [
+          {
+            "label": "Parallel quotation · DK 31 B139",
+            "url": "/read/empedocles/#31-B-139"
+          }
+        ],
+        "gapBefore": "Twelve verses are lost here in Janko’s reconstruction."
+      },
+      {
+        "id": "b",
+        "title": "b · Earth in living things",
+        "note": "Plutarch quotes two of these verses under B76 in a different order. His quotation supplies most of line 2 and the lost parts of line 4. The location of this piece relative to d is debated.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…]ρ̣α̣ι̣ο̣ι̣σι κα[…]",
+            "en": "[…] [rocky?] […]"
+          },
+          {
+            "n": "2",
+            "grc": "[ἔνθ’ ὄψει χ]θ̣όνα χρωτ[ὸς ὑ]π̣έ̣[ρτατα ναιετάουσαν.]",
+            "en": "[There you will see] earth [dwelling uppermost] upon the skin."
+          },
+          {
+            "n": "3",
+            "grc": "[…]τ̣ε κραταιν[ώ]των ἁ[…]",
+            "en": "[…] strong-backed […]"
+          },
+          {
+            "n": "4",
+            "grc": "[ναὶ μὴν κηρύ]κων γε λιθορίνων χ̣[ελύων τε,]",
+            "en": "[and indeed of] sea snails with stony skins [and tortoises],"
+          },
+          {
+            "n": "5",
+            "grc": "[…]◦◦◦◦◦◦◦◦ κεραῶν ἐλά[φων …]",
+            "en": "[…] of horned deer […]"
+          },
+          {
+            "n": "6",
+            "grc": "[…]ι̣ λέγων σύ̣[μπαντα …]",
+            "en": "[…] telling [all] […]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/4.jpeg"
+          },
+          {
+            "label": "Plutarch · Table Talk 1.2.5 (618B)",
+            "url": "https://www.greekmythology.com/sources/plutarch/table-talk/1-question-2"
+          }
+        ],
+        "related": [
+          {
+            "label": "Parallel quotation · DK 31 B76",
+            "url": "/read/empedocles/#31-B-76"
+          }
+        ],
+        "gapBefore": "Two verses intervene in Janko’s reconstruction. Plutarch quotes one of them at B76.1."
+      },
+      {
+        "id": "e",
+        "title": "e · Top of a column",
+        "note": "Four scraps of verse at the top of a column. Similar fibers and red stains place it near d. Janko puts it at the head of the next column. The opening may introduce a comparison.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…]ς̣ δ’ ὁπό[…]",
+            "en": "[…] and [when?] […]"
+          },
+          {
+            "n": "2",
+            "grc": "[…]ων δὴ […]",
+            "en": "[…] indeed […]"
+          },
+          {
+            "n": "3",
+            "grc": "[…]δ’ αυτ̣[…]",
+            "en": "[…]"
+          },
+          {
+            "n": "4",
+            "grc": "[…]μεν […]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "g",
+        "title": "g · Unplaced traces",
+        "note": "Three traces of verse. Their position in the roll is unknown.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] μ̣ει̣ […]",
+            "en": "[…]"
+          },
+          {
+            "n": "2",
+            "grc": "[…] ενεθ […]",
+            "en": "[…]"
+          },
+          {
+            "n": "3",
+            "grc": "[…] μο̣◦ […]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ],
+        "gapBefore": "The remaining pieces have no established position."
+      },
+      {
+        "id": "h",
+        "title": "h · Unplaced traces",
+        "note": "Only the ends of two lines survive.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] ◦ει",
+            "en": "[…]"
+          },
+          {
+            "n": "2",
+            "grc": "[…] η̣ν",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "i",
+        "title": "i · Unplaced trace",
+        "note": "Three letters from one line.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] εμα […]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "j",
+        "title": "j · Unplaced trace",
+        "note": "One uncertain letter.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] υ̣ […]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "k",
+        "title": "k · Unplaced trace",
+        "note": "One uncertain letter.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] τ̣ […]",
+            "en": "[…]"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Manuscript photograph · BNU Strasbourg",
+            "url": "https://empedocles.org/img/6.jpeg"
+          }
+        ]
+      }
+    ],
+    "review": [
+      "The Strasbourg photographs were checked for line division, surviving letters and the sides of each break. Accents, word division and punctuation are editorial.",
+      "The readings were compared with the apparatus of Janko and the separate quotations in Simplicius, Aristotle, Plutarch and Porphyry. Bracketed restorations from these parallels are identified by section.",
+      "The English follows the transcribed Greek line by line. Where no word can be identified, the English shows only a gap. Readings of the first hand are used where the papyrus was later corrected from “we” to a third-person or participial form."
+    ]
+  },
+  "cairo": {
+    "witness": "cairo",
+    "title": "Cairo",
+    "inventory": "P.Fouad inv. 218",
+    "description": "A fragment in Cairo preserves the ends of thirteen lines in one column and the beginnings or traces of seventeen in the next. The first editors connect the iron in column I with the outflow of particles. Column II turns to what the senses can perceive.",
+    "orderNote": "The two columns stand beside one another on the same piece of papyrus. Their place relative to the Strasbourg pieces remains uncertain.",
+    "sources": [
+      {
+        "label": "Carlig, Martin and Primavesi (2025) · columns I and II, pp. 98–108",
+        "url": "https://orbi.uliege.be/handle/2268/329390"
+      },
+      {
+        "label": "IFAO · photograph of the Greek face",
+        "url": "https://empedocles.org/img/11.jpeg"
+      },
+      {
+        "label": "IFAO · infrared photograph of the Greek face",
+        "url": "https://empedocles.org/img/13.jpeg"
+      },
+      {
+        "label": "Diplomatic transcription for comparison",
+        "url": "https://empedocles.org/#Cairo-Fragments-Text"
+      }
+    ],
+    "sections": [
+      {
+        "id": "i",
+        "title": "Column I",
+        "note": "Only line endings survive. In line 3 the scribe added the iota above the line (⸌ι⸍). Line 7 ends with a blank. At line 11 only the ending -ηρ can be read.",
+        "lines": [
+          {
+            "n": "1",
+            "grc": "[…] [ἔ]τι καὶ νῦν",
+            "en": "[…] even now"
+          },
+          {
+            "n": "2",
+            "grc": "[…] ·ωσιν",
+            "en": "[…]"
+          },
+          {
+            "n": "3",
+            "grc": "[…] ····ε⸌ι⸍ς",
+            "en": "[…]"
+          },
+          {
+            "n": "4",
+            "grc": "[…] · σίδηρο̣ν",
+            "en": "[…] iron"
+          },
+          {
+            "n": "5",
+            "grc": "[…]ν ἀποπέμπει",
+            "en": "[…] sends forth"
+          },
+          {
+            "n": "6",
+            "grc": "[…]···ν ἐμοῖσιν",
+            "en": "[…] of mine"
+          },
+          {
+            "n": "7",
+            "grc": "[…] ··",
+            "en": "[…]"
+          },
+          {
+            "n": "8",
+            "grc": "[…]φρα̣····",
+            "en": "[…]"
+          },
+          {
+            "n": "9",
+            "grc": "[…] οὐδ’ ἀπὸ τ̣·[…]·ου",
+            "en": "[…] nor from […]"
+          },
+          {
+            "n": "10",
+            "grc": "[…]τ̣·ν̣",
+            "en": "[…]"
+          },
+          {
+            "n": "11",
+            "grc": "[…]ηρ",
+            "en": "[…]"
+          },
+          {
+            "n": "12",
+            "grc": "[…] [πυ]κνῶς",
+            "en": "[…] [closely]"
+          },
+          {
+            "n": "13",
+            "grc": "[…]ε̣ν ἴσθι",
+            "en": "[…] know"
+          }
+        ]
+      },
+      {
+        "id": "ii",
+        "title": "Column II",
+        "gapBefore": "Lines 14–30 are lost.",
+        "note": "The reference numbers continue from the first column. The beginnings of lines 45–47 are also torn away. In line 43 the tongue is in the accusative on the editors’ reading. The governing verb is lost.",
+        "lines": [
+          {
+            "n": "31",
+            "grc": "καίτοι πῶ[ς] […]",
+            "en": "And yet how […]"
+          },
+          {
+            "n": "32",
+            "grc": "ἢ μεῖζον τῶν μ[…]",
+            "en": "or greater than the […]"
+          },
+          {
+            "n": "33",
+            "grc": "ἀλλὰ τάδ’ ἀμφοτέ[…]",
+            "en": "but these things, both […]"
+          },
+          {
+            "n": "34",
+            "grc": "δηλοῦται τὰ κατ’ ο̣[…]",
+            "en": "are made clear, the things concerning […]"
+          },
+          {
+            "n": "35",
+            "grc": "πεύσηι· πᾶν γὰρ ·[…]",
+            "en": "you will learn. For every […]"
+          },
+          {
+            "n": "36",
+            "grc": "φαίνεται ἀνθρ̣[ώποισιν] […]",
+            "en": "appears [to mortals] […]"
+          },
+          {
+            "n": "37",
+            "grc": "κοίλας εὐτρήτω̣[ν] […]",
+            "en": "hollow, of well-pierced […]"
+          },
+          {
+            "n": "38",
+            "grc": "φάσματα τοσσο̣·[…]",
+            "en": "appearances, to such an extent […]"
+          },
+          {
+            "n": "39",
+            "grc": "γυίων ὅσσον εκ̣[…]",
+            "en": "of the limbs, as much as […]"
+          },
+          {
+            "n": "40",
+            "grc": "μείζονά τ’ ἀλλή̣[λων] […]",
+            "en": "and greater [than one another] […]"
+          },
+          {
+            "n": "41",
+            "grc": "καὶ διὰ τοῦτ’ οὔτ’ […]",
+            "en": "and for this reason neither […]"
+          },
+          {
+            "n": "42",
+            "grc": "οὔτε ὦτα λεύσ̣[σει] […]",
+            "en": "nor do ears [see] […]"
+          },
+          {
+            "n": "43",
+            "grc": "οὐδ’ ἂν γλῶσσα̣[ν] […]",
+            "en": "nor could […] the tongue […]"
+          },
+          {
+            "n": "44",
+            "grc": "···ς̣ ἀ̣ι̣εὶ καὶ γλῶ[σσα] […]",
+            "en": "[…] always, and [the tongue] […]"
+          },
+          {
+            "n": "45",
+            "grc": "[…]·σιν τούτω̣[ν] […]",
+            "en": "[…] [of these] […]"
+          },
+          {
+            "n": "46",
+            "grc": "[…] [ἂ]ν ὁρᾶι τόδ[ε] […]",
+            "en": "[…] may see this […]"
+          },
+          {
+            "n": "47",
+            "grc": "[…]·σ̣φ̣[…]ν το[…]",
+            "en": "[…]"
+          }
+        ]
+      }
+    ],
+    "review": [
+      "The colour and infrared photographs were compared line by line with the diplomatic transcription. Word spacing, accents and punctuation are editorial. A middle dot marks an unreadable letter trace.",
+      "The English follows the surviving words and short marked completions. A bare gap stands where isolated endings yield no secure sense. In I.6 the possessive survives without its noun, and in II.32 μεῖζον is comparative.",
+      "The interpretation was compared with the published Greek readings and Robi Arquette’s English. The traces at II.41–43 preserve the contrast between senses. The lost objects and the verb governing “tongue” remain open."
+    ]
+  }
+}
