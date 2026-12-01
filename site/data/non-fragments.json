@@ -3769,6 +3769,16 @@
       "category": "indirect-testimony",
       "reason": "Censorinus, On the Birthday 7.6, reports that almost everyone who followed Epicharmus denied eighth-month birth. The plural verb belongs to those later authorities. He supplies no quotation or identifiable technical term from Epicharmus.",
       "originalSourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:59/"
+    },
+    {
+      "id": "87-B-93",
+      "chapter": 87,
+      "author": "Antiphon the Sophist",
+      "reference": "DK 87 B 93",
+      "collection": "DK",
+      "category": "testimony",
+      "reason": "Philodemus criticizes a group of authors and names Antiphon among them. He gives two incompatible views on the sounds that please the ear and does not specify which was Antiphon’s. No words of Antiphon are quoted.",
+      "originalSourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:93/"
     }
   ]
 }

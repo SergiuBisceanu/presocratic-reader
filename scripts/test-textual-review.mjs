@@ -22,6 +22,9 @@ test('Published collation identifies the exact original and translation of each 
       const row = records.get(key);
       assert.ok(row, key);
       assert.equal(row.language, option.language, key);
+      assert.deepEqual(row.checks, reading.translationReview.checks, key);
+      assert.equal(new Set(row.checks).size, 3, key);
+      assert.ok(row.checks.every(check => typeof check === 'string' && check.trim()), key);
       assert.equal(row.originalSha256, digest(reading.greek || fragment.greek), key);
       assert.equal(row.canonicalSha256 || row.originalSha256, digest(fragment.greek), key);
       assert.equal(row.translationSha256, digest(reading.english || reading.fallbackTranslation.text), key);
@@ -148,4 +151,35 @@ test('Gorgias B1 keeps the two reports by Isocrates separate', () => {
   assert.ok(readings.some(reading => reading.translator === 'Joshua Dinsdale'));
   assert.ok(fragment.originalEditorialNotes.some(note => note.includes('Norlin') && note.includes('Antidosis')));
   for (const reading of readings) assert.equal(reading.greek, helen);
+});
+
+test('A lexical gloss and parallel omen reports stay within their quoted words', () => {
+  const fragments = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  const verb = fragments.get('68-B-144a');
+  const english = verb.translations.find(o => o.language === 'en' && o.reading.translationKind === 'ai').reading;
+  assert.equal(verb.greek, 'ἀναβήσομαι');
+  assert.equal(english.english, 'I shall go back.');
+  assert.ok(english.translationNotes.some(note => note.includes('Photius') && note.includes('beginning')));
+
+  const omens = fragments.get('87-B-81a');
+  const translation = omens.translations.find(o => o.language === 'en' && o.reading.translationKind === 'ai').reading;
+  assert.equal(omens.greek.split(/\n\s*\n/).length, 2);
+  assert.equal(translation.english.split(/\n\s*\n/).length, 2);
+  assert.ok(omens.witnessContext.greek.length > omens.greek.length);
+  assert.ok(!fragments.has('87-B-93'));
+  assert.ok(data('non-fragments').entries.some(entry => entry.id === '87-B-93' && entry.originalSourceUrl));
+});
+
+test('Philodemus’s objections to Nausiphanes remain available with the full source', () => {
+  const fragment = data('corpus').fragments.find(f => f.id === '75-B-2');
+  const source = fragment.witnessContext;
+  const passages = text => text.split(/\n\s*\n/);
+  const original = passages(fragment.greek);
+  assert.deepEqual(original, source.parts);
+  assert.equal(passages(fragment.english).length, original.length);
+  assert.equal(passages(fragment.witnessEnglish.text).length, passages(source.greek).length);
+  const opening = 'ἔτι τίν’ ἂν εἴδησιν ἔχων';
+  assert.ok(source.greek.includes(opening));
+  assert.ok(!fragment.greek.includes(opening));
+  assert.equal(fragment.originalLabel, 'Indirect report');
 });
