@@ -1,0 +1,1531 @@
+{
+  "scope": "Words and expressions cited in isolation, indirect reports, and disputed material in the reading collection. Notes identify the witness and distinguish its attribution from the judgment of the editors. The Parmenides, Heraclitus and Empedocles entries also cover their doubtful appendices in Diels–Kranz.",
+  "entries": {
+    "1-B-22": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Clement of Alexandria, Stromata, v 49",
+      "note": "Clement quotes Epigenes explaining ten expressions from Orphic poetry. The expressions come from separate examples.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:22/"
+    },
+    "2-B-17": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Apollonius, Scholia on the Argonautica, III 1377",
+      "note": "The scholion distinguishes Musaeus’s name for shooting stars from Apollonius’s wording.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/183/mode/1up"
+    },
+    "3-B-3": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Aristotle, Politics, A 2. 1252ᵇ 13",
+      "note": "Aristotle gives Epimenides’ name for people who share a household. The manuscript readings differ between sharing a manger and sharing a hearth.",
+      "sourceUrl": "https://en.wikisource.org/wiki/Page:Aristotle%27s_Politics.djvu/35"
+    },
+    "3-B-26": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "John Lydus, On the Months, 4.17",
+      "note": "John Lydus attributes the two names for the Dioscuri to the circle of Epimenides.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:26/"
+    },
+    "7-B-1a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Achilles (astronomical writer), Introduction to Aratus, 3",
+      "note": "Achilles says Pherecydes called water Chaos.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/202/mode/1up"
+    },
+    "7-B-4": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Eusebius of Caesarea, Preparation for the Gospel, 1.10.50 (quoting Philo of Byblos)",
+      "note": "Philo of Byblos, quoted by Eusebius, names Ophion and the Ophionidae in his account of Pherecydes.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/203/mode/1up"
+    },
+    "7-B-6": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Porphyry, On the Cave of the Nymphs, 31",
+      "note": "Porphyry lists five features of Pherecydes’ account in a discussion of caves.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/204/mode/1up"
+    },
+    "7-B-7": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Porphyry, To Gaurus, p. 34.26 Kalbfleisch",
+      "note": "Porphyry records “the outflow” in a discussion of interpretations of Pherecydes.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L54"
+    },
+    "7-B-9": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Herodian, On Unique Diction, p. 7.4",
+      "note": "Herodian identifies a distinctive form of the goddess Rhea’s name.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L62"
+    },
+    "7-B-10": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Apollonius Dyscolus, On the Pronoun, p. 65.15 Schneider",
+      "note": "Apollonius gives two Ionic forms of “of me,” citing both Pherecydes and Democritus.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L66"
+    },
+    "7-B-12": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Diogenes Laertius, Lives of Eminent Philosophers, I 119",
+      "note": "Diogenes Laertius records Pherecydes’ name for a table in the language of the gods.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/205/mode/1up"
+    },
+    "7-B-14": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "John Lydus, On the Months, 2.7",
+      "note": "John Lydus attributes this name for the number two to the circle of Pherecydes.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L86"
+    },
+    "9-B-4": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Etymologicum Magnum, s.v. Koios",
+      "note": "The etymological lexicon cites Acusilaus for the masculine and feminine names of the Titans.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/acusilaus-argos-cosmogony-bls-ad.grc.md?plain=1#L38"
+    },
+    "9-B-30": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Hesiod, Scholia on the Theogony, 379",
+      "note": "The scholion identifies an epithet of the west wind in Acusilaus’s account.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/210/mode/1up"
+    },
+    "12-B-3": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Aristotle, Physics, iii. 4; 203 b 13 ff",
+      "note": "Aristotle ascribes the description “immortal and indestructible” to Anaximander and to other writers on nature.",
+      "sourceUrl": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_8"
+    },
+    "12-B-4": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Aëtius (Diels’s reconstructed collection), Opinions of the Philosophers, 2.20.1",
+      "note": "Aëtius describes the opening in Anaximander’s model of the sun by comparison with the nozzle of a bellows. The comparison comes through a report.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/anaximander-miletus-nature-infinite-aua-ab.grc.md?plain=1#L38"
+    },
+    "21-B-20": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Diogenes Laertius, Lives of Eminent Philosophers, 1.111",
+      "note": "Diogenes Laertius reports the lifespan Xenophanes had heard attributed to Epimenides. The words give a number of years.",
+      "sourceUrl": "https://eulogikon.org/works/xenophanes-colophon-symposium-piety-beu-ad"
+    },
+    "21-B-21": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Aristophanes, Scholia on Peace, 697",
+      "note": "The witness says Xenophanes used this insult of Simonides.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/50/mode/1up"
+    },
+    "21-B-21a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Oxyrhynchus Homer scholia, Homeric commentary, P.Oxy. VIII 1087, line 40",
+      "note": "A papyrus commentary cites this form of a name from book five of the Satires.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/xenophanes-colophon-symposium-piety-beu-ad.grc.md?plain=1#L118"
+    },
+    "21-B-39": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Julius Pollux, Onomasticon, 6.46",
+      "note": "Pollux says he found this tree name in Xenophanes’ On Nature.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/52/mode/1up"
+    },
+    "21-B-40": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Etymologicum Genuinum, under βρόταχον",
+      "note": "The lexicon cites Xenophanes for an Ionic form of the word for a frog.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/52/mode/1up"
+    },
+    "21-B-41": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "John Tzetzes, Commentary on Dionysius Periegetes, line 940, p. 1010 Bernhardy",
+      "note": "Tzetzes describes an unnamed satirist’s pronunciation and mentions both Xenophanes and Timon as possible satirists.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/52/mode/1up"
+    },
+    "22-B-65": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Hippolytus, Refutation of All Heresies, 9.10",
+      "note": "Hippolytus says Heraclitus called fire “want” and “satiety.” The two names are cited together in his explanation.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:65/"
+    },
+    "22-B-81": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Philodemus, On Rhetoric, I, columns 57 and 62",
+      "note": "Philodemus cites Heraclitus for a short epithet in a discussion of rhetoric. Its force and original referent are disputed.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:81/"
+    },
+    "22-B-122": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Suda, s.v. ἀμφισβατεῖν; ἀγχιβατεῖν",
+      "note": "The Suda attributes a single noun to Heraclitus. Its sense is disputed, and the lexicon gives no sentence to fix it.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:122/"
+    },
+    "22-B-126a": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Anatolius, On the Decad, p. 36 Heiberg",
+      "note": "Anatolius names Heraclitus in his discussion of the number seven. Diels doubted the source and its language. Heinrich Gomperz defended the attribution.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n190/mode/1up"
+    },
+    "22-B-126b": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Anonymous commentary on Plato’s Theaetetus, col. 71.12",
+      "note": "The commentator discusses Epicharmus on growth. The name of Heraclitus and much of the apparent quotation depend on editorial restoration.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n190/mode/1up"
+    },
+    "22-B-127": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Theosophy attributed to Aristocritus, §69",
+      "note": "The collection credits Heraclitus with this rebuke to the Egyptians. A similar rebuke circulates under the name of Xenophanes.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n190/mode/1up"
+    },
+    "22-B-128": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Theosophy attributed to Aristocritus, §74",
+      "note": "The Theosophy puts the saying in Heraclitus’s mouth. Diels compares the Christian expansion of B5 in the Acts of Apollonius.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n190/mode/1up"
+    },
+    "22-B-129": {
+      "kind": "quotation",
+      "attribution": "named",
+      "witness": "Diogenes Laertius, Lives 8.6",
+      "note": "Diogenes explicitly quotes Heraclitus on Pythagoras. Diels doubted the quotation. Kranz argued for its authenticity in his note to this passage.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-130": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Munich Latin collection of sayings 1.19",
+      "note": "The maxim survives here in Latin under the name of Heraclitus. The collection gives no Greek wording.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-131": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Paris collection of sayings, no. 209 Sternbach",
+      "note": "The Paris collection attributes the maxim to Heraclitus. Stobaeus gives it to Bion. Kranz regarded the Heraclitean attribution as probable.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-132": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Vatican collection of sayings, no. 312 Sternbach",
+      "note": "The saying about honours comes from the Vatican collection. Its attribution rests on that collection’s grouping of the sayings.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-133": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Vatican collection of sayings, no. 313 Sternbach",
+      "note": "The maxim occurs among the Vatican sayings ascribed to Heraclitus. The Greek leaves open whether the opponents face truthful people or truths.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-134": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Vatican collection of sayings, no. 314 Sternbach",
+      "note": "The Vatican collection credits the comparison of education to a second sun to Heraclitus. The same saying was also attributed to Plato.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-135": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Vatican collection of sayings, no. 315 Sternbach",
+      "note": "The collection reports what Heraclitus said about a good reputation in indirect speech. The attribution rests on the collection.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n191/mode/1up"
+    },
+    "22-B-136": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Bodleian scholium on Epictetus, p. lxxi Schenkl",
+      "note": "The scholium heads the line with Heraclitus’s name. DK identifies it as a Byzantine imitation of B24.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n192/mode/1up"
+    },
+    "22-B-137": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Stobaeus, Anthology 1.5.15",
+      "note": "Only the opening words survive. Diels connected the statement about fate with Chrysippus. Other editors defended its attribution to Heraclitus.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n192/mode/1up"
+    },
+    "22-B-138": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Paris, gr. 1630, fol. 191r and Greek Anthology 9.359",
+      "note": "A medieval heading ascribes this epigram to Heraclitus. The Greek Anthology transmits competing attributions. Its author remains uncertain.",
+      "sourceUrl": "https://anthologiagraeca.org/passages/urn:cts:greekLit:tlg7000.tlg001.ag:9.359/"
+    },
+    "22-B-139": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Catalogue of Greek Astrological Manuscripts, IV and VII",
+      "note": "A Byzantine astrological text circulated under Heraclitus’s name. DK gives its opening and closing words, with the intervening passage omitted.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/n192/mode/1up"
+    },
+    "23-B-54": {
+      "kind": "word",
+      "attribution": "reassigned",
+      "witness": "Varro, On the Latin Language, 5.68",
+      "note": "Varro expressly cites Ennius’s Latin Epicharmus for this name of the moon. No Greek wording by Epicharmus survives here.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/98/mode/1up"
+    },
+    "23-B-58a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "The Antiatticist, Antiatticist, Bekker, Anecdota Graeca, p. 98.32",
+      "note": "The Antiatticist cites the Chiron attributed to Epicharmus for the name of half a Sicilian litra.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/99/mode/1up"
+    },
+    "23-B-63": {
+      "kind": "word",
+      "attribution": "spurious",
+      "witness": "The Antiatticist, Antiatticist, Bekker, Anecdota Graeca, p. 99.1",
+      "note": "The Antiatticist cites a cookery work circulating under Epicharmus’s name for this unit of measure. Diels marks the work spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/99/mode/1up"
+    },
+    "28-B-15a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Basil, Scholia on the Hexaemeron, 25, p. 201.2 Pasquali",
+      "note": "A scholion on Basil says Parmenides called the earth “rooted in water” in his verse. Only the adjective is quoted.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:15a/"
+    },
+    "28-B-20": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Hippolytus, Refutation of All Heresies, V 8 p. 115, 76",
+      "note": "Hippolytus introduces these three verses with “the poet says.” He gives no name. Diels prints the attribution to Parmenides as doubtful.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:20/"
+    },
+    "28-B-21": {
+      "kind": "report",
+      "attribution": "reassigned",
+      "witness": "Aëtius (Diels’s reconstructed collection), Placita, 2.30.4",
+      "note": "Aëtius reports a theory of the moon’s appearance. Diels assigns the descriptive word ψευδοφανῆ to Theophrastus and classes the passage as spurious.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:21/"
+    },
+    "28-B-22": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Suda, s.v. ὡς",
+      "note": "The Suda cites “Parmenides” for the expression. Diels identifies the words in Plato’s dialogue Parmenides at 135a.",
+      "sourceUrl": "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Parm.+135a"
+    },
+    "28-B-23": {
+      "kind": "expression",
+      "attribution": "spurious",
+      "witness": "Suda, under μακάρων νῆσοι",
+      "note": "The Suda attributes an old name for the citadel of Thebes to Parmenides. Diels places the entry among the spuria.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/125/mode/1up"
+    },
+    "28-B-25": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Stobaeus, Eclogues, I, p. 144.19 Wachsmuth",
+      "note": "Stobaeus transmits these words under Parmenides’ name. Diels assigns the line to Empedocles, whose verse appears at 31 B 28.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:25/"
+    },
+    "31-B-7": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀγένητα",
+      "note": "Hesychius cites Empedocles for a word meaning “uncreated” and explains it as referring to the elements.",
+      "sourceUrl": "https://ancientlibrary.net/hesychius-of-alexandria-lexicon/#:~:text=%CF%80%CE%B1%CF%81%E1%BD%B0%20%E1%BC%98%CE%BC%CF%80%CE%B5%CE%B4%CE%BF%CE%BA%CE%BB%CE%B5%E1%BF%96"
+    },
+    "31-B-10": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, Against Colotes, 11, 1113A",
+      "note": "Plutarch cites Empedocles’ epithet for death in a discussion of how people speak of birth and dying.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg140.perseus-grc2:11/"
+    },
+    "31-B-18": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Plutarch, On Isis and Osiris, 48, 370D",
+      "note": "Plutarch lists names Empedocles gave the beneficent principle. Diels isolates the term for Love or Friendship here.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg089.perseus-grc2:48/"
+    },
+    "31-B-19": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, On the Principle of Cold, 952 B",
+      "note": "Plutarch gives this epithet of Love in his account of how Empedocles named the powers at work in nature.",
+      "sourceUrl": "https://ancientlibrary.net/empedocles-fragments/#:~:text=σχεδύνην"
+    },
+    "31-B-60": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, Against Colotes, 1123 B",
+      "note": "Plutarch preserves a pair of epithets for creatures in Empedocles’ account of the formation of living beings.",
+      "sourceUrl": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+    },
+    "31-B-69": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Proclus, Commentary on Plato’s Republic, II, p. 34.25 Kroll",
+      "note": "Proclus cites the designation “twice-bearing” in a discussion of the times at which children can be born.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg4036.tlg001.opp-grc1:8/"
+    },
+    "31-B-70": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Rufus of Ephesus, On the Names of the Parts of the Human Body, §229, p. 166.11 Daremberg–Ruelle",
+      "note": "Rufus cites Empedocles’ use of a term for the membrane surrounding a fetus. The historical English “sheepskin” reflects the proposed connection with the word for a lamb.",
+      "sourceUrl": "https://archive.org/details/BIUSante_36058/page/n223/mode/1up"
+    },
+    "31-B-97": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Aristotle, Parts of Animals, 1.1, 640a18",
+      "note": "Aristotle reports that Empedocles explained the shape of the spine by its breaking as the fetus turned. The passage gives no direct quotation of his verse.",
+      "sourceUrl": "https://aristotle.johnhboyer.com/PA/book/1/?loc=640a:19"
+    },
+    "31-B-99": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Theophrastus, On the Senses, §9",
+      "note": "Theophrastus compares the ear to a bell in reporting Empedocles’ account of hearing, and says he called it a “fleshy sprout.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0093.tlg003.1st1K-grc1:1/"
+    },
+    "31-B-148": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, Table Talk, 683 E",
+      "note": "Plutarch quotes this epithet while explaining Empedocles’ image of the body enclosing the soul.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg112.perseus-grc2:5.8/"
+    },
+    "31-B-149": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Plutarch, Table Talk, 5.8.2, 683E",
+      "note": "Plutarch cites “cloud-gathering” as Empedocles’ epithet for air.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg112.perseus-grc2:5.8/"
+    },
+    "31-B-150": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, Table Talk, 683 E",
+      "note": "Plutarch gives the liver as an example of Empedocles’ use of descriptive epithets.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg112.perseus-grc2:5.8/"
+    },
+    "31-B-151": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Plutarch, Dialogue on Love, 13, 756E",
+      "note": "Plutarch attributes the epithet “life-giving” to Empedocles in speaking of Aphrodite.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg113.perseus-grc2:13/"
+    },
+    "31-B-153": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. βαυβώ",
+      "note": "Hesychius gives Empedocles as a witness for the use of this word to mean “belly.”",
+      "sourceUrl": "https://ancientlibrary.net/hesychius-of-alexandria-lexicon/7/#:~:text=%CF%84%CE%B9%CE%B8%CE%AE%CE%BD%CE%B7%20%CE%94%CE%AE%CE%BC%CE%B7%CF%84%CF%81%CE%BF%CF%82"
+    },
+    "31-B-154a": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Plutarch, On the Eating of Flesh 2.1, 996e",
+      "note": "Plutarch quotes this line without naming its poet. Diels–Kranz place it among the doubtful attributions.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/372/mode/1up"
+    },
+    "31-B-154b": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Plutarch, On the Eating of Flesh 2.4, 998a",
+      "note": "The two lines quoted by Plutarch are Aratus, Phaenomena 131–132. The later Diels–Kranz edition identifies the passage explicitly.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/372/mode/1up"
+    },
+    "31-B-154c": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Suda, s.v. αὐτίκα",
+      "note": "The Suda transmits this line as a proverb. Diels–Kranz list the attribution to Empedocles as doubtful.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/372/mode/1up"
+    },
+    "31-B-154d": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Hippolytus, Refutation of All Heresies 5.8",
+      "note": "Hippolytus quotes an unnamed poet. Diels–Kranz cross-reference the same lines under Parmenides B20.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/372/mode/1up"
+    },
+    "31-B-155": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Diogenes Laertius, Lives 8.43",
+      "note": "Diogenes reports Hippobotus’s attribution of the address to Telauges. Diels–Kranz print it under the heading for spurious fragments.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/373/mode/1up"
+    },
+    "31-B-156": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Diogenes Laertius, Lives 8.60",
+      "note": "Diogenes attributes the epigram for Pausanias to Empedocles. The Greek Anthology credits Simonides, and Diels–Kranz place it among the spurious fragments.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/373/mode/1up"
+    },
+    "31-B-157": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Diogenes Laertius, Lives 8.65",
+      "note": "Diogenes gives two versions of the epitaph for Acron and reports a competing attribution to Simonides. Diels–Kranz classify the epigram as spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/373/mode/1up"
+    },
+    "31-B-158": {
+      "kind": "quotation",
+      "attribution": "spurious",
+      "witness": "Hierocles, Commentary on the Golden Verses 24",
+      "note": "The words close Hierocles’s discussion after his quotation of B121. Diels–Kranz print them among the spurious fragments.",
+      "sourceUrl": "https://archive.org/details/diefragmenteder001/page/374/mode/1up"
+    },
+    "37-B-3": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Philodemus, On Music, 1, fr. 11, p. 7 Kemke",
+      "note": "A damaged passage of Philodemus ascribes this phrase about a game to Damon. Part of the attribution is restored.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/damon-athens-music-virtue-eni-ab.grc.md?plain=1#L34"
+    },
+    "37-B-9": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Plato, Republic, 3, 400a–c",
+      "note": "Plato’s Socrates recalls names Damon used for rhythms and acknowledges uncertainty about the details.",
+      "sourceUrl": "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Rep.+3.400a"
+    },
+    "58-B-37": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Aristotle, On the Heavens, II.13, 293a18",
+      "note": "Aristotle reports two Pythagorean names, one for the counter-earth and one for the central fire.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/278/mode/1up"
+    },
+    "58-B-42": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "Aristotle, On Sense and Its Objects, 3, 439a30",
+      "note": "Aristotle says the Pythagoreans used the word for colour to denote a surface.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/279/mode/1up"
+    },
+    "64-B-10": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Herodian, On Peculiar Diction, I, p. 7.8",
+      "note": "Herodian cites Diogenes for an unusual feminine adjective meaning “full.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1319.tlg002.1st1K-grc1:10/"
+    },
+    "68-B-1a": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Philodemus, On Death, 39.9 Mekler",
+      "note": "Philodemus invokes Democritus for this expression about filling oneself, in a discussion of fear of death.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:1a/"
+    },
+    "68-B-13": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Apollonius Dyscolus, On Pronouns, p. 65, 15",
+      "note": "Apollonius gives two Ionic forms of “of me,” citing Democritus and Pherecydes.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:13/"
+    },
+    "68-B-19": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Eustathius, Commentary on the Iliad, III.1, p. 370, line 15",
+      "note": "Eustathius gives Democritus’s forms of two letter names, gamma and mu.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:19/"
+    },
+    "68-B-20": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Scholia on Dionysius Thrax, Scholia on the Art of Grammar, p. 184, 3 ff",
+      "note": "A scholion cites Democritus for two unusual genitives of Greek letter names.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:20/"
+    },
+    "68-B-24": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "Eustathius, Commentary on the Odyssey, XV.376, p. 1784",
+      "note": "Eustathius reports that Democritus named Poverty as Eumaeus’s mother.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:24/"
+    },
+    "68-B-29": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Apollonius of Citium, Commentary on Hippocrates’ On Joints, p. 6, line 29 (Schöne)",
+      "note": "Apollonius reports Democritus’s use of the word in explaining a raised rim.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:29/"
+    },
+    "68-B-29a": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Apollonius Dyscolus, On Pronouns, p. 92, 20",
+      "note": "Apollonius illustrates three plural pronouns, citing the usage of several Ionic authors together.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:29a/"
+    },
+    "68-B-120": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Erotianus, Collection of Hippocratic Words, p. 131, 12",
+      "note": "Erotian says Democritus used this term for the movement of the arteries.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:120/"
+    },
+    "68-B-121": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Eustathius, Commentary on the Odyssey, II.190, p. 1441",
+      "note": "Eustathius preserves this superlative in a discussion of adjective forms.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:121/"
+    },
+    "68-B-122": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Etymologicum Genuinum, s.v. ἀλαπάξαι",
+      "note": "The lexicon identifies the word Democritus used for pits dug by hunters.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:122/"
+    },
+    "68-B-122a": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Etymologicum Genuinum, s.v. γυνή",
+      "note": "The lexicon attributes an etymology linking γυνή (woman) with γονή (seed) to Democritus. The heading γυνή belongs to the lexicon.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:122a/"
+    },
+    "68-B-123": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Etymologicum Genuinum, s.v. δείκελον",
+      "note": "The lexicon explains the word as an emanation resembling its object in Democritus’s usage.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:123/"
+    },
+    "68-B-128": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Herodian, On General Prosody, I.355.19 Lentz",
+      "note": "Herodian records the compound because its grammatical form is unusual. Its meaning is uncertain.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+    },
+    "68-B-129a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Herodian, On Changes in Words, II.224, note, Lentz",
+      "note": "The grammarian cites a form of “lean” written without the usual nasal consonant.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+    },
+    "68-B-130": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀμφιδητιοι",
+      "note": "Hesychius attributes the form to Democritus. Both its spelling and the explanation about hollow rings are uncertain.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:130/"
+    },
+    "68-B-131": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀπάτητον",
+      "note": "Hesychius explains the adjective as describing something irregularly put together.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:131/"
+    },
+    "68-B-132": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀσκαληρές",
+      "note": "Hesychius glosses the adjective as “equal-sided.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:132/"
+    },
+    "68-B-133": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. βροχμώδης",
+      "note": "Hesychius explains the adjective by terms for moisture and softness.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:133/"
+    },
+    "68-B-134": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. βρόχος",
+      "note": "Hesychius cites Democritus alongside a gloss for a loop or strap.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:134/"
+    },
+    "68-B-135": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. δεξαμεναί",
+      "note": "Hesychius gives vessels for water and vessels in the body as senses of this plural noun.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:135/"
+    },
+    "68-B-136": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. δυοχοῖ",
+      "note": "Hesychius gives a verb meaning “puts a lid on.” The transmitted spelling is uncertain.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:136/"
+    },
+    "68-B-137": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. συγγονή",
+      "note": "Hesychius names Democritus and glosses the term as a joining together.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:137/"
+    },
+    "68-B-138": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀμειψικοσμίη",
+      "note": "Hesychius explains a change of worlds but gives no author’s name. Diels includes the word under Democritus.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:138/"
+    },
+    "68-B-139": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀμειψιρυσμεῖν",
+      "note": "Hesychius glosses the verb without naming Democritus. Diels compares the related vocabulary in B8a.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:139/"
+    },
+    "68-B-139a": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἀμειψίχροον",
+      "note": "Hesychius gives a partly restored form meaning “colour-changing.” The gloss does not name Democritus.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/democritus-abdera-underworld-soul-byu-ab.grc.md?plain=1#L910"
+    },
+    "68-B-140": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. εὐεστώ",
+      "note": "Hesychius glosses the word as well-being without naming an author. Diels points to parallels for the attribution.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:140/"
+    },
+    "68-B-141": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Hesychius of Alexandria, Lexicon, s.v. ἰδέα",
+      "note": "Hesychius includes the smallest body among the senses of “form.” He names no author. Diels compares B6.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:141/"
+    },
+    "68-B-142": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Commentator on Plato’s Philebus, Commentary on Plato’s Philebus, 24 (p. 242 Stallbaum)",
+      "note": "A commentator invokes Democritus for the image of names as speaking statues of the gods.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up"
+    },
+    "68-B-144a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Photius, Lexicon, A, p. 106, line 23",
+      "note": "Photius quotes the first-person verb “I shall go back” and supplies the destination in his own explanation.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:144a/"
+    },
+    "68-B-150": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Plutarch, Table Talk, 1.1.5, 614d–e",
+      "note": "Plutarch applies two words attributed to Democritus to people prone to argumentative conversation.",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/78851/pg78851-images.html"
+    },
+    "68-B-162": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Homer, Scholia A and B on the Iliad, 13.137",
+      "note": "A Homeric scholiast records Democritus’s term for a cylindrical shape.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/92/mode/1up"
+    },
+    "68-B-168": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Simplicius, Commentary on Aristotle’s Physics, 1318, 34",
+      "note": "Simplicius uses a plural subject for the atomists and gives two expressions about the atoms separately.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:168/"
+    },
+    "68-B-298": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Suda, s.v. ᾱ (ἅ)",
+      "note": "The Suda distinguishes Democritus’s possessive use of this form from other authors’ uses.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:298/"
+    },
+    "73-B-14": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Erotian, Collection of Hippocratic Words, p. 55.7 Nachmanson, s.v. κυρβασίην",
+      "note": "Erotian reports Hecataeus’s account of what comic poets called a foreign felt cap.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/hecataeus-abdera-hyperboreans-hoe-ad.grc.md?plain=1#L90"
+    },
+    "82-B-15": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Aristotle, Rhetoric, Γ 3. 1405b 34",
+      "note": "Aristotle quotes separate examples of compound diction from Gorgias.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/265/mode/1up"
+    },
+    "82-B-24": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Plutarch, Table Talk, 7.10.2, 715e",
+      "note": "Plutarch quotes this description of Aeschylus’s Seven against Thebes as a judgement by Gorgias.",
+      "sourceUrl": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/8/5/78851/78851-h/78851-h.htm#Page_397"
+    },
+    "86-B-2": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "Scholia on Apollonius, Scholia on the Argonautica, 3.1179",
+      "note": "A scholiast reports that Hippias named the people called the Sown Men in his Names of Peoples.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/hippias-elis-olympic-victors-dqg-ad.grc.md?plain=1#L30"
+    },
+    "86-B-10": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "Phrynichus the Atticist, Eclogue, 312 Lobeck",
+      "note": "Phrynichus reports an attribution of this term for a deposit to Hippias and Ion.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1434.tlg004.1st1K-grc1:10/"
+    },
+    "86-B-14": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Pindar, Scholia on the Pythian Odes, 4.288",
+      "note": "A Pindaric scholiast contrasts Hippias’s name for Phrixus’s stepmother with the name in Pindar.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1434.tlg004.1st1K-grc1:14/"
+    },
+    "87-B-3": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 6.143",
+      "note": "The lexicon cites this expression from On Truth and contrasts it with another form in a work of disputed authorship.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/37/mode/1up"
+    },
+    "87-B-4": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἄοπτα",
+      "note": "The lexicon cites book one of On Truth for this adjective about things unseen.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:4/"
+    },
+    "87-B-5": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀπαθῆ",
+      "note": "The lexicon cites book one of On Truth and explains the word as referring to experiences that never actually occurred.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:5/"
+    },
+    "87-B-6": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.58",
+      "note": "Pollux attributes the verb to Critias and Antiphon together, and the adjective to Antiphon alone.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
+    },
+    "87-B-7": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.57",
+      "note": "Pollux cites four examples from Antiphon’s vocabulary of sight.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/100/mode/1up"
+    },
+    "87-B-8": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.76",
+      "note": "The witness gives two examples of Antiphon using poetic or dialectal vocabulary in prose.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/106/mode/1up"
+    },
+    "87-B-11": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. δεήσεις",
+      "note": "The lexicon cites book one of On Truth and explains the plural as “needs.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:11/"
+    },
+    "87-B-16": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 470.25",
+      "note": "The lexicon explains the participle with a more usual word for extending.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:16/"
+    },
+    "87-B-17": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 472.14",
+      "note": "The lexicon cites the form “of Aphrodite” in On Truth and explains its use for sexual relations.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:17/"
+    },
+    "87-B-18": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀναποδιζόμενα",
+      "note": "The lexicon cites On Truth and offers several explanations involving a return to something earlier.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:18/"
+    },
+    "87-B-19": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀνήκει",
+      "note": "A lexicon cites the verb from On Truth. The witnesses offer different senses for it.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:19/"
+    },
+    "87-B-20": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἐπαλλάξεις",
+      "note": "The lexicon cites On Truth and glosses the plural with words for exchanges or mixtures.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:20/"
+    },
+    "87-B-21": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ὀριγνηθῆναι",
+      "note": "The lexicon quotes the infinitive from On Truth and explains it as desiring something.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:21/"
+    },
+    "87-B-22": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀειεστώ",
+      "note": "The lexicon records this term from book two of On Truth and explains it as permanence.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:22/"
+    },
+    "87-B-24a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Suda, s.v. διάθεσις",
+      "note": "The lexicon reports several senses Antiphon gave this noun, including arrangement in book two of On Truth.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:24a/"
+    },
+    "87-B-25": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. δίνωι",
+      "note": "The lexicon gives this dative form from On Truth in explaining the idea of whirling.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:25/"
+    },
+    "87-B-31": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Etymologicum Genuinum, s.v. γρυπανίζειν",
+      "note": "The lexicon cites the verb in describing the wrinkling or buckling of the earth in a quake.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:31/"
+    },
+    "87-B-33": {
+      "kind": "word",
+      "attribution": "indirect",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. πεφοριῶσθαι",
+      "note": "The lexicon illustrates the word with a reference to Antiphon’s use of language about hides for human beings in On Truth.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:33/"
+    },
+    "87-B-34": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.41",
+      "note": "Pollux cites Antiphon for the verb describing what gives a person a heavy head.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/94/mode/1up"
+    },
+    "87-B-35": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.215",
+      "note": "Pollux expressly assigns the second of two similar adjectives to Antiphon.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/149/mode/1up"
+    },
+    "87-B-37": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.224",
+      "note": "Pollux records the name of the omentum and says Antiphon used it in two grammatical genders.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/151/mode/1up"
+    },
+    "87-B-38": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.7",
+      "note": "Pollux distinguishes Antiphon’s noun for a miscarried fetus from Lysias’s related term.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/82/mode/1up"
+    },
+    "87-B-39": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.61",
+      "note": "Pollux records a form from On Truth meaning “maimed.”",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
+    },
+    "87-B-40": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.169",
+      "note": "Pollux cites a phrase describing the treatment of bronze and iron.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/98/mode/1up"
+    },
+    "87-B-41": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.189",
+      "note": "Pollux attributes this compound for people resourceful in earning a living to Antiphon.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/104/mode/1up"
+    },
+    "87-B-42": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 9.53",
+      "note": "Pollux explains Antiphon’s noun as denoting weight.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/161/mode/1up"
+    },
+    "87-B-43": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἄβιος",
+      "note": "The lexicons explain Antiphon’s surprising use of this adjective for a rich person.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:43/"
+    },
+    "87-B-45": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. Σκιάποδες",
+      "note": "The lexicon names On Concord as its source for this name of a people.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:45/"
+    },
+    "87-B-46": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. Μακροκέφαλοι",
+      "note": "The lexicon names On Concord as its source for this name of a people.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:46/"
+    },
+    "87-B-47": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ὑπὸ γῆν οἰκοῦντες",
+      "note": "The lexicon cites On Concord for a description of people living underground. The proposed identifications belong to the gloss.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:47/"
+    },
+    "87-B-67": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀθεώρητος",
+      "note": "The lexicon cites On Concord and explains the adjective as “unseen.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:67/"
+    },
+    "87-B-67a": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀνδρεία",
+      "note": "The lexicon cites On Concord for this word in the sense of adult male age.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:67a/"
+    },
+    "87-B-68": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. αὐλιζόμενοι",
+      "note": "The lexicon cites On Concord and explains the participle as sleeping or spending the night.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:68/"
+    },
+    "87-B-69": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. βαλβίς",
+      "note": "Harpocration cites the singular from On Concord. A second lexicon gives a plural form without naming Antiphon.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:69/"
+    },
+    "87-B-70": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. εὐηνιώτατα",
+      "note": "The lexicon cites On Concord and explains the metaphor in terms of a horse responding easily to the reins.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:70/"
+    },
+    "87-B-71": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. φηλώματα",
+      "note": "The lexicon cites the noun from On Concord in the sense of deceptions.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:71/"
+    },
+    "87-B-72": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Antiatticist, Antiatticist, p. 78.20 Bekker",
+      "note": "The lexicon cites the Political Work for the word “disobedience.”",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:72/"
+    },
+    "87-B-74": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. εὐσύμβολος",
+      "note": "The lexicon cites the Political Work for an adjective describing someone quick to understand.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:74/"
+    },
+    "87-B-75": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἡμιολιασμός",
+      "note": "The lexicon cites two accounting terms together from the Political Work, for doubling and for increasing by half.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:75/"
+    },
+    "87-B-82": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Antiatticist, Antiatticist, p. 114.28 Bekker",
+      "note": "The lexicon cites the infinitive and explains it as expenditure. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:82/"
+    },
+    "87-B-83": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 345.26",
+      "note": "The lexicon attributes the same form to Antiphon and Thucydides and gives Demosthenes’ alternative. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:83/"
+    },
+    "87-B-84": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 367.31",
+      "note": "The lexicon says Antiphon used this plural for things that follow or agree. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:84/"
+    },
+    "87-B-85": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 418.6",
+      "note": "The lexicon cites Antiphon’s adjective and glosses it as helpless. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:85/"
+    },
+    "87-B-86": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Anonymous lexicon, Bekker, Anecdota Graeca, Lexicon VI, p. 419.18",
+      "note": "The lexicon cites the verb from Antiphon and Thucydides in the sense of having died. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:86/"
+    },
+    "87-B-87": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἀκαρῆ",
+      "note": "The lexicon explains Antiphon’s word as a very small amount or nothing. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:87/"
+    },
+    "87-B-88": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. βάσανος",
+      "note": "The lexicon associates Antiphon’s noun with the stone on which gold was tested. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:88/"
+    },
+    "87-B-89": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. δυσάνιος",
+      "note": "The lexicon explains Antiphon’s adjective as describing someone distressed even by small things. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:89/"
+    },
+    "87-B-90": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. εἰσφρήσειν",
+      "note": "The lexicon cites this future infinitive for letting something in. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:90/"
+    },
+    "87-B-91": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Harpocration, Lexicon of the Ten Orators, s.v. ἐμ βραχεῖ",
+      "note": "The lexicon gives Antiphon’s phrase for speaking briefly or in summary. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:91/"
+    },
+    "87-B-92": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Moeris, Attic Lexicon, p. 203.2 Bekker",
+      "note": "The lexicon contrasts Antiphon’s term for stonecutters with the form in Thucydides. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:92/"
+    },
+    "87-B-93a": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Photius, Lexicon, α 822, s.v. ἀκοινώνητος",
+      "note": "The lexicon names Antiphon, Euripides and Plato in illustrating this adjective. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:93a/"
+    },
+    "87-B-93b": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Photius, Lexicon, α 1136, s.v. ἀμαρτυρήτως",
+      "note": "The first notice attributes the adverb to Antiphon. The second names Antiphanes for a different form. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:93b/"
+    },
+    "87-B-94": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Photius, Lexicon, τ 590, s.v. τίμιον",
+      "note": "The lexicon cites the adjective and explains it as held in honour. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:94/"
+    },
+    "87-B-95": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 1.34",
+      "note": "Pollux cites Antiphon’s expression for the days following a festival. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/10/mode/1up"
+    },
+    "87-B-96": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 1.98",
+      "note": "Pollux distinguishes Antiphon’s term for a sailor handling a sheet from Pollux’s own preferred word. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/33/mode/1up"
+    },
+    "87-B-97": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.109",
+      "note": "Pollux names Antiphon as a user of this noun for speechlessness. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/118/mode/1up"
+    },
+    "87-B-98": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.120",
+      "note": "Pollux gives Antiphon’s participle for parties speaking against one another. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/120/mode/1up"
+    },
+    "87-B-99": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.120",
+      "note": "Pollux assigns the noun to both Antiphon and Herodotus. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/120/mode/1up"
+    },
+    "87-B-100": {
+      "kind": "terms",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.123",
+      "note": "Pollux lists two words Antiphon used for kinds of speaker. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/121/mode/1up"
+    },
+    "87-B-101": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.228",
+      "note": "Pollux cites the noun in a short vocabulary entry under Antiphon’s name. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/153/mode/1up"
+    },
+    "87-B-102": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 2.230",
+      "note": "Pollux credits Antiphon with this plural verb for losing heart. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/153/mode/1up"
+    },
+    "87-B-103": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 3.113",
+      "note": "Pollux cites Antiphon’s compound for a fondness for making money. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/191/mode/1up"
+    },
+    "87-B-104": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 4.9",
+      "note": "Pollux gives Antiphon’s word alongside several terms for ignorance or lack of judgement. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/205/mode/1up"
+    },
+    "87-B-105": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 4.9",
+      "note": "Pollux cites Antiphon for this compound describing someone who thinks himself wise. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/205/mode/1up"
+    },
+    "87-B-106": {
+      "kind": "terms",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 4.167",
+      "note": "Pollux names Antiphon separately for the noun and the adjective. They come from different examples. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/250/mode/1up"
+    },
+    "87-B-106a": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 5.145",
+      "note": "Pollux names Antiphon for this adjective in an entry about lacking judgement. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/300/mode/1up"
+    },
+    "87-B-107": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 5.141",
+      "note": "Pollux cites Antiphon’s noun for deprivation at the end of a list. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/299/mode/1up"
+    },
+    "87-B-108": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 6.163",
+      "note": "Pollux quotes a phrase describing departure with one’s entire household. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/43/mode/1up"
+    },
+    "87-B-109": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 6.169",
+      "note": "Pollux gives Antiphon as a user of the adjective meaning “ill-disposed.” Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/44/mode/1up"
+    },
+    "87-B-110": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 6.183",
+      "note": "Pollux quotes this noun for something desired under Antiphon’s name. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/47/mode/1up"
+    },
+    "87-B-111": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 8.68",
+      "note": "Pollux gives the verb as Antiphon’s expression for a defendant’s acquittal. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/124/mode/1up"
+    },
+    "87-B-112": {
+      "kind": "expression",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 8.103",
+      "note": "Pollux cites the designation Antiphon used for officers recording grain distributions. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/133/mode/1up"
+    },
+    "87-B-113": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Pollux, Onomasticon, 9.26",
+      "note": "Pollux gives Antiphon as a user of this verb about courting the citizens. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/153/mode/1up"
+    },
+    "87-B-114": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Lesbonax, On Figures, p. 180 Valckenaer",
+      "note": "Lesbonax cites a complete grammatical example for using σύν to express a destination. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:114/"
+    },
+    "87-B-115": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Suda, s.v. ἀπόκριναι",
+      "note": "The lexicon names Lysias and Antiphon for a noun used of a speech in one’s defence. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:115/"
+    },
+    "87-B-116": {
+      "kind": "quotation",
+      "attribution": "uncertain",
+      "witness": "Suda, s.v. ἀπολαχεῖν",
+      "note": "The lexicon quotes a clause about dividing property by lot. Diels tentatively assigns it to the orator’s speech Against Philinus.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:116/"
+    },
+    "87-B-117": {
+      "kind": "word",
+      "attribution": "uncertain",
+      "witness": "Suda, s.v. χρημάτων",
+      "note": "The Suda cites Antiphon for an extended use of the noun to refer to a thing, a person or a statement. Diels leaves the attribution open between the orator Antiphon and the sophist.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:117/"
+    },
+    "88-B-30": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Julius Pollux, Onomasticon, 2.58 (the example at DK 88 B 53)",
+      "note": "Pollux gives this verb for both Critias and Antiphon. The same notice appears at Critias B53.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
+    },
+    "88-B-38": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.59",
+      "note": "Pollux cites the Constitutions for Critias’s word for trousers.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/68/mode/1up"
+    },
+    "88-B-41": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Herodian, On Peculiar Diction, p. 40.14",
+      "note": "The witness identifies an unusual noun in the Conversations and explains it as an impulse.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:41/"
+    },
+    "88-B-51": {
+      "kind": "expression",
+      "attribution": "named",
+      "witness": "Maximus Planudes, Commentary on Hermogenes, Rhetores Graeci V 484 Walz",
+      "note": "The witness cites Critias to illustrate the ordering of words in a phrase about the Pythian games.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:51/"
+    },
+    "88-B-53": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.58",
+      "note": "Pollux names Critias and Antiphon for the verb. This is the same notice as Critias B30.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
+    },
+    "88-B-54": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.122",
+      "note": "Pollux cites Critias’s term for a speaker.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/121/mode/1up"
+    },
+    "88-B-55": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 2.148",
+      "note": "Pollux cites Critias for an adjective meaning quick with the hands.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/129/mode/1up"
+    },
+    "88-B-56": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 3.116",
+      "note": "Pollux gives a noun for sordidness as Critias’s usage.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/192/mode/1up"
+    },
+    "88-B-57": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 4.64",
+      "note": "Pollux says Critias used this name for songs accompanied by the lyre.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/220/mode/1up"
+    },
+    "88-B-58": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 4.165",
+      "note": "Pollux records Critias’s adjective for things worth two drachmas.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/250/mode/1up"
+    },
+    "88-B-59": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 6.31",
+      "note": "Pollux explains Critias’s verb as continuing to drink.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/9/mode/1up"
+    },
+    "88-B-60": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 6.38",
+      "note": "Pollux cites three related words for buying provisions, with no sentence joining them.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/11/mode/1up"
+    },
+    "88-B-61": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 6.152–153",
+      "note": "Pollux gives three related forms for false testimony and admits uncertainty about where the singular occurs.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/40/mode/1up"
+    },
+    "88-B-62": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 6.194",
+      "note": "Pollux cites Critias’s infinitive in a list of words for scattering.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/49/mode/1up"
+    },
+    "88-B-64": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.78",
+      "note": "Pollux expressly credits Critias with this name for sellers of clothing.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/74/mode/1up"
+    },
+    "88-B-65": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.91",
+      "note": "Pollux records Critias’s name for foot coverings and considers several possible referents.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/77/mode/1up"
+    },
+    "88-B-66": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.108",
+      "note": "Pollux cites Critias for the occupational name “ring engravers.”",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/82/mode/1up"
+    },
+    "88-B-67": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.154",
+      "note": "Pollux cites Critias’s word for a seller of instrument strings.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/94/mode/1up"
+    },
+    "88-B-68": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.177",
+      "note": "Pollux says Critias used this term for a perfume maker.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/100/mode/1up"
+    },
+    "88-B-69": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.179",
+      "note": "Pollux attributes this occupational name for a hairnet weaver to Critias.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/101/mode/1up"
+    },
+    "88-B-70": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 7.196–197",
+      "note": "Among a long list of trades, Pollux specifically assigns this name for poultry dealers to Critias.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/105/mode/1up"
+    },
+    "88-B-71": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 8.25",
+      "note": "Pollux separately quotes and explains two legal verbs in Critias.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/114/mode/1up"
+    },
+    "88-B-72": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 9.17",
+      "note": "Pollux cites Critias for this term for someone who frequents the town.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/151/mode/1up"
+    },
+    "88-B-73": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Pollux, Onomasticon, 9.161",
+      "note": "Pollux contrasts Critias’s word for good understanding with a related expression in Euripides.",
+      "sourceUrl": "https://archive.org/details/pollucisonomasti02polluoft/page/190/mode/1up"
+    },
+    "ogl-1-22": {
+      "kind": "terms",
+      "attribution": "indirect",
+      "witness": "Clement of Alexandria, Stromata, v 49",
+      "note": "Clement quotes Epigenes explaining ten expressions from Orphic poetry. The expressions come from separate examples.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:22/"
+    },
+    "ogl-2-17": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Scholia on Apollonius, Scholia on the Argonautica, III 1377",
+      "note": "The scholion distinguishes Musaeus’s name for shooting stars from Apollonius’s wording.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/183/mode/1up"
+    }
+  }
+}

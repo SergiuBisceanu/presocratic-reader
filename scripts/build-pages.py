@@ -11,6 +11,8 @@ from urllib.parse import urlsplit, urljoin, unquote, parse_qs
 import xml.etree.ElementTree as ET
 
 from static_originals import validate_static_originals
+from parmenides_poem import render as parmenides_poem
+from witness_evidence import sync as sync_witness_evidence
 
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
@@ -462,6 +464,10 @@ def build(base_url, destination):
     root = Path(__file__).resolve().parents[1]
     source = root / 'site'
     destination = Path(destination).resolve()
+    if (source / 'app.js').is_file():
+        sync_witness_evidence(check=True)
+        if (source / 'read/parmenides/poem/index.html').read_text() != parmenides_poem():
+            raise ValueError('Run scripts/parmenides_poem.py to refresh the collected poem.')
     if destination == root or destination == source or source in destination.parents or destination in source.parents:
         raise ValueError('Build output must be separate from the source site.')
     if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
