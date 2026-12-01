@@ -147,8 +147,9 @@ def render():
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
   <link rel="canonical" href="{canonical}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/art/four-roots-tab.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=four-roots" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=four-roots">
   <link rel="stylesheet" href="{ROUTE}poem.css">
   <script src="/theme.js"></script>
 </head>
