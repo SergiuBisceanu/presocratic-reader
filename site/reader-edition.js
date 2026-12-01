@@ -58,7 +58,7 @@ export function readerSearchFields(fragment, option, reading=readingForOption(fr
     add('intermediary-translation',full?.text,full?.language||'en');
   }
   add('context',context?.greek,context?.originalLanguage||'grc');
-  if (context) add('context-translation',reading.witnessEnglish?.text,reading.witnessEnglish?.language||'en');
+  if (!intermediary) add('context-translation',reading.witnessEnglish?.text,reading.witnessEnglish?.language||'en');
   const dossier=fragment.sourceDossier;
   if(dossier&&(!intermediary||dossier.originalLanguage!==intermediary.language))add('dossier',dossier.greek,dossier.originalLanguage||'grc');
   const edition=option?.reading;

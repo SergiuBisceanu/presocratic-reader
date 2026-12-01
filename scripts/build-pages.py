@@ -268,18 +268,34 @@ def validate_reader_data(output, base_path='/'):
     inventory = json.loads((data / 'untranslated-fragments.json').read_bytes())
     included = {f['id'] for f in fragments}
     separate = {r['id'] for r in inventory['entries']}
+    editorial = json.loads((data / 'non-fragments.json').read_bytes())['entries']
+    excluded = {r['id'] for r in editorial if r['collection'] == 'DK'}
+    excluded_sources = {r['id'] for r in editorial if r['collection'] == 'Diels 1922'}
     expected = {i for chapter in coverage['chapters'] for i in chapter['expectedIds']}
     if (len(included) != len(fragments) or len(separate) != len(inventory['entries'])
-            or included & separate or included | separate != expected
+            or included & separate or excluded & (included | separate)
+            or included | separate | excluded != expected
             or inventory['entries'] != coverage['untranslatedEntries']
             or set(coverage['missingEnglishIds']) != separate):
-        raise ValueError('Reader and separate inventory records do not account for the expected DK references.')
+        raise ValueError('The reader and inventory do not account for the expected DK references.')
+    retired = excluded | excluded_sources
+    if (len(retired) != len(editorial) or retired & {f['id'] for f in originals}
+            or set(transmission) != included | {f['id'] for f in originals}
+            or summary['excludedReferences'] != len(excluded)
+            or summary['excludedSourceUnits'] != len(excluded_sources)):
+        raise ValueError('Excluded records disagree with the corpus or source directory.')
+    for row in editorial:
+        if (not row['category'] or not row['reason'].strip() or not row['reference']
+                or not row['originalSourceUrl'].startswith(('https://', 'http://'))):
+            raise ValueError('Missing inventory evidence for ' + row['id'])
     for row in inventory['entries']:
         if not row.get('reason') or not row.get('originalSourceUrl') or (row.get('targetId') and row['targetId'] not in included):
             raise ValueError('Incomplete evidence for separate reference ' + row['id'])
     for chapter in coverage['chapters']:
         ids = set(chapter['expectedIds'])
-        if (set(chapter['includedIds']) != ids & included or set(chapter['withheldIds']) != ids & separate
+        if (set(chapter['excludedIds']) != ids & excluded
+                or set(chapter['excludedSourceIds']) != {r['id'] for r in editorial if r['chapter'] == chapter['chapter'] and r['id'] in excluded_sources}
+                or set(chapter['includedIds']) != ids & included or set(chapter['withheldIds']) != ids & separate
                 or chapter['includedCount'] != len(ids & included) or chapter['withheldCount'] != len(ids & separate)):
             raise ValueError('Chapter coverage disagrees with the reader for ' + str(chapter['chapter']))
 
