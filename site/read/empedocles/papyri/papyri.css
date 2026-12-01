@@ -1,0 +1,50 @@
+.papyrus-page main { max-width: 68rem; margin: auto; padding: clamp(2.4rem,5vw,4.5rem) clamp(1.15rem,4vw,3rem) 2rem; }
+.papyrus-heading { max-width: 47rem; }
+.papyrus-page h1 { font-size: clamp(2.65rem,6.6vw,4.7rem); line-height: 1.02; letter-spacing: -.042em; margin: .25em 0; }
+.papyrus-page h2 { font-size: clamp(2.1rem,4.7vw,3.2rem); margin: 0; line-height: 1.1; }
+.papyrus-page h3 { font: 600 1rem/1.5 var(--sans); margin: 0 0 .45rem; }
+.papyrus-heading p, .papyrus-witness > p { max-width: 70ch; line-height: 1.5; margin-block: .5rem; }
+.papyrus-page main a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule); }
+.papyrus-page main a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.chapter-back, .witness-nav, .text-view, .translation-credit, #reading-marks, .inventory, .pieces-nav, .piece-note, .piece-links, .lost-lines, .witness-sources, .return-nav { font: .85rem/1.55 var(--sans); }
+.witness-nav, .return-nav, .pieces-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; }
+.witness-nav, .return-nav { border-block-start: 1px solid var(--rule); padding: .8rem 0; margin-top: 1.25rem; }
+.text-view { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .3em; border: 0; margin: .2rem 0; padding: 0; }
+.text-view legend { color: var(--muted); padding: 0; }
+.text-view input { margin: 0; accent-color: var(--accent); }
+.text-view label { display: inline-flex; align-items: center; padding: .3rem .9rem .3rem 0; cursor: pointer; }
+.translation-credit, .inventory, .piece-note, .witness-sources { color: var(--muted); }
+.translation-credit { margin: .2rem 0; }
+.papyrus-page summary { cursor: pointer; }
+#reading-marks { max-width: 68ch; margin-block: .5rem; }
+.papyrus-witness { margin-block: clamp(2.8rem,5vw,4rem); }
+.pieces-nav { margin-block: 1rem; }
+.papyrus-piece { border-block-start: 1px solid var(--rule); padding-block: 1.3rem; }
+.piece-note { max-width: 76ch; margin: .45rem 0 .65rem; }
+.lost-lines { margin: .2rem 0 1rem; color: var(--muted); }
+.papyrus-lines { margin: .35rem 0; padding: 0; list-style: none; }
+.papyrus-line { display: grid; grid-template-columns: 2.4rem minmax(0,1fr) minmax(0,1fr); gap: .2rem clamp(.8rem,2vw,2rem); align-items: baseline; padding-block: .48rem; }
+.verse-number { text-align: end; font: .76rem/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+.papyrus-greek, .papyrus-english { min-width: 0; font: clamp(1.13rem,1.9vw,1.36rem)/1.52 var(--serif); overflow-wrap: anywhere; }
+.papyrus-greek { font-family: Cardo, Georgia, serif; }
+.papyrus-page main :is(h2,h3,li,details):target { scroll-margin-block-start: 1.25rem; }
+.papyrus-line:target { background: var(--hover); border-radius: .2rem; }
+.papyrus-page main:has(#view-en:checked) .papyrus-greek, .papyrus-page main:has(#view-grc:checked) .papyrus-english { display: none; }
+.papyrus-page main:has(#view-en:checked, #view-grc:checked) .papyrus-line { grid-template-columns: 2.4rem minmax(0,46rem); }
+.witness-sources { border-top: 1px solid var(--rule); padding-block: .85rem; }
+.witness-sources ul { max-width: 78ch; padding-inline-start: 1.25rem; }
+.witness-sources li { margin-block: .35rem; }
+@media (max-width: 650px) {
+  .papyrus-page .masthead .brand { white-space: nowrap; max-width: none; }
+  .papyrus-page .masthead nav a:first-child { display: none; }
+  .papyrus-line, .papyrus-page main:has(#view-en:checked, #view-grc:checked) .papyrus-line { grid-template-columns: 1.65rem minmax(0,1fr); column-gap: .7rem; }
+  .papyrus-line { padding-block: .6rem; }
+  .papyrus-english, .papyrus-greek { grid-column: 2; }
+}
+@media print {
+  .papyrus-page main { max-width: none; padding: 0; }
+  .chapter-back, .pieces-nav, .text-view, .witness-nav, .return-nav { display: none; }
+  .papyrus-page h2, .papyrus-page h3 { break-after: avoid; }
+  .papyrus-line { break-inside: avoid; }
+}
+.papyrus-brackets { color: var(--muted); }
