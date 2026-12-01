@@ -92,7 +92,14 @@ function applyLinkTranslation(id){
  const url=new URL(location.href),key=url.searchParams.get('translation'),base=state.byId.get(id);
  if(!key||!base)return;
  const option=findEdition(translationOptions(base),key);
- if(!option)return;
+ if(!option){
+  if(base.contextEditions && Object.hasOwn(base.contextEditions,key)){
+   url.searchParams.delete('translation');
+   url.searchParams.set('context',base.contextEditions[key]);
+   history.replaceState(history.state,'',url);
+  }
+  return;
+ }
  if(key!==option.id){url.searchParams.set('translation',option.id);history.replaceState(history.state,'',url)}
  state.translationSelections[base.id]=option.id;
  const article=document.getElementById(base.id);
@@ -202,7 +209,7 @@ function originalMarkup(fragment){
 }
 function fullSourceContext(fragment, reading) {
  const context=fragment.witnessContext,intermediary=fragment.translationIntermediary;
- if(!context&&!intermediary)return '';
+ if(!context&&!intermediary&&!reading.witnessEnglish?.text)return '';
  const full=intermediary?intermediaryTranslation(intermediary,reading):reading.witnessEnglish;
  if(intermediary){
   const language=markupLanguage(intermediary.language)||'de',name=languageName(language);
@@ -210,8 +217,9 @@ function fullSourceContext(fragment, reading) {
   const link=intermediary.sourceUrl?`<p class="intermediary-source"><a href="${esc(intermediary.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(name)} edition ↗</a></p>`:'';
   return `<details class="translation-intermediary"><summary>${esc(name)} intermediary</summary>${intermediary.note?`<p>${esc(intermediary.note)}</p>`:''}<div class="witness-text intermediary-text" lang="${esc(language)}">${safeTextHtml(intermediary.html,intermediary.text)}</div>${translation}${link}</details>`;
  }
- const language=markupLanguage(context.originalLanguage)||'grc';
  const translation=full?`<div class="witness-text" lang="${esc(full.language||'en')}">${safeTextHtml(full.html,full.text)}<span class="source-label" lang="en">${esc(full.translator)}</span></div>`:'';
+ if(!context)return `<details class="witness-context"><summary>Full printed translation</summary>${translation}</details>`;
+ const language=markupLanguage(context.originalLanguage)||'grc';
  return `<details class="witness-context"><summary>Full source context</summary><p>${esc(context.note)}</p><div class="witness-text" lang="${esc(language)}">${textMarkup(context,'greek')}</div>${translation}</details>`;
 }
 function editionScope(reading) {
@@ -512,7 +520,7 @@ function coverage(){
  const a=state.currentAuthor;
  if(!a){location.assign('/coverage/');return}
  const c=auditFor(a.dk), originals=getOriginals(a.dk).length;
- openInfo(a.name+' · Coverage',`<p>DK ${a.dk} · ${c?`${c.includedCount} of ${c.expectedCount} references included. ${c.presentCount} have English translations.`:`${getFragments(a.dk).length} reading passages.`}</p>${c?.withheldIds.length?`<p><a href="/coverage/#gaps-${a.dk}" data-close-dialog>View ${c.withheldIds.length} omitted reference${c.withheldIds.length===1?'':'s'}</a></p>`:''}${originals?`<p>Diels 1922 supplies ${originals} overlapping source passage${originals===1?'':'s'} with its own numbering.</p>`:''}<p>${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</p><p><a href="/attribution/#editions" data-close-dialog>Text editions</a> · <a href="/coverage/" data-close-dialog>Full inventory</a></p>`);
+ openInfo(a.name+' · Coverage',`<p>DK ${a.dk} · ${c?`${c.includedCount} of ${c.expectedCount} references included. ${c.includedCount} have English translations.`:`${getFragments(a.dk).length} reading passages.`}</p>${(c?.excludedIds?.length||c?.excludedSourceIds?.length)?`<p><a href="/coverage/#non-fragments-${a.dk}">References outside the reader</a></p>`:''}${c?.withheldIds.length?`<p><a href="/coverage/#gaps-${a.dk}" data-close-dialog>View ${c.withheldIds.length} omitted reference${c.withheldIds.length===1?'':'s'}</a></p>`:''}${originals?`<p>Diels 1922 supplies ${originals} overlapping source passage${originals===1?'':'s'} with its own numbering.</p>`:''}<p>${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</p><p><a href="/attribution/#editions" data-close-dialog>Text editions</a> · <a href="/coverage/" data-close-dialog>Full inventory</a></p>`);
 }
 function renderCoverage(){
  if(!$('#coverage-content')){location.assign('/coverage/');return}
@@ -713,7 +721,7 @@ function openLinkedPassage(id){
  const view=state.prefs.view||'both';
  displayView((show==='original'&&view==='english')||(show==='translation'&&view==='greek')?'both':view);
  jumpTo(id,false);
- const selector=query.get('witness')==='1'?'.transmission':Object.hasOwn(searchSections,context)?searchSections[context].selector:'';
+ const selector=query.get('witness')==='1'?'.transmission':context==='notes'?'.fragment-notes':Object.hasOwn(searchSections,context)?searchSections[context].selector:'';
  if(!selector)return;
  const section=document.getElementById(id)?.querySelector(selector);
  if(!section)return;
@@ -732,6 +740,13 @@ function showOriginalLoadError(a,id){
  notice.innerHTML='<h2>Diels 1922 could not load</h2><p>This source passage is temporarily unavailable in the interactive reader. The text already on this page remains available. Static source passages below use their default editions.</p><p><button class="text-link" data-action="reload">Reload this page</button> · <a href="'+routeFor(a)+'">Open the reading collection</a>'+(target?' · <a href="#'+encodeURIComponent(id)+'">Read this source passage’s default text</a>':'')+'</p>';
  notice.focus({preventScroll:true});notice.scrollIntoView({behavior:'instant',block:'start'});
 }
+function inventoryReference(anchor, chapter) {
+ const record = auditFor(chapter);
+ if (!anchor || !record) return;
+ return [...(record.excludedIds || []), ...(record.excludedSourceIds || [])].find(id =>
+  anchor === id || anchor.startsWith('edition-' + id + '-')
+ );
+}
 function resolveEditionAnchor(id,author){
  if(!id.startsWith('edition-'))return id;
  // Static reading pages link directly to each alternate edition inside a disclosure.
@@ -740,16 +755,16 @@ function resolveEditionAnchor(id,author){
   if(passage.chapter!==author.dk || !key.startsWith(passage.id+'-'))continue;
   const optionId=key.slice(passage.id.length+1);
   const option=findEdition(translationOptions(passage),optionId);
-  if(option){
+  if(option || (passage.contextEditions && Object.hasOwn(passage.contextEditions,optionId))){
    const url=new URL(location.href);
-   url.searchParams.set('translation',option.id);url.hash=passage.id;
+   url.searchParams.set('translation',option?.id||optionId);url.hash=passage.id;
    history.replaceState(history.state,'',url);
    return passage.id;
   }
  }
  return id;
 }
-function handleRoute(){$('#contents-dialog')?.close();const legacy=location.hash.startsWith('#/');let parts=(legacy?location.hash.slice(2):location.pathname.replace(/^\/|\/$/g,'')).split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});if(!legacy&&parts[0]==='read'&&location.hash)parts.push((()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return location.hash.slice(1)}})());if(legacy){const a=parts[0]==='read'&&state.authors.find(a=>a.slug===parts[1]);const target=a?routeFor(a,parts.slice(2).join('/')||undefined):parts[0]==='catalogue'?'/catalogue/':parts[0]==='coverage'?'/coverage/':'/';location.replace(target);return} if(parts[0]==='read'){const a=state.authors.find(a=>a.slug===parts[1]);if(a){let id=resolveEditionAnchor(parts.slice(2).join('/'),a);id=state.byId.get(id)?.id||id;if(state.originalsUnavailable&&id.startsWith('ogl-')&&!state.byId.has(id)){showOriginalLoadError(a,id);return}applyLinkTranslation(id);if(id&&(state.coverage?.untranslatedEntries||[]).some(g=>g.id===id)){location.replace('/coverage/#untranslated-'+encodeURIComponent(id));return}if(!avail(a)){location.replace('/coverage/#chapter-'+a.dk);return}if(state.currentAuthor?.dk===a.dk&&(id?state.currentFragments.some(f=>f.id===id):state.currentEdition===(getFragments(a.dk).length?'parallel':'original'))){state.renderId=(state.renderId||0)+1;if(id){openLinkedPassage(id)}else window.scrollTo(0,0);observeFragments();$('.reader-sidebar')?.classList.remove('open');return}renderReader(a,id);return}}
+function handleRoute(){$('#contents-dialog')?.close();const legacy=location.hash.startsWith('#/');let parts=(legacy?location.hash.slice(2):location.pathname.replace(/^\/|\/$/g,'')).split('/').map(s=>{try{return decodeURIComponent(s)}catch{return s}});if(!legacy&&parts[0]==='read'&&location.hash)parts.push((()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return location.hash.slice(1)}})());if(legacy){const a=parts[0]==='read'&&state.authors.find(a=>a.slug===parts[1]);const target=a?routeFor(a,parts.slice(2).join('/')||undefined):parts[0]==='catalogue'?'/catalogue/':parts[0]==='coverage'?'/coverage/':'/';location.replace(target);return} if(parts[0]==='read'){const a=state.authors.find(a=>a.slug===parts[1]);if(a){const anchor=parts.slice(2).join('/');const retired=inventoryReference(anchor,a.dk);if(retired){location.replace('/coverage/#excluded-'+encodeURIComponent(retired));return}let id=resolveEditionAnchor(anchor,a);id=state.byId.get(id)?.id||id;if(state.originalsUnavailable&&id.startsWith('ogl-')&&!state.byId.has(id)){showOriginalLoadError(a,id);return}applyLinkTranslation(id);if(id&&(state.coverage?.untranslatedEntries||[]).some(g=>g.id===id)){location.replace('/coverage/#untranslated-'+encodeURIComponent(id));return}if(!avail(a)){location.replace('/coverage/#chapter-'+a.dk);return}if(state.currentAuthor?.dk===a.dk&&(id?state.currentFragments.some(f=>f.id===id):state.currentEdition===(getFragments(a.dk).length?'parallel':'original'))){state.renderId=(state.renderId||0)+1;if(id){openLinkedPassage(id)}else window.scrollTo(0,0);observeFragments();$('.reader-sidebar')?.classList.remove('open');return}renderReader(a,id);return}}
  if(['find','sources'].includes(parts[0])){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode','attribution-document','research-page');document.body.classList.add(parts[0]==='find'?'meaning-page':'sources-page');$('#site-footer').innerHTML=footer();applyPreferences();return}
  if(parts[0]==='concordance'){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode','attribution-document');document.body.classList.add('research-page');$('#site-footer').innerHTML=footer();applyPreferences();return}
  if(parts[0]==='attribution'){state.currentAuthor=null;state.currentFragments=[];state.observer?.disconnect();state.layoutObserver?.disconnect();document.body.classList.remove('reader-page','home-page','focus-mode');document.body.classList.add('attribution-document');$('#site-footer').innerHTML=footer();applyPreferences();return}

@@ -127,6 +127,19 @@ test('Every revised AI reading and every printed Diels plate has a source', () =
   }
 });
 
+test('A fuller printed translation stays accessible when only the ancient excerpt is transcribed', () => {
+  const fragment = {greek: 'ῥάχις', originalLanguage: 'grc'};
+  const option = {language: 'de', reading: {
+    fallbackTranslation: {language: 'de', text: 'Rückgrat'},
+    witnessEnglish: {text: 'Das Rückgrat …', language: 'de'}
+  }};
+  const fields = readerSearchFields(fragment, option);
+  assert.deepEqual(fields.original, {text: 'ῥάχις', language: 'grc'});
+  assert.deepEqual(fields.translation, {text: 'Rückgrat', language: 'de'});
+  assert.deepEqual(fields['context-translation'], {text: 'Das Rückgrat …', language: 'de'});
+  assert.equal(fields.context, undefined);
+});
+
 test('Full context, edition witnesses and independent source dossiers stay searchable', () => {
   const fragment={greek:'short quotation',originalLanguage:'grc',
     witnessContext:{greek:'complete Greek source',originalLanguage:'mixed'},

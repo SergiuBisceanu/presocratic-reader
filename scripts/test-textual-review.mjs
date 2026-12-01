@@ -113,3 +113,19 @@ test('Coverage and both review registers distinguish Diels from other German tra
     }
   }
 });
+
+test('Catalogue titles leave the reading and search collections while attested words remain', () => {
+  const chapters = data('coverage').chapters;
+  const register = new Map(data('non-fragments').entries.map(row => [row.id, row]));
+  const passages = new Map([...data('corpus').fragments, ...data('originals').fragments].map(f => [f.id, f]));
+  const search = new Set(data('meaning-index').chunks.map(chunk => chunk.id));
+  const sources = data('transmission').entries;
+  for (const chapter of chapters) {
+    for (const id of [...chapter.excludedIds, ...chapter.excludedSourceIds]) {
+      assert.equal(register.get(id)?.chapter, chapter.chapter, id);
+      assert.ok(!passages.has(id) && !search.has(id) && !Object.hasOwn(sources, id), id);
+    }
+  }
+  for (const id of ['11-B-1', '68-B-0b', '80-B-8a']) assert.ok(register.has(id), id);
+  for (const id of ['31-B-97', '68-B-13']) assert.ok(passages.has(id) && search.has(id), id);
+});
