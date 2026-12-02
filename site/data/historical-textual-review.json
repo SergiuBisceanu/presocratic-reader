@@ -57,8 +57,8 @@
       "passage": "1-B-2",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/orpheus/#1-B-2",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:2/",
-      "originalSha256": "6b570ae3fce377ad922fe94f25472e8fe238119f8642d265ca0fa4955163a51f",
-      "finding": "Ocean first marries Tethys, his sister by the same mother. Azcárate’s “flujo y reflujo” is freer than καλλίρροος; this is an edition difference.",
+      "originalSha256": "f0841f13b27c2e64ac33e9cfa5b95b80705b0a433a4d0e381f69c0c125b5f17c",
+      "finding": "Plato distinguishes these verses of Orpheus from the Homeric line quoted immediately before them.",
       "witnesses": [
         {
           "citation": "PLAT. Cratyl. 402 BC",
@@ -90,7 +90,8 @@
           "translationSha256": "4d9302a1ca835336af7466e04f37c5b319e512408255420550d0bdcdaa211b45"
         }
       ],
-      "contextOriginalSha256": "63b03a632d72cd76c4d1fc653f8a316f02c1c13dab8b191bc6f78ae00fa4e436"
+      "contextOriginalSha256": "63b03a632d72cd76c4d1fc653f8a316f02c1c13dab8b191bc6f78ae00fa4e436",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "1-B-2a",
@@ -162,11 +163,11 @@
       "passage": "1-B-6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/orpheus/#1-B-6",
       "sourceEdition": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/0189b9c8d8d1f148133f2f0af309b4ee90ea4332/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml",
-      "originalSha256": "c4018abcd5b7c9a1becf8ba9c9ab189c9931314306d927d47b3a9ced7702ac13",
-      "finding": "Plato introduces his ancient saying then discusses divine law, pride and punishment down to the ruin of household and city. The latter is the lawgiver’s exposition.",
+      "originalSha256": "899287987039bc9cda4d01933c5fee51d5302718f1b1a698dc30f420c7127d65",
+      "finding": "Plato invokes an old saying about the god who holds beginning, end and middle, and the Justice that follows him. He then draws out its consequences for human conduct.",
       "witnesses": [
         {
-          "citation": "Plato, Laws 715e–716b",
+          "citation": "Plato, Laws 715e–716a",
           "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/0189b9c8d8d1f148133f2f0af309b4ee90ea4332/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml"
         },
         {
@@ -184,15 +185,17 @@
           "edition": "en-1343c3a2b8638c86",
           "language": "en",
           "source": "https://www.gutenberg.org/files/1750/1750-h/1750-h.htm",
-          "translationSha256": "3cbee11afc7dd9e20427826aa1bb753d51190aa652608323b7e172ac268732c8"
+          "translationSha256": "40657c39b07ec728f03b1678f4528266d785bfa127df04684b0369daec5b81c8"
         },
         {
           "edition": "fr-f2bc9e7754790",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Les_Lois_(trad._Cousin)/Livre_quatri%C3%A8me#233",
-          "translationSha256": "ff776dff213dfb665535db01fb51b5953dd92af9e11d6490ca374df50e8b6bda"
+          "translationSha256": "575659c4d5f1ceff5ee211e304baf4c04b1ccfca09ce4d386287dde72a848524"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "c4018abcd5b7c9a1becf8ba9c9ab189c9931314306d927d47b3a9ced7702ac13"
     },
     {
       "passage": "1-B-10a",
@@ -351,8 +354,8 @@
       "passage": "2-B-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/musaeus/#2-B-5",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2691.tlg002.1st1K-grc1:5/",
-      "originalSha256": "fdd609caa1ff06a69c00351318dfd19115296150f60a05ad6a2583214386c865",
-      "finding": "The three lines liken the human race to leaves on ash trees. Clement’s ensuing Homeric parallel belongs outside those lines.",
+      "originalSha256": "81a51bc4d7e9c02d69b062aaed486a0c50c68344a81248cb3a916b0890fc1cd3",
+      "finding": "Clement sets this passage beside Homer’s separate comparison of generations to leaves.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 6.2 (DK 6.5)",
@@ -369,7 +372,7 @@
           "edition": "en-5ca8df226b83587d",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "533c68a1eab35d2512fdd7268ddeff0670d2b337e7e98945b4d2df95542f967c"
+          "translationSha256": "e59140fb0b1d1f8f04e5f2d0337c2b346d355f96293c39544e4b9f3efc94655a"
         },
         {
           "edition": "it-91a1d885abc65a64",
@@ -378,14 +381,15 @@
           "translationSha256": "45c74f246588f371058e94a56d9c0d6991e2f4c77541466ee2c47371686530ca"
         }
       ],
-      "contextOriginalSha256": "d6929dcaf70a7d48081d25a2649c0b05aa98e7f1acb86660560ab9826307f8ca"
+      "contextOriginalSha256": "d6929dcaf70a7d48081d25a2649c0b05aa98e7f1acb86660560ab9826307f8ca",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "2-B-7",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/musaeus/#2-B-7",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2691.tlg002.1st1K-grc1:7/",
-      "originalSha256": "306b5eca404044396a791a89569da8a3a7c125ae195f5e3f919e61125e2633cb",
-      "finding": "Clement actually quotes Hesiod’s account of Melampus and says that the wording was taken from Musaeus. That distinction should accompany the Musaean heading.",
+      "originalSha256": "0f44c2f6c1093bb4eb764dc8239673a29f3533931c9ae59cf6785394d2ca6aaf",
+      "finding": "Clement quotes these lines under Hesiod’s name and says that he took them word for word from Musaeus.",
       "witnesses": [
         {
           "citation": "— — VI 26",
@@ -402,10 +406,11 @@
           "edition": "en-b98cb18c6a7031bf",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "b6d2a9e4f919d548cdb1ad8ffb9a2c5745be945aedf26a1d358389bb841e1b32"
+          "translationSha256": "a594a18128ced8f9100bfc86302e891fc0da7645698e9d0e08aad8cac11f2040"
         }
       ],
-      "contextOriginalSha256": "c7bf884b3dd39bc19b9e771f17533bb82231b3fe43ea017a9bad53ca45c958fc"
+      "contextOriginalSha256": "c7bf884b3dd39bc19b9e771f17533bb82231b3fe43ea017a9bad53ca45c958fc",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "2-B-10",
@@ -749,8 +754,8 @@
       "passage": "3-B-11",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/#3-B-11",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:11/",
-      "originalSha256": "3f02e0b41eb9e312ca373259c2fe4643e38db2e0b66e4412409741939f05d0a2",
-      "finding": "Earth and sea have no known navel. Midgley condenses the gods/mortals opposition; Ciampi retains the two verse clauses.",
+      "originalSha256": "27f623e1a712ce20ebf44741d7bcd64af2f20dbbe97955bffaf908df8a823ea3",
+      "finding": "Plutarch introduces these verses as Epimenides’ response after consulting the oracle.",
       "witnesses": [
         {
           "citation": "Plutarch, De defectu oraculorum 1, 409e",
@@ -776,7 +781,8 @@
           "translationSha256": "7e69c66199f1b38c230c7b98f66055146a4ab852e548361af0d25468ee001b80"
         }
       ],
-      "contextOriginalSha256": "3bce2e0fe8411e41e386ee686811efc53e6290d9fe9a6b9d9b80c88954b136f4"
+      "contextOriginalSha256": "3bce2e0fe8411e41e386ee686811efc53e6290d9fe9a6b9d9b80c88954b136f4",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "4-B-1",
@@ -4455,8 +4461,8 @@
       "passage": "22-B-68",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-68",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:68/",
-      "originalSha256": "0b5421fa910bb8cfe4ba4932686845f1fa2658f5c8c2854adb9df0f5c6495114",
-      "finding": "The source says that Heraclitus called ‘them’ remedies. The ritual and soul identifications in English are parenthetical contextual additions.",
+      "originalSha256": "31a3bda8dee7766fc74a66ba3612820309e0c54dbf111838011f5ff66d121755",
+      "finding": "Iamblichus attributes this word for ritual remedies to Heraclitus. His explanation follows in the ancient source.",
       "witnesses": [
         {
           "citation": "Iambl. de myst. I 11",
@@ -4477,21 +4483,23 @@
           "edition": "en-0bb6abe12f0a96b8",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_55",
-          "translationSha256": "4aa8cb602ac10b30a99aed602a3e5a3c1a38775598b9f8d353a98e336b8f64ec"
+          "translationSha256": "9108d56eb15de3c4af5cd862d0fc68f7ba2f73232e1212d1c80057970db87394"
         },
         {
           "edition": "de-b6219e903e153dd0",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/72/mode/1up",
-          "translationSha256": "74e47c0b53ed02685751ef55005741602eee5efa802015b905225f38bfd1e600"
+          "translationSha256": "0250a8ed85119d7ce4cca2a89b34bd878637999fa7db9033c1f55203e9916892"
         },
         {
           "edition": "it-524be6c286bbc",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/137/mode/1up",
-          "translationSha256": "cd28d148e77da3da240b6414510be15fffd956fdf08b00077c555a20042d4074"
+          "translationSha256": "db3da20d6951220f46c0ce0b0e2005aabdec7d9c0f015432454c0f13bdae29b1"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "0b5421fa910bb8cfe4ba4932686845f1fa2658f5c8c2854adb9df0f5c6495114"
     },
     {
       "passage": "22-B-69",
@@ -4823,8 +4831,8 @@
       "passage": "22-B-77",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-77",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:77/",
-      "originalSha256": "d74ceff17e1756821b4dfb387d3ade9c85ddad31f8a77835b9be8b26e227af16",
-      "finding": "Porphyry reports a dispute over moisture as pleasure or death for souls. The English ‘not deadly’ is a substantive alternate construal, not a basis for harmonization.",
+      "originalSha256": "db33d6ee5ad573457716669f24c99ac5c758452b7ffe2ee6f5a2a60f6dab9ee7",
+      "finding": "Porphyry reports Numenius’s citation. The Greek has “delight or death”. Taylor reads “not deadly”, and the source note identifies his variant.",
       "witnesses": [
         {
           "citation": "Numen. fr. 35 Thedinga bei Porphyr. antr. nymph. 10",
@@ -4845,13 +4853,13 @@
           "edition": "en-d8d66f41de405682",
           "language": "en",
           "source": "https://gutenberg.pglaf.org/7/7/0/1/77014/77014-h/77014-h.htm#Page_178",
-          "translationSha256": "d76ba8fbf1ef919fd40edbea2a200dc363dda47bc6d8853f847d2d6f166dabb1"
+          "translationSha256": "bfd38edd7b706fd0cf4ef4939cf455465f5a0e37bb414e599f6661ad4529fd92"
         },
         {
           "edition": "de-bda5eb75c03971b0",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/73/mode/1up",
-          "translationSha256": "a4fe5d9b8c17eff38a457b18216c10ce7b694510b5cbf272afa779611bfec4bc"
+          "translationSha256": "aea77be09da94c57c1c9b6de9fa0c21264117f18f369c003d5c7d017595248fa"
         },
         {
           "edition": "fr-4f178e43b8a4b",
@@ -4864,9 +4872,11 @@
           "edition": "it-9090bb1b3c559",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/139/mode/1up",
-          "translationSha256": "6ef3bb547e2ba54a005da6b9e99e3b9503c915726ced9a73c03f3d879cf46763"
+          "translationSha256": "d88d7ca95b1513d22fa9a4b8ecf78e818bd7e13b0a5633a14d1f1e92d3ce7fdc"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "d74ceff17e1756821b4dfb387d3ade9c85ddad31f8a77835b9be8b26e227af16"
     },
     {
       "passage": "22-B-78",
@@ -7767,8 +7777,8 @@
       "passage": "23-B-3",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-3",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:3/",
-      "originalSha256": "929a66578f1111e40386b9f9a84e3d2ed73190e25b6a2e61e0c09471a9d4413a",
-      "finding": "Flute-playing and the flute-player illustrate the distinction between an art and its practitioner, carried into the discussion of the good. Alcimus’ following Plato commentary is separate. Both Diels and Yonge render the dialogue.",
+      "originalSha256": "99b10f86fa2296a79c922b79ceb5bd17fb370cf68c74461bf4277e6caf88a3e7",
+      "finding": "The speaker changes within the second verse of the exchange about flute-playing. Diels’s printed dialogue marks the turn, and Yonge’s English retains the division between speakers.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.14–15",
@@ -7789,14 +7799,13 @@
           "edition": "en-237415f7d8e77dba",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "892a780d9774e00e48d97e7952f666abc6a5c879f64d80f3f357f3f18c390294"
+          "translationSha256": "c5688fabdedf4f8837e115a39711f1c6ba96601bdbd2585ee89ef7c2ce782e11"
         },
         {
           "edition": "de-hermann-diels-23-b-3",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/119/mode/1up",
-          "translationSha256": "ddd3cb21eb4affa4d80adb1b52dc507359ebae628dbfa0e51d29b5a98ba2de9f",
-          "editionOriginalSha256": "f77694cc23f6e97f7d272c39ae2a5248127b177282b7c4aee3828780fbc920f4"
+          "translationSha256": "cd1ae9681c36b6944f0075a75f5d19e7288fefbbd4e99905f6b8dd834de2cbca"
         },
         {
           "edition": "fr-601a0e0970224",
@@ -7811,14 +7820,15 @@
           "translationSha256": "ed25c7b7dd6ede5ae18de93d68cd14c06f5b9ab33d6a700f7fea594e4033c2f6"
         }
       ],
-      "contextOriginalSha256": "f77694cc23f6e97f7d272c39ae2a5248127b177282b7c4aee3828780fbc920f4"
+      "contextOriginalSha256": "c57c08c1c76bc84c3dcf1f41d70a629c7f4c76a8de152cd86df2d68e3f6dd0b4",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-4",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:4/",
-      "originalSha256": "6439d562415778c5145cd1479305a3e1b860b4323ecdd5c9d91fd7c851f61873",
-      "finding": "The addressee is Eumaeus, a vocative. Yonge’s unconventional English opening and the hen’s natural knowledge stand as printed; the surrounding transmitter then signals another extract.",
+      "originalSha256": "216d52ea4ed41c712c4f0f9e1016dd75502302f1a407db015dca424c8ac9634b",
+      "finding": "The address to Eumaeus and the account of the hen belong to the quoted verses. The final words introduce another passage.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.16",
@@ -7839,13 +7849,13 @@
           "edition": "en-a445807f0fd55608",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "ca37ea220abf069da5395e21aee766eca38096d17fda2b62f53f1200fd47bcf3"
+          "translationSha256": "682c151e54e7c72bb5964bf5f61a5b5786d379db7ef269cc487499481ea2c09d"
         },
         {
           "edition": "de-hermann-diels-23-b-4",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/120/mode/1up",
-          "translationSha256": "de88c02915f047c78f91d65c5bc401c573b688bd4383b2e02fb98c246707b375"
+          "translationSha256": "36d673584cffd101861c021b441f26e5eee54ef2906834c0fb244f9ca328a36a"
         },
         {
           "edition": "fr-89405a6ccec5c",
@@ -7860,14 +7870,15 @@
           "translationSha256": "4b241d678f776f3330d1eccaae338e31292886926f627a257541bcde55519e3d"
         }
       ],
-      "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698"
+      "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-5",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:5/",
-      "originalSha256": "1250e17edae9691b70f18bbae19670165dc88ea46157532e4ab1ebe61c1a0ace",
-      "finding": "Each creature judges its own species beautiful, moving through dogs, cattle, asses and swine. The competing interpretations of the opening include citizens and, in Spanish, chicks.",
+      "originalSha256": "eaa230011f3d391666cd9aeb5631d34dfe60bc6b8a0b088b7ce33bf7e88b036c",
+      "finding": "The verses end with the comparisons among animals. Diogenes then resumes his account of Alcimus’ argument.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.16–17",
@@ -7888,7 +7899,7 @@
           "edition": "en-cf1f3105c21548d5",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "a53124a69eff273ef45c3e468e67e39f45d1652f57fe3519a56304241182eb43"
+          "translationSha256": "a6a7e7596b787e1437a7a567b92b12d273d63f050dda4e84173adc5c3997318c"
         },
         {
           "edition": "de-hermann-diels-23-b-5",
@@ -7909,14 +7920,15 @@
           "translationSha256": "b3f6cbe60219efc1e4e413fd40db4887ac2917832251f07bf738fdf9e6757786"
         }
       ],
-      "contextOriginalSha256": "0dd2de9b0f2eb9229754cd3721402318e3e39d8238eff61f0d094f4130344050"
+      "contextOriginalSha256": "0dd2de9b0f2eb9229754cd3721402318e3e39d8238eff61f0d094f4130344050",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-6",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:6/",
-      "originalSha256": "838bbd2a9a7baa6c46d2dce0eb4549c028146c80e98bdf62f2e794460de5649e",
-      "finding": "complete displayed ancient text",
+      "originalSha256": "9caa104fec2dca7d9448b941289e24dac9e215d80f6ea2cd248eedd67be8466a",
+      "finding": "The printed verse divisions are retained in the Greek and in Yonge’s translation.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.17",
@@ -7937,13 +7949,13 @@
           "edition": "en-8fb288b8741d4e09",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "35befe112bb3a5a9301d8ad6ffd39047a4cb430ff4af783a785bab9b062b1b7f"
+          "translationSha256": "aeded525ed8fe82077ff72bac1d8892086cd777f0bd7dcca86e6bced78f09466"
         },
         {
           "edition": "de-hermann-diels-23-b-6",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/121/mode/1up",
-          "translationSha256": "e56c9225e871c0284085094987804de09fdf4bce2e349c6cca3bfb93a4fd7fcf"
+          "translationSha256": "11e6288381958d749bd4a26e3607e8807943ceaeced0a82d834f929ddfd67250"
         },
         {
           "edition": "fr-2db77720a0b26",
@@ -7957,14 +7969,15 @@
           "source": "https://archive.org/details/BRes1401311/page/n204/mode/1up",
           "translationSha256": "d3cbfe2990f8bd96638c262f87a77e6d22c58994f926a6072d4e4ea11a8e1ca6"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-9",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:9/",
-      "originalSha256": "3ee406063a19d1bf672e367ba18b2aa4a6581494ce2d974235f6474ae56dcd40",
-      "finding": "Earth returns to earth and spirit/breath goes upward after dissolution. The final question and denial are part of the same verse.",
+      "originalSha256": "a6497eb818538a037bcfa19f676d22ac1fbb9275e34af59dfa71e6b109ae403f",
+      "finding": "The prefatory reference identifies the passage in the Consolation to Apollonius.",
       "witnesses": [
         {
           "citation": "[Plut.] cons. ad Apoll. 15 p. 110A",
@@ -7994,7 +8007,8 @@
           "translationSha256": "8e89d1933337ae1942bbd6fa80c7e7ba75a352c5dce8dab1a494072ba6ec6afe"
         }
       ],
-      "contextOriginalSha256": "83981a864e05b84a6f12f08743cdaa21dacddfb67b347983f58c5fb230133c57"
+      "contextOriginalSha256": "83981a864e05b84a6f12f08743cdaa21dacddfb67b347983f58c5fb230133c57",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-10",
@@ -8255,8 +8269,8 @@
       "passage": "23-B-22",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-22",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:22/",
-      "originalSha256": "7b68571a772a504cabc12140ebf56657bdcdcd89ff9929956d088c4405415d30",
-      "finding": "Piety of mind, harmless death and persistence of spirit in heaven form one sentence. Diels’s print has no full stop between ‘spirit’ and its verb.",
+      "originalSha256": "5ac7cbb60a66b7622f20b3718ba695bb48cb02f26c1c20d7c183a9924f9ac52e",
+      "finding": "Clement quotes these words about a pious mind and the spirit after death.",
       "witnesses": [
         {
           "citation": "Clem. Str. IV 170",
@@ -8277,7 +8291,7 @@
           "edition": "en-c44fa0c602b04e39",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "953669672e26809628264c115363f965357b5d902b17d1a04e11f3eed23e611b"
+          "translationSha256": "b000420b950fd6ab3c939066648c3afd3e05fb9e7cee6d31209f4297227587c6"
         },
         {
           "edition": "de-hermann-diels-23-b-22",
@@ -8286,14 +8300,15 @@
           "translationSha256": "a0eff86e3761f35a65c5510c0018d23767def84e2183f85241ec1395ad41d1a2"
         }
       ],
-      "contextOriginalSha256": "ceb062517d196b65953993931876067dd0d3defb9b2668edf35aad011940aebc"
+      "contextOriginalSha256": "ceb062517d196b65953993931876067dd0d3defb9b2668edf35aad011940aebc",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-23",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-23",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:23/",
-      "originalSha256": "d6c3d2e51a3d781d93dc31f596c51852f5b082bf7d8cee44d13ff668bf10307b",
-      "finding": "Clement’s Pythagorean attribution frames a two-line exhortation that nothing escapes the divine observer. It does not belong to the verse itself.",
+      "originalSha256": "6c17a15e45b7b908c11aa72b2f64a54584c66fa22413bb24d59aa3408cdaf917",
+      "finding": "Clement identifies Epicharmus as a Pythagorean before quoting the two verses.",
       "witnesses": [
         {
           "citation": "— — V 101",
@@ -8314,7 +8329,7 @@
           "edition": "en-2c7032fe193d0f4c",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "97684915bd1246da71e6c645a5c2d576a872ce4490ce88eba97f7944e2f178be"
+          "translationSha256": "9f61eef6e2100ea57bbaf235fafe31b8f9de3d58846ad6d298d419ea7727764c"
         },
         {
           "edition": "de-hermann-diels-23-b-23",
@@ -8323,14 +8338,15 @@
           "translationSha256": "c48cbe6f08cc3363c8329fb209c7b66f43fa71e58a1ee6ed6a4890b70e05792e"
         }
       ],
-      "contextOriginalSha256": "74465381f46165bf388686ace638f7cfed6f826b9b40c94e548b798207821a6c"
+      "contextOriginalSha256": "74465381f46165bf388686ace638f7cfed6f826b9b40c94e548b798207821a6c",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-24",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-24",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:24/",
       "originalSha256": "e342992b86773134249edf2273ff48fca763bc6568dd4b37aa82dcde89386d15",
-      "finding": "The addressee is told to think as someone expecting both a long and a short life. Diels’s German covers this same saying.",
+      "finding": "Clement quotes the maxim about expecting both a long and a short life.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 6.2 (DK 6.12)",
@@ -8351,7 +8367,7 @@
           "edition": "en-5a16dfb88d833753",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "c3370d49ce100e9dbf9ba848d4dc3efaa162b8aa43498340e5e57c952dbe4717"
+          "translationSha256": "93338f5a1e8a0143f27e1f773e6c4d8683b048a1702f8acaa8e8c8cd087e6bd1"
         },
         {
           "edition": "de-hermann-diels-23-b-24",
@@ -8361,7 +8377,8 @@
           "editionOriginalSha256": "b2c566025ac1c2319e92882c913ea2d602b4f8cc6d056f614f3e7042f456f646"
         }
       ],
-      "contextOriginalSha256": "b2c566025ac1c2319e92882c913ea2d602b4f8cc6d056f614f3e7042f456f646"
+      "contextOriginalSha256": "b2c566025ac1c2319e92882c913ea2d602b4f8cc6d056f614f3e7042f456f646",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-25",
@@ -8406,7 +8423,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-26",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:26/",
       "originalSha256": "212ed0fe336ba1b5f34c6a802e3072d9f3edf7a84c3a50d9f0f14760b0aa5ed6",
-      "finding": "The condition is a clean mind, the consequence purity of the entire body. Both translations cover the complete maxim.",
+      "finding": "The verse on purity follows the editorial reference to Clement.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 7.4 (DK 7.27)",
@@ -8427,7 +8444,7 @@
           "edition": "en-b934b7a214aa91c7",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "a5be4074d112b5014777fca44677fbb2534e57702cb8f6678d1a3863ec42eaa5"
+          "translationSha256": "c6ee116ed707d252427be721e646466eccbf73c447e30f92a2f4846619a00aea"
         },
         {
           "edition": "de-hermann-diels-23-b-26",
@@ -8437,7 +8454,8 @@
           "editionOriginalSha256": "2adf56566ed8c878d26f4dad2cf8f5cb18d1b16e4146486f0d872b95e8606655"
         }
       ],
-      "contextOriginalSha256": "2adf56566ed8c878d26f4dad2cf8f5cb18d1b16e4146486f0d872b95e8606655"
+      "contextOriginalSha256": "2adf56566ed8c878d26f4dad2cf8f5cb18d1b16e4146486f0d872b95e8606655",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "23-B-29",
@@ -8771,8 +8789,8 @@
       "passage": "23-B-56",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-56",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:56/",
-      "originalSha256": "300a0aec3f25445eff697ba7c3b6b4bea2e2c9ff6fc38b2241109f4cdba7fc64",
-      "finding": "Clement ascribes the Republic lines to Epicharmus; Diels labels the work inauthentic. Number and calculation save mortals, and the historical ‘alone’ interprets πάνυ freely.",
+      "originalSha256": "cbee8539c6073ee761d0c846ed59ef05de11129a7929cc59b54c4c3364beac6e",
+      "finding": "Clement transmits the verse under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks the Epicharmian attribution as spurious.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
@@ -8793,24 +8811,27 @@
           "edition": "en-8dcdbceef67b25c2",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "5f3ae7bfd121bec264f61304c77243d168205d85eb347ba50400e71cb41c05d8"
+          "translationSha256": "77419f10b9d946c86736b79ec88498f62fb4386288f13118a31f88696f13c3fc"
         },
         {
           "edition": "de-hermann-diels-23-b-56",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/129/mode/1up",
-          "translationSha256": "283ea49ba55286994d3f9ef246b623f52f87bb0cd8c120c232a76130a99aad2e",
-          "editionOriginalSha256": "396ac79eec432a809afa2ad310bc7a1aa200c67c82c2806c2e8e1ced20d7b382"
+          "translationSha256": "283ea49ba55286994d3f9ef246b623f52f87bb0cd8c120c232a76130a99aad2e"
         }
       ],
-      "contextOriginalSha256": "396ac79eec432a809afa2ad310bc7a1aa200c67c82c2806c2e8e1ced20d7b382"
+      "contextOriginalSha256": "396ac79eec432a809afa2ad310bc7a1aa200c67c82c2806c2e8e1ced20d7b382",
+      "reviewedOn": "2026-12-03",
+      "additionalSources": [
+        "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+      ]
     },
     {
       "passage": "23-B-57",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-57",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:57/",
-      "originalSha256": "1c07ed4078c88d259714c272a04ea916490fbccffe34f19024664f9e8cba6103",
-      "finding": "Clement quotes reason governing human beings, then differentiates human reasoning from divine Logos. The supplied Greek phrase in the livelihood clause and Wilson’s differing opening are retained.",
+      "originalSha256": "7e048b47a9d54c7aa77aff383ca9a1f877fa1dae95e31494132dba30420508d0",
+      "finding": "Diels prints two separate quotations from Clement under Chrysogonus’s Republic. The Greek follows the printed spelling and verse order. Wilson places the line on the origin of human reason last.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
@@ -8831,17 +8852,20 @@
           "edition": "en-ac64426158475a26",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "484c6836997c6ed44ae6b383aef09d07699f4fe105fa7df9db0ec91513d5a2df"
+          "translationSha256": "a659b80ba21115dfc9cefd80ef3e1dbf5c6c09d170c7eb1e2521709183648506"
         },
         {
           "edition": "de-hermann-diels-23-b-57",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/129/mode/1up",
-          "translationSha256": "01df0f4d4bcbc25c96be5a1ed6fcdf17d39fc2f39d01b6e5df89f0ec889342c9",
-          "editionOriginalSha256": "8ddcfb158a7a55fde4bf2e487e57fcdf4027467ba4f2e1fecc365a231ddea7d2"
+          "translationSha256": "01df0f4d4bcbc25c96be5a1ed6fcdf17d39fc2f39d01b6e5df89f0ec889342c9"
         }
       ],
-      "contextOriginalSha256": "8ddcfb158a7a55fde4bf2e487e57fcdf4027467ba4f2e1fecc365a231ddea7d2"
+      "contextOriginalSha256": "210e3f06c61f595075a9fb0ed1f984784dd3bcf8c926d00e713b50d271d1cdd9",
+      "reviewedOn": "2026-12-03",
+      "additionalSources": [
+        "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+      ]
     },
     {
       "passage": "23-B-58",
@@ -9314,8 +9338,8 @@
       "passage": "28-B-7",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/parmenides/#28-B-7",
       "sourceEdition": "https://archive.org/details/diefragmentederv12diel/page/150/mode/1up",
-      "originalSha256": "c655eadc4e0a685301facb13481918262496d4e92ed67ea969cc3eb03d2f461e",
-      "finding": "The first prohibition and the warning about habit are complementary quotations from different transmitters. The appeal to rational examination ends the combined unit.",
+      "originalSha256": "bcaedfb7ef44148fc2d00193420ae3701dc53c292c7697552d25aefb5a352a72",
+      "finding": "Burnet prints the main clause and its continuation across two passages. The extract joins them with a comma before “nor let habit”, matching its syntax.",
       "witnesses": [
         {
           "citation": "Plato Soph. 237 A",
@@ -9340,7 +9364,7 @@
           "edition": "en-1a946b62f12a8b77",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/6/7/0/9/67097/67097-h/67097-h.htm#Page_198",
-          "translationSha256": "cb652c8dc504d97e5543d8672ffb36424770e98657a912f12548a7453b15a165"
+          "translationSha256": "48adc21c48a7e71a341690555811f3ca35f1b857c7bd1048f07352f72e2633ad"
         },
         {
           "edition": "de-hermann-diels-28-b-7",
@@ -9354,7 +9378,8 @@
           "source": "https://fr.wikisource.org/wiki/Pour_l%E2%80%99histoire_de_la_science_hell%C3%A8ne/9#244",
           "translationSha256": "5455f7341a41d4c361a72b910049d0f256496f4f9d55a06fb0d98ecacacca855"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "28-B-8",
@@ -19310,8 +19335,8 @@
       "passage": "31-B-152",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/#31-B-152",
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/216/mode/1up",
-      "originalSha256": "fa6b91169ea6d32f20917dd685f3b98bd391c3e6da1e490f81f26d0fab7489de",
-      "finding": "Aristotle compares evening and old age. Diels covers only his opening analogy, with his extent accurately marked.",
+      "originalSha256": "43f2cc8997321cf4cf1d6ee0523c00d35538e9218d8f79aef6db05c4046f66fa",
+      "finding": "Aristotle compares evening to old age and alludes to Empedocles. The lost verse’s wording is uncertain. Butcher’s full sentence places the attribution differently.",
       "witnesses": [
         {
           "citation": "Aristotle, Poetics, 21, 1457b22. Diels, Die Fragmente der Vorsokratiker, 3rd ed., I (1912), p. 279.",
@@ -19332,29 +19357,29 @@
           "edition": "en-ed42b973fe336dba",
           "language": "en",
           "source": "https://www.gutenberg.org/files/1974/1974-h/1974-h.htm#link2H_4_0023",
-          "translationSha256": "ec976656ce4e95b0405fc56e8a0c7128cfb8d137e6700151525f12f1d30cef30"
+          "translationSha256": "a67e5d20aceb32ea03ec0a293455f1525a68ee198330ea44ba70ffc1badf4c08"
         },
         {
           "edition": "de-hermann-diels-31-b-152",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/279/mode/1up",
-          "translationSha256": "7ed5413dd55348edaa3f8cbd5e77ae2d1d5aa97423cf9de6045d09d089351de7",
-          "editionOriginalSha256": "8b8b680d594a51451ff67e023344a4bf0e4279e019936d247b5a6ee248eb8a61",
-          "extent": "excerpt"
+          "translationSha256": "39534c9d6dcd06b35a589cc9528cfac783783db5afe4753563e9549f90cfe63d"
         },
         {
           "edition": "it-ad3a687ddb048",
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/510/mode/1up",
-          "translationSha256": "f79542ccbd7fee8e7aca3fa79face29434a2bca05f87c2dc05a49557d94ca5f2"
+          "translationSha256": "f018895d3fd8a1386d7ae668f679db4a21e3bc4d6fe70e091fdbba52a71bed3c"
         },
         {
           "edition": "pt-69f0492bfad54",
           "language": "pt",
           "source": "https://pt.wikisource.org/wiki/A_Poetica_de_Aristoteles/XXIII#95",
-          "translationSha256": "3398804dc1852d8714320325a95a5ee347eda051259a0b11105f73192c064c28"
+          "translationSha256": "2509e50dfb34db210b802251100aee211eb6fbc60c7bfa33cec5cf97a00188de"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "fa6b91169ea6d32f20917dd685f3b98bd391c3e6da1e490f81f26d0fab7489de"
     },
     {
       "passage": "31-B-153",
@@ -27747,8 +27772,8 @@
       "passage": "73-B-6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/hecataeus-of-abdera/#73-B-6",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1390.tlg004.1st1K-grc1:6/",
-      "originalSha256": "40c72bb127efb91113eb4c13240f31fc98b684f7e9557a5a60595c39e35bfb7d",
-      "finding": "The chapter distinguishes reports by Eudemus, Hecataeus, Clearchus, Manetho and Aristagoras. Only some of this account about Persia and Egypt is assigned to Hecataeus.",
+      "originalSha256": "182f29ba89d0de2c5d2f60b21dcc25a3af58c3b6f5fb9870e6a2c108e54ab948",
+      "finding": "Diogenes names Hecataeus three times: on the Magi’s gods, on Egyptian divine names and symbols with Manetho, and on Egyptian natural philosophy with Aristagoras.",
       "witnesses": [
         {
           "citation": "DIOG. I 9-11",
@@ -27765,23 +27790,24 @@
           "edition": "en-c48178f2711e2e09",
           "language": "en",
           "source": "https://www.gutenberg.org/files/57342/57342-h/57342-h.htm",
-          "translationSha256": "5d33c5e8348d06a9ab5c38080d975d25a8196563cabbff270c22981e8844b0ff"
+          "translationSha256": "f515e9b2ad13fd9602405170a17ff0ef36a2d04233fbe55623d49cb56a15705a"
         },
         {
           "edition": "it-4ced91d8071fa6b7",
           "language": "it",
           "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Proemio_dell'autore",
-          "translationSha256": "f77887f638b4f350af8c3e6e0a8fdce0711dab5d55f74a909846b8870e347747",
-          "editionOriginalSha256": "9cf3cf2c0b408532c1d36288aa771a77b23a83f2aac4f4ecaca3f5f12ce13518"
+          "translationSha256": "07568678d878c622b07512ff7db48ec0a9560b534e958aa0a406d86ca58e1a5f",
+          "extent": "excerpt"
         },
         {
           "edition": "es-eeeef48c4f3326df",
           "language": "es",
           "source": "https://es.wikisource.org/wiki/Los_diez_libros_de_Diógenes_Laercio:_Proemio",
-          "translationSha256": "7c8f4ac5bcf1a516444620df2ceac642525781c84c420c7aeb999fc804ef45ac",
-          "editionOriginalSha256": "5235119a1d8ab95dd4025c0207030c59c59771e8ded6b220078178d6490a14a4"
+          "translationSha256": "160c5805169b34c8be0b43612e1c94ed06ab628976ad52bf673fb96e1e319164"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "40c72bb127efb91113eb4c13240f31fc98b684f7e9557a5a60595c39e35bfb7d"
     },
     {
       "passage": "73-B-8",
@@ -28596,8 +28622,8 @@
       "passage": "84-B-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/prodicus/#84-B-4",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:4/",
-      "originalSha256": "451c951ffd3630044bd7613a0c4df5b049bfa3af911d8768b0a442faec58ac75",
-      "finding": "In Galen’s report the unusual use of “phlegm” refers to a scorched humour. Galen treats the difference as one of terminology.",
+      "originalSha256": "f70dbd233441024dbeb142004fa7dae1f61abeca041286f4f597db7efc7cfff4",
+      "finding": "Galen identifies two terms used by Prodicus. He explains that Prodicus calls the burnt humour “phlegm” and the familiar white discharge “blenna.”",
       "witnesses": [
         {
           "citation": "GAL. de virt. physic. II 9",
@@ -28614,9 +28640,11 @@
           "edition": "en-684ebc3becd623c3",
           "language": "en",
           "source": "https://www.homepages.ucl.ac.uk/~ucgajpd/medicina%20antiqua/tr_GalNatFac2.html",
-          "translationSha256": "295aac6277597a97b8d413e2a4bf9fe46e027698a0eef3f57dc1446bbaf9568c"
+          "translationSha256": "dc899ef75e1b6347c400601712c6ffbc7d863bb3c9163ac8119e2ca7eda73d6c"
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "451c951ffd3630044bd7613a0c4df5b049bfa3af911d8768b0a442faec58ac75"
     },
     {
       "passage": "84-B-6",
@@ -29197,8 +29225,8 @@
       "passage": "88-B-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-5",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:5/",
-      "originalSha256": "c8043f3a45389b59cd4aef4e81bc379112c6241ce9b00d5b9510538ca7bd986d",
-      "finding": "The speaker claims responsibility in speech and writing for the recall motion. The signet image closes the excerpt.",
+      "originalSha256": "e9774ed392bfb6c8cf23b66efb7a94137a2f8098840547132a470df1872e92d8",
+      "finding": "Plutarch quotes three verses from Critias’ elegies about the motion for Alcibiades’ recall.",
       "witnesses": [
         {
           "citation": "PLUT. Alcib. 33",
@@ -29215,10 +29243,11 @@
           "edition": "en-671451b0701e82db",
           "language": "en",
           "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alcibiades*.html",
-          "translationSha256": "e960b617ad2942f6205ca4715d2ef0fe77530fc10377b7cadeca870f8fce9e63"
+          "translationSha256": "0e54e98880eea9d9efb67afa37242e995f83e0f15c71b34980697613e27cb78a"
         }
       ],
-      "contextOriginalSha256": "521d08d96c9d126e7e451b8120e13f46f6d6a929136c60c698fe72c8c31e09eb"
+      "contextOriginalSha256": "521d08d96c9d126e7e451b8120e13f46f6d6a929136c60c698fe72c8c31e09eb",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "88-B-7",
@@ -29453,8 +29482,8 @@
       "passage": "88-B-19",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-19",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:19/",
-      "originalSha256": "56531397a3563070991a22e234e8bebab856c7a91a1baeaa02c90953a79ea193",
-      "finding": "The self-sprung creator is addressed directly while light, night and stars dance around him. The canonical selection is the poem only.",
+      "originalSha256": "04e1bf57495b5b7d374f8f291655e750ed1ea244c0e6d1f920f840e3bd69c1eb",
+      "finding": "Clement quotes these verses from Pirithous and then explains them. He treats the playwright as Euripides; the attribution to Critias is disputed.",
       "witnesses": [
         {
           "citation": "— — 115",
@@ -29471,10 +29500,11 @@
           "edition": "en-9332fa45fe5694ae",
           "language": "en",
           "source": "https://ccel.org/ccel/clement_alex/exhortation/anf02.vi.iv.v.xiv.html",
-          "translationSha256": "8f0d5ab776a72cde6b4a986d5f79ae44208a531c64225eac9432a06ed06e2646"
+          "translationSha256": "890c7f01d3b75ec38b2f3fa7f8c5b828f7ec3f050fe8d7f1357cc40b47f3d36d"
         }
       ],
-      "contextOriginalSha256": "6bf51e5c119c3087b4ddb92ee8f7d608b925637fc3f991f23f4141950522572b"
+      "contextOriginalSha256": "6bf51e5c119c3087b4ddb92ee8f7d608b925637fc3f991f23f4141950522572b",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "88-B-20",
@@ -29871,10 +29901,11 @@
           "edition": "en-671451b0701e82db",
           "language": "en",
           "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alcibiades*.html",
-          "translationSha256": "e960b617ad2942f6205ca4715d2ef0fe77530fc10377b7cadeca870f8fce9e63"
+          "translationSha256": "0e54e98880eea9d9efb67afa37242e995f83e0f15c71b34980697613e27cb78a"
         }
       ],
-      "contextOriginalSha256": "36e19f37ddc0891c7b4da497467c2eb3db2a898c8ad5ac678b932ce639686123"
+      "contextOriginalSha256": "36e19f37ddc0891c7b4da497467c2eb3db2a898c8ad5ac678b932ce639686123",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-88-8",
@@ -29925,10 +29956,11 @@
           "edition": "en-9332fa45fe5694ae",
           "language": "en",
           "source": "https://ccel.org/ccel/clement_alex/exhortation/anf02.vi.iv.v.xiv.html",
-          "translationSha256": "8f0d5ab776a72cde6b4a986d5f79ae44208a531c64225eac9432a06ed06e2646"
+          "translationSha256": "890c7f01d3b75ec38b2f3fa7f8c5b828f7ec3f050fe8d7f1357cc40b47f3d36d"
         }
       ],
-      "contextOriginalSha256": "31b84a8a9d62cec953e6e209545c1d568d3f42e8fb524718cca3f641a6049e2f"
+      "contextOriginalSha256": "31b84a8a9d62cec953e6e209545c1d568d3f42e8fb524718cca3f641a6049e2f",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-88-20",
@@ -30054,8 +30086,8 @@
       "passage": "ogl-23-3",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-3",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:3/",
-      "originalSha256": "929a66578f1111e40386b9f9a84e3d2ed73190e25b6a2e61e0c09471a9d4413a",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "originalSha256": "99b10f86fa2296a79c922b79ceb5bd17fb370cf68c74461bf4277e6caf88a3e7",
+      "finding": "The speaker changes within the second verse of the exchange about flute-playing. Diels’s printed dialogue marks the turn, and Yonge’s English retains the division between speakers.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.14–15",
@@ -30076,22 +30108,23 @@
           "edition": "en-237415f7d8e77dba",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "892a780d9774e00e48d97e7952f666abc6a5c879f64d80f3f357f3f18c390294"
+          "translationSha256": "c5688fabdedf4f8837e115a39711f1c6ba96601bdbd2585ee89ef7c2ce782e11"
         },
         {
           "edition": "de-hermann-diels-ogl-23-3",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/119/mode/1up",
-          "translationSha256": "ddd3cb21eb4affa4d80adb1b52dc507359ebae628dbfa0e51d29b5a98ba2de9f"
+          "translationSha256": "cd1ae9681c36b6944f0075a75f5d19e7288fefbbd4e99905f6b8dd834de2cbca"
         }
       ],
-      "contextOriginalSha256": "b2b64139bb9f15c5e21d3b2c77050ab09acb6cd035e045c0d05319434bfebb13"
+      "contextOriginalSha256": "3bbe839c04a06ad5ee2c88c45a08ba189c7b893865c12ba97577158384a21616",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-4",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:4/",
-      "originalSha256": "6439d562415778c5145cd1479305a3e1b860b4323ecdd5c9d91fd7c851f61873",
+      "originalSha256": "216d52ea4ed41c712c4f0f9e1016dd75502302f1a407db015dca424c8ac9634b",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -30113,13 +30146,13 @@
           "edition": "en-a445807f0fd55608",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "ca37ea220abf069da5395e21aee766eca38096d17fda2b62f53f1200fd47bcf3"
+          "translationSha256": "682c151e54e7c72bb5964bf5f61a5b5786d379db7ef269cc487499481ea2c09d"
         },
         {
           "edition": "de-hermann-diels-ogl-23-4",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/120/mode/1up",
-          "translationSha256": "de88c02915f047c78f91d65c5bc401c573b688bd4383b2e02fb98c246707b375"
+          "translationSha256": "36d673584cffd101861c021b441f26e5eee54ef2906834c0fb244f9ca328a36a"
         },
         {
           "edition": "fr-89405a6ccec5c",
@@ -30134,13 +30167,14 @@
           "translationSha256": "4b241d678f776f3330d1eccaae338e31292886926f627a257541bcde55519e3d"
         }
       ],
-      "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698"
+      "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-5",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:5/",
-      "originalSha256": "1250e17edae9691b70f18bbae19670165dc88ea46157532e4ab1ebe61c1a0ace",
+      "originalSha256": "eaa230011f3d391666cd9aeb5631d34dfe60bc6b8a0b088b7ce33bf7e88b036c",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -30162,7 +30196,7 @@
           "edition": "en-cf1f3105c21548d5",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "a53124a69eff273ef45c3e468e67e39f45d1652f57fe3519a56304241182eb43"
+          "translationSha256": "a6a7e7596b787e1437a7a567b92b12d273d63f050dda4e84173adc5c3997318c"
         },
         {
           "edition": "de-hermann-diels-ogl-23-5",
@@ -30183,14 +30217,15 @@
           "translationSha256": "b3f6cbe60219efc1e4e413fd40db4887ac2917832251f07bf738fdf9e6757786"
         }
       ],
-      "contextOriginalSha256": "0dd2de9b0f2eb9229754cd3721402318e3e39d8238eff61f0d094f4130344050"
+      "contextOriginalSha256": "0dd2de9b0f2eb9229754cd3721402318e3e39d8238eff61f0d094f4130344050",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-6",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:6/",
-      "originalSha256": "838bbd2a9a7baa6c46d2dce0eb4549c028146c80e98bdf62f2e794460de5649e",
-      "finding": "The edition’s source heading and reference numbers precede the quoted words.",
+      "originalSha256": "9caa104fec2dca7d9448b941289e24dac9e215d80f6ea2cd248eedd67be8466a",
+      "finding": "The printed verse divisions are retained in the Greek and in Yonge’s translation.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 3.17",
@@ -30211,13 +30246,13 @@
           "edition": "en-8fb288b8741d4e09",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html",
-          "translationSha256": "35befe112bb3a5a9301d8ad6ffd39047a4cb430ff4af783a785bab9b062b1b7f"
+          "translationSha256": "aeded525ed8fe82077ff72bac1d8892086cd777f0bd7dcca86e6bced78f09466"
         },
         {
           "edition": "de-hermann-diels-ogl-23-6",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/121/mode/1up",
-          "translationSha256": "e56c9225e871c0284085094987804de09fdf4bce2e349c6cca3bfb93a4fd7fcf"
+          "translationSha256": "11e6288381958d749bd4a26e3607e8807943ceaeced0a82d834f929ddfd67250"
         },
         {
           "edition": "fr-2db77720a0b26",
@@ -30232,13 +30267,14 @@
           "translationSha256": "d3cbfe2990f8bd96638c262f87a77e6d22c58994f926a6072d4e4ea11a8e1ca6"
         }
       ],
-      "contextOriginalSha256": "174f85f6a4e93c2fd7fbd304c738777fd63826f318136945f7dd02f5d8137a74"
+      "contextOriginalSha256": "174f85f6a4e93c2fd7fbd304c738777fd63826f318136945f7dd02f5d8137a74",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-9",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:9/",
-      "originalSha256": "3ee406063a19d1bf672e367ba18b2aa4a6581494ce2d974235f6474ae56dcd40",
+      "originalSha256": "a6497eb818538a037bcfa19f676d22ac1fbb9275e34af59dfa71e6b109ae403f",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -30269,7 +30305,8 @@
           "translationSha256": "8e89d1933337ae1942bbd6fa80c7e7ba75a352c5dce8dab1a494072ba6ec6afe"
         }
       ],
-      "contextOriginalSha256": "83981a864e05b84a6f12f08743cdaa21dacddfb67b347983f58c5fb230133c57"
+      "contextOriginalSha256": "83981a864e05b84a6f12f08743cdaa21dacddfb67b347983f58c5fb230133c57",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-10",
@@ -30349,7 +30386,7 @@
       "passage": "ogl-23-22",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-22",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:22/",
-      "originalSha256": "7b68571a772a504cabc12140ebf56657bdcdcd89ff9929956d088c4405415d30",
+      "originalSha256": "5ac7cbb60a66b7622f20b3718ba695bb48cb02f26c1c20d7c183a9924f9ac52e",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -30371,7 +30408,7 @@
           "edition": "en-c44fa0c602b04e39",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "953669672e26809628264c115363f965357b5d902b17d1a04e11f3eed23e611b"
+          "translationSha256": "b000420b950fd6ab3c939066648c3afd3e05fb9e7cee6d31209f4297227587c6"
         },
         {
           "edition": "de-hermann-diels-ogl-23-22",
@@ -30380,13 +30417,14 @@
           "translationSha256": "a0eff86e3761f35a65c5510c0018d23767def84e2183f85241ec1395ad41d1a2"
         }
       ],
-      "contextOriginalSha256": "ceb062517d196b65953993931876067dd0d3defb9b2668edf35aad011940aebc"
+      "contextOriginalSha256": "ceb062517d196b65953993931876067dd0d3defb9b2668edf35aad011940aebc",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-23",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-23",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:23/",
-      "originalSha256": "d6c3d2e51a3d781d93dc31f596c51852f5b082bf7d8cee44d13ff668bf10307b",
+      "originalSha256": "6c17a15e45b7b908c11aa72b2f64a54584c66fa22413bb24d59aa3408cdaf917",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -30408,7 +30446,7 @@
           "edition": "en-2c7032fe193d0f4c",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "97684915bd1246da71e6c645a5c2d576a872ce4490ce88eba97f7944e2f178be"
+          "translationSha256": "9f61eef6e2100ea57bbaf235fafe31b8f9de3d58846ad6d298d419ea7727764c"
         },
         {
           "edition": "de-hermann-diels-ogl-23-23",
@@ -30417,7 +30455,8 @@
           "translationSha256": "c48cbe6f08cc3363c8329fb209c7b66f43fa71e58a1ee6ed6a4890b70e05792e"
         }
       ],
-      "contextOriginalSha256": "74465381f46165bf388686ace638f7cfed6f826b9b40c94e548b798207821a6c"
+      "contextOriginalSha256": "74465381f46165bf388686ace638f7cfed6f826b9b40c94e548b798207821a6c",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-24",
@@ -30445,7 +30484,7 @@
           "edition": "en-5a16dfb88d833753",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "c3370d49ce100e9dbf9ba848d4dc3efaa162b8aa43498340e5e57c952dbe4717"
+          "translationSha256": "93338f5a1e8a0143f27e1f773e6c4d8683b048a1702f8acaa8e8c8cd087e6bd1"
         },
         {
           "edition": "de-hermann-diels-ogl-23-24",
@@ -30454,7 +30493,8 @@
           "translationSha256": "b92e5ee840c239b422b2144bf0b0ea9415f1e637b7de597f2869d50079e2754a"
         }
       ],
-      "contextOriginalSha256": "b2c566025ac1c2319e92882c913ea2d602b4f8cc6d056f614f3e7042f456f646"
+      "contextOriginalSha256": "b2c566025ac1c2319e92882c913ea2d602b4f8cc6d056f614f3e7042f456f646",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-25",
@@ -30519,7 +30559,7 @@
           "edition": "en-b934b7a214aa91c7",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "a5be4074d112b5014777fca44677fbb2534e57702cb8f6678d1a3863ec42eaa5"
+          "translationSha256": "c6ee116ed707d252427be721e646466eccbf73c447e30f92a2f4846619a00aea"
         },
         {
           "edition": "de-hermann-diels-ogl-23-26",
@@ -30528,7 +30568,8 @@
           "translationSha256": "f15ee54b887056ef85ef66fa0afdf97cb8c6c39f1661ece1bc34b02135a7097e"
         }
       ],
-      "contextOriginalSha256": "2adf56566ed8c878d26f4dad2cf8f5cb18d1b16e4146486f0d872b95e8606655"
+      "contextOriginalSha256": "2adf56566ed8c878d26f4dad2cf8f5cb18d1b16e4146486f0d872b95e8606655",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-23-31",
@@ -30608,8 +30649,8 @@
       "passage": "ogl-23-56",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-56",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:56/",
-      "originalSha256": "300a0aec3f25445eff697ba7c3b6b4bea2e2c9ff6fc38b2241109f4cdba7fc64",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "originalSha256": "cbee8539c6073ee761d0c846ed59ef05de11129a7929cc59b54c4c3364beac6e",
+      "finding": "Clement transmits the verse under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks the Epicharmian attribution as spurious.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
@@ -30630,7 +30671,7 @@
           "edition": "en-8dcdbceef67b25c2",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "5f3ae7bfd121bec264f61304c77243d168205d85eb347ba50400e71cb41c05d8"
+          "translationSha256": "77419f10b9d946c86736b79ec88498f62fb4386288f13118a31f88696f13c3fc"
         },
         {
           "edition": "de-hermann-diels-ogl-23-56",
@@ -30639,14 +30680,18 @@
           "translationSha256": "283ea49ba55286994d3f9ef246b623f52f87bb0cd8c120c232a76130a99aad2e"
         }
       ],
-      "contextOriginalSha256": "396ac79eec432a809afa2ad310bc7a1aa200c67c82c2806c2e8e1ced20d7b382"
+      "contextOriginalSha256": "396ac79eec432a809afa2ad310bc7a1aa200c67c82c2806c2e8e1ced20d7b382",
+      "reviewedOn": "2026-12-03",
+      "additionalSources": [
+        "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+      ]
     },
     {
       "passage": "ogl-23-57",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#ogl-23-57",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:57/",
-      "originalSha256": "0e45661d12e806e1731c412d3759e0c0de99b95b22be596be0235f587c51b5f4",
-      "finding": "Clement introduces the two quotations separately. The printed English orders several lines differently from Diels.",
+      "originalSha256": "ba4447e28b6c84cd825a5301c2eeb184767e678caf49a391898490a2f7349a66",
+      "finding": "Diels prints two separate quotations from Clement under Chrysogonus’s Republic. The Greek follows the printed spelling and verse order. Wilson places the line on the origin of human reason last.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
@@ -30667,7 +30712,7 @@
           "edition": "en-ac64426158475a26",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "484c6836997c6ed44ae6b383aef09d07699f4fe105fa7df9db0ec91513d5a2df"
+          "translationSha256": "a659b80ba21115dfc9cefd80ef3e1dbf5c6c09d170c7eb1e2521709183648506"
         },
         {
           "edition": "de-hermann-diels-ogl-23-57",
@@ -30676,14 +30721,18 @@
           "translationSha256": "01df0f4d4bcbc25c96be5a1ed6fcdf17d39fc2f39d01b6e5df89f0ec889342c9"
         }
       ],
-      "contextOriginalSha256": "fe4111df7e4cb11f6f206376066fb5b4871e2d910f0dc6a903b16c28a59a4571"
+      "contextOriginalSha256": "210e3f06c61f595075a9fb0ed1f984784dd3bcf8c926d00e713b50d271d1cdd9",
+      "reviewedOn": "2026-12-03",
+      "additionalSources": [
+        "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+      ]
     },
     {
       "passage": "ogl-1-1",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/orpheus/#ogl-1-1",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:1/",
       "originalSha256": "bd2b25a52659355c34e248207c48df4a528c6e880295cfd03ee9a056130c647b",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "finding": "Plato interrupts Orpheus’s verse to name him at Philebus 66c. The French and Spanish keep the attribution with the full source and show the verse without the interruption.",
       "witnesses": [
         {
           "citation": "PLAT. Phileb. 66 c",
@@ -30706,23 +30755,24 @@
           "edition": "fr-1a89f7123b0ce",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Phil%C3%A8be_(trad._Cousin)/Dialogue#466",
-          "translationSha256": "c36697440e17b0a95eaf61fd2ab471d1c0e101cd6abc442a2e0fa3a1decc2af4"
+          "translationSha256": "8c7bad291b28157e222aba548247c9e2198aca1e7a1c5892b4e9e13c63c82372"
         },
         {
           "edition": "es-a1f3cd66bfbe7",
           "language": "es",
           "source": "https://www.filosofia.org/cla/pla/img/azf03009.pdf#page=141",
-          "translationSha256": "665dcae703a41c012679e0510c4da4552ba7f4d866038d49556c3faddd4992f6"
+          "translationSha256": "772491a87e0e6eaf814f3e4cdd1dd5e652497715897d9f35462e15c13650c253"
         }
       ],
-      "contextOriginalSha256": "36f25db352096b8d73c88218d9d562f6d88e6b6b26d3cec032336679f1109a32"
+      "contextOriginalSha256": "36f25db352096b8d73c88218d9d562f6d88e6b6b26d3cec032336679f1109a32",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-1-2",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/orpheus/#ogl-1-2",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:2/",
-      "originalSha256": "6b570ae3fce377ad922fe94f25472e8fe238119f8642d265ca0fa4955163a51f",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "originalSha256": "f0841f13b27c2e64ac33e9cfa5b95b80705b0a433a4d0e381f69c0c125b5f17c",
+      "finding": "Plato quotes Orphic verses before a separate Homeric line. The line divisions follow the Greek edition.",
       "witnesses": [
         {
           "citation": "PLAT. Cratyl. 402 BC",
@@ -30754,7 +30804,8 @@
           "translationSha256": "4d9302a1ca835336af7466e04f37c5b319e512408255420550d0bdcdaa211b45"
         }
       ],
-      "contextOriginalSha256": "63b03a632d72cd76c4d1fc653f8a316f02c1c13dab8b191bc6f78ae00fa4e436"
+      "contextOriginalSha256": "63b03a632d72cd76c4d1fc653f8a316f02c1c13dab8b191bc6f78ae00fa4e436",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-1-5a",
@@ -31317,7 +31368,7 @@
       "passage": "ogl-3-11",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/#ogl-3-11",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:11/",
-      "originalSha256": "3f02e0b41eb9e312ca373259c2fe4643e38db2e0b66e4412409741939f05d0a2",
+      "originalSha256": "27f623e1a712ce20ebf44741d7bcd64af2f20dbbe97955bffaf908df8a823ea3",
       "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
       "witnesses": [
         {
@@ -31338,7 +31389,8 @@
           "translationSha256": "06fbc8a101edf72f447e335a0e3e71b9f3df51bb02cecd8b8363b91ac47c09f0"
         }
       ],
-      "contextOriginalSha256": "3bce2e0fe8411e41e386ee686811efc53e6290d9fe9a6b9d9b80c88954b136f4"
+      "contextOriginalSha256": "3bce2e0fe8411e41e386ee686811efc53e6290d9fe9a6b9d9b80c88954b136f4",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-86-6",
@@ -31511,8 +31563,8 @@
       "passage": "ogl-2-5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/musaeus/#ogl-2-5",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2691.tlg002.1st1K-grc1:5/",
-      "originalSha256": "fdd609caa1ff06a69c00351318dfd19115296150f60a05ad6a2583214386c865",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "originalSha256": "81a51bc4d7e9c02d69b062aaed486a0c50c68344a81248cb3a916b0890fc1cd3",
+      "finding": "Clement sets the verses attributed to Musaeus beside a separate comparison from Homer. The quoted verses keep their line divisions.",
       "witnesses": [
         {
           "citation": "Clement, Stromata 6.2 (DK 6.5)",
@@ -31529,17 +31581,18 @@
           "edition": "en-5ca8df226b83587d",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "533c68a1eab35d2512fdd7268ddeff0670d2b337e7e98945b4d2df95542f967c"
+          "translationSha256": "e59140fb0b1d1f8f04e5f2d0337c2b346d355f96293c39544e4b9f3efc94655a"
         }
       ],
-      "contextOriginalSha256": "d6929dcaf70a7d48081d25a2649c0b05aa98e7f1acb86660560ab9826307f8ca"
+      "contextOriginalSha256": "d6929dcaf70a7d48081d25a2649c0b05aa98e7f1acb86660560ab9826307f8ca",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "ogl-2-7",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/musaeus/#ogl-2-7",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2691.tlg002.1st1K-grc1:7/",
-      "originalSha256": "306b5eca404044396a791a89569da8a3a7c125ae195f5e3f919e61125e2633cb",
-      "finding": "The quotation is also preserved in the corresponding canonical reading. The 1922 wording and full source remain available.",
+      "originalSha256": "0f44c2f6c1093bb4eb764dc8239673a29f3533931c9ae59cf6785394d2ca6aaf",
+      "finding": "Clement attributes the verses to Hesiod and says he took them from Musaeus. The Greek and English preserve the verse divisions.",
       "witnesses": [
         {
           "citation": "— — VI 26",
@@ -31556,10 +31609,11 @@
           "edition": "en-b98cb18c6a7031bf",
           "language": "en",
           "source": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt",
-          "translationSha256": "b6d2a9e4f919d548cdb1ad8ffb9a2c5745be945aedf26a1d358389bb841e1b32"
+          "translationSha256": "a594a18128ced8f9100bfc86302e891fc0da7645698e9d0e08aad8cac11f2040"
         }
       ],
-      "contextOriginalSha256": "c7bf884b3dd39bc19b9e771f17533bb82231b3fe43ea017a9bad53ca45c958fc"
+      "contextOriginalSha256": "c7bf884b3dd39bc19b9e771f17533bb82231b3fe43ea017a9bad53ca45c958fc",
+      "reviewedOn": "2026-12-03"
     }
   ]
 }

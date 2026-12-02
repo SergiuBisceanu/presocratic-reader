@@ -85,7 +85,12 @@ test('Quoted words can be located in order in the full source', () => {
       assert.ok(start >= offset, fragment.id + ' quotation is outside its source');
       offset = start + part.length;
     }
-    assert.equal(normalize(fragment.greek), normalize(context.parts.join(' ')), fragment.id);
+    // Keep source intervals verbatim even where the excerpt marks a supplement or an omission.
+    const displayed = context.parts.map((part, index) => {
+      const text = context.suppliedParts?.includes(index) ? '⟨' + part + '⟩' : part;
+      return context.ellipsisAfter?.includes(index) ? text + ' …' : text;
+    });
+    assert.equal(normalize(fragment.greek), normalize(displayed.join(' ')), fragment.id);
     assert.ok(context.note && context.sourceUrl, fragment.id);
     assert.ok(fragment.translations.some(o => o.reading.witnessEnglish?.text), fragment.id);
     for (const option of fragment.translations) {

@@ -113,9 +113,9 @@ def render():
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="https://publication.invalid{ROUTE}">
   <link rel="canonical" href="https://publication.invalid{ROUTE}">
-  <link rel="icon" href="/art/four-roots-tab.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/favicon.svg?v=four-roots" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="/style.css?v=four-roots">
+  <link rel="icon" href="/art/four-roots-tab.png?v=ionic-roots" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=ionic-roots" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=ionic-roots">
   <link rel="stylesheet" href="{ROUTE}papyri.css">
   <script src="/theme.js"></script>
 </head>

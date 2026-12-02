@@ -1,6 +1,13 @@
 {
   "scope": "Words and expressions cited in isolation, indirect reports, and disputed material in the reading collection. Notes identify the witness and distinguish its attribution from the judgment of the editors. The Parmenides, Heraclitus and Empedocles entries also cover their doubtful appendices in Diels–Kranz.",
   "entries": {
+    "1-B-6": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Plato, Laws 715e–716a",
+      "note": "Plato invokes an old saying about the god and the Justice that follows him. He leaves its author unnamed.",
+      "sourceUrl": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/0189b9c8d8d1f148133f2f0af309b4ee90ea4332/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml"
+    },
     "1-B-22": {
       "kind": "terms",
       "attribution": "indirect",
@@ -99,6 +106,13 @@
       "note": "The scholion identifies an epithet of the west wind in Acusilaus’s account.",
       "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/210/mode/1up"
     },
+    "12-B-2": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Hippolytus, Refutation of All Heresies 1.6.1",
+      "note": "Hippolytus describes the boundless as eternal and ageless in his account of Anaximander.",
+      "sourceUrl": "https://eulogikon.org/works/anaximander-miletus-nature-infinite-aua-ab"
+    },
     "12-B-3": {
       "kind": "expression",
       "attribution": "indirect",
@@ -112,6 +126,13 @@
       "witness": "Aëtius (Diels’s reconstructed collection), Opinions of the Philosophers, 2.20.1",
       "note": "Aëtius describes the opening in Anaximander’s model of the sun by comparison with the nozzle of a bellows. The comparison comes through a report.",
       "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/anaximander-miletus-nature-infinite-aua-ab.grc.md?plain=1#L38"
+    },
+    "13-B-1": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Plutarch, On the Principle of Cold 7, 947F",
+      "note": "Plutarch reports the relation between temperature and density. He singles out “relaxed” as Anaximenes’ term.",
+      "sourceUrl": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Plutarch/Moralia/De_primo_frigido*.html#7"
     },
     "21-B-20": {
       "kind": "expression",
@@ -161,6 +182,20 @@
       "witness": "Hippolytus, Refutation of All Heresies, 9.10",
       "note": "Hippolytus says Heraclitus called fire “want” and “satiety.” The two names are cited together in his explanation.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:65/"
+    },
+    "22-B-68": {
+      "kind": "word",
+      "attribution": "named",
+      "witness": "Iamblichus, On the Mysteries I 11",
+      "note": "Iamblichus attributes the word for remedies to Heraclitus in his discussion of religious rites.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:68/"
+    },
+    "22-B-77": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Porphyry, On the Cave of the Nymphs 10",
+      "note": "Porphyry reports a saying about souls becoming moist. The word linking pleasure and death has competing readings.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:77/"
     },
     "22-B-81": {
       "kind": "expression",
@@ -313,7 +348,7 @@
       "kind": "quotation",
       "attribution": "uncertain",
       "witness": "Hippolytus, Refutation of All Heresies, V 8 p. 115, 76",
-      "note": "Hippolytus introduces these three verses with “the poet says.” He gives no name. Diels prints the attribution to Parmenides as doubtful.",
+      "note": "Hippolytus introduces these three verses with “the poet says.” He gives no name. Diels marks the attribution to Parmenides as doubtful. The same lines appear at Empedocles B154d.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:20/"
     },
     "28-B-21": {
@@ -435,6 +470,13 @@
       "note": "Plutarch attributes the epithet “life-giving” to Empedocles in speaking of Aphrodite.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg113.perseus-grc2:13/"
     },
+    "31-B-152": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "Aristotle, Poetics 21, 1457b22",
+      "note": "Aristotle invokes Empedocles when explaining the metaphor of evening as the old age of the day. The wording of the original verse is uncertain.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0086.tlg034.perseus-grc2:21/"
+    },
     "31-B-153": {
       "kind": "word",
       "attribution": "named",
@@ -512,6 +554,27 @@
       "note": "Plato’s Socrates recalls names Damon used for rhythms and acknowledges uncertainty about the details.",
       "sourceUrl": "https://www.perseus.tufts.edu/hopper/text?doc=Plat.+Rep.+3.400a"
     },
+    "44-B-20a": {
+      "kind": "expression",
+      "attribution": "indirect",
+      "witness": "John Lydus, On the Months 4.64 (Wünsch, p. 114)",
+      "note": "John Lydus reports that Philolaus called the Dyad the spouse of Kronos.",
+      "sourceUrl": "https://archive.org/details/ioannislaurenti02wuengoog/page/114/mode/1up"
+    },
+    "44-B-23": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Iamblichus, On Nicomachus’s Introduction to Arithmetic p. 10.22 Pistelli",
+      "note": "Iamblichus reports Philolaus’ account of number in indirect speech.",
+      "sourceUrl": "https://archive.org/details/iamblichiinnicom00iamb/page/n18/mode/1up"
+    },
+    "58-B-1a": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Diogenes Laertius, Lives of Eminent Philosophers 8.24–33",
+      "note": "Diogenes reproduces Alexander Polyhistor’s account of teachings he found in anonymous Pythagorean notebooks.",
+      "sourceUrl": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diogenes_Laertius/Lives_of_the_Eminent_Philosophers/8/Pythagoras*.html#24"
+    },
     "58-B-37": {
       "kind": "terms",
       "attribution": "indirect",
@@ -540,12 +603,33 @@
       "note": "Philodemus invokes Democritus for this expression about filling oneself, in a discussion of fear of death.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:1a/"
     },
+    "68-B-5": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Diogenes Laertius, Lives of Eminent Philosophers IX 41",
+      "note": "Diogenes dates Democritus from statements in the Little World-System and adds Favorinus’ account of his disagreement with Anaxagoras.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:5/"
+    },
+    "68-B-12": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Censorinus, The Birthday Book 18, 8",
+      "note": "Censorinus gives the length and intercalary months of the calendar cycle attributed to Democritus.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:12/"
+    },
     "68-B-13": {
       "kind": "terms",
       "attribution": "named",
       "witness": "Apollonius Dyscolus, On Pronouns, p. 65, 15",
       "note": "Apollonius gives two Ionic forms of “of me,” citing Democritus and Pherecydes.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:13/"
+    },
+    "68-B-17": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Cicero, On Divination 1.38.80",
+      "note": "Cicero reports in Latin what Democritus held about poetic inspiration.",
+      "sourceUrl": "https://latin.packhum.org/loc/474/53/18"
     },
     "68-B-19": {
       "kind": "terms",
@@ -567,6 +651,20 @@
       "witness": "Eustathius, Commentary on the Odyssey, XV.376, p. 1784",
       "note": "Eustathius reports that Democritus named Poverty as Eumaeus’s mother.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:24/"
+    },
+    "68-B-26": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Proclus, Commentary on Plato’s Cratylus 16, pp. 5–6 Pasquali",
+      "note": "Proclus attributes four labels for arguments about names to Democritus. Editors supply the third label where the manuscripts skip from the second to the fourth.",
+      "sourceUrl": "https://archive.org/details/proclidiadochii00pasqgoog/page/5/mode/1up"
+    },
+    "68-B-27": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Columella, On Agriculture III 12, 5",
+      "note": "Columella reports a judgement about the exposure of vineyards jointly attributed to Democritus and Mago.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:27/"
     },
     "68-B-29": {
       "kind": "word",
@@ -743,6 +841,13 @@
       "note": "Plutarch applies two words attributed to Democritus to people prone to argumentative conversation.",
       "sourceUrl": "https://www.gutenberg.org/cache/epub/78851/pg78851-images.html"
     },
+    "68-B-155a": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Aristotle, On the Heavens 3.8, 307a17",
+      "note": "Aristotle describes how a sphere cuts in Democritus’ account of shape.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/democritus-abdera-underworld-soul-byu-ab.grc.md?plain=1#L982"
+    },
     "68-B-162": {
       "kind": "word",
       "attribution": "named",
@@ -764,12 +869,40 @@
       "note": "The Suda distinguishes Democritus’s possessive use of this form from other authors’ uses.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:298/"
     },
+    "73-B-4": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Anonymous scholiasts on Apollonius, Scholia on the Argonautica 2.675",
+      "note": "The scholiast reports that Hecataeus placed the Hyperboreans in his own time.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1390.tlg004.1st1K-grc1:4/"
+    },
+    "73-B-6": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Diogenes Laertius, Lives of Eminent Philosophers I 9-11",
+      "note": "Diogenes cites Hecataeus for reports about the Magi and the Egyptians. He names other sources alongside him in the Egyptian passages.",
+      "sourceUrl": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diogenes_Laertius/Lives_of_the_Eminent_Philosophers/1/Prologue%2A.html#9"
+    },
     "73-B-14": {
       "kind": "expression",
       "attribution": "indirect",
       "witness": "Erotian, Collection of Hippocratic Words, p. 55.7 Nachmanson, s.v. κυρβασίην",
       "note": "Erotian reports Hecataeus’s account of what comic poets called a foreign felt cap.",
       "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/hecataeus-abdera-hyperboreans-hoe-ad.grc.md?plain=1#L90"
+    },
+    "75-B-3": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Clement of Alexandria, Stromata 2.21.130",
+      "note": "Clement reports Nausiphanes’ name for his ethical ideal and the term Nausiphanes attributed to Democritus.",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/73020/pg73020-images.html"
+    },
+    "82-B-3": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Sextus Empiricus, Against the Logicians (Against the Mathematicians VII) 1.65–87",
+      "note": "Sextus presents the three theses of Gorgias’s On What Is Not and retells the arguments in his own sequence.",
+      "sourceUrl": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/gorgias-leontini-nature-nonbeing-eme-ab.grc.md?plain=1#L38"
     },
     "82-B-15": {
       "kind": "terms",
@@ -784,6 +917,13 @@
       "witness": "Plutarch, Table Talk, 7.10.2, 715e",
       "note": "Plutarch quotes this description of Aeschylus’s Seven against Thebes as a judgement by Gorgias.",
       "sourceUrl": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/8/5/78851/78851-h/78851-h.htm#Page_397"
+    },
+    "84-B-4": {
+      "kind": "terms",
+      "attribution": "named",
+      "witness": "Galen, On the Natural Faculties II.9",
+      "note": "Galen distinguishes two names Prodicus used for the bodily humours, φλέγμα and βλέννα.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:4/"
     },
     "86-B-2": {
       "kind": "word",
@@ -924,6 +1064,13 @@
       "witness": "Etymologicum Genuinum, s.v. γρυπανίζειν",
       "note": "The lexicon cites the verb in describing the wrinkling or buckling of the earth in a quake.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:31/"
+    },
+    "87-B-32": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Aëtius (Diels’s reconstructed collection), Placita 3.16.4",
+      "note": "The ancient doxographical tradition reports Antiphon’s account of the formation of the sea.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:32/"
     },
     "87-B-33": {
       "kind": "word",
@@ -1345,13 +1492,6 @@
       "note": "The Suda cites Antiphon for an extended use of the noun to refer to a thing, a person or a statement. Diels leaves the attribution open between the orator Antiphon and the sophist.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:117/"
     },
-    "88-B-30": {
-      "kind": "word",
-      "attribution": "named",
-      "witness": "Julius Pollux, Onomasticon, 2.58 (the example at DK 88 B 53)",
-      "note": "Pollux gives this verb for both Critias and Antiphon. The same notice appears at Critias B53.",
-      "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
-    },
     "88-B-38": {
       "kind": "word",
       "attribution": "named",
@@ -1366,6 +1506,13 @@
       "note": "The witness identifies an unusual noun in the Conversations and explains it as an impulse.",
       "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:41/"
     },
+    "88-B-45": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Aelian, Various History X 17",
+      "note": "Aelian reports the wealth of Themistocles and Cleon on Critias’ authority.",
+      "sourceUrl": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:45/"
+    },
     "88-B-51": {
       "kind": "expression",
       "attribution": "named",
@@ -1377,7 +1524,7 @@
       "kind": "word",
       "attribution": "named",
       "witness": "Pollux, Onomasticon, 2.58",
-      "note": "Pollux names Critias and Antiphon for the verb. This is the same notice as Critias B30.",
+      "note": "Pollux attributes this verb to Critias and Antiphon. Diels tentatively lists it under a reconstructed work heading at B30.",
       "sourceUrl": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
     },
     "88-B-54": {
@@ -1526,6 +1673,34 @@
       "witness": "Scholia on Apollonius, Scholia on the Argonautica, III 1377",
       "note": "The scholion distinguishes Musaeus’s name for shooting stars from Apollonius’s wording.",
       "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/183/mode/1up"
+    },
+    "23-B-56": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Clement, Stromata 5.119 · Diels 1922, p. 129",
+      "note": "Clement quotes these verses under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks its attribution to Epicharmus as spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+    },
+    "ogl-23-56": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Clement, Stromata 5.119 · Diels 1922, p. 129",
+      "note": "Clement quotes these verses under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks its attribution to Epicharmus as spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+    },
+    "23-B-57": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Clement, Stromata 5.119 · Diels 1922, p. 129",
+      "note": "Clement quotes these verses under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks its attribution to Epicharmus as spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+    },
+    "ogl-23-57": {
+      "kind": "quotation",
+      "attribution": "reassigned",
+      "witness": "Clement, Stromata 5.119 · Diels 1922, p. 129",
+      "note": "Clement quotes these verses under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks its attribution to Epicharmus as spurious.",
+      "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
     }
   }
 }

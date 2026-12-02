@@ -3413,6 +3413,23 @@
       ]
     },
     {
+      "id": "88-B-30",
+      "chapter": 88,
+      "author": "Critias",
+      "reference": "DK 88 B 30",
+      "collection": "DK",
+      "category": "work-heading",
+      "reason": "Diels proposes an Athenian Constitution as a heading for B53–73. The verb used as an example is Pollux’s citation at B53.",
+      "originalSourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/322/mode/1up",
+      "related": [
+        {
+          "id": "88-B-53",
+          "url": "/read/critias/#88-B-53",
+          "label": "Critias B53"
+        }
+      ]
+    },
+    {
       "id": "88-B-31",
       "chapter": 88,
       "author": "Critias",
