@@ -680,7 +680,7 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
     height: 30px;
     flex: none;
     background: var(--accent);
-    mask: url('/art/four-roots.svg') center / contain no-repeat;
+    mask: url('/art/four-roots.svg?v=ionic-roots') center / contain no-repeat;
   }
   .masthead .icon, .masthead .plain {
     color: var(--muted);
@@ -914,7 +914,7 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 }
 
 .reader-emblem { scroll-margin-block-start: calc(var(--header) + 1rem); display: flex; align-items: center; gap: .9rem; margin-block: 0 1.25rem; }
-.emblem-image { width: 48px; aspect-ratio: 1; flex: none; background: var(--accent); mask: url('/art/four-roots.svg') center / contain no-repeat; }
+.emblem-image { width: 48px; aspect-ratio: 1; flex: none; background: var(--accent); mask: url('/art/four-roots.svg?v=ionic-roots') center / contain no-repeat; }
 @media (forced-colors: active) {
   .brand::before, .emblem-image { forced-color-adjust: none; background: CanvasText; }
 }

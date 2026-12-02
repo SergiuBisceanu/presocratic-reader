@@ -534,9 +534,10 @@
       },
       "finding": "Selene is the antecedent of the relative clause about shaking off the lion. The first-person speaker claims descent from her.",
       "changes": [
-        "translation wording"
+        "translation wording",
+        "quotation boundary"
       ],
-      "originalSha256": "63c4fe78f9c75b4d4fc16b8b7bb308110e90cc75dd4f21186490ac13ba2b943a",
+      "originalSha256": "6b5f77bf5cdc79b3b1900b45635dd52c04496f4c19dbf01482a490e8caa025c8",
       "translationSha256": "abe54e32f77b5111cd08a5df8496b20c23e2caa1c0520425268cd86b2f89ef95",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/?translation=en-ai-reader-3-b-2#3-B-2",
       "comparison": {
@@ -550,7 +551,8 @@
         "Selene is the antecedent of the relative clause about shaking off the lion. The first-person speaker claims descent from her.",
         "Νεμέαι locates the lion’s subduing at Nemea. The phrase with διά makes Hera the cause or occasion.",
         "The identification of Heracles’ might depends on a restored final line. The preceding word for strangling survives."
-      ]
+      ],
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "3-B-19",
@@ -571,9 +573,10 @@
       },
       "finding": "The demonstrative refers to a male ancestor who is identified as Cronus by the scholion, outside the two verses.",
       "changes": [
-        "translation wording"
+        "translation wording",
+        "quotation boundary"
       ],
-      "originalSha256": "bd81de51b35b453039fcbcd0d14b7a7eda653f1f28e2cd9b160ac18f958003b9",
+      "originalSha256": "434f558574995d65e6806aa998c14349ec04f7c857842cc917219d65299e4d64",
       "translationSha256": "b37356a2cb8cb0cc536bcdd09d7e334440c1e3ac4cdf6b95eb2a7084820cbc45",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/?translation=en-ai-reader-3-b-19#3-B-19",
       "comparison": {
@@ -588,7 +591,8 @@
         "The demonstrative refers to a male ancestor who is identified as Cronus by the scholion, outside the two verses.",
         "καλλίκομος and χρυσῆ both describe Aphrodite. Immortality is predicated of the Fates.",
         "αἰολόδωροι qualifies the Furies through the variety of their gifts. It does not describe the gifts as necessarily beneficial."
-      ]
+      ],
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "3-B-26",
@@ -4868,6 +4872,46 @@
       ]
     },
     {
+      "checks": [
+        "ψυχῆισι is the dative plural, “for souls,” and ὑγρῆισι γενέσθαι means “to become wet.”",
+        "The printed ἢ coordinates τέρψιν and θάνατον. Diels’s “Lust oder Tod” and the Italian “gioia o morte” independently attest this reading.",
+        "The embedded φάναι identifies the report. The following interpretation and the quotation also known as B62 fall outside this saying."
+      ],
+      "reviewedOn": "2026-12-03",
+      "finding": "Render the disjunction in Diels’s Greek. Taylor’s translation follows a different reading.",
+      "changes": [
+        "new edition"
+      ],
+      "comparison": {
+        "edition": "Die Fragmente der Vorsokratiker, 2. Auflage, Band I (1906)",
+        "url": "https://archive.org/details/diefragmentederv01dieluoft/page/73/mode/1up"
+      },
+      "passage": "22-B-77",
+      "edition": "en-ai-reader-22-b-77",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:77/",
+      "witnesses": [
+        {
+          "citation": "Numen. fr. 35 Thedinga bei Porphyr. antr. nymph. 10",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:77/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-bda5eb75c03971b0",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/73/mode/1up"
+          }
+        ]
+      },
+      "originalSha256": "db33d6ee5ad573457716669f24c99ac5c758452b7ffe2ee6f5a2a60f6dab9ee7",
+      "translationSha256": "f80d33f0f002ab007ff502640676c9614db02d810aeca14ec6e2d6736b77f974",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-77#22-B-77",
+      "contextOriginalSha256": "d74ceff17e1756821b4dfb387d3ade9c85ddad31f8a77835b9be8b26e227af16"
+    },
+    {
       "passage": "22-B-81",
       "edition": "en-ai-reader-22-b-81",
       "language": "en",
@@ -8872,18 +8916,22 @@
           }
         ]
       },
-      "finding": "Proclus gives four arguments, including the examples of Plato and Theophrastus. The third technical name is an editorial supplement and should have the same brackets as the source.",
+      "finding": "Display the attributed names in source order. The surrounding explanation and its English translation remain in the ancient source.",
       "changes": [
-        "source comparison"
+        "source comparison",
+        "quotation boundary"
       ],
-      "originalSha256": "7dc410dc27bd48692262be1ed021400775653c7b094c59becd4b0841070167d9",
-      "translationSha256": "f2db85fca12b0312cf9fe7b58d352c4dcf4e8a82fa275ce3baad6fe9f375ee3e",
+      "originalSha256": "f768aa646343a64a81cbabf0898770e387448578b126b1917dc4b82495160c36",
+      "translationSha256": "318aecf7a57d33200de11cb92861a91f24ccd1c6e8b2882a16ba051f9b784b1a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-26#68-B-26",
       "checks": [
-        "Proclus explicitly enumerates homonymy, multiple names, renaming and a missing corresponding form.",
-        "The examples of Plato and Theophrastus belong to the third argument; Diels compresses the entire account into one sentence.",
-        "The Greek ends with four technical labels. The supplied third label retains its brackets."
-      ]
+        "Proclus marks the technical names with καλεῖ, “he calls.” His descriptions of the arguments precede this clause.",
+        "πολύσημον denotes several meanings, ἰσόρροπον equal weight, and νώνυμον the absence of a name. Taylor’s three glosses corroborate these senses.",
+        "The added term μετώνυμον is bracketed in Greek and English. Diels’s German summary gives a different third descriptor."
+      ],
+      "reviewedOn": "2026-12-03",
+      "contextOriginalSha256": "7dc410dc27bd48692262be1ed021400775653c7b094c59becd4b0841070167d9",
+      "contextTranslationSha256": "f2db85fca12b0312cf9fe7b58d352c4dcf4e8a82fa275ce3baad6fe9f375ee3e"
     },
     {
       "passage": "68-B-27",
@@ -23618,38 +23666,6 @@
         "σοφῆς πενίας is wise poverty, personified.",
         "σκαιότητα πλουσίαν reverses the arrangement as wealthy stupidity.",
         "The comparative comes as a question about a σύνοικος, someone sharing one’s dwelling."
-      ]
-    },
-    {
-      "passage": "88-B-30",
-      "edition": "en-ai-reader-88-b-30",
-      "language": "en",
-      "sourceLanguage": "grc",
-      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:30/",
-      "witnesses": [
-        {
-          "citation": "Julius Pollux, Onomasticon, 2.58 (the example at DK 88 B 53)",
-          "url": "https://archive.org/details/pollucisonomasti01polluoft/page/101/mode/1up"
-        }
-      ],
-      "diels": {
-        "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/322/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 322. The source is printed in the appendix without a parallel German translation by Diels."
-      },
-      "finding": "The surviving form διοπτεύειν is translated in the sense supplied by this witness. Its grammatical and lexical explanation is available with the source.",
-      "changes": [
-        "source comparison"
-      ],
-      "originalSha256": "bd048bd287ec30c41b5ea27467d1e506ab7d20775de862dfc9b4e7b06fb29534",
-      "translationSha256": "b1ae3bc73b4483c5da9eb963f96d9f380bf6bce750d9e1f0015bb4582f8d1eb7",
-      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/?translation=en-ai-reader-88-b-30#88-B-30",
-      "contextOriginalSha256": "2457149b7b85e7d84028b428afa08d2f99adab20bdb39925bb0fa89ba735fdad",
-      "contextTranslationSha256": "7b1301b5b78f1776ddd0893072534e321ac157ef50a6760340453a4b4b0c6396",
-      "checks": [
-        "διοπτεύειν is a verb of watching attentively.",
-        "It occurs as an infinitive, not a command to a guard.",
-        "This same spelling also survives under Antiphon B6; no second word accompanies it here."
       ]
     },
     {

@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-labelledby="title description" fill="currentColor">
   <title id="title">The Presocratic Reader</title>
-  <desc id="description">Air currents, a flame, a breaking wave and stepped earth form a circular seal.</desc>
+  <desc id="description">A curling wind, a flame, a breaking wave and a mountain ridge represent the four roots of Empedocles.</desc>
   <style>
-    svg { fill: #23479b; }
-    @media (prefers-color-scheme: dark) { svg { fill: #8eaaf0; } }
+    svg { color: #23479b; }
+    @media (prefers-color-scheme: dark) { svg { color: #8eaaf0; } }
   </style>
-  <path d="M.6 6.3A7.8 7.8 0 0 1 7 .3C6.4 3.2 3.9 5.3.6 6.3ZM.2 7.6l.1-.6C3.1 6.4 5.4 5 7 3.3v2C5.4 6.7 2.9 7.6.2 7.6Z"/>
+  <path d="M.9 4.65h3.65c1.4 0 2.05-.7 2.05-1.7 0-1.05-.69-1.65-1.53-1.65-.92 0-1.62.62-1.62 1.43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65"/>
+  <path d="M.8 7.2h3.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.45"/>
   <path d="M8.7 7.4c-.5-2 .8-3.4 1.4-5 .3-.8.3-1.4.1-2.1 2.3.8 3.7 3 3.2 5 .8-.4 1.1-1.4 1.2-2.1 1 1.4 1.2 2.7 1.2 4.2Z"/>
   <path d="M.3 8.7c2 0 2.8.6 3.7 1.6 1.1 1.1 2.5.8 2.4-.5.8.3.9.9.9 1.5 0 1.6-1.9 2.5-3.4 1.4.6 1.1 2.1 1.8 3.4 2v1.1C3.4 15.2.9 12.6.3 8.7Z"/>
-  <path d="M8.8 15.8v-2.9H11v-2.2h2V8.8h2.8c-.4 3.6-3.3 6.5-7 7Z"/>
+  <path d="M8.2 14.8 10.9 8.3l2 3.8.9-1.4 2.15 4.1Z"/>
 </svg>

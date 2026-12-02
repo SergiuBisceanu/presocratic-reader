@@ -67,12 +67,12 @@
           {
             "n": "8",
             "grc": "[ἐξ ὧν πάνθ’ ὅσα τ’ ἦν ὅσα τ’ ἔσθ’ ὅ]σα τ’ ἔσσετ’ ὀπ̣ίσσω,",
-            "en": "[from which came all that was, all that is, and] all that will be hereafter,"
+            "en": "[from which all that was, all that is, and] all that will be hereafter,"
           },
           {
             "n": "9",
             "grc": "[δένδρεά τ’ ἐβλάστησε καὶ ἀνέρες] ἠδὲ γυναῖκες,",
-            "en": "[trees sprang forth, and men] and women,"
+            "en": "[sprang forth as trees, as men] and women,"
           }
         ],
         "sources": [
@@ -727,7 +727,7 @@
     "title": "Cairo",
     "inventory": "P.Fouad inv. 218",
     "description": "A fragment in Cairo preserves the ends of thirteen lines in one column and the beginnings or traces of seventeen in the next. The first editors connect the iron in column I with the outflow of particles. Column II turns to what the senses can perceive.",
-    "orderNote": "The two columns stand beside one another on the same piece of papyrus. Their place relative to the Strasbourg pieces remains uncertain.",
+    "orderNote": "The two columns are adjacent. The first editors assign the Cairo and Strasbourg pieces to the same roll. Their relative positions remain uncertain.",
     "sources": [
       {
         "label": "Carlig, Martin and Primavesi (2025) · columns I and II, pp. 98–108",
@@ -853,7 +853,7 @@
           {
             "n": "36",
             "grc": "φαίνεται ἀνθρ̣[ώποισιν] […]",
-            "en": "appears [to mortals] […]"
+            "en": "appears [to human beings] […]"
           },
           {
             "n": "37",
@@ -863,7 +863,7 @@
           {
             "n": "38",
             "grc": "φάσματα τοσσο̣·[…]",
-            "en": "appearances, to such an extent […]"
+            "en": "appearances, so much […]"
           },
           {
             "n": "39",

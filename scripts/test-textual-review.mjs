@@ -196,3 +196,26 @@ test('Chapter appendices distinguish cited words, dictionary headings and rival 
   assert.ok(democritus.includes('class="witness-evidence" data-group="testimony"'));
   assert.ok(!democritus.includes('Only the noun is transmitted.'));
 });
+
+test('Proclus’s report and the Critias title stay outside the quoted words', () => {
+  const passages = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  const names = passages.get('68-B-26');
+  assert.deepEqual(names.greek.split(/\n\s*\n/), ['πολύσημον', 'ἰσόρροπον', '⟨μετώνυμον⟩', 'νώνυμον']);
+  assert.equal(names.english.split(/\n\s*\n/).length, 4);
+  assert.ok(names.witnessContext.greek.includes('Θεόφραστον'));
+  assert.equal(data('lexical-witnesses').entries[names.id].kind, 'terms');
+  assert.ok(!passages.has('88-B-30'));
+  assert.ok(data('non-fragments').entries.some(r => r.id === '88-B-30'));
+  assert.equal(passages.get('88-B-53').greek, 'διοπτεύειν');
+});
+
+test('Heraclitus B77 keeps the printed alternative and Taylor’s contrary reading distinct', () => {
+  const fragment = data('corpus').fragments.find(f => f.id === '22-B-77');
+  const selected = fragment.translations.find(o => o.id === fragment.defaultTranslationId).reading;
+  const taylor = fragment.translations.find(o => o.reading.translator === 'Thomas Taylor').reading;
+  assert.ok(fragment.greek.includes('ἢ θάνατον'));
+  assert.equal(selected.translationKind, 'ai');
+  assert.match(selected.english, /delight or death/);
+  assert.match(taylor.english, /not deadly/);
+  assert.match(taylor.editionScopeNote, /or death/);
+});

@@ -6,6 +6,39 @@ import json
 from unicodedata import normalize
 
 
+class EditionText(HTMLParser):
+    """Read inline typography without joining adjacent verses or paragraphs."""
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('br', 'p'):
+            self.parts.append(' ')
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def validate_edition_texts(fragment):
+    # Copy, search and collation use the plain fields. Readers see the HTML.
+    editions = [(fragment['id'], fragment)]
+    editions.extend((option['id'], option['reading']) for option in fragment['translations'])
+    for edition, reading in editions:
+        translated = reading.get('fallbackTranslation') or {}
+        for field, text, markup in [('greek', reading.get('greek'), reading.get('greekHtml')),
+                                     ('english', reading.get('english'), reading.get('englishHtml')),
+                                     ('translation', translated.get('text'), translated.get('html'))]:
+            if not markup:
+                continue
+            parser = EditionText()
+            parser.feed(markup)
+            parser.close()
+            rendered = normalize('NFC', ''.join(parser.parts)).split()
+            if rendered != normalize('NFC', text or '').split():
+                raise ValueError(f'Plain and typeset {field} differ: {fragment["id"]} / {edition}')
+
+
 class OriginalColumns(HTMLParser):
     void = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
     typography = {'p', 'br', 'i', 'em', 'b', 'strong', 'sub', 'sup'}
@@ -70,6 +103,7 @@ class OriginalColumns(HTMLParser):
 def validate_static_originals(output, fragments):
     chapters = defaultdict(dict)
     for f in fragments:
+        validate_edition_texts(f)
         if f.get('aliasOf'):
             continue
         lang = f.get('originalLanguage') or 'grc'

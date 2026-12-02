@@ -92,11 +92,21 @@ def passage_html(passage, transmission, part=None):
         work = witness['work'].replace('Commentary on On the Heavens', 'On Aristotle’s On the Heavens')
         citation = f"{witness['author']}, {work} {witness['locator']}"
         witnesses.append(link(witness['sourceUrl'], citation))
+    if number == '1':
+        witnesses.append(link('https://archive.org/details/inaristotelisdec07simp/page/557/mode/1up',
+                              'Simplicius, On Aristotle’s On the Heavens 557.25–558.2'))
+    if number == '8':
+        # Simplicius quotes B8.1–52 and B8.50–61 in different places.
+        page, locator = ('38', '38.28–39.9') if part == 'opinions' else ('144', '144.29–146.25')
+        witnesses = [link(f'https://archive.org/details/simpliciiinarist09simp/page/{page}/mode/1up',
+                          f'Simplicius, On Aristotle’s Physics {locator}')]
     notice = {
-        '1': 'Sextus quotes the opening. The last two lines come from Simplicius, On Aristotle’s On the Heavens 557.25 ff.',
+        '1': 'Sextus preserves lines 1–30. The final two lines survive in Simplicius.',
         '15a': 'A scholiast on Basil says Parmenides applied this word to the earth. The rest of the verse is lost.',
         '18': 'Caelius Aurelianus preserves these six verses in Latin. The Greek is lost.',
     }.get(number)
+    if number == '8' and part == 'truth':
+        notice = 'At line 4 the Greek reads “whole of limb.” Diels’s German follows the variant “whole, only-begotten.” The three stars at line 7 mark his proposed gap.'
     edition_anchor = passage['id'] if option['id'] == passage['defaultTranslationId'] else f"edition-{passage['id']}-{option['id']}"
     editions_link = link(f"{CHAPTER}?translation={option['id']}#{edition_anchor}", 'Editions & notes')
     de_edition = de_option['id']
@@ -147,9 +157,9 @@ def render():
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{canonical}">
   <link rel="canonical" href="{canonical}">
-  <link rel="icon" href="/art/four-roots-tab.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/favicon.svg?v=four-roots" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="/style.css?v=four-roots">
+  <link rel="icon" href="/art/four-roots-tab.png?v=ionic-roots" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=ionic-roots" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=ionic-roots">
   <link rel="stylesheet" href="{ROUTE}poem.css">
   <script src="/theme.js"></script>
 </head>
