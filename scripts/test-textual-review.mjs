@@ -219,3 +219,16 @@ test('Heraclitus B77 keeps the printed alternative and Taylor’s contrary readi
   assert.match(taylor.english, /not deadly/);
   assert.match(taylor.editionScopeNote, /or death/);
 });
+
+test('Printed directions at the cutoff stay in the edition dossier', () => {
+  const fragments = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const id of ['2-B-21', '22-B-69', '73-B-7']) {
+    const f = fragments.get(id);
+    assert.ok(f.greek.endsWith('[…]'), id);
+    assert.doesNotMatch(f.greek, /κτλ\.|folgt der Spruch/);
+    assert.match(f.sourceDossier.greek, /κτλ\./);
+  }
+  assert.ok(fragments.get('2-B-21').greek.endsWith('Μουσαίωι […]'));
+  assert.equal(fragments.get('2-B-21').originalLabel, 'Testimony');
+  assert.match(fragments.get('22-B-69').greek, /φησιν Ἡράκλειτος,/);
+});
