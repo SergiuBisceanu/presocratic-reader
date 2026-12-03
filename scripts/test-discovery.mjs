@@ -3,12 +3,20 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {ancientSourceLink, sourceGroups, sourcePassageLink} from '../site/transmission.js';
 import {rankMeaning, usableMeaningQuery} from '../site/meaning-core.js';
+import {meaningResults} from '../site/meaning.js';
 
 const site = new URL('../site/', import.meta.url);
 const data = name => JSON.parse(readFileSync(new URL('data/' + name + '.json', site)));
 const authors = new Map(data('catalogue').entries.map(author => [author.dk, author]));
 const register = data('transmission');
 const publishedModule = 'https://reader.example/presocratic-reader/transmission.js';
+
+test('Paraphrase search capitalizes a fragment opening and preserves a mid-passage excerpt', () => {
+  const hit = {id:'31-B-5',slug:'empedocles',text:'to keep within thy dumb heart.',start:0,end:29,sourceTextLength:29};
+  const render = overrides => meaningResults({matches:[{...hit,...overrides}]});
+  assert.match(render({}), /lang="en">To keep within thy dumb heart\.<\/blockquote>/);
+  assert.match(render({start:3,end:32,sourceTextLength:32}), /lang="en">…to keep within thy dumb heart\.<\/blockquote>/);
+});
 
 test('Source links support the static directory and every edition-specific reading', () => {
   const chapters = new Map();

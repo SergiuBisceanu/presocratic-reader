@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
-import {findEdition,readingForOption,readerSearchFields} from '../site/reader-edition.js';
+import {findEdition,readingForOption,readerSearchFields,capitalizeTranslationOpening,capitalizeTranslationMarkup} from '../site/reader-edition.js';
 
 // A selector that changed the underlying fragment in place could otherwise appear
 // to agree with its own mutated "expected" value.
@@ -157,7 +157,7 @@ test('Full context, edition witnesses and independent source dossiers stay searc
     greek:'different Greek edition',originalLanguage:'grc'}};
   const fields=readerSearchFields(fragment,option);
   assert.deepEqual(fields.original,{text:fragment.greek,language:'grc'});
-  assert.deepEqual(fields.translation,{text:'une traduction',language:'fr'});
+  assert.deepEqual(fields.translation,{text:'Une traduction',language:'fr'});
   assert.deepEqual(fields.context,{text:'complete Greek source',language:'mul'});
   assert.deepEqual(fields['context-translation'],{text:'translated source context',language:'en'});
   assert.deepEqual(fields.edition,{text:'different Greek edition',language:'grc'});
@@ -166,6 +166,26 @@ test('Full context, edition witnesses and independent source dossiers stay searc
   assert.deepEqual(readerSearchFields(fragment,option).dossier,fields.dossier);
   option.reading.greek=fragment.witnessContext.greek;
   assert.equal(readerSearchFields(fragment,option).edition,undefined);
+});
+
+test('Capitalize just the opening translated word, retaining lacunae and quoted Greek', () => {
+  for (const [source, expected] of [
+    ['… à garder dans ton cœur.', '… À garder dans ton cœur.'],
+    ['[il sole] dardeggia', '[Il sole] dardeggia'],
+    ['<and> in time', '<And> in time'],
+    ['“nature and instruction”', '“Nature and instruction”'],
+    ['τὸ δέν is no more than τὸ μηδέν.', 'τὸ δέν is no more than τὸ μηδέν.'],
+    ['& celui qui', '& celui qui'],
+    ['123 verse readings', '123 verse readings'],
+    ['…', '…']
+  ]) {
+    assert.equal(capitalizeTranslationOpening(source), expected);
+    const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    assert.equal(capitalizeTranslationMarkup('<p>' + escape(source) + '</p>'),
+      '<p>' + escape(expected) + '</p>');
+  }
+  assert.equal(capitalizeTranslationMarkup('<p>[…]<br><i>éternelle</i> et sans vieillesse</p><p>encore</p>'),
+    '<p>[…]<br><i>Éternelle</i> et sans vieillesse</p><p>encore</p>');
 });
 
 
