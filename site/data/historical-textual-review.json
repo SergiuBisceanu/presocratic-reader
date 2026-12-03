@@ -490,8 +490,8 @@
       "passage": "2-B-21",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/musaeus/#2-B-21",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg2691.tlg002.1st1K-grc1:21/",
-      "originalSha256": "06ed05a9e8199d2274adfb9038aa45ad7cb247fd3b0485ffdb8af8aa4d84ee94",
-      "finding": "The west wind drives wreckage to Colias, fulfilling prophecies credited to Bacis and Musaeus. Diels’s German reference to the oracle of Lysistratus belongs outside the Greek.",
+      "originalSha256": "683a4e3b4dbf42065b515af8ed04c0ff812900d63c97cf59288faf7291a3f11e",
+      "finding": "Herodotus reports that a prophecy of Bacis and Musaeus was fulfilled. The verse he quotes next belongs to Lysistratus.",
       "witnesses": [
         {
           "citation": "Histories VIII.96",
@@ -4505,8 +4505,8 @@
       "passage": "22-B-69",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-69",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:69/",
-      "originalSha256": "92ab755285ec1c23ef5ccf84eb310145af0da9a22a275e3b0b5c239868c68c02",
-      "finding": "The first-person division of sacrifices belongs to Iamblichus’ report. Heraclitus is expressly cited for the rarity of the purified offerer.",
+      "originalSha256": "1a4b2112eec984ea7eea3a907afc23ea252810a73d54e89dd14edbb39829e39a",
+      "finding": "Iamblichus invokes Heraclitus while distinguishing two kinds of sacrifice. The passage preserves his report in indirect form.",
       "witnesses": [
         {
           "citation": "— V 15",
