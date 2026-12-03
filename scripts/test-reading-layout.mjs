@@ -54,3 +54,21 @@ test('The same source layout works for continuous prose, several quotations and 
   assert.equal(paragraphs(edition('84-B-2', 'en-03340a8fba9797e1')), 13);
   assert.equal(paragraphs(edition('89-S-2', 'en-thomas-moore-johnson-1907-89-s-2')), 8);
 });
+
+test('Ancient section references become paragraph breaks in the reader', () => {
+  for (const [id, count] of [['58-B-1a', 9], ['73-B-5', 4], ['73-B-7', 14]]) {
+    const fragment = passages.get(id);
+    assert.equal(paragraphs(fragment.greekHtml), count);
+    assert.doesNotMatch(fragment.greek, /\(\d+(?:\.\d+)?\)|c\. \d+, \d+/);
+    for (const option of fragment.translations) {
+      const shown = edition(id, option.id);
+      assert.doesNotMatch(shown, /\(\d+(?:\.\d+)?\)|c\. \d+, \d+/);
+      if (!option.reading.partialTranslation) assert.equal(paragraphs(shown), count);
+    }
+  }
+  const island = passages.get('73-B-5');
+  assert.match(island.greek, /ῑθ̄/);
+  assert.match(island.witnessContext.greek, /\(6\)/);
+  assert.match(edition(island.id, 'en-ai-reader-73-b-5'), /nineteen years/);
+  assert.equal(paragraphs(edition('73-B-7', 'en-george-booth-1700-73-b-7')), 1);
+});

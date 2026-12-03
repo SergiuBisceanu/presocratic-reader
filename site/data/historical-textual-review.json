@@ -21137,7 +21137,7 @@
       "passage": "58-B-1a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/#58-B-1a",
       "sourceEdition": "https://archive.org/details/livesofeminentph02dioguoft/page/340/mode/1up",
-      "originalSha256": "7046f64efd258cc61b2385b4661088d0cfb827361d1c9418988f47b79177a2dc",
+      "originalSha256": "e48204f7b421d82836ccbaf91361ed9edfa7d8a848de5cbf46b7e62cb561eb6b",
       "finding": "Diogenes Laertius preserves Alexander Polyhistor’s account of material he says he found in Pythagorean memoirs. The tenets are in reported speech.",
       "witnesses": [
         {
@@ -21164,7 +21164,8 @@
           "translationSha256": "a42e01a473646c952b4907889d4df9323dae21b07a39a876e57ac2ef330a1990"
         }
       ],
-      "contextOriginalSha256": "8e6b70cf2e56f26152c9151084e9edf5412d03ee26c86954f240868e7af317c0"
+      "contextOriginalSha256": "5b885d6c8d86517956ca5d5b2fb0ebffbef0ddb7ca0d5d78b4fde9ea929fd31b",
+      "reviewedOn": "2026-12-03"
     },
     {
       "passage": "58-B-5",

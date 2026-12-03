@@ -26,3 +26,13 @@ test('The Strasbourg sequence includes the small pieces and counts aligned d–f
   assert.ok(parts.get('d-f').related.some(link => link.url.endsWith('#31-B-139')));
   assert.match(edition.strasbourg.orderNote, /propos|uncertain|disputed/i);
 });
+
+test('The Strasbourg English distinguishes broken words from missing words', () => {
+  const sections = new Map(edition.strasbourg.sections.map(section => [section.id, section.lines]));
+  const intactPhrase = sections.get('a-ii').find(line => line.n === '7');
+  assert.match(intactPhrase.grc, /τ̣ούτων μετ̣αβῆνα̣/);
+  assert.equal(intactPhrase.en.match(/\[…\]/g).length, 2);
+  const traces = sections.get('c')[0];
+  assert.match(traces.grc, /ά̣κτορα/);
+  assert.equal(traces.en, '[…]');
+});
