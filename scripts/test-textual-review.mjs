@@ -375,3 +375,48 @@ test('Critias preserves two pieces of verse and Guthrie retains the printed cont
   assert.doesNotMatch(corpus.get('84-B-9').greek, /\(c\)/);
   assert.doesNotMatch(corpus.get('64-B-6').greek, /\(512 a\)/);
 });
+
+test('Every published English reading has a close review of its own edition', () => {
+  const ai = data('ai-textual-review').entries.map(row => [row.passage + '/' + row.edition, row]);
+  const historical = data('historical-textual-review').entries.flatMap(row =>
+    row.editions.map(edition => [row.passage + '/' + edition.edition, edition]));
+  const reviews = new Map([...ai, ...historical]);
+  for (const fragment of [...data('corpus').fragments, ...data('originals').fragments]) {
+    if (fragment.aliasOf) continue;
+    for (const option of fragment.translations.filter(option => option.language === 'en')) {
+      const key = fragment.id + '/' + option.id;
+      const row = reviews.get(key);
+      assert.ok(row?.lineReview?.length || row?.paragraphReview?.length ||
+        row?.lineReviewPassage || row?.paragraphReviewPassage, key);
+      assert.equal(row.translationSha256, digest(option.reading.english), key);
+    }
+  }
+});
+
+test('Extracted words mark interruptions and retain the language of the quotation', () => {
+  const fragments = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const id of ['68-B-23', '68-B-144']) {
+    const f = fragments.get(id);
+    const gaps = f.witnessContext.parts.length - 1;
+    assert.equal(f.witnessContext.ellipsisAfter.length, gaps);
+    assert.equal(f.greek.split('…').length, gaps + 1);
+    assert.equal(f.english.split('…').length, gaps + 1);
+  }
+  assert.equal(fragments.get('87-B-76').originalLanguage, 'grc');
+  assert.equal(fragments.get('87-B-76').witnessContext.originalLanguage, 'mul');
+  const en = fragments.get('44-B-22').english;
+  assert.match(en, /incorporeal\.\.\.\n\nThe soul/);
+  assert.match(fragments.get('22-B-128').english, /do not ⟨demand/);
+});
+
+test('Short verse quotations retain the line divisions of the source and translator', () => {
+  const fragments = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const [id, sourceLines, englishLines] of [
+    ['6-B-1', 3, 3], ['23-B-44a', 5, 5], ['31-B-154b', 2, 2],
+    ['31-B-157', 2, 1], ['36-B-4', 4, 4], ['88-B-1', 10, 14], ['88-B-15', 10, 10],
+  ]) {
+    const f = fragments.get(id);
+    assert.equal(f.greekHtml.split('<br>').length, sourceLines, id);
+    assert.equal(f.englishHtml.split('<br>').length, englishLines, id);
+  }
+});
