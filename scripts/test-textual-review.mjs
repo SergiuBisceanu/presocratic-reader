@@ -232,3 +232,56 @@ test('Printed directions at the cutoff stay in the edition dossier', () => {
   assert.equal(fragments.get('2-B-21').originalLabel, 'Testimony');
   assert.match(fragments.get('22-B-69').greek, /φησιν Ἡράκλειτος,/);
 });
+
+test('Long-speech reviews follow the Greek paragraph by paragraph in the published edition', () => {
+  const review = data('ai-textual-review').entries.filter(row => row.language === 'en');
+  const passages = new Map([...data('corpus').fragments, ...data('originals').fragments]
+    .filter(fragment => !fragment.aliasOf).map(fragment => [fragment.id, fragment]));
+  const ids = ['82-B-3', '82-B-6', '82-B-11', '82-B-11a'];
+  for (const [chapter, count] of [[89, 7], [90, 9]]) {
+    for (let section = 1; section <= count; section++) ids.push(chapter + '-S-' + section);
+  }
+  for (const id of ids) {
+    const row = review.find(record => record.passage === id);
+    const fragment = passages.get(id);
+    const reading = fragment.translations.find(option => option.id === row.edition).reading;
+    const greek = fragment.greek.split(/\n\s*\n/);
+    const start = id === '82-B-3' ? 65 : 1;
+    assert.equal(row.paragraphReview.length, greek.length, id);
+    assert.equal(reading.english.split(/\n\s*\n/).length, greek.length, id);
+    for (const [i, record] of row.paragraphReview.entries()) {
+      assert.equal(record.section, i + start, id);
+      assert.equal(record.greekIncipit, greek[i].trim().split(/\s+/u).slice(0, 7).join(' '), id);
+      assert.ok(record.finding.trim() && ['retained', 'revised'].includes(record.decision), id);
+    }
+    if (id.startsWith('90-S-')) {
+      const alternate = review.find(record => record.passage === id.replace('90-S-', 'ogl-90-'));
+      assert.equal(alternate.paragraphReviewPassage, id);
+      assert.equal(alternate.translationSha256, row.translationSha256, id);
+      assert.equal(alternate.originalSha256, row.originalSha256, id);
+    }
+  }
+  const clauses = review.find(row => row.passage === '82-B-6').paragraphReview[0].clauses;
+  assert.equal(clauses.length, 13);
+  for (const clause of clauses) {
+    assert.ok(passages.get('82-B-6').greek.includes(clause.greekIncipit) && clause.finding.trim());
+  }
+});
+
+test('Restorations in Palamedes and quoted verse in the Dissoi Logoi keep their boundaries', () => {
+  const corpus = new Map(data('corpus').fragments.map(fragment => [fragment.id, fragment]));
+  const defence = corpus.get('82-B-11a');
+  for (const english of [defence.english, defence.witnessEnglish.text]) {
+    assert.ok(english.includes('⟨But how much⟩ harm'));
+    assert.ok(english.includes('Is it ⟨not⟩ impossible'));
+  }
+  for (const [id, paragraph, lines] of [['90-S-2', 19, 4], ['90-S-3', 11, 2]]) {
+    const fragment = corpus.get(id);
+    const reading = fragment.translations.find(option => option.language === 'en').reading;
+    for (const text of [fragment.greek, reading.english]) {
+      assert.equal(text.split('\n\n')[paragraph - 1].split('\n').length, lines, id);
+    }
+  }
+  assert.ok(corpus.get('90-S-9').greek.includes('Πυριλάμπη'));
+  assert.ok(!corpus.get('90-S-9').greek.includes('Πυριυλάμπη'));
+});
