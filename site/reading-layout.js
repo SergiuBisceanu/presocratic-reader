@@ -69,8 +69,11 @@ const paragraphStarts = {
   'en-4e71c434204da93d': ['When the art of reflexion was discovered'], // Archytas B3.
   'fr-ruelle-berthelot-1887-68-b-300': ['« La nature jouit'],
   'en-d6a8fa9feafe3e7d': ['the Smyrnaeans', 'a black bull'], // Metrodorus B6: source introduction and quoted rite.
-  'en-ai-reader-73-b-7': ['(11.5) They hold', '(6) So the entire', '(2) Breath,', '(3) Fire,', '(4) They considered', '(5) The ancients,', '(7) Air,', '(9) The five', '(2) In translation', '(3) Some priests', '(4) After this'],
-  'fr-c7834a77cacdca3b': ['Ce sont là les dieux', 'Ainsi tout est compris', 'Ils ont donné à l’esprit', 'Ils ont nommé le feu', 'La terre, étant', 'L’eau fut appelée', 'Enfin, l’air', 'Ils disent que ces cinq', 'De ces rois,', 'Quelques prêtres', 'Après Vulcain'],
+  'en-6cfddd039a26b15e': ['There are also antipodes', 'The sun, the moon', 'All things live', 'First congealing', 'The soul of man', 'The veins, arteries', 'The whole air', 'Right has the force'],
+  'de-otto-apelt-58-b-1a': ['Auch Antipoden', 'Sonne, Mond', 'Es lebe nämlich alles', 'Ihre Gestalt erhalte', 'Die menschliche Seele', 'Bänder der Seele', 'Das ganze Luftreich', 'Der Gerechte sei'],
+  'en-historical-73-b-5': ['They say moreover', 'And that Apollo', 'At this time of his appearance'],
+  'fr-237bb959a8b1c532': ['On ajoute encore', 'Apollon passe', 'On voit ce dieu'],
+  'fr-c7834a77cacdca3b': ['Ce sont là les dieux', 'Ainsi tout est compris', 'Les Égyptiens ont divinisé', 'Ils ont donné à l’esprit', 'Ils ont nommé le feu', 'La terre, étant', 'L’eau fut appelée', 'Enfin, l’air', 'Ils disent que ces cinq', 'Les dieux ont eu des enfants terrestres', 'De ces rois,', 'Quelques prêtres', 'Après Vulcain'],
   'en-j-h-freese-1926-82-b-16': ['you have sown shame'], // Gorgias: two separately quoted expressions.
   // Xenophon, Memorabilia 2.1.21–33, the choice of Heracles in Dakyns.
   'en-03340a8fba9797e1': ['and as he there sat musing', '"Now when these two', 'In the first place', 'and if ever the suspicion', '"Heracles hearing', '"But just then the other', 'Know then that among things', '"At this point', '"Then spoke Virtue', 'Immortal, thou', 'But my companionship', 'To my friends is given'],
@@ -134,7 +137,6 @@ export function alignTranslationMarkup(reading, markup) {
   }
   if (lineStarts[id]) return divideAt(markup, lineStarts[id], '<br>', false);
   if (reading.greekHtml.indexOf('</p>') !== reading.greekHtml.lastIndexOf('</p>')) return markup;
-  if (id === 'fr-237bb959a8b1c532') return markup.replace(lineBreak, ' '); // Hecataeus B5, prose with a marked omission.
   // In a single original paragraph, remove space between the translator's
   // subdivisions. Preserve verse, column labels and speaker changes as lines.
   const hasLines = markup.includes('<br') || separatedPassages.has(reading.id) || id === 'it-9d53079472fc240f';
