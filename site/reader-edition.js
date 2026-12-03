@@ -1,3 +1,6 @@
+import {alignTranslationMarkup} from './reading-layout.js';
+import {editionText, editionMarkup} from './dialogue.js';
+
 // The ancient text and its provenance belong to the passage. Editions supply the translation.
 const translationFields = [
   'english', 'englishHtml', 'englishCredit', 'englishNotice', 'translator', 'translationEdition',
@@ -42,13 +45,50 @@ export function intermediaryTranslation(intermediary,reading){
   return sameLanguage&&full.text===intermediary.text?null:full;
 }
 
+// Start an independent reading with a capital, including inside a restoration
+// or after a lacuna. A Greek headword or an initial & meaning “et” is itself
+// the first word. The underlying edition retains the translator’s casing.
+const openingMarks = String.raw`[\s.…«»“”‘’"'¿¡()\[\]⟨⟩—–]`;
+const initialLetter = String.raw`(\p{Script=Latin})`;
+const openingText = new RegExp(`^((?:${openingMarks}|[<>])*)${initialLetter}`, 'u');
+const openingMarkup = new RegExp(
+  `^((?:${openingMarks}|<[^>]+>|&(?:nbsp|hellip|laquo|raquo|ldquo|lsquo|quot|lt|gt);)*)${initialLetter}`, 'u'
+);
+
+function uppercaseOpening(match, prefix, letter) {
+  return prefix + letter.toUpperCase();
+}
+
+export function capitalizeTranslationOpening(text) {
+  return text && text.replace(openingText, uppercaseOpening);
+}
+
+export function capitalizeTranslationMarkup(markup) {
+  return markup && markup.replace(openingMarkup, uppercaseOpening);
+}
+
+export function translationReadingText(reading) {
+  const text = reading.english || reading.fallbackTranslation?.text || '';
+  const language = reading.english ? 'en' : reading.fallbackTranslation?.language;
+  const edition = reading.selectedTranslationId || reading.defaultTranslationId;
+  return capitalizeTranslationOpening(editionText(reading.id, language, text, edition));
+}
+
+// The original stays fixed when a reader selects an edition. Format the
+// translated column against that original, including in the static reader.
+export function translationReadingMarkup(reading, markup) {
+  const language = reading.english ? 'en' : reading.fallbackTranslation?.language;
+  const id = reading.selectedTranslationId || reading.defaultTranslationId;
+  return capitalizeTranslationMarkup(editionMarkup(reading.id, language, alignTranslationMarkup(reading, markup), id));
+}
+
 // Keep a search match attached to the disclosure that actually contains the words.
 export function readerSearchFields(fragment, option, reading=readingForOption(fragment,option)) {
   const fields={};
   function add(kind,text,language) {
     if (text) fields[kind]={text,language:language==='mixed'?'mul':language};
   }
-  add('translation',reading.english||reading.fallbackTranslation?.text,reading.english?'en':reading.fallbackTranslation?.language);
+  add('translation',translationReadingText(reading),reading.english?'en':reading.fallbackTranslation?.language);
   add('original',fragment.greek,fragment.originalLanguage||'grc');
   const intermediary=fragment.translationIntermediary;
   const context=!intermediary&&fragment.witnessContext;

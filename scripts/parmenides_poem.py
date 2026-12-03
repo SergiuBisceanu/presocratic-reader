@@ -17,11 +17,16 @@ def link(url, label):
 
 
 def text_blocks(text):
+    # Each excerpt opens independently, including excerpts from mid-sentence.
+    # Capitalize the display only. The edition retains the translator's casing.
+    text = text[0].upper() + text[1:]
     return ''.join(f'<p>{escape(p)}</p>' for p in text.split('\n\n'))
 
 
 def paragraphs_at(text, starts):
     for start in starts:
+        if text.count(' ' + start) != 1:
+            raise ValueError(f'Recheck the verse division before {start}')
         text = text.replace(' ' + start, '\n\n' + start)
     return text
 
@@ -63,10 +68,14 @@ def passage_html(passage, transmission, part=None):
     german = re.sub(r'\((?:[1-6]0|[1-5]?5)\) ', '', diels['text'])
     anchor = 'b' + number
     title = 'B' + number
+    divisions = ()
     if number == '1':
-        # The print page breaks mid-sentence. Use the actual narrative divisions.
+        # The gate at verse 11 and the goddess's reception at verse 22.
+        divisions = (10, 21)
         english = paragraphs_at(english, ('There is the gate', 'The goddess received me'))
         german = paragraphs_at(german, ('Da steht das Tor', 'Da nahm mich die Göttin'))
+    if number == '7':
+        german = ' '.join(german.split())
     if number == '8':
         # Keep the transition at B8.50, itself part of the continuous quotation.
         transition = 'Here shall I close'
@@ -79,10 +88,12 @@ def passage_html(passage, transmission, part=None):
         de_before, de_after = german.split(german_boundary)
         if part == 'truth':
             title, original, english = 'B8.1–49', original[:49], before.rstrip()
+            divisions = (21, 25, 33, 41)
             german = paragraphs_at(de_before.rstrip(), ('Auch teilbar', 'Aber unbeweglich',
                                                         'Denken und des', 'Aber da eine letzte Grenze'))
         elif part == 'opinions':
             anchor, title, original, english = 'b8-50', 'B8.50–61', original[49:], transition + after
+            divisions = (3,)  # Verse 53 introduces the two forms.
             german = paragraphs_at(german_boundary + de_after, ('Denn sie haben ihre Ansichten',))
         else:
             raise ValueError('Both parts of B8 are required')
@@ -115,12 +126,15 @@ def passage_html(passage, transmission, part=None):
     credit = link(reading['translationSourceUrl'], translator)
     ancient_edition = link(reading['sourceUrl'], 'Latin edition' if reading['originalLanguage'] == 'la' else 'Greek edition')
     language = reading['originalLanguage']
-    ancient = '<br>'.join(escape(line) for line in original)
+    if any(len(text.split('\n\n')) != len(divisions) + 1 for text in (english, german)):
+        raise ValueError(f'Recheck the translation paragraphs against the verse in {title}')
+    ancient = ''.join('<p>' + '<br>'.join(escape(line) for line in original[start:stop]) + '</p>'
+                      for start, stop in zip((0, *divisions), (*divisions, len(original))))
     return f'''<section class="poem-passage" aria-labelledby="{anchor}">
 <h3 id="{anchor}"><a href="#{anchor}">{title}</a></h3>
 <div class="poem-english" lang="en">{text_blocks(english)}</div>
 <div class="poem-german" lang="de">{text_blocks(german)}</div>
-<div class="poem-original" lang="{language}"><p>{ancient}</p></div>
+<div class="poem-original" lang="{language}">{ancient}</div>
 {f'<p class="poem-note">{escape(notice)}</p>' if notice else ''}
 <details class="poem-citations"><summary>Sources &amp; editions<span class="visually-hidden"> for {title}</span></summary>
 <p>{' · '.join(witnesses)}</p>
