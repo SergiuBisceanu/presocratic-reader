@@ -285,3 +285,93 @@ test('Restorations in Palamedes and quoted verse in the Dissoi Logoi keep their 
   assert.ok(corpus.get('90-S-9').greek.includes('Πυριλάμπη'));
   assert.ok(!corpus.get('90-S-9').greek.includes('Πυριυλάμπη'));
 });
+
+test('Clause and verse notes locate the passage they discuss in the reviewed edition', () => {
+  const fragments = new Map([...data('corpus').fragments, ...data('originals').fragments]
+    .filter(fragment => !fragment.aliasOf).map(fragment => [fragment.id, fragment]));
+  const ai = data('ai-textual-review').entries;
+  const reviewedById = new Map(ai.filter(row => row.language === 'en').map(row => [row.passage, row]));
+  function validate(id, edition, units) {
+    const fragment = fragments.get(id);
+    const reading = fragment.translations.find(option => option.id === edition).reading;
+    const original = Array.from(reading.greek || fragment.greek);
+    assert.ok(units.length && units[0].start === 0, id);
+    let end = 0;
+    for (const unit of units) {
+      assert.ok(Number.isInteger(unit.start) && unit.start >= end, id);
+      assert.ok(unit.finding.trim() && unit.incipit.trim(), id);
+      end = unit.start + Array.from(unit.incipit).length;
+      assert.equal(original.slice(unit.start, end).join(''), unit.incipit, id);
+    }
+  }
+  for (const row of reviewedById.values()) {
+    if (row.lineReview) validate(row.passage, row.edition, row.lineReview);
+    if (row.lineReviewPassage) {
+      const parent = reviewedById.get(row.lineReviewPassage);
+      assert.ok(parent.lineReview?.length, row.passage);
+      assert.equal(row.originalSha256, parent.originalSha256, row.passage);
+      assert.equal(row.translationSha256, parent.translationSha256, row.passage);
+    }
+  }
+  for (const row of data('historical-textual-review').entries) {
+    for (const edition of row.editions) {
+      if (edition.lineReview) validate(row.passage, edition.edition, edition.lineReview);
+    }
+  }
+  assert.equal(reviewedById.get('68-B-302').lineReview.length, 25);
+  assert.ok(reviewedById.get('87-B-49').lineReview.length > 1);
+});
+
+test('Antiphon’s three Arabic quotations and the uncertain words in B56 stay distinct', () => {
+  const fragments = new Map(data('corpus').fragments.map(fragment => [fragment.id, fragment]));
+  const fever = fragments.get('87-B-29a');
+  const openingWords = paragraphs => paragraphs.split('\n\n').map(p => p.trim().split(/\s+/u)[0]);
+  assert.equal(fever.originalLanguage, 'ar');
+  assert.equal(fever.originalLicense, 'CC BY-SA 4.0');
+  assert.deepEqual(openingWords(fever.greek), ['فهذه', 'وأمّا', 'فالعروق']);
+  assert.deepEqual(openingWords(fever.english), ['These,', 'Whatever', 'When']);
+  const courage = fragments.get('87-B-56');
+  assert.match(courage.english, /would ⟨be⟩/u);
+  assert.match(courage.witnessEnglish.text, /would ⟨be⟩/u);
+  assert.ok(fragments.get('87-B-49').greek.includes('καινοῦ πότμου'));
+  assert.ok(fragments.get('68-B-173').greek.includes('μὴ ’πιστῆται'));
+});
+
+test('Long passages link every English edition in scope to a review of its own original', () => {
+  const fragments = [...data('corpus').fragments, ...data('originals').fragments]
+    .filter(fragment => !fragment.aliasOf);
+  const ai = new Map(data('ai-textual-review').entries.map(row => [row.passage + '/' + row.edition, row]));
+  const historical = new Map(data('historical-textual-review').entries.flatMap(row =>
+    row.editions.map(edition => [row.passage + '/' + edition.edition, edition])));
+  for (const fragment of fragments) {
+    const english = fragment.translations.filter(option => option.language === 'en');
+    const aiEnglish = english.filter(option => option.reading.translationKind === 'ai');
+    const source = fragment.greek;
+    const wordCount = source.trim().split(/\s+/u).length;
+    const longer = wordCount >= 45 || source.split('\n').length >= 5 || /\n\s*\n/.test(source);
+    const priority = [68, 87].includes(fragment.chapter) && (wordCount >= 20 || source.includes('\n'));
+    if (!longer && !(aiEnglish.length && priority)) continue;
+    const selected = aiEnglish.length ? aiEnglish : english;
+    for (const option of selected) {
+      const key = fragment.id + '/' + option.id;
+      const record = (aiEnglish.length ? ai : historical).get(key);
+      assert.ok(record?.lineReview?.length || record?.paragraphReview?.length ||
+        record?.lineReviewPassage || record?.paragraphReviewPassage, key);
+      if (record.lineReviewPassage && !aiEnglish.length) {
+        const original = historical.get(record.lineReviewPassage + '/' + option.id);
+        assert.ok(original?.lineReview?.length, key);
+        assert.equal(record.translationSha256, original.translationSha256, key);
+      }
+    }
+  }
+});
+
+test('Critias preserves two pieces of verse and Guthrie retains the printed contrast in Philolaus', () => {
+  const corpus = new Map(data('corpus').fragments.map(fragment => [fragment.id, fragment]));
+  const sisyphus = corpus.get('88-B-25');
+  assert.deepEqual(sisyphus.greek.split('\n\n').map(p => p.split('\n').length), [40, 2]);
+  assert.match(corpus.get('44-B-11').english, /both in finite and infinite things/);
+  assert.match(corpus.get('44-B-11').greek, /τᾶς τῶ ἀπείρω/);
+  assert.doesNotMatch(corpus.get('84-B-9').greek, /\(c\)/);
+  assert.doesNotMatch(corpus.get('64-B-6').greek, /\(512 a\)/);
+});
