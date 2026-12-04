@@ -1,5 +1,6 @@
 import {alignTranslationMarkup} from './reading-layout.js';
 import {editionText, editionMarkup} from './dialogue.js';
+import {readingQuotation} from './reading-quotations.js';
 
 // The ancient text and its provenance belong to the passage. Editions supply the translation.
 const translationFields = [
@@ -92,13 +93,12 @@ export function readerSearchFields(fragment, option, reading=readingForOption(fr
   add('original',fragment.greek,fragment.originalLanguage||'grc');
   const intermediary=fragment.translationIntermediary;
   const context=!intermediary&&fragment.witnessContext;
-  if(intermediary){
-    add('intermediary',intermediary.text,intermediary.language||'de');
-    const full=intermediaryTranslation(intermediary,reading);
-    add('intermediary-translation',full?.text,full?.language||'en');
-  }
+  if(intermediary) add('intermediary',intermediary.text,intermediary.language||'de');
   add('context',context?.greek,context?.originalLanguage||'grc');
-  if (!intermediary) add('context-translation',reading.witnessEnglish?.text,reading.witnessEnglish?.language||'en');
+  const full = intermediary ? intermediaryTranslation(intermediary, reading) : reading.witnessEnglish;
+  const editionId = reading.selectedTranslationId || option?.id || fragment.defaultTranslationId;
+  add(intermediary ? 'intermediary-translation' : 'context-translation',
+    readingQuotation(full?.text, editionId, {witness: true}), full?.language || 'en');
   const dossier=fragment.sourceDossier;
   if(dossier&&(!intermediary||dossier.originalLanguage!==intermediary.language))add('dossier',dossier.greek,dossier.originalLanguage||'grc');
   const edition=option?.reading;

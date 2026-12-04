@@ -1,3 +1,5 @@
+import {readingQuotation} from './reading-quotations.js';
+
 // These dialogues have two unnamed speakers. Yonge and Diels mark their
 // turns with letters, Ortiz with numerals. Keep the credited transcripts intact.
 const markedExchanges = new Set([
@@ -112,9 +114,9 @@ function showEdition(id, language, value, edition, markup, atOpening) {
 }
 
 export function editionMarkup(id, language, html, edition) {
-  return showEdition(id, language, html, edition, true, true);
+  return showEdition(id, language, readingQuotation(html, edition, {markup: true}), edition, true, true);
 }
 
-export function editionText(id, language, text, edition, atOpening = true) {
-  return showEdition(id, language, text, edition, false, atOpening);
+export function editionText(id, language, text, edition, atOpening = true, atEnd = true) {
+  return showEdition(id, language, readingQuotation(text, edition, {atOpening, atEnd}), edition, false, atOpening);
 }

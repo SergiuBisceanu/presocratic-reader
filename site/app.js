@@ -1,4 +1,5 @@
 import {findEdition,readingForOption,translationReadingMarkup,translationReadingText,readerSearchFields,intermediaryTranslation,translationLanguages,isDielsEdition,editionForLanguage,chapterTranslationIndex} from './reader-edition.js';
+import {readingQuotation} from './reading-quotations.js';
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -211,13 +212,14 @@ function fullSourceContext(fragment, reading) {
  const context=fragment.witnessContext,intermediary=fragment.translationIntermediary;
  if(!context&&!intermediary&&!reading.witnessEnglish?.text)return '';
  const full=intermediary?intermediaryTranslation(intermediary,reading):reading.witnessEnglish;
+ const fullMarkup=full?readingQuotation(safeTextHtml(full.html,full.text),reading.selectedTranslationId||fragment.defaultTranslationId,{witness:true,markup:true}):'';
  if(intermediary){
   const language=markupLanguage(intermediary.language)||'de',name=languageName(language);
-  const translation=full?`<div class="witness-text intermediary-translation" lang="${esc(full.language||'en')}"><span class="source-label" lang="en">${esc(languageName(full.language||'en'))} translation of the intermediary${full.translator?' · '+esc(full.translator):''}</span>${safeTextHtml(full.html,full.text)}</div>`:'';
+  const translation=full?`<div class="witness-text intermediary-translation" lang="${esc(full.language||'en')}"><span class="source-label" lang="en">${esc(languageName(full.language||'en'))} translation of the intermediary${full.translator?' · '+esc(full.translator):''}</span>${fullMarkup}</div>`:'';
   const link=intermediary.sourceUrl?`<p class="intermediary-source"><a href="${esc(intermediary.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(name)} edition ↗</a></p>`:'';
   return `<details class="translation-intermediary"><summary>${esc(name)} intermediary</summary>${intermediary.note?`<p>${esc(intermediary.note)}</p>`:''}<div class="witness-text intermediary-text" lang="${esc(language)}">${safeTextHtml(intermediary.html,intermediary.text)}</div>${translation}${link}</details>`;
  }
- const translation=full?`<div class="witness-text" lang="${esc(full.language||'en')}">${safeTextHtml(full.html,full.text)}<span class="source-label" lang="en">${esc(full.translator)}</span></div>`:'';
+ const translation=full?`<div class="witness-text" lang="${esc(full.language||'en')}">${fullMarkup}<span class="source-label" lang="en">${esc(full.translator)}</span></div>`:'';
  if(!context)return `<details class="witness-context"><summary>Full printed translation</summary>${translation}</details>`;
  const language=markupLanguage(context.originalLanguage)||'grc';
  return `<details class="witness-context"><summary>Full source context</summary><p>${esc(context.note)}</p><div class="witness-text" lang="${esc(language)}">${textMarkup(context,'greek')}</div>${translation}</details>`;

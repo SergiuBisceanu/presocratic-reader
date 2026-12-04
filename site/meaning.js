@@ -18,7 +18,7 @@ export function meaningResults(result){
  if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">Try a shorter phrase or <button type="button" class="text-link" data-action="search">search by wording</button>.</p>';
  return result.matches.map(hit=>{
   const atOpening = hit.start === 0;
-  const text = editionText(hit.id, 'en', hit.text, hit.translationId, atOpening);
+  const text = editionText(hit.id, 'en', hit.text, hit.translationId, atOpening, hit.end === hit.sourceTextLength);
   const excerpt = atOpening ? capitalizeTranslationOpening(text) : '…' + text;
   return `<article class="meaning-hit"><header><a class="meaning-ref" href="${esc(meaningLink(hit))}">${esc(hit.author)} · ${esc(hit.reference||'DK '+hit.id.replaceAll('-',' '))} →</a></header><blockquote class="meaning-excerpt" lang="en">${esc(excerpt)}${hit.end<hit.sourceTextLength?'…':''}</blockquote><p class="meaning-credit">${esc(hit.credit)}</p></article>`;
  }).join('');
