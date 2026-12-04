@@ -18,7 +18,7 @@ from witness_evidence import sync as sync_witness_evidence
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
 ROOT_FILES = {'index.html', 'app.js', 'theme.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
-              'dialogue.js', 'reading-layout.js', 'sitemap.xml', 'licences.txt'}
+              'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
 
@@ -56,7 +56,7 @@ class HomeOrigin(HTMLParser):
 
 def local_url(value, base_path):
     if value == '/' or value.startswith(LOCAL_PREFIXES) or value.partition('?')[0] in (
-            '/app.js', '/theme.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/dialogue.js', '/reading-layout.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
+            '/app.js', '/theme.js', '/lsj.js', '/research.js', '/research-core.js', '/research.css', '/discovery.css', '/meaning.js', '/meaning-core.js', '/meaning-worker.js', '/transmission.js', '/reader-edition.js', '/dialogue.js', '/reading-layout.js', '/reading-quotations.js', '/style.css', '/favicon.svg', '/licences.txt', '/sitemap.xml', '/robots.txt'):
         return base_path + value[1:]
     return value
 
