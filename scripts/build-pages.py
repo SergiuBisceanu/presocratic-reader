@@ -18,7 +18,7 @@ from witness_evidence import sync as sync_witness_evidence
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
 ROOT_FILES = {'index.html', 'app.js', 'theme.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
-              'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'sitemap.xml', 'licences.txt'}
+              'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'frontispiece.js', 'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
 

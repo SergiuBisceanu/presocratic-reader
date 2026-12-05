@@ -1,3 +1,4 @@
+import {chapterArtwork} from './frontispiece.js';
 import {findEdition,readingForOption,translationReadingMarkup,translationReadingText,readerSearchFields,intermediaryTranslation,translationLanguages,isDielsEdition,editionForLanguage,chapterTranslationIndex} from './reader-edition.js';
 import {readingQuotation} from './reading-quotations.js';
 const $ = (q, root = document) => root.querySelector(q);
@@ -6,7 +7,20 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g,'σ');
 const compact = s => norm(s).replace(/[^\p{L}\p{N}]/gu,'');
 const readStore = (k, fallback) => {try{const value=JSON.parse(localStorage.getItem('presocratic.'+k));if(value==null)return fallback;if(Array.isArray(fallback))return Array.isArray(value)?value:fallback;if(fallback&&typeof fallback==='object')return value&&typeof value==='object'&&!Array.isArray(value)?value:fallback;return value}catch{return fallback}};
-const writeStore = (k, v) => {try{localStorage.setItem('presocratic.'+k,JSON.stringify(v))}catch{}};
+function writeStore(key, value) {
+ try {
+  localStorage.setItem('presocratic.' + key, JSON.stringify(value));
+  return true;
+ } catch {
+  return false;
+ }
+}
+function storeTranslationChoices(changes) {
+ if (Object.keys(changes).length) writeStore('translations', {...readStore('translations', {}), ...changes});
+}
+function storedBookmarks(byId) {
+ return new Set(readStore('bookmarks', []).filter(id => typeof id === 'string').map(id => byId?.get(id)?.id || id));
+}
 const icons = {
  bookmark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
  link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1L11.8 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>',
@@ -47,7 +61,7 @@ const briefs = {
  89:['','Anonymous writer','An anonymous argument preserved by Iamblichus in his Protrepticus.'],
  90:['Δισσοὶ λόγοι','Anonymous','Opposing arguments on good and bad, just and unjust, and other contested distinctions.']
 };
-const state = {ready:false,artworks:[],authors:[],fragments:[],originals:[],byId:new Map(),byChapter:new Map(),originalByChapter:new Map(),prefs:readStore('preferences',{theme:null,view:'both',size:22,focus:false}),bookmarks:new Set(readStore('bookmarks',[]).filter(id=>typeof id==='string')),positions:readStore('positions',{}),currentAuthor:null,currentFragments:[],currentId:null,currentEdition:'parallel',translationSelections:readStore('translations',{}),coverage:null,observer:null,layoutObserver:null,toastTimer:null,searchTimer:null};
+const state = {ready:false,artworks:[],authors:[],fragments:[],originals:[],byId:new Map(),byChapter:new Map(),originalByChapter:new Map(),prefs:readStore('preferences',{theme:null,view:'both',size:22,focus:false}),bookmarks:storedBookmarks(),positions:readStore('positions',{}),currentAuthor:null,currentFragments:[],currentId:null,currentEdition:'parallel',translationSelections:readStore('translations',{}),coverage:null,observer:null,layoutObserver:null,toastTimer:null,searchTimer:null};
 
 if (!state.translationSelections || typeof state.translationSelections !== 'object' || Array.isArray(state.translationSelections)) state.translationSelections = {};
 state.prefs.theme=['night','paper'].includes(state.prefs.theme)?state.prefs.theme:null;
@@ -128,7 +142,6 @@ function avail(a){return chapterSize(a.dk)>0}
 function availableLabel(a){const n=translatedCount(a.dk);return n?n+' translated passages':avail(a)?'Original text':'Index entry'}
 function footer(){return `<footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts & licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer>`}
 
-function authorSummary(a){return briefs[a.dk]?.[2]||'A chapter in the Diels–Kranz collection of early Greek thinkers and their traditions.'}
 function listedThinkers(){return state.authors.filter(avail).sort((a,b)=>a.dk-b.dk)}
 function thinkerSearchText(a){return norm([a.name,...(a.aliases||[]),briefs[a.dk]?.[0]||'',String(a.dk),'DK '+a.dk,'DK '+String(a.dk).padStart(2,'0')].join(' '))}
 function bindCatalogue(){
@@ -288,7 +301,7 @@ function chooseTranslation(id,translationId,{render=true,focus=false}={}){
   history.pushState(null,'',nextUrl);
  }
  state.translationSelections[fragment.id]=option.id;
- writeStore('translations',state.translationSelections);
+ storeTranslationChoices({[fragment.id]: option.id});
  if(render)refreshFragment(fragment,focus);
  return true;
 }
@@ -313,6 +326,7 @@ function applyChapterLanguage(language) {
  const passage = state.byId.get(state.currentId);
  const top = passage && document.getElementById(passage.id)?.getBoundingClientRect().top;
  let count = 0;
+ const changes = {};
  state.observer?.disconnect();
  for (const fragment of state.currentFragments) {
   const current = selectedTranslation(fragment);
@@ -321,10 +335,11 @@ function applyChapterLanguage(language) {
   if (!chosen) continue;
   count++;
   if (current?.id === chosen.id) continue;
+  changes[fragment.id] = chosen.id;
   state.translationSelections[fragment.id] = chosen.id;
   refreshFragment(fragment, false, false);
  }
- writeStore('translations', state.translationSelections);
+ storeTranslationChoices(changes);
  if (passage && top != null) {
   const visible = document.getElementById(passage.id);
   if (visible) window.scrollBy({top:visible.getBoundingClientRect().top - top, behavior:'instant'});
@@ -416,12 +431,12 @@ function chapterExtentLinks(a) {
  return poem + papyri + extent + lunar;
 }
 function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=f.displayReference||'DK '+f.dk;const notes=[...(f.notes||[]),...(f.originalEditorialNotes||[])];if(f.editorialNote)notes.push(f.editorialNote);if(f.translationNotes)notes.push(...(Array.isArray(f.translationNotes)?f.translationNotes:[f.translationNotes]));if(f.authenticityNote)notes.push(f.authenticityNote);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-edition">${translationControl(base)}<button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="${saved?'Remove saved fragment':'Save fragment'}">${icons.bookmark}</button></div></div>${papyrusParallels.get(base.id) || ''}${chapterEvidence.get(base.id)?.markup || ''}<div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':translationMarkup(f)}<span class="source-label" lang="en">${f.translationForm==='lexical gloss'?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${typeof f.translationScope==='string'&&f.translationScope?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${f.crossReferences?.length?`<p>Related passages: ${f.crossReferences.map(id=>{const target=state.byId.get(id);return target?`<a href="${routeFor(authorFor(target.chapter),id)}">${esc(target.displayReference||'DK '+target.dk)}</a>`:''}).join(' · ')}</p>`:''}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details><div class="fragment-tools">${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button></div></div></article>`}
-function artworkFigure(a){const art=state.artworks.find(x=>x.chapter===a.dk);if(!art)return '';return `<figure class="author-art" data-artwork="${esc(art.id)}"><a href="${esc(art.image)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(art.title)} by ${esc(art.artist)}, larger image (opens in a new tab)"><img src="${esc(art.thumbnail)}" width="${art.width}" height="${art.height}" alt="${esc(art.alt)}" decoding="async"></a><figcaption><span>${esc(art.artist)} · ${esc(art.date)}</span><a href="/attribution/#art-${esc(art.id)}">Artwork &amp; source</a></figcaption></figure>`}
+function artworkFigure(a){const art=state.artworks.find(x=>x.chapter===a.dk);return art?chapterArtwork(art,'/attribution/#art-'+art.id):''}
 function renderReader(a,id){
  state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';state.currentFragments=[...(state.currentEdition==='original'?getOriginals(a.dk):getFragments(a.dk))].sort((a,b)=>evidenceOrder(a)-evidenceOrder(b));state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
  document.title=a.name+' · The Presocratic Reader';document.body.classList.remove('home-page','attribution-document');document.body.classList.add('reader-page');$('.progress')?.remove();$('.reading-position')?.remove();document.body.insertAdjacentHTML('beforeend','<div class="progress" aria-hidden="true"><span></span></div><nav class="reading-position" aria-label="Passage navigation"><button data-action="previous-fragment" aria-label="Previous fragment" title="Previous fragment (K)">←</button><span class="reading-location" aria-live="off"></span><button data-action="next-fragment" aria-label="Next fragment" title="Next fragment (J)">→</button></nav>');
  const n=state.currentFragments.length,b=briefs[a.dk]||[],art=artworkFigure(a);const choices=getFragments(a.dk).length&&getOriginals(a.dk).length?`<select class="edition-select" id="edition-select" aria-label="Text edition"><option value="parallel" ${state.currentEdition==='parallel'?'selected':''}>Reading collection</option><option value="original" ${state.currentEdition==='original'?'selected':''}>Diels 1922</option></select>`:'';
- $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art?`<p class="reader-summary">${esc(authorSummary(a))}</p>`:''}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(state.currentFragments)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a):emptyAuthor(a)}</div></div>`;
+ $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(state.currentFragments)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a):emptyAuthor(a)}</div></div>`;
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
@@ -578,34 +593,77 @@ function help(){openInfo('Reading guide',`
  <h3>Keep a passage</h3><p>Bookmarks stay in this browser. Share a link to the selected edition or copy the text with its citation. Print from <strong>Reading tools</strong>.</p>
  <label><input id="single-key-shortcuts" type="checkbox" ${state.prefs.singleKeyShortcuts?'checked':''}> Enable single-key shortcuts (/, J, K)</label>
  <table class="source-table"><tr><th>Shortcut</th><th>Action</th></tr><tr><td>/ or Ctrl/⌘ K</td><td>Search</td></tr><tr><td>J / K</td><td>Next / previous fragment</td></tr><tr><td>Esc</td><td>Close dialog</td></tr></table>`)}
+async function openBookmarks(){
+ state.bookmarks=storedBookmarks(state.byId);
+ if((state.ready&&!state.originalsUnavailable)||[...state.bookmarks].every(id=>state.byId.has(id))){bookmarks();return}
+ openInfo('Saved fragments','<p>Loading saved fragments…</p>');
+ await loadCollection();
+ if($('#info-dialog').open&&$('#info-title').textContent==='Saved fragments'){
+  if(state.ready)bookmarks();else $('#info-content').innerHTML='<p>Saved fragments could not load.</p><button class="text-link" data-action="reload">Reload</button>';
+ }
+}
 function bookmarks(){
  const items=[...state.bookmarks].map(id=>state.byId.get(id)).filter(Boolean);
  const unavailable=state.originalsUnavailable&&items.length<state.bookmarks.size;
  const notice=unavailable?'<p role="status">Some saved source passages could not load.</p><button class="text-link" data-action="bookmarks">Try again</button>':'';
+ const editions=readStore('translations',{});
  const list=items.map(base=>{
-  const f=readingFor(base),text=modernText(f)||f.greek||'',author=authorFor(f.chapter);
-  return `<div class="bookmark-item"><a data-close-dialog href="${fragmentLink(base)}">${esc(author.name)} · ${esc(f.displayReference||'DK '+f.dk)}<small>${esc(text.slice(0,125))}${text.length>125?'…':''}</small></a><button class="icon saved" data-action="save" data-id="${esc(f.id)}" aria-label="Remove ${esc(f.dk||f.displayReference)} from saved fragments">${icons.bookmark}</button></div>`;
+  const selected=selectedTranslation(base,editions[base.id]);
+  const f=readingForOption(base,selected),text=modernText(f)||f.greek||'',author=authorFor(f.chapter);
+  return `<div class="bookmark-item"><a data-close-dialog href="${fragmentLink(base,selected)}">${esc(author.name)} · ${esc(f.displayReference||'DK '+f.dk)}<small>${esc(text.slice(0,125))}${text.length>125?'…':''}</small></a><button class="icon saved" data-action="save" data-id="${esc(f.id)}" aria-label="Remove ${esc(f.dk||f.displayReference)} from saved fragments">${icons.bookmark}</button></div>`;
  }).join('');
- const empty='<div class="empty-state" style="padding:30px 0"><h3>No saved fragments</h3><p>Use the bookmark beside any fragment to save it here.</p></div>';
+ const empty='<div class="empty-state" style="padding:30px 0"><h3>No saved fragments</h3><p>Bookmark a fragment to keep it here after you close the tab.</p></div>';
  openInfo('Saved fragments',notice+(list||(!unavailable?empty:'')));
 }
-function saveFragment(id){
+function refreshBookmarkButtons(){
+ for(const button of $$('.fragment-edition [data-action=save]')){
+  const passage=state.byId.get(button.dataset.id);
+  if(!passage)continue;
+  const saved=state.bookmarks.has(passage.id);
+  if(button.getAttribute('aria-pressed')===String(saved))continue;
+  const label=passage.displayReference||'DK '+passage.dk;
+  button.classList.toggle('saved',saved);
+  button.setAttribute('aria-pressed',String(saved));
+  button.setAttribute('aria-label',(saved?'Unsave ':'Save ')+label);
+  button.title=saved?'Remove saved fragment':'Save fragment';
+ }
+}
+function syncBookmarks(){
+ state.bookmarks=storedBookmarks(state.byId);
+ refreshBookmarkButtons();
+ if($('#info-dialog')?.open&&$('#info-title').textContent==='Saved fragments')openBookmarks();
+}
+window.addEventListener('storage',event=>{
+ if(event.key==='presocratic.bookmarks'||event.key===null)syncBookmarks();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)syncBookmarks()});
+async function saveFragment(id){
  const passage=state.byId.get(id);if(!passage)return;
  const removing=state.bookmarks.has(id);
- if(removing)state.bookmarks.delete(id);
- else {
-  state.bookmarks.add(id);
-  const edition=selectedTranslation(passage);
-  if(edition){state.translationSelections[id]=edition.id;writeStore('translations',state.translationSelections)}
+ const edition=selectedTranslation(passage);
+ function persist(){
+  const next=storedBookmarks(state.byId);
+  if(removing)next.delete(id);else next.add(id);
+  if(!writeStore('bookmarks',[...next]))return false;
+  if(!removing&&edition){
+   state.translationSelections[id]=edition.id;
+   storeTranslationChoices({[id]: edition.id});
+  }
+  state.bookmarks=next;
+  return true;
  }
- writeStore('bookmarks',[...state.bookmarks]);
- const label=passage.displayReference||'DK '+passage.dk;
- for(const button of $$('.fragment-edition [data-action=save]').filter(b=>b.dataset.id===id)){
-  button.classList.toggle('saved',!removing);
-  button.setAttribute('aria-pressed',String(!removing));
-  button.setAttribute('aria-label',(removing?'Save ':'Unsave ')+label);
-  button.title=removing?'Save fragment':'Remove saved fragment';
+ // Tabs saving different passages share the same ordered list.
+ let saved;
+ try {
+  saved=navigator.locks ? await navigator.locks.request('presocratic.bookmarks',persist) : persist();
+ } catch {
+  saved=false;
  }
+ if(!saved){
+  toast(removing?'This browser could not remove the bookmark.':'This browser could not save the bookmark. Copy the fragment link to keep it.');
+  return;
+ }
+ refreshBookmarkButtons();
  toast(removing?'Removed from saved fragments':'Fragment saved');
  const dialog=$('#info-dialog');
  if(dialog.open&&$('#info-title').textContent==='Saved fragments'){
@@ -885,17 +943,9 @@ document.addEventListener('click',async e=>{
   case 'sources':sources();break;
   case 'coverage':coverage();break;
   case 'help':help();break;
-  case 'bookmarks':{
-   if((state.ready&&!state.originalsUnavailable)||[...state.bookmarks].every(id=>state.byId.has(id))){bookmarks();break}
-   openInfo('Saved fragments','<p>Loading saved fragments…</p>');
-   await loadCollection();
-   if($('#info-dialog').open&&$('#info-title').textContent==='Saved fragments'){
-    if(state.ready)bookmarks();else $('#info-content').innerHTML='<p>Saved fragments could not load.</p><button class="text-link" data-action="reload">Reload</button>';
-   }
-   break;
-  }
+  case 'bookmarks':await openBookmarks();break;
   case 'theme':state.prefs.theme=document.documentElement.dataset.theme==='night'?'paper':'night';applyPreferences();savePrefs();break;
-  case 'save':saveFragment(id);break;
+  case 'save':await saveFragment(id);break;
   case 'compare':if(base)openComparison(base);break;
   case 'copy-link':if(base)await copy(location.origin+fragmentLink(base),'Fragment and translation link copied');break;
   case 'copy-text':if(f)await copy(copyReadingText(f),'Text and citation copied');break;
@@ -952,7 +1002,7 @@ function loadMetadata(){
  }).catch(error=>{metadataRequest=null;throw error});
 }
 function indexPassages(passages){
- let migrated=false;
+ const migrated={};
  for(const f of passages){
   if(f.aliasOf||state.byId.has(f.id))continue;
   state.byId.set(f.id,f);
@@ -961,9 +1011,10 @@ function indexPassages(passages){
   if(!chapters.has(f.chapter))chapters.set(f.chapter,[]);
   chapters.get(f.chapter).push(f);
   const key=state.translationSelections[f.id],option=key&&findEdition(f.translations||[],key);
-  if(option&&key!==option.id){state.translationSelections[f.id]=option.id;migrated=true}
+  if(option&&key!==option.id){state.translationSelections[f.id]=option.id;migrated[f.id]=option.id}
  }
- if(migrated)writeStore('translations',state.translationSelections);
+ state.bookmarks=storedBookmarks(state.byId);
+ storeTranslationChoices(migrated);
  for(const rows of state.byChapter.values())rows.sort((a,b)=>String(a.number).localeCompare(String(b.number),undefined,{numeric:true}));
 }
 function loadOriginalEditions(){

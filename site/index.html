@@ -19,6 +19,7 @@
   <link rel="icon" href="/favicon.svg?v=ionic-roots" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="/style.css?v=ionic-roots">
   <script src="/theme.js"></script>
+  <script type="module" src="./frontispiece.js"></script>
   <script type="module" src="/app.js"></script>
   <script type="module" src="/lsj.js"></script>
   <script type="module" src="/research.js"></script>
@@ -45,10 +46,178 @@
     <p class="intro">Original texts and translations of the early Greek philosophers, in <span class="reference-name">Diels–Kranz</span> order.</p>
     <div class="home-actions"><button class="home-action" data-action="search"><strong>Search fragments</strong><b aria-hidden="true">›</b></button><a class="home-action" href="/read/heraclitus/"><strong>Read Heraclitus</strong><b aria-hidden="true">›</b></a></div><nav class="collection-links" aria-label="Research tools"><a href="/sources/">Ancient sources</a><a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a></nav>
   </div>
-  <figure class="frontispiece">
-    <a class="frontispiece-art" href="/read/empedocles/" aria-label="Read Empedocles"><img src="/art/empedocles-small.jpg" width="419" height="302" fetchpriority="high" alt="Salvator Rosa’s pen-and-ink study of Empedocles falling into Etna"></a>
-    <figcaption><a href="/read/empedocles/">Empedocles <span aria-hidden="true">↗</span></a><span>Salvator Rosa · after 1666</span></figcaption>
-  </figure>
+<!-- frontispiece gallery -->
+<figure class="frontispiece" data-artwork="empedocles-rosa">
+  <a class="frontispiece-art" href="/read/empedocles/" aria-label="Read Empedocles"><img src="/art/frontispieces/empedocles.webp" width="640" height="460" loading="lazy" alt="Salvator Rosa’s pen-and-ink study of Empedocles falling into Etna."></a>
+  <figcaption><a href="/read/empedocles/">Empedocles <span aria-hidden="true">↗</span></a><span>Salvator Rosa · after 1666</span></figcaption>
+</figure>
+<template id="frontispiece-options">
+<figure class="frontispiece" data-artwork="orpheus-cesena">
+  <a class="frontispiece-art" href="/read/orpheus/" aria-label="Read Orpheus"><img src="/art/frontispieces/orpheus.webp" width="640" height="460" loading="lazy" alt="Orpheus sits with his instrument among birds and animals beneath a tree."></a>
+  <figcaption><a href="/read/orpheus/">Orpheus <span aria-hidden="true">↗</span></a><span>Peregrino da Cesena · ca. 1500–20</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="musaeus-peleus-painter">
+  <a class="frontispiece-art" href="/read/musaeus/" aria-label="Read Musaeus"><img src="/art/frontispieces/musaeus.webp" width="640" height="460" loading="lazy" alt="Musaeus stands at the right holding a lyre and a laurel staff beside the seated Terpsichore."></a>
+  <figcaption><a href="/read/musaeus/">Musaeus <span aria-hidden="true">↗</span></a><span>Musaeus on an Attic vase · after the Peleus Painter</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="epimenides-rouille">
+  <a class="frontispiece-art" href="/read/epimenides/" aria-label="Read Epimenides"><img src="/art/frontispieces/epimenides.webp" width="640" height="460" loading="lazy" alt="Epimenides in profile, framed by a circular inscription naming him as a Cretan."></a>
+  <figcaption><a href="/read/epimenides/">Epimenides <span aria-hidden="true">↗</span></a><span>Published by Guillaume Rouillé · 1553</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="hesiod-moreau">
+  <a class="frontispiece-art" href="/read/hesiod/" aria-label="Read Hesiod"><img src="/art/frontispieces/hesiod.webp" width="640" height="460" loading="lazy" alt="Hesiod holds a lyre beside a winged Muse in a painting by Gustave Moreau."></a>
+  <figcaption><a href="/read/hesiod/">Hesiod <span aria-hidden="true">↗</span></a><span>Gustave Moreau · 1891</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="cleostratus-scorpio-hall">
+  <a class="frontispiece-art" href="/read/cleostratus/" aria-label="Read Cleostratus"><img src="/art/frontispieces/cleostratus.webp" width="640" height="460" loading="lazy" alt="The stars of Scorpio mark a scorpion’s claws, back and curved tail on a hand-coloured chart."></a>
+  <figcaption><a href="/read/cleostratus/">Cleostratus <span aria-hidden="true">↗</span></a><span>Scorpio · Urania’s Mirror, 1825</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="pherecydes-schedel">
+  <a class="frontispiece-art" href="/read/pherecydes/" aria-label="Read Pherecydes"><img src="/art/frontispieces/pherecydes.webp" width="640" height="460" loading="lazy" alt="Pherecydes sits in green robes and a red cap beneath his printed name."></a>
+  <figcaption><a href="/read/pherecydes/">Pherecydes <span aria-hidden="true">↗</span></a><span>Nuremberg Chronicle · 1493</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="acusilaus-caeneus-edition">
+  <a class="frontispiece-art" href="/read/acusilaus/" aria-label="Read Acusilaus"><img src="/art/frontispieces/acusilaus.webp" width="640" height="460" loading="lazy" alt="A narrow column of printed Greek from the Caeneus fragment. A marginal sign introduces the words of Acusilaus at line 56."></a>
+  <figcaption><a href="/read/acusilaus/">Acusilaus <span aria-hidden="true">↗</span></a><span>The Caeneus fragment · 1919 edition</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="thales-stanley">
+  <a class="frontispiece-art" href="/read/thales/" aria-label="Read Thales"><img src="/art/frontispieces/thales.webp" width="640" height="460" loading="lazy" alt="A robed Thales stands with one hand raised against a clouded sky."></a>
+  <figcaption><a href="/read/thales/">Thales <span aria-hidden="true">↗</span></a><span>Stanley’s History of Philosophy · c. 1655</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="anaximander-bellotti">
+  <a class="frontispiece-art" href="/read/anaximander/" aria-label="Read Anaximander"><img src="/art/frontispieces/anaximander.webp" width="640" height="460" loading="lazy" alt="An older man with a grey beard looks up from a folded sheet of paper."></a>
+  <figcaption><a href="/read/anaximander/">Anaximander <span aria-hidden="true">↗</span></a><span>Attributed to Pietro Bellotti · 17th century</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="anaximenes-olgiati">
+  <a class="frontispiece-art" href="/read/anaximenes/" aria-label="Read Anaximenes"><img src="/art/frontispieces/anaximenes.webp" width="640" height="460" loading="lazy" alt="An engraved profile of Anaximenes with a flowing beard and a band around his hair."></a>
+  <figcaption><a href="/read/anaximenes/">Anaximenes <span aria-hidden="true">↗</span></a><span>Girolamo Olgiati · 1580</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="xenophanes-stanley">
+  <a class="frontispiece-art" href="/read/xenophanes/" aria-label="Read Xenophanes"><img src="/art/frontispieces/xenophanes.webp" width="640" height="460" loading="lazy" alt="Xenophanes stands in a long cloak with his arms gathered in front of him."></a>
+  <figcaption><a href="/read/xenophanes/">Xenophanes <span aria-hidden="true">↗</span></a><span>Stanley’s History of Philosophy · c. 1655</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="heraclitus-ter-brugghen">
+  <a class="frontispiece-art" href="/read/heraclitus/" aria-label="Read Heraclitus"><img src="/art/frontispieces/heraclitus.webp" width="640" height="460" loading="lazy" alt="Heraclitus as imagined by Hendrick ter Brugghen: an older man resting his head on one hand, leaning on a globe."></a>
+  <figcaption><a href="/read/heraclitus/">Heraclitus <span aria-hidden="true">↗</span></a><span>Hendrick ter Brugghen · 1628</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="epicharmus-ortolani">
+  <a class="frontispiece-art" href="/read/epicharmus/" aria-label="Read Epicharmus"><img src="/art/frontispieces/epicharmus.webp" width="640" height="460" loading="lazy" alt="An oval portrait of Epicharmus in a robe, his head turned to the right."></a>
+  <figcaption><a href="/read/epicharmus/">Epicharmus <span aria-hidden="true">↗</span></a><span>Ortolani’s illustrated biographies · early 1800s</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="alcmaeon-medal">
+  <a class="frontispiece-art" href="/read/alcmaeon/" aria-label="Read Alcmaeon"><img src="/art/frontispieces/alcmaeon.webp" width="640" height="460" loading="lazy" alt="A full-bearded Alcmaeon in profile on a bronze medal."></a>
+  <figcaption><a href="/read/alcmaeon/">Alcmaeon <span aria-hidden="true">↗</span></a><span>Vincenzo Catenacci and Achille Arnaud · 1832</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="parmenides-schedel">
+  <a class="frontispiece-art" href="/read/parmenides/" aria-label="Read Parmenides"><img src="/art/frontispieces/parmenides.webp" width="640" height="460" loading="lazy" alt="A cloaked Parmenides shades his eyes with one hand beneath his printed name."></a>
+  <figcaption><a href="/read/parmenides/">Parmenides <span aria-hidden="true">↗</span></a><span>Nuremberg Chronicle · 1493</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="zeno-de-bisschop">
+  <a class="frontispiece-art" href="/read/zeno/" aria-label="Read Zeno"><img src="/art/frontispieces/zeno.webp" width="640" height="460" loading="lazy" alt="A frontal etched bust of a bearded Zeno, with his name on its plinth."></a>
+  <figcaption><a href="/read/zeno/">Zeno <span aria-hidden="true">↗</span></a><span>Jan de Bisschop · 1666–1671</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="melissus-schedel">
+  <a class="frontispiece-art" href="/read/melissus/" aria-label="Read Melissus"><img src="/art/frontispieces/melissus.webp" width="640" height="460" loading="lazy" alt="Melissus, wearing a cap and robe, raises a hand as though speaking."></a>
+  <figcaption><a href="/read/melissus/">Melissus <span aria-hidden="true">↗</span></a><span>Nuremberg Chronicle · 1493</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="ion-ferrara-kithara">
+  <a class="frontispiece-art" href="/read/ion-of-chios/" aria-label="Read Ion of Chios"><img src="/art/frontispieces/ion-of-chios.webp" width="640" height="460" loading="lazy" alt="Apollo in a laurel wreath plays a many-stringed kithara on an Attic red-figure vase."></a>
+  <figcaption><a href="/read/ion-of-chios/">Ion of Chios <span aria-hidden="true">↗</span></a><span>Apollo with an eleven-stringed kithara · c. 440–430 BCE</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="damon-kerameikos-ostrakon">
+  <a class="frontispiece-art" href="/read/damon-of-athens/" aria-label="Read Damon of Athens"><img src="/art/frontispieces/damon-of-athens.webp" width="640" height="460" loading="lazy" alt="A pottery sherd bearing two lines of scratches that spell Damon’s name and his father’s in Greek."></a>
+  <figcaption><a href="/read/damon-of-athens/">Damon of Athens <span aria-hidden="true">↗</span></a><span>A ballot naming Damon · 5th century BCE</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="hippo-clement">
+  <a class="frontispiece-art" href="/read/hippo/" aria-label="Read Hippo"><img src="/art/frontispieces/hippo.webp" width="640" height="460" loading="lazy" alt="Two lines of printed Greek beginning Ἵππωνος τόδε σῆμα, “This is the tomb of Hippo.”"></a>
+  <figcaption><a href="/read/hippo/">Hippo <span aria-hidden="true">↗</span></a><span>Hippo’s epitaph · 1919 edition</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="polyclitus-diadoumenos">
+  <a class="frontispiece-art" href="/read/polyclitus/" aria-label="Read Polyclitus"><img src="/art/frontispieces/polyclitus.webp" width="640" height="460" loading="lazy" alt="A terracotta athlete raises both arms in a Hellenistic version of Polyclitus’s Diadoumenos."></a>
+  <figcaption><a href="/read/polyclitus/">Polyclitus <span aria-hidden="true">↗</span></a><span>The Diadoumenos · 1st century BCE</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="philolaus-gaffurio">
+  <a class="frontispiece-art" href="/read/philolaus/" aria-label="Read Philolaus"><img src="/art/frontispieces/philolaus.webp" width="640" height="460" loading="lazy" alt="Philolaus and Pythagoras playing pipes of different lengths in a woodcut."></a>
+  <figcaption><a href="/read/philolaus/">Philolaus <span aria-hidden="true">↗</span></a><span>Gaffurio’s Theorica musice · 1492</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="archytas-stanley">
+  <a class="frontispiece-art" href="/read/archytas/" aria-label="Read Archytas"><img src="/art/frontispieces/archytas.webp" width="640" height="460" loading="lazy" alt="Archytas in a robe in a seventeenth-century engraving."></a>
+  <figcaption><a href="/read/archytas/">Archytas <span aria-hidden="true">↗</span></a><span>Stanley’s History of Philosophy · c. 1655</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="pythagoras-boyvin">
+  <a class="frontispiece-art" href="/read/the-pythagorean-school/" aria-label="Read Pythagoras"><img src="/art/frontispieces/the-pythagorean-school.webp" width="640" height="460" loading="lazy" alt="An engraved profile of Pythagoras in a cap."></a>
+  <figcaption><a href="/read/the-pythagorean-school/">Pythagoras <span aria-hidden="true">↗</span></a><span>René Boyvin · 1566</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="anaxagoras-bonnart">
+  <a class="frontispiece-art" href="/read/anaxagoras/" aria-label="Read Anaxagoras"><img src="/art/frontispieces/anaxagoras.webp" width="640" height="460" loading="lazy" alt="An engraved Anaxagoras turns his head to the right, wearing a dark high-collared robe."></a>
+  <figcaption><a href="/read/anaxagoras/">Anaxagoras <span aria-hidden="true">↗</span></a><span>Print attributed to Henri Bonnart</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="archelaus-olgiati">
+  <a class="frontispiece-art" href="/read/archelaus/" aria-label="Read Archelaus"><img src="/art/frontispieces/archelaus.webp" width="640" height="460" loading="lazy" alt="An engraved profile of Archelaus with wavy hair and a curled beard."></a>
+  <figcaption><a href="/read/archelaus/">Archelaus <span aria-hidden="true">↗</span></a><span>Girolamo Olgiati · 1580</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="diogenes-apolloniates-tournes">
+  <a class="frontispiece-art" href="/read/diogenes-of-apollonia/" aria-label="Read Diogenes of Apollonia"><img src="/art/frontispieces/diogenes-of-apollonia.webp" width="640" height="460" loading="lazy" alt="A bearded man in a cap appears in profile, framed by an inscription naming Diogenes of Apollonia."></a>
+  <figcaption><a href="/read/diogenes-of-apollonia/">Diogenes of Apollonia <span aria-hidden="true">↗</span></a><span>Published by Jean de Tournes · 1559</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="leucippus-beyssent">
+  <a class="frontispiece-art" href="/read/leucippus/" aria-label="Read Leucippus"><img src="/art/frontispieces/leucippus.webp" width="640" height="460" loading="lazy" alt="A left-facing profile of Leucippus inside a circular engraved frame."></a>
+  <figcaption><a href="/read/leucippus/">Leucippus <span aria-hidden="true">↗</span></a><span>Beyssent, after Cl. Reydellet</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="democritus-ter-brugghen">
+  <a class="frontispiece-art" href="/read/democritus/" aria-label="Read Democritus"><img src="/art/frontispieces/democritus.webp" width="640" height="460" loading="lazy" alt="Democritus as imagined by Hendrick ter Brugghen: a laughing man in a beret, leaning on a celestial globe."></a>
+  <figcaption><a href="/read/democritus/">Democritus <span aria-hidden="true">↗</span></a><span>Hendrick ter Brugghen · 1628</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="nessas-hermes-lekythos">
+  <a class="frontispiece-art" href="/read/nessas/" aria-label="Read Nessas"><img src="/art/frontispieces/nessas.webp" width="640" height="460" loading="lazy" alt="Hermes gestures toward a young man in a detail from an Attic funerary vase."></a>
+  <figcaption><a href="/read/nessas/">Nessas <span aria-hidden="true">↗</span></a><span>Hermes guiding a soul · c. 450 BCE</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="metrodorus-marsyas">
+  <a class="frontispiece-art" href="/read/metrodorus-of-chios/" aria-label="Read Metrodorus of Chios"><img src="/art/frontispieces/metrodorus-of-chios.webp" width="640" height="460" loading="lazy" alt="Marsyas sits with his pipes, facing Apollo among a group of listeners."></a>
+  <figcaption><a href="/read/metrodorus-of-chios/">Metrodorus of Chios <span aria-hidden="true">↗</span></a><span>Marsyas playing his pipes · Antonio Tempesta</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="anaxarchus-olgiati">
+  <a class="frontispiece-art" href="/read/anaxarchus/" aria-label="Read Anaxarchus"><img src="/art/frontispieces/anaxarchus.webp" width="640" height="460" loading="lazy" alt="A bearded Anaxarchus in profile, with a lock of hair tied across his forehead."></a>
+  <figcaption><a href="/read/anaxarchus/">Anaxarchus <span aria-hidden="true">↗</span></a><span>Girolamo Olgiati · 1580</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="hecataeus-heliopolis">
+  <a class="frontispiece-art" href="/read/hecataeus-of-abdera/" aria-label="Read Hecataeus of Abdera"><img src="/art/frontispieces/hecataeus-of-abdera.webp" width="640" height="460" loading="lazy" alt="An obelisk rises above the plain at Heliopolis, with palms and a group of travellers at its foot."></a>
+  <figcaption><a href="/read/hecataeus-of-abdera/">Hecataeus of Abdera <span aria-hidden="true">↗</span></a><span>Heliopolis · Louis Haghe, 1848</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="nausiphanes-philodemus-papyrus">
+  <a class="frontispiece-art" href="/read/nausiphanes/" aria-label="Read Nausiphanes"><img src="/art/frontispieces/nausiphanes.webp" width="640" height="460" loading="lazy" alt="A broken column of Greek lettering with the name ΝΑΥΣΙΦΑΝΗΣ visible in the lower half."></a>
+  <figcaption><a href="/read/nausiphanes/">Nausiphanes <span aria-hidden="true">↗</span></a><span>Herculaneum papyrus · 1865 facsimile</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="protagoras-rosa">
+  <a class="frontispiece-art" href="/read/protagoras/" aria-label="Read Protagoras"><img src="/art/frontispieces/protagoras.webp" width="640" height="460" loading="lazy" alt="Democritus watches the young Protagoras tie a bundle of wood in a wooded landscape."></a>
+  <figcaption><a href="/read/protagoras/">Protagoras <span aria-hidden="true">↗</span></a><span>Democritus and Protagoras · Salvator Rosa</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="gorgias-biondi">
+  <a class="frontispiece-art" href="/read/gorgias/" aria-label="Read Gorgias"><img src="/art/frontispieces/gorgias.webp" width="640" height="460" loading="lazy" alt="A short-haired Gorgias in a dark robe, framed in an engraved oval."></a>
+  <figcaption><a href="/read/gorgias/">Gorgias <span aria-hidden="true">↗</span></a><span>C. Biondi · 1818</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="prodicus-scultori">
+  <a class="frontispiece-art" href="/read/prodicus/" aria-label="Read Prodicus"><img src="/art/frontispieces/prodicus.webp" width="640" height="460" loading="lazy" alt="Virtue and Vice confront a seated Hercules in a wooded landscape."></a>
+  <figcaption><a href="/read/prodicus/">Prodicus <span aria-hidden="true">↗</span></a><span>Hercules at the crossroads · Scultori</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="thrasymachus-la-farge">
+  <a class="frontispiece-art" href="/read/thrasymachus/" aria-label="Read Thrasymachus"><img src="/art/frontispieces/thrasymachus.webp" width="640" height="460" loading="lazy" alt="Socrates in discussion on a terrace, with listeners seated and standing around him."></a>
+  <figcaption><a href="/read/thrasymachus/">Thrasymachus <span aria-hidden="true">↗</span></a><span>A scene from Plato’s Republic · John La Farge</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="hippias-spartoi">
+  <a class="frontispiece-art" href="/read/hippias/" aria-label="Read Hippias"><img src="/art/frontispieces/hippias.webp" width="640" height="460" loading="lazy" alt="Armed warriors rise from the earth and fight as Cadmus stands beside a slain dragon."></a>
+  <figcaption><a href="/read/hippias/">Hippias <span aria-hidden="true">↗</span></a><span>The Sown Men · after Rubens</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="antiphon-oxyrhynchus">
+  <a class="frontispiece-art" href="/read/antiphon-the-sophist/" aria-label="Read Antiphon the Sophist"><img src="/art/frontispieces/antiphon-the-sophist.webp" width="640" height="460" loading="lazy" alt="Three narrow columns of Greek writing on an irregular fragment of papyrus."></a>
+  <figcaption><a href="/read/antiphon-the-sophist/">Antiphon the Sophist <span aria-hidden="true">↗</span></a><span>On Truth · Oxyrhynchus papyrus</span></figcaption>
+</figure>
+<figure class="frontispiece" data-artwork="critias-fokke">
+  <a class="frontispiece-art" href="/read/critias/" aria-label="Read Critias"><img src="/art/frontispieces/critias.webp" width="640" height="460" loading="lazy" alt="An etching of Theramenes being seized before a crowded tribunal."></a>
+  <figcaption><a href="/read/critias/">Critias <span aria-hidden="true">↗</span></a><span>The death of Theramenes · Simon Fokke</span></figcaption>
+</figure>
+</template>
+<!-- /frontispiece gallery -->
 </section><section class="index-section" id="collection"><div class="section-heading"><h2>Thinkers</h2></div><div class="index-tools"><label class="index-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="index-search" type="search" placeholder="Find a thinker…" aria-label="Find a thinker" disabled></label></div><p class="catalogue-context" id="catalogue-context">44 chapters</p><div id="catalogue-entries"><ul class="thinker-list" aria-label="Thinkers in Diels–Kranz order"><li><a class="thinker" href="/read/orpheus/" aria-label="Orpheus, DK 1, 19 passages"><span class="thinker-number">DK 01</span><span class="thinker-title">Orpheus</span><span class="thinker-meta">19 passages</span></a></li><li><a class="thinker" href="/read/musaeus/" aria-label="Musaeus, DK 2, 11 passages"><span class="thinker-number">DK 02</span><span class="thinker-title">Musaeus</span><span class="thinker-meta">11 passages</span></a></li><li><a class="thinker" href="/read/epimenides/" aria-label="Epimenides, DK 3, 8 passages"><span class="thinker-number">DK 03</span><span class="thinker-title">Epimenides</span><span class="thinker-meta">8 passages</span></a></li><li><a class="thinker" href="/read/hesiod/" aria-label="Hesiod, DK 4, 4 passages"><span class="thinker-number">DK 04</span><span class="thinker-title">Hesiod</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/cleostratus/" aria-label="Cleostratus, DK 6, 1 passage"><span class="thinker-number">DK 06</span><span class="thinker-title">Cleostratus</span><span class="thinker-meta">1 passage</span></a></li><li><a class="thinker" href="/read/pherecydes/" aria-label="Pherecydes, DK 7, 11 passages"><span class="thinker-number">DK 07</span><span class="thinker-title">Pherecydes</span><span class="thinker-meta">11 passages</span></a></li><li><a class="thinker" href="/read/acusilaus/" aria-label="Acusilaus, DK 9, 9 passages"><span class="thinker-number">DK 09</span><span class="thinker-title">Acusilaus</span><span class="thinker-meta">9 passages</span></a></li><li><a class="thinker" href="/read/thales/" aria-label="Thales, DK 11, 1 passage"><span class="thinker-number">DK 11</span><span class="thinker-title">Thales</span><span class="thinker-meta">1 passage</span></a></li><li><a class="thinker" href="/read/anaximander/" aria-label="Anaximander, DK 12, 4 passages"><span class="thinker-number">DK 12</span><span class="thinker-title">Anaximander</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/anaximenes/" aria-label="Anaximenes, DK 13, 4 passages"><span class="thinker-number">DK 13</span><span class="thinker-title">Anaximenes</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/xenophanes/" aria-label="Xenophanes, DK 21, 41 passages"><span class="thinker-number">DK 21</span><span class="thinker-title">Xenophanes</span><span class="thinker-meta">41 passages</span></a></li><li><a class="thinker" href="/read/heraclitus/" aria-label="Heraclitus, DK 22, 144 passages"><span class="thinker-number">DK 22</span><span class="thinker-title">Heraclitus</span><span class="thinker-meta">144 passages</span></a></li><li><a class="thinker" href="/read/epicharmus/" aria-label="Epicharmus, DK 23, 65 passages"><span class="thinker-number">DK 23</span><span class="thinker-title">Epicharmus</span><span class="thinker-meta">65 passages</span></a></li><li><a class="thinker" href="/read/alcmaeon/" aria-label="Alcmaeon, DK 24, 6 passages"><span class="thinker-number">DK 24</span><span class="thinker-title">Alcmaeon</span><span class="thinker-meta">6 passages</span></a></li><li><a class="thinker" href="/read/parmenides/" aria-label="Parmenides, DK 28, 25 passages"><span class="thinker-number">DK 28</span><span class="thinker-title">Parmenides</span><span class="thinker-meta">25 passages</span></a></li><li><a class="thinker" href="/read/zeno/" aria-label="Zeno, DK 29, 5 passages"><span class="thinker-number">DK 29</span><span class="thinker-title">Zeno</span><span class="thinker-meta">5 passages</span></a></li><li><a class="thinker" href="/read/melissus/" aria-label="Melissus, DK 30, 12 passages"><span class="thinker-number">DK 30</span><span class="thinker-title">Melissus</span><span class="thinker-meta">12 passages</span></a></li><li><a class="thinker" href="/read/empedocles/" aria-label="Empedocles, DK 31, 161 passages"><span class="thinker-number">DK 31</span><span class="thinker-title">Empedocles</span><span class="thinker-meta">161 passages</span></a></li><li><a class="thinker" href="/read/ion-of-chios/" aria-label="Ion of Chios, DK 36, 6 passages"><span class="thinker-number">DK 36</span><span class="thinker-title">Ion of Chios</span><span class="thinker-meta">6 passages</span></a></li><li><a class="thinker" href="/read/damon-of-athens/" aria-label="Damon of Athens, DK 37, 5 passages"><span class="thinker-number">DK 37</span><span class="thinker-title">Damon of Athens</span><span class="thinker-meta">5 passages</span></a></li><li><a class="thinker" href="/read/hippo/" aria-label="Hippo, DK 38, 4 passages"><span class="thinker-number">DK 38</span><span class="thinker-title">Hippo</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/polyclitus/" aria-label="Polyclitus, DK 40, 2 passages"><span class="thinker-number">DK 40</span><span class="thinker-title">Polyclitus</span><span class="thinker-meta">2 passages</span></a></li><li><a class="thinker" href="/read/philolaus/" aria-label="Philolaus, DK 44, 23 passages"><span class="thinker-number">DK 44</span><span class="thinker-title">Philolaus</span><span class="thinker-meta">23 passages</span></a></li><li><a class="thinker" href="/read/archytas/" aria-label="Archytas, DK 47, 4 passages"><span class="thinker-number">DK 47</span><span class="thinker-title">Archytas</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/the-pythagorean-school/" aria-label="The Pythagorean School, DK 58, 9 passages"><span class="thinker-number">DK 58</span><span class="thinker-title">The Pythagorean School</span><span class="thinker-meta">9 passages</span></a></li><li><a class="thinker" href="/read/anaxagoras/" aria-label="Anaxagoras, DK 59, 26 passages"><span class="thinker-number">DK 59</span><span class="thinker-title">Anaxagoras</span><span class="thinker-meta">26 passages</span></a></li><li><a class="thinker" href="/read/archelaus/" aria-label="Archelaus, DK 60, 1 passage"><span class="thinker-number">DK 60</span><span class="thinker-title">Archelaus</span><span class="thinker-meta">1 passage</span></a></li><li><a class="thinker" href="/read/diogenes-of-apollonia/" aria-label="Diogenes of Apollonia, DK 64, 9 passages"><span class="thinker-number">DK 64</span><span class="thinker-title">Diogenes of Apollonia</span><span class="thinker-meta">9 passages</span></a></li><li><a class="thinker" href="/read/leucippus/" aria-label="Leucippus, DK 67, 1 passage"><span class="thinker-number">DK 67</span><span class="thinker-title">Leucippus</span><span class="thinker-meta">1 passage</span></a></li><li><a class="thinker" href="/read/democritus/" aria-label="Democritus, DK 68, 314 passages"><span class="thinker-number">DK 68</span><span class="thinker-title">Democritus</span><span class="thinker-meta">314 passages</span></a></li><li><a class="thinker" href="/read/nessas/" aria-label="Nessas, DK 69, 1 passage"><span class="thinker-number">DK 69</span><span class="thinker-title">Nessas</span><span class="thinker-meta">1 passage</span></a></li><li><a class="thinker" href="/read/metrodorus-of-chios/" aria-label="Metrodorus of Chios, DK 70, 6 passages"><span class="thinker-number">DK 70</span><span class="thinker-title">Metrodorus of Chios</span><span class="thinker-meta">6 passages</span></a></li><li><a class="thinker" href="/read/anaxarchus/" aria-label="Anaxarchus, DK 72, 2 passages"><span class="thinker-number">DK 72</span><span class="thinker-title">Anaxarchus</span><span class="thinker-meta">2 passages</span></a></li><li><a class="thinker" href="/read/hecataeus-of-abdera/" aria-label="Hecataeus of Abdera, DK 73, 14 passages"><span class="thinker-number">DK 73</span><span class="thinker-title">Hecataeus of Abdera</span><span class="thinker-meta">14 passages</span></a></li><li><a class="thinker" href="/read/nausiphanes/" aria-label="Nausiphanes, DK 75, 4 passages"><span class="thinker-number">DK 75</span><span class="thinker-title">Nausiphanes</span><span class="thinker-meta">4 passages</span></a></li><li><a class="thinker" href="/read/protagoras/" aria-label="Protagoras, DK 80, 11 passages"><span class="thinker-number">DK 80</span><span class="thinker-title">Protagoras</span><span class="thinker-meta">11 passages</span></a></li><li><a class="thinker" href="/read/gorgias/" aria-label="Gorgias, DK 82, 28 passages"><span class="thinker-number">DK 82</span><span class="thinker-title">Gorgias</span><span class="thinker-meta">28 passages</span></a></li><li><a class="thinker" href="/read/prodicus/" aria-label="Prodicus, DK 84, 8 passages"><span class="thinker-number">DK 84</span><span class="thinker-title">Prodicus</span><span class="thinker-meta">8 passages</span></a></li><li><a class="thinker" href="/read/thrasymachus/" aria-label="Thrasymachus, DK 85, 6 passages"><span class="thinker-number">DK 85</span><span class="thinker-title">Thrasymachus</span><span class="thinker-meta">6 passages</span></a></li><li><a class="thinker" href="/read/hippias/" aria-label="Hippias, DK 86, 9 passages"><span class="thinker-number">DK 86</span><span class="thinker-title">Hippias</span><span class="thinker-meta">9 passages</span></a></li><li><a class="thinker" href="/read/antiphon-the-sophist/" aria-label="Antiphon the Sophist, DK 87, 118 passages"><span class="thinker-number">DK 87</span><span class="thinker-title">Antiphon the Sophist</span><span class="thinker-meta">118 passages</span></a></li><li><a class="thinker" href="/read/critias/" aria-label="Critias, DK 88, 68 passages"><span class="thinker-number">DK 88</span><span class="thinker-title">Critias</span><span class="thinker-meta">68 passages</span></a></li><li><a class="thinker" href="/read/anonymus-iamblichi/" aria-label="Anonymus Iamblichi, DK 89, 7 passages"><span class="thinker-number">DK 89</span><span class="thinker-title">Anonymus Iamblichi</span><span class="thinker-meta">7 passages</span></a></li><li><a class="thinker" href="/read/dissoi-logoi/" aria-label="Dissoi Logoi, DK 90, 9 passages"><span class="thinker-number">DK 90</span><span class="thinker-title">Dissoi Logoi</span><span class="thinker-meta">9 passages</span></a></li></ul></div></section></div></main>
   <div id="site-footer"><footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer></div>
   <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">

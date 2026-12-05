@@ -23,7 +23,8 @@ https://plato.johnhboyer.com/
 https://greekdrama.johnhboyer.com/
 
 ARTWORK
-The four historical artworks and their museum reproductions retain public-domain status. They are not relicensed as part of the text dataset. Artwork, artist, date, collection, accession number and source links appear at /attribution/#artworks and in data/artworks.json. The Rijksmuseum images of Heraclitus and Democritus (Hendrick ter Brugghen, 1628) and Pythagoras (René Boyvin, 1566) were obtained through Wikimedia Commons, whose file records also carry CC0 notices. Salvator Rosa’s Studies for the Death of Empedocles (after 1666, KKSgb438) comes from SMK’s public-domain image service. Provider-generated smaller reproductions are displayed in cropped frames without recolouring. The original image files are unchanged; source links lead to the complete works.
+Artwork credits and image reuse terms are listed individually at /attribution/#artworks and in data/artworks.json. The homepage uses cropped or resized views. Each credit links to the source photograph, print, or manuscript. ArchaiOptix’s photograph of the Ferrara krater for Ion of Chios and the cropped and resized views of it are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
 https://creativecommons.org/publicdomain/mark/1.0/
 https://creativecommons.org/publicdomain/zero/1.0/
 
