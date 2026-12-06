@@ -1,16 +1,16 @@
 {
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-06",
   "scope": "AI translations in the DK and supplementary Diels selections. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation.",
   "summary": {
-    "editionPlacements": 684,
-    "distinctEditions": 670,
+    "editionPlacements": 685,
+    "distinctEditions": 671,
     "distinctEditionsByLanguage": {
-      "en": 480,
+      "en": 481,
       "es": 91,
       "pt": 99
     },
     "placementsByLanguage": {
-      "en": 494,
+      "en": 495,
       "pt": 99,
       "es": 91
     }
@@ -21904,8 +21904,8 @@
       "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/nausiphanes-teos-rhetoric-philosophy-hik-ab.grc.md?plain=1#L30",
       "witnesses": [
         {
-          "citation": "Philodemus, On Rhetoric, 2, col. 34.1, p. 48 Sudhaus",
-          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/nausiphanes-teos-rhetoric-philosophy-hik-ab.grc.md?plain=1#L30"
+          "citation": "Philodemus, On Rhetoric, P.Herc. 1015/832, col. 34.1 (Sudhaus, vol. II, p. 48)",
+          "url": "https://archive.org/details/philodemivolumi03sudhgoog/page/n80/mode/1up"
         }
       ],
       "diels": {
@@ -21917,7 +21917,7 @@
           }
         ]
       },
-      "finding": "Restored the distinction between exercising a craft and possessing it and the qualification about speaking appropriately.",
+      "finding": "Philodemus compares the skill of an orator with a carpenter’s ability to build, even when neither is at work.",
       "changes": [
         "translation",
         "notes",
@@ -21925,14 +21925,14 @@
         "wording or typography"
       ],
       "originalSha256": "9f7efdc2580af9f9185e3d18eab8042106c27642afb94e2ea314271340292d12",
-      "translationSha256": "2106a3ae0b4750a0c427bcf067a00a8a154aae1d10df3f6817de2b90b2619ec3",
+      "translationSha256": "2a4feca407693467f2ea21f0a01223132f3deff8d5be164f2c8e719d12347a1a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-1#75-B-1",
       "checks": [
-        "The subject of the largely restored opening is the natural philosopher. The speaker who will make the claim stands outside the restoration.",
-        "Diels translates both sides of the carpentry analogy. The skill is judged by what its possessor can make with materials and tools, even when he is not working.",
-        "The final question asks whether the natural philosopher can speak appropriately and as well as anyone else. The metaphor of fashioning the assembly speech belongs to the statesman and orator."
+        "The brackets enclose the editor’s reconstruction. “Someone will say” survives outside them.",
+        "Diels’s German confirms the point of the carpenter, the materials and the tools. Possessing the skill is enough, even when the carpenter is idle.",
+        "In the final question the statesman fashions a speech for the assembly. The student of nature must be able to discuss the same issues as aptly as anyone else."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-06",
       "lineReview": [
         {
           "start": 0,
@@ -21947,7 +21947,7 @@
         {
           "start": 130,
           "incipit": "καὶ γὰρ τεκτονικήν",
-          "finding": "A carpenter’s skill is neither confined to actual work nor judged by the activity alone."
+          "finding": "The analogy turns on crediting someone with a craft even when they are not practising it."
         },
         {
           "start": 233,
@@ -21974,8 +21974,8 @@
       "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/nausiphanes-teos-rhetoric-philosophy-hik-ab.grc.md?plain=1#L34",
       "witnesses": [
         {
-          "citation": "Philodemus, On Rhetoric, book 2, excerpts assembled by Diels–Kranz under Nausiphanes B 2 (Sudhaus)",
-          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/nausiphanes-teos-rhetoric-philosophy-hik-ab.grc.md?plain=1#L34"
+          "citation": "Philodemus, On Rhetoric, P.Herc. 1015/832, selected columns beginning at 4.10 (Sudhaus, vol. II, p. 5)",
+          "url": "https://archive.org/details/philodemivolumi03sudhgoog/page/n37/mode/1up"
         }
       ],
       "diels": {
@@ -21983,7 +21983,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/157/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, pp. 157–158. Diels prints the source without a parallel German translation."
       },
-      "finding": "Clarified the claims about persuading a group, returning an answer to a desire, and choosing the size of a proposition in teaching.",
+      "finding": "The excerpts move from the power to win an audience to the judgment a speaker or teacher needs to make an unfamiliar idea clear.",
       "changes": [
         "translation",
         "notes",
@@ -21991,50 +21991,50 @@
         "wording or typography"
       ],
       "originalSha256": "4f34a74f0bfd0472b1cf94d0a036737bd955d1d84c52730ac8b0071c95c3473b",
-      "translationSha256": "eae39f3fc83b53b4a3219d923bf612ce9edfddcc75058a4186a7a7f423f9e21f",
+      "translationSha256": "efc197849ff7ce7b5d9f3e4399e850c4084c254ad07401e478033096c54fcb6f",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-2#75-B-2",
       "qualification": "Some papyrus clauses break off, and the change between quoted and reporting voices is not always recoverable.",
       "contextOriginalSha256": "04ff3d88d8abc8e8a3d4c3237ea2c795723238a5f0181a73c9a8941d9ff02cfa",
-      "contextTranslationSha256": "738e9f4c216003e2df06bac99b26ca1f250f381739370e69e7fc820bf001691a",
+      "contextTranslationSha256": "63f8162a8aca16977ab746c44d621b9b5c837881306be597882f65d285ff5385",
       "checks": [
-        "Each of the eighteen extracts was compared with its place in Philodemus’s twenty-one source passages. His objections and the extra introductory clauses remain in the full source.",
-        "The restorations of “anything,” “one,” “anyone,” the verb of giving and the opening of the explanatory clause keep their scope. The small restoration in ἔν〈θ’〉 completes the word for “where.”",
-        "The last extracts distinguish long speech from dialogue by questioning. Both require judging how much a learner needs to be told to grasp an unfamiliar matter."
+        "Philodemus reports and challenges Nausiphanes. The eighteen selections follow Diels’s order and the full context gives all twenty-one extracts.",
+        "The Greek ties persuasion to knowledge of the subject. It also distinguishes a whole audience from a single gifted listener. Diels prints the Greek and adds explanatory glosses here.",
+        "The last two selections compare a sustained speech with teaching by questions. Both require judging how much a listener needs in order to grasp a point."
       ],
       "sourceSectionNotes": [
-        "1. The wise person chooses public speaking or public life. The two infinitives are coordinated alternatives.",
+        "1. The opening permits two readings of ἤ. It can introduce another choice or the less preferred alternative.",
         "2. Political cleverness and loudly proclaimed virtue are what the multitude values or remembers in this criticism.",
         "3. Legislation is a subsidiary direction taken; no law is quoted.",
         "4. The restored “anything” belongs to what the wise natural philosopher can persuade an audience of; the philosopher later identifies the person as himself.",
-        "5. A whole year living together and extended conversation are imagined, not narrated as something that happened.",
-        "6. Knowledge of the facts provides persuasive capacity, in contrast to inquiry, in the position the critic reports.",
-        "7. Only the isolated phrase about someone gifted and eager remains in the selected extract.",
+        "5. The year is hypothetical. Long conversations would enable understanding, but the object referred to by “this” is lost.",
+        "6. Knowledge of the facts is contrasted with gathering information. The scope of the comparison involving the philosopher himself is uncertain.",
+        "7. ἕνα specifies a single person. The clause that would have governed the phrase is missing.",
         "8. The questions challenge the usefulness of knowing what elements constitute human beings. The final comparison breaks off.",
-        "9. Pleasure and freedom from pain identify a natural goal; the restoration includes both “from the start” and “every”. The final observation extends to animals.",
+        "9. The goal described is pleasure and freedom from pain. Whether Philodemus assigns that goal to Nausiphanes or voices an objection is disputed.",
         "10. Human interest in what benefits them explains readiness to listen; the final negative pronoun is restored.",
         "11. The philosopher knows what nature wants, can express it and, in the supplied text, provide a response to that want.",
-        "12. The surviving relative clause concerns what people want and will not regret because they deliberate in their interest.",
+        "12. Diels identifies the two parties in an editorial gloss. Speakers judge what their listeners want and will have no cause to regret.",
         "13. The crowd is imagined agreeing even about matters on which its members have already persuaded themselves.",
         "14. The praise of the philosopher’s talk connects familiar subjects to unfamiliar ones through metaphor and invokes everyday usage.",
         "15. Logical consequence and consistency, including what results from accepted premises, are made part of understanding the whole.",
-        "16. The discussion distinguishes reasoning from obscure indications and present facts from private experience alone.",
-        "17. The critical question compares syllogism with enthymeme and induction with example; it challenges a reduction of the two kinds of discourse to form alone.",
+        "16. The second part pairs weighing what is hidden with reasoning from what is present. The reported contrast is between a method and individual experience.",
+        "17. The reported view of form gives way to a critical comparison of syllogism with enthymeme and induction with example.",
         "18. The passage on future inference ranges over leaders of democracies, monarchies and other constitutions.",
         "19. Ability with connected speech and with questioning are related reciprocally; both involve the appropriate extent of what a respondent can follow.",
         "20. The philosopher’s divisions are of a teachable size and concern what is obscure and hard to grasp.",
-        "21. The final fragment discusses the difficulty of argument by small divisions, extending to summaries and clear knowledge."
+        "21. ὅτ〈ωι〉 refers back to the style of speech and depends on “uses”. Only the endings of the relative and the participle “dividing” are restored. The governing sentence for “would be unable” is missing."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-06",
       "lineReview": [
         {
           "start": 0,
           "incipit": "προαιρήσεσθαι τὸν σοφὸν ῥητορεύειν ἢ",
-          "finding": "The indirect infinitive reports a choice between public speaking and political life."
+          "finding": "The opening permits two readings of ἤ. It can introduce another choice or the less preferred alternative."
         },
         {
           "start": 52,
           "incipit": "πᾶν ἡγησάμενος εἶναι τὸ τίμιον",
-          "finding": "Honour and worth are located in the opinions and recollections of the many. The excerpt stops before the ensuing examples."
+          "finding": "Public esteem and being remembered are the standards of honour in the position reported here."
         },
         {
           "start": 141,
@@ -22049,17 +22049,17 @@
         {
           "start": 272,
           "incipit": "τοιοῦτον γὰρ κἂν 〈ἓν〉 ἔτος",
-          "finding": "The concession “even one year” leads to the claim about prolonged conversation and understanding. Only the numeral is supplied."
+          "finding": "The year is hypothetical. Long conversations would enable understanding, but the object referred to by “this” is lost."
         },
         {
           "start": 412,
           "incipit": "τὴν γὰρ αἰτίαν τῆς πειστικῆς",
-          "finding": "Knowledge of the matters in question gives persuasive power. The comparison with the speaker applies even to addressing another people."
+          "finding": "Knowledge of the facts is contrasted with gathering information. The scope of the comparison involving the philosopher himself is uncertain."
         },
         {
           "start": 579,
           "incipit": "περὶ ἕνα τὸν εὐφυῆ καὶ",
-          "finding": "A detached phrase singles out one gifted, eager person. No action is supplied."
+          "finding": "ἕνα specifies a single person. The clause that would have governed the phrase is missing."
         },
         {
           "start": 613,
@@ -22069,12 +22069,12 @@
         {
           "start": 888,
           "incipit": "τὸν φυσικὸν μόνον, τοῦτο τεθεωρηκότα,",
-          "finding": "Knowledge of what nature desires provides the reason for the philosopher’s exclusive power to persuade. The restored infinitive means to give in return."
+          "finding": "Only the verb of giving an answer is supplied. The philosopher can put what nature wants into words."
         },
         {
           "start": 1038,
           "incipit": "ἅπερ ἂν εἰδῶσιν βουλομένους τε",
-          "finding": "The starting relative has no antecedent within the excerpt. Present desire and future absence of regret remain distinct."
+          "finding": "Diels identifies the two parties in an editorial gloss. Speakers judge what their listeners want and will have no cause to regret."
         },
         {
           "start": 1126,
@@ -22084,37 +22084,87 @@
         {
           "start": 1241,
           "incipit": "θαυμαστέον μὲν οὖν φυσιολόγου καὶ",
-          "finding": "The natural philosopher’s use of metaphor moves from familiar talk to an unfamiliar subject. Nature and usage ground the account of language."
+          "finding": "Metaphor carries familiar language over to an unfamiliar subject. The origin of speech in the nature of things is distinguished from its conformity to usage."
         },
         {
           "start": 1493,
           "incipit": "ἐπεὶ καὶ τἀκόλουθον καὶ τὸ",
-          "finding": "Knowing what follows from premises and what is consistent falls within knowledge of the whole."
+          "finding": "Recognising consistency and drawing conclusions from premises belong to understanding the world as a whole."
         },
         {
           "start": 1667,
           "incipit": "πάντα γὰρ τὰ τοιαῦτα ἀπὸ",
-          "finding": "Assessment of things obscure and consideration of what is present are contrasted with private experience."
+          "finding": "The second part pairs weighing what is hidden with reasoning from what is present. The reported contrast is between a method and individual experience."
         },
         {
           "start": 1905,
           "incipit": "καὶ μόνον δεῖν οἰόμενος τῶι",
-          "finding": "The reported near-identification of the two kinds of speech is qualified by their difference of form."
+          "finding": "δεῖν qualifies the reported view of how far the two kinds of speech need differ."
         },
         {
           "start": 2015,
           "incipit": "χρήσιμον διαλογισμὸν ὄντα ἐκ τῶν",
-          "finding": "Each occurrence of ἀεί qualifies a claim about reasoning. Democracies and monarchies are examples among constitutions."
+          "finding": "Facts that are plain and present supply the starting point for reasoning about the future, under any constitution."
         },
         {
           "start": 2237,
           "incipit": "ὁ γὰρ μακρῶι λόγωι καὶ",
-          "finding": "The reciprocal argument equates a speaker’s judgement of how far to explain with the questioner’s judgement of how far to take a proposition."
+          "finding": "Speech and questioning share a judgment of measure. Questions can give a learner too little or too much to grasp an idea."
         },
         {
           "start": 2644,
           "incipit": "κατανενοηκὼς μόνος ἂν δύναιτο κατὰ",
-          "finding": "Dividing an issue into suitable parts lets a learner affirm or deny something still obscure. The final contrast is with what is already evident."
+          "finding": "The learner is asked to affirm or deny a proposition about a difficult matter. The teacher decides how large a step each question should take."
+        }
+      ]
+    },
+    {
+      "passage": "75-B-3",
+      "edition": "en-ai-reader-75-b-3",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/465/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Clement of Alexandria, Stromata 2.21.130",
+          "url": "https://catholiclibrary.org/library/view?chunk.id=00000103&docId=%2FSynchronized-EN%2Fanf.000055.ClementOfAlexandria.TheStromataorMiscellanies.html"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/158/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, pp. 158–159. Diels prints the source without a parallel German translation."
+      },
+      "finding": "Clement reports Nausiphanes’ account of the goal of life, then the name Nausiphanes says Democritus gave it.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "originalSha256": "9aa10fb23973351eabfbfaf13e5235bc06e54a9ed2de301267db841e646f5ab6",
+      "translationSha256": "a1e03a45214744993f2f53d597c90375915491b1281d3e600ebc1a62f6912607",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-3#edition-75-B-3-en-ai-reader-75-b-3",
+      "comparison": {
+        "translator": "William Wilson",
+        "edition": "The Writings of Clement of Alexandria, vol. 2 (Edinburgh: T. & T. Clark, 1869)",
+        "url": "https://www.gutenberg.org/cache/epub/73020/pg73020-images.html"
+      },
+      "qualification": "The goal is explicit in the surrounding list. Both Greek terms belong to Clement’s report.",
+      "checks": [
+        "Clement is listing accounts of the goal of life. The brackets supply the subject of that discussion from the preceding sentence.",
+        "The two Greek terms name the same state. Clement gives ἀκαταπληξία as Nausiphanes’ term and says that Nausiphanes attributed ἀθαμβίη to Democritus.",
+        "Diels prints Clement’s Greek without a parallel German rendering. Wilson’s “undauntedness” and “imperturbability” confirm that he also distinguishes the two names."
+      ],
+      "reviewedOn": "2026-12-06",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καθάπερ Ναυσιφάνης",
+          "finding": "Clement is listing accounts of the goal of life. The brackets supply the subject of that discussion from the preceding sentence."
+        },
+        {
+          "start": 37,
+          "incipit": "ταύτην γὰρ ἔφη",
+          "finding": "The two Greek terms name the same state. Clement gives ἀκαταπληξία as Nausiphanes’ term and says that Nausiphanes attributed ἀθαμβίη to Democritus."
         }
       ]
     },
@@ -22135,13 +22185,13 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/159/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 159. Diels prints the source without a parallel German translation."
       },
-      "finding": "The comparative nihil magis … quam sets being and not-being on equal terms for the things that appear to exist.",
+      "finding": "Seneca sets two claims about apparent things side by side. Neither has a stronger claim to be true.",
       "changes": [
         "quotation boundary",
         "source comparison"
       ],
       "originalSha256": "04fba590f8f44970d4c97faf5794aec2078882c6ed65ff6a88ce33fb9c906666",
-      "translationSha256": "d684e7bb3fcd6096364dd508596a9c4f0720a742eeba54918b17e7d504f86cc0",
+      "translationSha256": "a16fe3af02dece30fd208d3317b38e4998a2648b3d55700b529a30293348563a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-4#edition-75-B-4-en-ai-reader-75-b-4",
       "comparison": {
         "translator": "Joseph Baillard (1799–1862)",
@@ -22149,18 +22199,18 @@
         "url": "https://fr.wikisource.org/wiki/Sénèque_-_Œuvres_complètes,_trad._Baillard,_tome_II"
       },
       "contextOriginalSha256": "83328194f212ede2ce7740f7e0cdcc51b5dcd36dd7bb4521be48b128aa82a08d",
-      "contextTranslationSha256": "18af9f7c33906554830dbc54bc0963d3310a3556340d21cb8d3156ded7ab834e",
+      "contextTranslationSha256": "79c41ad98080ee00405bb4798327d67be8309cb541a0778d1913bd9230a7c809",
       "checks": [
-        "The comparative nihil magis … quam sets being and not-being on equal terms for the things that appear to exist.",
-        "ex his quae videntur esse limits the assertion to things that seem to be.",
-        "The Latin indirect statement ends at non esse. The attribution to Nausiphanes belongs to Seneca."
+        "The Latin limits the claim to things that seem to exist.",
+        "The comparison turns on “no more … than”. It leaves open both assertions about existence. Lodge and Baillard preserve the comparison.",
+        "The attribution “Nausiphanes says” belongs to Seneca and appears in the full context."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-06",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ex his quae videntur esse",
-          "finding": "The comparative nihil magis … quam sets being and not-being on equal terms for the things that appear to exist."
+          "finding": "The comparison turns on “no more … than”. It leaves open both assertions about existence. Lodge and Baillard preserve the comparison."
         }
       ]
     },
