@@ -52,6 +52,7 @@ const briefs = {
  67:['Λεύκιππος','Atomist tradition','The early atomist, whose surviving words and doctrines are difficult to separate from those of Democritus.'],
  68:['Δημόκριτος','Abdera · fifth–fourth centuries BCE','Fragments on atomism, knowledge, and ethics, including disputed attributions.'],
  73:['Ἑκαταῖος','Abdera','Fragments and reports about distant peoples attributed to Hecataeus.'],
+ 75:['Ναυσιφάνης','Teos','Philodemus preserves the argument that a student of nature can speak persuasively. B2 brings together eighteen excerpts from his discussion. The two shorter reports come from Clement and Seneca.'],
  80:['Πρωταγόρας','Abdera','Human measure, speech, and the limits of knowledge about the gods.'],
  82:['Γοργίας','Leontini','Being, persuasion, and the power of speech.'],
  84:['Πρόδικος','Ceos','Words, distinctions, and the choice of a way of life.'],
