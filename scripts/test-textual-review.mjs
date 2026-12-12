@@ -420,3 +420,118 @@ test('Short verse quotations retain the line divisions of the source and transla
     assert.equal(f.englishHtml.split('<br>').length, englishLines, id);
   }
 });
+
+test('Each excerpt is listed once and links to the edition that actually contains it', () => {
+  const {fragments} = data('corpus');
+  const {summary, partialEntries} = data('coverage');
+  const credits = data('attribution').translations;
+  const paths = new Map(credits.map(c => [c.fragmentId + '/' + c.optionId, c.readerUrl]));
+  const indexed = new Set(partialEntries.map(r => [r.id, r.language, r.readerPath].join('|')));
+  assert.equal(indexed.size, partialEntries.length);
+  assert.deepEqual(data('untranslated-fragments').partialEntries, partialEntries);
+  assert.equal(summary.translationOptions, credits.length);
+  const english = new Set();
+  const ai = new Set();
+  for (const f of fragments) {
+    for (const option of f.translations) {
+      const key = f.id + '/' + option.id;
+      if (option.language === 'en' && option.reading.translationKind === 'ai') ai.add(f.id);
+      if (!option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial) continue;
+      const path = paths.get(key);
+      const anchor = option.id === f.defaultTranslationId ? f.id : 'edition-' + f.id + '-' + option.id;
+      assert.ok(path?.endsWith('?translation=' + option.id + '#' + anchor), key);
+      assert.ok(indexed.delete([f.id, option.language, path].join('|')), key);
+      if (option.language === 'en') english.add(f.id);
+    }
+  }
+  assert.equal(indexed.size, 0);
+  assert.equal(summary.partialEnglishEntries, english.size);
+  assert.equal(summary.aiEnglishEntries, ai.size);
+});
+
+test('Antiphon retains the whole argument and distinguishes the shorter historical readings', () => {
+  const corpus = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const [id, opening, closing, translation] of [
+    ['87-B-58', 'ὅστις δὲ ἰὼν', 'ἀντὶ τῶν ἀμεινόνων.', /hesitate.*neighbours.*anger/],
+    ['87-B-60', 'πρῶτον, οἶμαι', 'ἀνομβρία ἀφαιρεῖται.', /Education.*harvest.*drought/]
+  ]) {
+    const f = corpus.get(id);
+    assert.ok(f.greek.startsWith(opening) && f.greek.endsWith(closing), id);
+    assert.match(f.english, translation);
+    const primary = f.translations.find(o => o.id === f.defaultTranslationId);
+    assert.equal(primary.reading.greek, f.greek);
+    assert.equal(primary.reading.english, f.english);
+    assert.equal(primary.reading.partialTranslation, false);
+    for (const other of f.translations.filter(o => o !== primary)) {
+      assert.ok(other.reading.partialTranslation && other.reading.editionScopeNote);
+      assert.ok(f.greek.includes(other.reading.greek.replaceAll('…','').trim()), other.id);
+    }
+  }
+});
+
+test('The direct Sisyphus translation follows the two quotations and keeps Wodhull separate', () => {
+  const f = data('corpus').fragments.find(f => f.id === '88-B-25');
+  const historical = f.translations.find(o => o.reading.translator.includes('Wodhull'));
+  assert.match(historical.reading.english, /toils/);
+  assert.equal(f.translationKind, 'ai');
+  assert.deepEqual(f.english.split('\n\n').map(p => p.split('\n').length), [40, 2]);
+  const greek = f.greek.split('\n'), english = f.english.split('\n');
+  assert.match(greek[29], /ὀνήσεις/);
+  assert.match(english[29], /benefits/);
+  assert.deepEqual(english.map(line => line.includes('⟨')), greek.map(line => line.includes('〈')));
+});
+
+test('Displayed passage words match the plain text used for review and search in every edition', () => {
+  const entities = {'&lt;':'<', '&gt;':'>', '&amp;':'&', '&quot;':'"', '&#x27;':"'", '&nbsp;':' '};
+  const normalize = s => s.replace(/\s+/gu, ' ').trim();
+  function compare(text, markup, label) {
+    assert.ok(text?.trim() && markup, label);
+    const words = markup.replace(/<\/p>|<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')
+      .replace(/&(?:lt|gt|amp|quot|#x27|nbsp);/g, entity => entities[entity]);
+    assert.equal(normalize(words), normalize(text), label);
+  }
+  for (const f of [...data('corpus').fragments, ...data('originals').fragments]) {
+    if (f.aliasOf) continue;
+    compare(f.greek, f.greekHtml, f.id);
+    for (const {id, reading} of f.translations) {
+      const key = f.id + '/' + id;
+      compare(reading.greek, reading.greekHtml, key + ' original');
+      if (reading.english) compare(reading.english, reading.englishHtml, key);
+      else compare(reading.fallbackTranslation.text, reading.fallbackTranslation.html, key);
+      const witness = reading.witnessEnglish;
+      if (witness) compare(witness.text, witness.html, key + ' witness');
+    }
+  }
+});
+
+test('Papyrus readings preserve the breaks and keep shorter printed selections available', () => {
+  const corpus = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  const lines = text => text.split('\n\n').map(p => p.split('\n').length);
+  for (const id of ['87-B-44', '88-B-15a']) {
+    const f = corpus.get(id);
+    const printed = f.translations.find(o => o.reading.translationKind !== 'ai').reading;
+    assert.equal(f.translationKind, 'ai');
+    assert.ok(printed.partialTranslation && printed.editionScopeNote);
+    assert.ok(printed.greek.length < f.greek.length);
+    assert.deepEqual(lines(f.english), lines(f.greek), id);
+    if (id === '88-B-15a') {
+      // Hunt gives the three exchanges in prose against fourteen lines of verse.
+      assert.equal(printed.greek.split('\n').length, 14);
+      assert.deepEqual(lines(printed.english), [1, 1, 1]);
+    } else {
+      assert.deepEqual(lines(printed.english), lines(printed.greek), id);
+    }
+    for (const text of [f.greek, f.english]) {
+      assert.ok(text.includes('[...]'));
+      assert.equal(text.match(/\[/g).length, text.match(/\]/g).length);
+    }
+  }
+  const truth = corpus.get('87-B-44');
+  assert.match(truth.greek, /δεσμ\[ὰ\] τῆς φύσεώς/);
+  assert.match(truth.english, /fetters on nature/);
+  assert.ok(truth.translations.some(o => o.reading.english.includes('restraints on nature')));
+  const play = corpus.get('88-B-15a');
+  assert.match(play.english, /Nephele[\s\S]+Theseus[\s\S]+every die has been cast/);
+  assert.match(play.dielsReference.note, /1927/);
+  assert.match(play.sourceDossier.greek, /πατὴ\[ρ ἁ\]μαρτὼν/);
+});
