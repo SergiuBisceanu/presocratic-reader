@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-12",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
     "passages": 975,
@@ -43729,7 +43729,7 @@
       "passage": "87-B-44",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-44",
       "sourceEdition": "https://archive.org/details/oxyrhynchuspapyr11gren/page/96/mode/1up",
-      "originalSha256": "ec5ccd622d8c3a01ca42df7e13ade619bc5c3e3d5384ca13b114037ac1a76b7b",
+      "originalSha256": "429d1fe7f952e051d33760b856a5302c93c3ebfe9c08d144f550a482135315fe",
       "finding": "The selected papyrus passages address legal justice, nature and the difficulty of providing truthful evidence without harm. The source is two Oxyrhynchus papyri, 1364 and 1797.",
       "qualification": "The editors attribute P.Oxy. XV 1797 to Antiphon on internal evidence and leave its work uncertain.",
       "additionalSources": [
@@ -43748,14 +43748,14 @@
       "diels": {
         "status": "no-parallel-translation",
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/298/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 298. The source is printed in the appendix without a parallel German translation by Diels."
+        "note": "Diels (1922), II, p. 298 gives the quotation in Harpocration. The papyri appear in the Nachträge, pp. XXXI–XXXVII."
       },
       "editions": [
         {
           "edition": "en-75d21d3fecabc114",
           "language": "en",
           "source": "https://archive.org/details/oxyrhynchuspapyr11gren",
-          "translationSha256": "f85c2d41d9eef5337bf7d08f5345bc3bc1566d05fb546e9f598dce062b064439",
+          "translationSha256": "26f1f4d2e5faff6f871368448fe0a5e84b31100c974891cabb7b265cb357ef79",
           "extent": "excerpt",
           "lineReviewFinding": "The opening is lost. Justice is defined in relation to the laws of the city to which one belongs.",
           "lineReview": [
@@ -43800,116 +43800,147 @@
               "finding": "The sequence assigns regulations to seeing, hearing, speaking, acting, walking and desiring. The first excerpt ends with the mind."
             },
             {
-              "start": 1200,
+              "incipit": "[ἔστι]ν οὖν οὐδὲν",
+              "finding": "The comparison concerns conduct discouraged by the laws and conduct they encourage. The opening is supplied as in the 1915 text.",
+              "start": 1192
+            },
+            {
+              "incipit": "τ[ὸ γὰρ] ζῆν",
+              "finding": "Both life and death belong to nature. The following clauses distinguish beneficial things from their opposite.",
+              "start": 1329
+            },
+            {
+              "incipit": "τὰ δὲ ξυμφέροντα",
+              "finding": "Legal benefits bind nature, while natural ones are free. The first preposition is ἀπό, the second ὑπό.",
+              "start": 1485
+            },
+            {
+              "incipit": "οὔκουν τὰ ἀλγύνοντα",
+              "finding": "The Greek denies that pain helps nature more than joy. The denial repeats for distress and pleasure.",
+              "start": 1592
+            },
+            {
+              "incipit": "τὰ γὰρ τῶι ἀληθεῖ",
+              "finding": "True benefits must help and do no harm. A broken clause leads into the two lost lines.",
+              "start": 1743
+            },
+            {
+              "incipit": "καὶ οἱ [...]",
+              "finding": "Only the opening words of a further group are legible before the list resumes.",
+              "start": 1852
+            },
+            {
+              "start": 1866,
               "incipit": "κα[ὶ οἵτινε]ς",
               "finding": "The second excerpt opens mid-list after an interval. Retaliating is distinguished from initiating aggression."
             },
             {
-              "start": 1272,
+              "start": 1938,
               "incipit": "[καὶ ο]ἵτινε",
               "finding": "The next examples are kindness to unkind parents and allowing an oath without swearing oneself."
             },
             {
-              "start": 1416,
+              "start": 2082,
               "incipit": "καὶ τούτων",
               "finding": "The natural costs of these practices concern avoidable pain, lost pleasure and injury."
             },
             {
-              "start": 1594,
+              "start": 2260,
               "incipit": "εἰ μὲν οὖν",
               "finding": "This conditional imagines legal protection for those who accept such conduct and a disadvantage for their opponents."
             },
             {
-              "start": 1789,
+              "start": 2455,
               "incipit": "νῦν δὲ φαίνε",
               "finding": "The argument returns to the actual inadequacy of legal protection."
             },
             {
-              "start": 1885,
+              "start": 2551,
               "incipit": "ὅ γε πρῶτον",
               "finding": "Neither the suffering nor the act of the aggressor is prevented."
             },
             {
-              "start": 2028,
+              "start": 2694,
               "incipit": "εἴς τε τὴν",
               "finding": "Even when redress is sought, the injured party gains no special advantage. The next excerpt is separated by an editorial omission."
             },
             {
-              "start": 2126,
+              "start": 2792,
               "incipit": "[...]ρων",
               "finding": "The surviving end of the first comparison precedes the reference to low birth. The editors mark “the great” as a supplement."
             },
             {
-              "start": 2238,
+              "start": 2904,
               "incipit": "ἐν τ[ο]ύτω",
               "finding": "The passage speaks first of how people treat one another, then of shared nature across Greeks and barbarians."
             },
             {
-              "start": 2368,
+              "start": 3034,
               "incipit": "σκοπεῖν",
               "finding": "Common natural necessities supply the evidence."
             },
             {
-              "start": 2501,
+              "start": 3167,
               "incipit": "ἀναπνέομέν",
               "finding": "Breathing through mouth and nostrils illustrates the point. The excerpt breaks off."
             },
             {
-              "start": 2593,
+              "start": 3259,
               "incipit": "[...] τοῦ δικαίου",
               "finding": "The second papyrus opens in mid-sentence. Its subject is the accepted justice and utility of truthful testimony."
             },
             {
-              "start": 2762,
+              "start": 3428,
               "incipit": "[τοῦτο] τοίνυν",
               "finding": "The speaker challenges the justice of that act by invoking the principle that one should wrong no one when one has not oneself been wronged."
             },
             {
-              "start": 2878,
+              "start": 3544,
               "incipit": "ἀνάγ[κη]",
               "finding": "Even a truthful witness must in some way wrong another person. The subsequent prediction of injury to the witness is conjecturally restored."
             },
             {
-              "start": 3002,
+              "start": 3668,
               "incipit": "ἔνε[στί",
               "finding": "The testimony may cost the accused property or life despite his having done the witness no wrong."
             },
             {
-              "start": 3152,
+              "start": 3818,
               "incipit": "ἐν μὲν οὖν",
               "finding": "The witness does an injury by harming someone who had not harmed him."
             },
             {
-              "start": 3240,
+              "start": 3906,
               "incipit": "αὐτὸς δ’",
               "finding": "Hatred of the truthful witness is the first injury returned."
             },
             {
-              "start": 3339,
+              "start": 4005,
               "incipit": "καὶ οὐ μόν",
               "finding": "The second is having to guard against a lifelong enemy who can injure by word or deed."
             },
             {
-              "start": 3543,
+              "start": 4209,
               "incipit": "κα[ί]τοι",
               "finding": "The argument counts both the wrongs inflicted and the wrongs suffered as substantial."
             },
             {
-              "start": 3632,
+              "start": 4298,
               "incipit": "οὐ γὰρ οἷόν",
               "finding": "The two principles cannot both be just. Either only one is just, or both are unjust."
             },
             {
-              "start": 3789,
+              "start": 4455,
               "incipit": "φαίνεται δὲ καὶ",
               "finding": "The argument extends to giving judgement, deciding a case and arbitrating."
             },
             {
-              "start": 3884,
+              "start": 4550,
               "incipit": "τὸ γὰρ [ἄ]λλους",
               "finding": "The benefit to one party injures another. The editors’ translation breaks off with the injured party at the lower edge."
             }
-          ]
+          ],
+          "editionOriginalSha256": "9388826c11599166fb50e45d97bae8b1f7e70aaf43546723890f1ad3c6d6b007"
         }
       ]
     },
@@ -43917,7 +43948,7 @@
       "passage": "87-B-60",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-60",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:60/",
-      "originalSha256": "c762600333874127859a09ff235550b28a5a25e2bf9c4fac1ccb19d62b5f6564",
+      "originalSha256": "4071f8a19b6f6f6035ce79f76c19bcb314d582825d0d30fc32ae400307a643c4",
       "finding": "The Greek explicitly has education sown in a young body. The English’s “noble disposition” planted in a young mind is a historical interpretation.",
       "witnesses": [
         {
@@ -43944,14 +43975,16 @@
               "finding": "Magnus's “noble disposition” interprets παίδευσιν, education, and the flower develops the verb θάλλει, to blossom. Rain and drought are the two failed threats in both texts."
             }
           ],
-          "lineReviewFinding": "Magnus's “noble disposition” interprets παίδευσιν, education, and the flower develops the verb θάλλει, to blossom. Rain and drought are the two failed threats in both texts."
+          "lineReviewFinding": "Magnus's “noble disposition” interprets παίδευσιν, education, and the flower develops the verb θάλλει, to blossom. Rain and drought are the two failed threats in both texts.",
+          "editionOriginalSha256": "c762600333874127859a09ff235550b28a5a25e2bf9c4fac1ccb19d62b5f6564"
         },
         {
           "edition": "de-8716281d1b8b124b",
           "language": "de",
           "source": "https://archive.org/details/sophistikundrhe00gomp/page/61/mode/1up",
           "translationSha256": "8a305b8ed5dae98f13eb82ef9a0cf388af76d79a483d0116a5ec324b11bfc1a2",
-          "extent": "excerpt"
+          "extent": "excerpt",
+          "editionOriginalSha256": "c762600333874127859a09ff235550b28a5a25e2bf9c4fac1ccb19d62b5f6564"
         }
       ]
     },
@@ -44423,7 +44456,7 @@
       "passage": "88-B-15a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-15a",
       "sourceEdition": "https://archive.org/details/oxyrhynchuspapyr0000arth",
-      "originalSha256": "df5d06d822ec438ac1333847ebe785e25ccea30c3951359ed6a7bdda4be73720",
+      "originalSha256": "0c3e294b8aed46357cdbef9c675689d82adbeb5eed64ea67d7313fb41ebe0604",
       "finding": "Three speeches, by Theseus, Heracles and Theseus again, survive in lines 26–39. Hunt supplies much of the damaged final exchange. The play’s identification is tentative.",
       "additionalSources": [
         "https://archive.org/details/oxyrhynchuspapyr0000arth/page/41/mode/1up"
@@ -44437,7 +44470,7 @@
       "diels": {
         "status": "no-parallel-translation",
         "sourceUrl": "https://archive.org/details/b24869673/page/570/mode/1up",
-        "note": "Hermann Diels, 1st ed. (1903), p. 570. The source is printed in the appendix without a parallel German translation by Diels."
+        "note": "Diels (1903), p. 570 prints other passages of Pirithous. Hunt first published this papyrus in 1927."
       },
       "editions": [
         {
@@ -44518,7 +44551,8 @@
               "incipit": "λέγοις δ’ ἂν [ἤδη καὶ",
               "finding": "Theseus now invites Heracles to say the same. Hunt supplies the words within the damaged middle of the line."
             }
-          ]
+          ],
+          "editionOriginalSha256": "df5d06d822ec438ac1333847ebe785e25ccea30c3951359ed6a7bdda4be73720"
         }
       ]
     },
@@ -44798,7 +44832,7 @@
       "diels": {
         "status": "no-parallel-translation",
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/319/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 319. The source is printed in the appendix without a parallel German translation by Diels."
+        "note": "Diels (1922), II, p. 319 introduces the speech. The verses follow on pp. 320–321 without a parallel German translation."
       },
       "editions": [
         {
@@ -57651,7 +57685,7 @@
       "passage": "85-B-1",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thrasymachus/#85-B-1",
       "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/thrasymachus-chalcedon-rhetorical-style-governance-dvq-ab.grc.md?plain=1#L26",
-      "originalSha256": "6bd71946ee2baadfdbbc0a5d76eeaee783de6bc7ffd4584b27658decf2b0e382",
+      "originalSha256": "89a15da6eb8d03a1da4e92e05ecf021d608a34dcd556fc22698e92d8464a41f5",
       "finding": "The opening wish ends with the elders governing well. Dobson includes the disputed words about conditions in those ancient times.",
       "witnesses": [
         {

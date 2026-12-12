@@ -273,7 +273,15 @@ function selectedTranslation(f,id,stored=true){const options=translationOptions(
 function readingFor(f,id){return readingForOption(f,selectedTranslation(f,id))}
 function defaultReading(f){return readingForOption(f,selectedTranslation(f,null,false))}
 function translationLanguage(f){return f.english?'en':f.fallbackTranslation?.language||''}
-function translationLabel(f,option,full=false){const r=readingForOption(f,option),t=!r.english&&r.fallbackTranslation;const translator=t?.translator||r.translator||r.englishCredit;const edition=t?.edition||r.translationEdition;const credit=full?[translator,edition].filter(Boolean).join(' · '):shortCredit(translator,edition);return [languageName(option?.language||translationLanguage(r)),credit].filter(Boolean).join(' — ')+(r.translationForm==='lexical gloss'?' (lexical gloss)':'')}
+function translationLabel(f,option,full=false){
+ const r=readingForOption(f,option),t=!r.english&&r.fallbackTranslation;
+ const translator=t?.translator||r.translator||r.englishCredit;
+ const edition=t?.edition||r.translationEdition;
+ const credit=full?[translator,edition].filter(Boolean).join(' · '):shortCredit(translator,edition);
+ const label=[languageName(option?.language||translationLanguage(r)),credit].filter(Boolean).join(' — ');
+ if(r.translationForm==='lexical gloss')return label+' (lexical gloss)';
+ return r.partialTranslation||t?.partial ? label+' (excerpt)' : label;
+}
 function editionLabels(fragment,options){
  const short=options.map(option=>translationLabel(fragment,option));
  const labels=short.map((label,i)=>short.indexOf(label)===short.lastIndexOf(label)?label:translationLabel(fragment,options[i],true));
