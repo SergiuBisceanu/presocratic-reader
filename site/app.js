@@ -2,7 +2,7 @@ import {chapterArtwork} from './frontispiece.js';
 import {
  findEdition, replacementForRetiredEdition, preferredEdition, readingForOption, translationReadingMarkup, translationReadingText,
  readerSearchFields, intermediaryTranslation, translationLanguages, chapterEditions,
- isDielsEdition, isEnglishAI, isExcerpt, isScopeDetail, editionForLanguage, chapterTranslationIndex,
+ isDielsEdition, isEnglishAI, isExcerpt, isScopeDetail, editionForLanguage, matchesEdition, translationGroups, chapterTranslationIndex,
  passageReference, chapterSections, supplementQuery, matchesReference
 } from './reader-edition.js';
 import {readingQuotation} from './reading-quotations.js';
@@ -319,7 +319,7 @@ function editionLabels(fragment,options){
   return label+' · '+number;
  });
 }
-function translationControl(f){const options=translationOptions(f),selected=selectedTranslation(f),label=passageReference(f);if(options.length>1){const labels=editionLabels(f,options);return `<select class="translation-select" data-translation-select="${esc(f.id)}" aria-label="Translation and edition for ${esc(label)}" title="${esc(translationLabel(f,selected,true))}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${t.id===selected.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select>`}const r=readingForOption(f,selected),language=selected?.language||translationLanguage(r);return language?`<span class="translation-available" title="${esc(translationLabel(f,selected,true))}">${esc(languageName(language))}</span>`:''}
+function translationControl(f){const options=translationOptions(f),selected=selectedTranslation(f),label=passageReference(f);if(options.length>1){const labels=editionLabels(f,options);return `<select class="translation-select" data-translation-select="${esc(f.id)}" aria-label="Translation and edition for ${esc(label)}" title="${esc(translationLabel(f,selected,true))}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${t.id===selected.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select>`}const r=readingForOption(f,selected),language=selected?.language||translationLanguage(r);return language?`<span class="translation-available" title="${esc(translationLabel(f,selected,true))}">${esc(translationLabel(f,selected))}</span>`:''}
 function chooseTranslation(id,translationId,{render=true,focus=false}={}){
  const fragment=state.byId.get(id);
  const option=fragment&&findEdition(translationOptions(fragment),translationId);
@@ -785,13 +785,22 @@ async function saveFragment(id){
  }
 }
 async function copy(text,success){try{await navigator.clipboard.writeText(text);toast(success)}catch{openInfo('Copy this text',`<p class="muted">Select and copy the text below.</p><textarea readonly aria-label="Text to copy" style="width:100%;min-height:180px;background:var(--surface);color:var(--ink);padding:15px;border:1px solid var(--rule)">${esc(text)}</textarea>`)}}
+const editionScopes = {human:'English · human translations', ai:chapterEditions.ai, diels:chapterEditions.diels};
 function searchLanguage(scope) {
- return scope === 'english' ? 'en' : translationLanguageOrder.includes(scope) ? scope : '';
+ if (scope==='human'||scope==='ai'||scope==='english') return 'en';
+ if (scope==='diels') return 'de';
+ return translationLanguageOrder.includes(scope) ? scope : '';
+}
+function searchEdition(scope){
+ return Object.hasOwn(editionScopes,scope)?scope:searchLanguage(scope);
 }
 function openSearch(){$('#lsj-dialog')?.close();
  const scopes = $('#search-scope');
  if (!scopes.querySelector('option[value="pt"]')) {
   const reading = scopes.querySelector('option[value="reading"]');
+  scopes.querySelector('option[value="witnesses"]').textContent='Diels 1922 · source texts';
+  $('#global-search').placeholder='Word, name or DK';
+  for (const [code,label] of Object.entries(editionScopes)) scopes.add(new Option(label, code), reading);
   for (const language of translationLanguageOrder.filter(code => code !== 'en')) {
    scopes.add(new Option(languageName(language) + ' translations', language), reading);
   }
@@ -855,17 +864,25 @@ function searchVariants(base){
  });
  searchCache.set(base,variants);return variants;
 }
-function searchReading(base,nq,reference,language=''){
+function searchReading(base,nq,reference,scope){
+ const language=searchLanguage(scope),code=searchEdition(scope);
  if(!nq&&!reference)return null;
- const variants=searchVariants(base).filter(v=>!language||translationLanguage(v.f)===language||
-  !reference&&(v.fields.intermediary?.language===language||v.fields['intermediary-translation']?.language===language));
+ const variants=searchVariants(base).filter(v=>!language||matchesEdition(v.option,code)||
+  !reference&&code===language&&(v.fields.intermediary?.language===language||v.fields['intermediary-translation']?.language===language));
  if(!variants.length)return null;
- const selected=selectedTranslation(base);
- const first=variants.find(v=>v.option?.id===selected?.id)
-  || (language==='en' && variants.find(v=>v.option===preferredEdition(base))) || variants[0];
+ const selected=language ? editionForLanguage(base,code) : selectedTranslation(base);
+ const first=variants.find(v=>v.option===selected) || variants[0];
  const ordered=[first,...variants.filter(v=>v!==first)];
  if(reference)return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
- for(const kind of (language?['translation','intermediary','intermediary-translation']:['translation','original','context','context-translation','intermediary','intermediary-translation','dossier','edition','gloss']))for(const variant of ordered){const field=variant.fields[kind];if(field&&(!language||field.language===language)&&field.value.includes(nq))return {...variant,kind,text:field.text,language:field.language}}
+ const kinds=code!==language ? ['translation']
+  : language ? ['translation','intermediary','intermediary-translation']
+  : ['translation','original','context','context-translation','intermediary','intermediary-translation','dossier','edition','gloss'];
+ for(const kind of kinds)for(const variant of ordered){
+  const field=variant.fields[kind];
+  if(field&&(!language||field.language===language)&&field.value.includes(nq)){
+   return {...variant,kind,text:field.text,language:field.language};
+  }
+ }
  if(!language&&searchText(base.supplement ? passageReference(base) : base.displayReference||base.dk||'').includes(nq))return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
  return null;
 }
@@ -874,12 +891,17 @@ function loadPapyrusSearch(){
  if (!papyrusSearchRequest) {
   papyrusSearchRequest=readJson('/data/empedocles-papyri.json').then(edition=>{
    papyrusTexts=edition;
-   refreshOpenSearch();
+   // A slow papyrus request must not collapse an open author or move keyboard focus.
+   const scope=$('#search-scope').value;
+   if (!$('#search-dialog').open) return;
+   if (searchLanguage(scope)&&!$('#global-search').value.trim()) {
+    if (['english','ai'].includes(scope)) addPapyrusLinks(scope);
+   } else if (['all','english','reading','ai'].includes(scope)) refreshOpenSearch();
   }).catch(()=>{papyrusSearchRequest=null;});
  }
 }
 function searchPapyri(query, scope){
- const english=scope==='english';
+ const english=scope==='english'||scope==='ai';
  if (!papyrusTexts || (!english && !['all','reading'].includes(scope))) return [];
  const results=[];
  for (const [slug,witness] of Object.entries(papyrusTexts)) {
@@ -914,13 +936,72 @@ function searchCollection(query,scope='all'){
  const authors=reference||language||scope==='witnesses'?[]:state.authors.filter(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>searchText(name).includes(nq)));
  const texts=scope==='reading'?state.fragments:scope==='witnesses'?state.originals:[...state.fragments,...state.originals];
  const hits=[];
- for(const base of texts){if(reference&&!matchesReference(base,reference))continue;const hit=searchReading(base,nq,reference,language);if(hit)hits.push(hit)}
+ for(const base of texts){
+  // A thinker spans both collections. A numbered DK reference does not.
+  if(namedThinker ? base.chapter!==namedThinker.dk : reference&&!matchesReference(base,reference))continue;
+  const hit=searchReading(base,nq,reference,scope);
+  if(hit)hits.push(hit);
+ }
  const withheld=reference&&scope!=='witnesses'&&!language?(state.coverage?.untranslatedEntries||[]).filter(g=>matchesReference({id:g.id},reference)):[];
- return {q,reference,authors,hits,withheld,papyri:reference?[]:searchPapyri(nq,scope),valid:true};
+ return {q,reference,authors,hits,withheld,papyri:reference&&namedThinker?.dk!==31?[]:searchPapyri(namedThinker?'empedocles':nq,scope),valid:true};
 }
 const SEARCH_PAGE_SIZE=40;
 function searchEntries(result){return [...result.authors.map(a=>({author:a})),...(result.papyri||[]),...result.hits]}
 function searchPage(result,page=0){const entries=searchEntries(result),pages=Math.max(1,Math.ceil(entries.length/SEARCH_PAGE_SIZE)),current=Math.min(pages-1,Math.max(0,page));return {items:entries.slice(current*SEARCH_PAGE_SIZE,(current+1)*SEARCH_PAGE_SIZE),page:current,pages,total:entries.length}}
+function searchResultLink(hit,q,reference,scope){
+  if(hit.papyrus)return `<a class="result" data-close-dialog href="/read/empedocles/papyri/#${esc(hit.papyrus)}"><div class="result-ref">Empedocles · ${esc(hit.label)}${hit.language==='en'?' · AI English':''}</div><p lang="${esc(hit.language)}">${highlight(hit.text,q)}</p></a>`;
+  if(hit.author){const a=hit.author,available=avail(a);return `<a class="result" data-close-dialog href="${available?routeFor(a):'/coverage/#chapter-'+a.dk}"><div class="result-ref">${available?'THINKER':'INVENTORY'} · DK ${a.dk} · ${available?availableLabel(a):'No included entries · See coverage'}</div><p>${highlight(a.name,q)}</p></a>`}
+  const {f,option,kind,text}=hit,a=authorFor(f.chapter),label=passageReference(f);
+  const section=searchSections[kind],language=hit.language||translationLanguage(f)||markupLanguage(f.originalLanguage);
+  const show=kind==='original'?'original':kind==='translation'||kind==='reference'&&searchLanguage(scope)?'translation':'';
+  const credit=['translation','reference','edition'].includes(kind)&&modernText(f)?translationLabel(f,option):'';
+  return `<a class="result" data-close-dialog data-fragment-id="${esc(f.id)}" data-search-kind="${kind}" ${option?`data-translation-id="${esc(option.id)}"`:''} href="${esc(fragmentLink(f,option,{context:section?kind:'',show}))}"><div class="result-ref">${esc(a.name)} · ${esc(label)}${f.originalEdition?' · Diels 1922 witness':''}${credit?' · '+esc(credit):''}${section?' · '+esc(section.label):kind==='original'?' · Original text':''}</div><p lang="${esc(language)}">${reference?esc(excerpt(text,'')):highlight(excerpt(text,q),q)}</p></a>`;
+}
+
+// Build previews only for the open thinker. Browsing a language does not
+// require folding the Greek and all its witnesses into a full-text index.
+function browseTranslations(scope) {
+ const code=searchEdition(scope);
+ const chapters=translationGroups([...state.fragments,...state.originals],code);
+ const results=$('#search-results');
+ const entries=[...chapters.values()].flatMap(group=>group.entries);
+ const witnesses=entries.filter(entry=>entry.fragment.originalEdition).length;
+ const readings=entries.length-witnesses;
+ $('#search-status').textContent=chapters.size+' thinkers · '+readings.toLocaleString('en-GB')+' passages'+
+  (witnesses?' · '+witnesses+(witnesses===1?' witness':' witnesses'):'')+
+  (state.originalsUnavailable?' · Diels 1922 unavailable':'');
+ results.replaceChildren();
+ for(const author of state.authors){
+  const group=chapters.get(author.dk);
+  if(!group)continue;
+  const count=group.entries.length;
+  const details=document.createElement('details');
+  details.className='browse-author';
+  details.dataset.chapter=author.dk;
+  const excerpts=group.excerpts?' · '+group.excerpts+(group.excerpts===1?' excerpt':' excerpts'):'';
+  details.innerHTML=`<summary><span>${esc(author.name)}</span><small>${count}${excerpts}</small></summary>`;
+  details.addEventListener('toggle',()=>{
+   if(!details.open||details.querySelector('[data-fragment-id]'))return;
+   const links=group.entries.map(({fragment,option})=>{
+    const f=readingForOption(fragment,option);
+    return searchResultLink({f,option,kind:'reference',text:modernText(f)},'',true,scope);
+   });
+   details.firstElementChild.insertAdjacentHTML('afterend',links.join(''));
+  });
+  results.append(details);
+ }
+ addPapyrusLinks(scope);
+}
+function addPapyrusLinks(scope){
+ const group=$('#search-results .browse-author[data-chapter="31"]');
+ if(!group)return;
+ const papers=searchPapyri('',scope);
+ if(!papers.length)return;
+ $('#search-status').textContent+=' · '+papers.length+' papyri';
+ $('summary small',group).textContent+=' + '+papers.length+' papyri';
+ group.insertAdjacentHTML('beforeend',papers.map(hit=>searchResultLink(hit,'',true,scope)).join(''));
+}
+
 function renderSearchPage(page=0,focus=false){
  const result=state.searchResult,{q,reference,authors,hits}=result,paged=searchPage(result,page);state.searchPage=paged.page;
  const witnessCount=hits.filter(h=>h.f.originalEdition).length,readingCount=hits.length-witnessCount;
@@ -928,15 +1009,7 @@ function renderSearchPage(page=0,focus=false){
  const counts=[authors.length?authors.length+' thinker'+(authors.length===1?'':'s'):null,scope==='witnesses'?null:readingCount+' reading passage'+(readingCount===1?'':'s'),witnessCount||scope==='witnesses'?witnessCount+' source witness'+(witnessCount===1?'':'es'):null].filter(Boolean);
  if(result.papyri?.length)counts.push(result.papyri.length+' papyrus '+(result.papyri.length===1?'match':'matches'));
  $('#search-status').textContent=(result.valid?counts.join(' · '):'Enter a word, a name, or a reference.')+(state.originalsUnavailable&&$('#search-scope').value!=='reading'?' · Diels 1922 could not load; results cover the reading collection only.':'');
- $('#search-results').innerHTML=paged.items.map(hit=>{
-  if(hit.papyrus)return `<a class="result" data-close-dialog href="/read/empedocles/papyri/#${esc(hit.papyrus)}"><div class="result-ref">Empedocles · ${esc(hit.label)}</div><p lang="${esc(hit.language)}">${highlight(hit.text,q)}</p></a>`;
-  if(hit.author){const a=hit.author,available=avail(a);return `<a class="result" data-close-dialog href="${available?routeFor(a):'/coverage/#chapter-'+a.dk}"><div class="result-ref">${available?'THINKER':'INVENTORY'} · DK ${a.dk} · ${available?availableLabel(a):'No included entries · See coverage'}</div><p>${highlight(a.name,q)}</p></a>`}
-  const {f,option,kind,text}=hit,a=authorFor(f.chapter),label=passageReference(f);
-  const section=searchSections[kind],language=hit.language||translationLanguage(f)||markupLanguage(f.originalLanguage);
-  const show=kind==='original'?'original':kind==='translation'||kind==='reference'&&searchLanguage(scope)?'translation':'';
-  const credit=['translation','reference','edition'].includes(kind)&&modernText(f)?translationLabel(f,option):'';
-  return `<a class="result" data-close-dialog data-fragment-id="${esc(f.id)}" data-search-kind="${kind}" ${option?`data-translation-id="${esc(option.id)}"`:''} href="${esc(fragmentLink(f,option,{context:section?kind:'',show}))}"><div class="result-ref">${esc(a.name)} · ${esc(label)}${credit?' · '+esc(credit):''}${section?' · '+esc(section.label):kind==='original'?' · Original text':''}</div><p lang="${esc(language)}">${reference?esc(excerpt(text,'')):highlight(excerpt(text,q),q)}</p></a>`;
- }).join('')||(!result.valid?'':searchLanguage(scope)?`<div class="no-results">No ${esc(languageName(searchLanguage(scope)))} translation matches this search. <button class="text-link" data-action="search-all">Search all texts</button>${scope==='english'&&reference&&reference.section!=='X'&&authorFor(reference.chapter)?.sourceLabel?.startsWith('Freeman,')?` · <a href="${esc(authorFor(reference.chapter).sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</div>`:result.withheld?.length?`<div class="no-results">${esc(result.withheld[0].reason)} <a data-close-dialog href="/coverage/#untranslated-${esc(result.withheld[0].id)}">See the source record ↗</a></div>`:reference&&$('#search-scope').value==='witnesses'?'<div class="no-results">These references use the reading edition. Choose All collections or Reading collection above.</div>':'<div class="no-results">No matches. Try a shorter phrase, an unaccented Greek form, or a reference such as 22 B 50.</div>');
+ $('#search-results').innerHTML=paged.items.map(hit=>searchResultLink(hit,q,reference,scope)).join('')||(!result.valid?'':searchLanguage(scope)?`<div class="no-results">No matches in ${esc(editionScopes[scope]||languageName(searchLanguage(scope))+' translations')}. <button class="text-link" data-action="search-all">Search all texts</button>${['english','human'].includes(scope)&&reference&&reference.section!=='X'&&authorFor(reference.chapter)?.sourceLabel?.startsWith('Freeman,')?` · <a href="${esc(authorFor(reference.chapter).sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</div>`:result.withheld?.length?`<div class="no-results">${esc(result.withheld[0].reason)} <a data-close-dialog href="/coverage/#untranslated-${esc(result.withheld[0].id)}">See the source record ↗</a></div>`:reference&&$('#search-scope').value==='witnesses'?'<div class="no-results">These references use the reading edition. Choose All collections or Reading collection above.</div>':'<div class="no-results">No matches. Try a shorter phrase, an unaccented Greek form, or a reference such as 22 B 50.</div>');
  const nav=$('#search-pagination');nav.hidden=paged.pages===1;
  nav.innerHTML=paged.pages>1?`<button data-search-page="${paged.page-1}" ${paged.page===0?'disabled':''} aria-label="Previous search results">← Previous</button><span>${paged.page*SEARCH_PAGE_SIZE+1}–${Math.min((paged.page+1)*SEARCH_PAGE_SIZE,paged.total)} of ${paged.total.toLocaleString('en-GB')}</span><button data-search-page="${paged.page+1}" ${paged.page===paged.pages-1?'disabled':''} aria-label="Next search results">Next →</button>`:'';
  $('#search-results').scrollTop=0;if(focus)$('#search-results').focus({preventScroll:true});
@@ -947,8 +1020,17 @@ function renderSearch(q){
  if(!state.ready){$('#search-status').textContent=state.loadError?'Search could not load. Reload this page to try again.':'Loading the collection…';$('#search-results').innerHTML='';return}
  if(state.originalsUnavailable&&$('#search-scope').value==='witnesses'){state.searchResult=null;$('#search-status').textContent='Diels 1922 could not load.';$('#search-results').innerHTML='<div class="no-results">Reload to search the source passages, or choose Reading collection above.<p><button class="text-link" data-action="reload">Reload this page</button></p></div>';return}
  if(!q.trim()){
-  state.searchResult=null;$('#search-status').textContent=state.originalsUnavailable&&$('#search-scope').value==='all'?'Diels 1922 could not load; search covers the reading collection only.':'';
-  $('#search-results').innerHTML='<div class="search-suggestions"><div class="eyebrow" style="margin-bottom:13px">TRY A WORD OR REFERENCE</div>'+['logos','nature','soul','mind','22 B 50','Heraclitus B50','φύσις'].map(s=>`<button data-search-suggestion="${esc(s)}">${esc(s)}</button>`).join('')+'</div>';return;
+  state.searchResult=null;
+  const scope=$('#search-scope').value;
+  if(searchLanguage(scope))return browseTranslations(scope);
+  $('#search-status').textContent=state.originalsUnavailable&&$('#search-scope').value==='all'?'Diels 1922 could not load; search covers the reading collection only.':'';
+  const languages=scope==='all'?translationLanguageOrder.map(code=>
+   `<button data-browse-language="${code==='en'?'english':code}">${languageName(code)}</button>`).join(''):'';
+  const examples=['logos','nature','soul','mind','22 B 50','Heraclitus B50','φύσις'].map(s=>
+   `<button data-search-suggestion="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#search-results').innerHTML=(languages?`<div class="search-suggestions"><div class="eyebrow">Browse translations</div>${languages}</div>`:'')+
+   `<div class="search-suggestions"><div class="eyebrow">Try a word or reference</div>${examples}</div>`;
+  return;
  }
  state.searchResult=searchCollection(q,$('#search-scope').value);renderSearchPage();
 }
@@ -1045,6 +1127,13 @@ document.addEventListener('click',async e=>{
   }
  }
  const page=e.target.closest('[data-search-page]');if(page&&state.searchResult){clearTimeout(state.searchTimer);renderSearchPage(Number(page.dataset.searchPage),true);return}
+ const browse=e.target.closest('[data-browse-language]');
+ if(browse){
+  $('#search-scope').value=browse.dataset.browseLanguage;
+  renderSearch('');
+  $('#search-scope').focus();
+  return;
+ }
  if(suggestion){$('#global-search').value=suggestion.dataset.searchSuggestion;renderSearch(suggestion.dataset.searchSuggestion);return}
  if(view){setView(view.dataset.view);return}
  const comparisonCopy=e.target.closest('[data-comparison-copy]');if(comparisonCopy&&state.comparison){const base=state.byId.get(state.comparison.id);if(base)await copy(copyReadingText(readingFor(base,state.comparison[comparisonCopy.dataset.comparisonCopy])),'Text and citation copied');return}
@@ -1097,7 +1186,7 @@ document.addEventListener('change',e=>{
  renderComparison(side);return
 }const select=e.target.closest('[data-translation-select]');if(select)chooseTranslation(select.dataset.translationSelect,select.value,{focus:true})});
 $('#global-search').addEventListener('input',e=>{clearTimeout(state.searchTimer);if(!e.isComposing)state.searchTimer=setTimeout(()=>renderSearch(e.target.value),100)});
-$('#global-search').addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();renderSearch(e.target.value);$('#search-results a.result, #search-results .no-results a')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();renderSearch(e.target.value);$('#search-results a.result, #search-results .no-results a')?.focus()}});
+$('#global-search').addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();renderSearch(e.target.value);$('#search-results summary, #search-results a.result, #search-results .no-results a')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();renderSearch(e.target.value);$('#search-results summary, #search-results a.result, #search-results .no-results a')?.focus()}});
 $('#search-scope').addEventListener('change',()=>renderSearch($('#global-search').value));
 $('#search-dialog').addEventListener('close',()=>clearTimeout(state.searchTimer));
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return}if(e.key==='Escape'){
