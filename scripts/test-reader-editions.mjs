@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {
   findEdition, replacementForRetiredEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
-  chapterSections, chapterTranslationIndex, translationGroups, editionForLanguage, preferredEdition, passageReference, matchesReference, supplementQuery
+  chapterSections, chapterTranslationIndex, translationGroups, editionForLanguage, preferredEdition, isDictionaryGloss, passageReference, matchesReference, supplementQuery
 } from '../site/reader-edition.js';
 import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
 import {chunkTranslations} from '../site/meaning-core.js';
@@ -475,6 +475,47 @@ test('Complete lexical translations belong to single words, excerpts stay second
     assert.ok(f.translations.some(o => o.language === 'en' && o.reading.partialTranslation), id);
     assert.equal(preferredEdition(f).reading.translationKind, 'ai', id);
   }
+});
+
+test('Full historical readings lead while shorter versions and AI stay available', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  for (const [id, translator, count, excerpt] of [
+    ['23-B-53', 'W. Y. Sellar', 5, 'Roland G. Kent'],
+    ['68-B-11', 'Robert B. English', 2, 'Charles M. Bakewell']
+  ]) {
+    const f = byId.get(id);
+    const first = preferredEdition(f);
+    assert.equal(first.reading.translator, translator);
+    assert.equal(first.reading.english.split(/\n+/).length, count);
+    assert.equal(f.greek.split(/\n+/).length, count);
+    assert.equal(f.translations.find(o => o.reading.translator === excerpt).reading.partialTranslation, true);
+    assert.equal(editionForLanguage(f, 'ai').reading.translationKind, 'ai');
+    assert.equal(readingForOption(f, first).greek, f.greek);
+  }
+  const p = byId.get('28-B-22');
+  assert.equal(preferredEdition(p).reading.translator, 'Harold North Fowler');
+  assert.ok(p.translations.some(o => o.reading.translator === 'Benjamin Jowett'));
+  assert.ok(editionForLanguage(p, 'ai'));
+  const cleostratus = byId.get('6-B-1');
+  const short = editionForLanguage(cleostratus, 'human');
+  assert.equal(short.reading.translator, 'J. K. Fotheringham');
+  assert.ok(short.reading.partialTranslation);
+  assert.match(short.reading.translationScope, /two surviving lines/);
+  assert.equal(preferredEdition(cleostratus).reading.translationKind, 'ai');
+});
+
+test('A complete dictionary phrase is labelled and keeps its ancient spelling', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const f = fragments.find(item => item.id === '87-B-91');
+  const first = preferredEdition(f);
+  assert.equal(first.reading.translationForm, 'lexical phrase');
+  assert.ok(isDictionaryGloss(first.reading));
+  assert.equal(first.reading.english, 'in few words');
+  assert.equal(readingForOption(f, first).greek, 'ἐμ βραχεῖ');
+  assert.match(first.reading.editionScopeNote, /ἐν βραχεῖ/);
+  const prose = {...first, id:'older', reading:{...first.reading, translationEdition:'1880', translationForm:null}};
+  assert.equal(preferredEdition(f, [first, prose]), prose);
 });
 
 test('Chapter links distinguish a single translated line from a full edition', () => {

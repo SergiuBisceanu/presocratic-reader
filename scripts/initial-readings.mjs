@@ -83,8 +83,12 @@ function initialCard(card, fragment) {
     .replace('<div class="parallel-text">', () => newScope + '<div class="parallel-text">')
     .replace(oldColumn, () => newColumn.replace('<div ', '<div id="' + newAnchor + '" '))
     + unit.trimEnd().slice(newNotes, -'</details>'.length).replace('<details>', '<details class="fragment-notes">');
+  // Legacy links to a quotation in the shared witness belong on the first
+  // copy of that context. Keep anchors unique to the former edition there.
+  const secondaryContext = oldContext.replace(/<span id="(edition-[^"]+)"><\/span>/g,
+    (span, anchor) => newContext.includes('id="' + anchor + '"') ? '' : span);
   others[index] = previous + '"><summary>' + oldLabel + '</summary><div class="alternate-translation" id="' + oldAnchor + '">'
-    + oldColumn + '</div>' + oldScope + oldContext + main.slice(notesStart) + '</details>';
+    + oldColumn + '</div>' + oldScope + secondaryContext + main.slice(notesStart) + '</details>';
   return primary + others.map(unit => separator + unit).join('') + '</article>';
 }
 
