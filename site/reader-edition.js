@@ -199,6 +199,16 @@ export function preferredEdition(fragment, options = fragment.translations || []
     || findEdition(options, fragment.defaultTranslationId) || options[0];
 }
 
+// Old links and local choices use two generations of Spanish and Portuguese IDs.
+// A replacement is a different translation. Keep exact citation lookup separate.
+export function replacementForRetiredEdition(fragment, key) {
+  if (typeof key !== 'string' || !/^(?:es|pt)-/.test(key)) return;
+  const suffix = key.slice(3);
+  if (!/^[a-f0-9]{13}$/.test(suffix) && suffix !== 'ai-reader-' + fragment.id.toLowerCase()) return;
+  if (findEdition(fragment.translations, key) || Object.hasOwn(fragment.contextEditions || {}, key)) return;
+  return editionForLanguage(fragment, key.slice(0, 2)) || preferredEdition(fragment);
+}
+
 // X numbers belong to this reader. The ancient citation travels with them
 // even outside the chapter (saved passages, searches and copied text).
 export function passageReference(fragment) {

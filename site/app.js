@@ -1,6 +1,6 @@
 import {chapterArtwork} from './frontispiece.js';
 import {
- findEdition, preferredEdition, readingForOption, translationReadingMarkup, translationReadingText,
+ findEdition, replacementForRetiredEdition, preferredEdition, readingForOption, translationReadingMarkup, translationReadingText,
  readerSearchFields, intermediaryTranslation, translationLanguages, chapterEditions,
  isDielsEdition, isEnglishAI, isExcerpt, isScopeDetail, editionForLanguage, chapterTranslationIndex,
  passageReference, chapterSections, supplementQuery, matchesReference
@@ -112,7 +112,9 @@ function fragmentLink(base, option=selectedTranslation(base), {context='',show='
 function applyLinkTranslation(id){
  const url=new URL(location.href),key=url.searchParams.get('translation'),base=state.byId.get(id);
  if(!key||!base)return;
- const option=findEdition(translationOptions(base),key);
+ const exact=findEdition(translationOptions(base),key);
+ const option=exact || replacementForRetiredEdition(base,key);
+ if(!exact && option)toast('This edition is no longer available. Showing ' + translationLabel(base,option) + '.');
  if(!option){
   if(base.contextEditions && Object.hasOwn(base.contextEditions,key)){
    url.searchParams.delete('translation');
@@ -283,7 +285,7 @@ function editionWitness(fragment, option) {
 function selectedTranslation(f,id){
  const options=translationOptions(f);
  const saved=state.translationSelections[f.id];
- return findEdition(options,id) || findEdition(options,saved) || preferredEdition(f,options);
+ return findEdition(options,id) || replacementForRetiredEdition(f,id) || findEdition(options,saved) || preferredEdition(f,options);
 }
 function readingFor(f,id){return readingForOption(f,selectedTranslation(f,id))}
 function translationLanguage(f){return f.english?'en':f.fallbackTranslation?.language||''}
@@ -673,7 +675,7 @@ function openComparison(base){
  openInfo((authorFor(base.chapter)?.name||'')+' · '+passageReference(base),'');$('#info-dialog').classList.add('comparison-dialog');renderComparison();
 }
 
-function about(){openInfo('About the reader',`<p>Original texts in Diels–Kranz order, with historical editions and labelled AI translations. Each passage credits its sources.</p><p><a href="/coverage/" data-close-dialog>Corpus coverage</a> · <a href="/attribution/" data-close-dialog>Texts &amp; licences</a></p>`)}
+function about(){openInfo('About the reader',`<p>Original texts in Diels–Kranz order, with historical translations in six languages. AI translations are labelled and available only in English. Each passage credits its sources.</p><p><a href="/coverage/" data-close-dialog>Corpus coverage</a> · <a href="/attribution/" data-close-dialog>Texts &amp; licences</a></p>`)}
 function sources(){location.assign('/attribution/')}
 
 function coverage(){
@@ -998,7 +1000,7 @@ function resolveEditionAnchor(id,author){
   if(passage.chapter!==author.dk || !key.startsWith(passage.id+'-'))continue;
   const optionId=key.slice(passage.id.length+1);
   const option=findEdition(translationOptions(passage),optionId);
-  if(option || (passage.contextEditions && Object.hasOwn(passage.contextEditions,optionId))){
+  if(option || replacementForRetiredEdition(passage,optionId) || (passage.contextEditions && Object.hasOwn(passage.contextEditions,optionId))){
    const url=new URL(location.href);
    url.searchParams.set('translation',option?.id||optionId);url.hash=passage.id;
    history.replaceState(history.state,'',url);
@@ -1136,7 +1138,8 @@ function indexPassages(passages){
   const chapters=f.originalEdition?state.originalByChapter:state.byChapter;
   if(!chapters.has(f.chapter))chapters.set(f.chapter,[]);
   chapters.get(f.chapter).push(f);
-  const key=state.translationSelections[f.id],option=key&&findEdition(f.translations||[],key);
+  const key=state.translationSelections[f.id];
+  const option=key && (findEdition(f.translations||[],key) || replacementForRetiredEdition(f,key));
   if(option&&key!==option.id){state.translationSelections[f.id]=option.id;migrated[f.id]=option.id}
  }
  state.bookmarks=storedBookmarks(state.byId);
