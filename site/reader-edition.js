@@ -125,6 +125,10 @@ export function isDielsEdition(option) {
   return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
 }
 
+export function isDictionaryGloss(reading) {
+  return reading.translationForm === 'lexical gloss' || reading.translationForm === 'lexical phrase';
+}
+
 export function isExcerpt(option) {
   return Boolean(option.reading.partialTranslation || option.reading.fallbackTranslation?.partial);
 }
@@ -171,7 +175,7 @@ const variantEnglish = new Set([
 function englishOrder(a, b) {
   // A gloss supplies a sense where an editor has only repeated the Greek.
   return Number(a.reading.translationForm === 'transcription') - Number(b.reading.translationForm === 'transcription')
-    || Number(a.reading.translationForm === 'lexical gloss') - Number(b.reading.translationForm === 'lexical gloss')
+    || Number(isDictionaryGloss(a.reading)) - Number(isDictionaryGloss(b.reading))
     || Number(variantEnglish.has(a.id)) - Number(variantEnglish.has(b.id))
     || englishYear(b.reading) - englishYear(a.reading);
 }
@@ -201,7 +205,7 @@ export function translationGroups(passages, code) {
 export function editionForLanguage(fragment, language, remembered) {
   const options = fragment.translations.filter(option => matchesEdition(option, language));
   if (remembered && options.includes(remembered)) return remembered;
-  // A gloss can cover a single quoted word. Excerpts always yield to complete readings.
+  // A gloss can cover a single quoted word or a whole idiom. Excerpts always yield to complete readings.
   const complete = options.filter(option => !isExcerpt(option));
   const candidates = complete.length ? complete : options;
   const published = candidates.filter(option => option.reading.translationKind !== 'ai');

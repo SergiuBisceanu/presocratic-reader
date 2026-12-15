@@ -10,7 +10,7 @@
     "placementsByLanguage": {
       "en": 733
     },
-    "parallelEditionPlacements": 207
+    "parallelEditionPlacements": 185
   },
   "entries": [
     {
@@ -1254,17 +1254,6 @@
           "incipit": "ἀλλ’ ὁπόταν τρίτον ἦμαρ ἐπ’",
           "finding": "The Bear-Watcher is the subject of “remains” across the verse break. The opening degrees of Scorpio set as dawn appears."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-0dc8acaf2f15c4a3",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n206/mode/1up",
-          "extent": "complete",
-          "originalSha256": "281f69d5e3c0c05594071b35cc8a253e658766fb58612e96c88442a6c226d1d5",
-          "translationSha256": "d7792b46a67ac72c9907afe3e8f3526995d71b412c7d8793f15d8d445a97489a"
-        }
       ]
     },
     {
@@ -1311,17 +1300,6 @@
           "start": 0,
           "incipit": "Χάος",
           "finding": "The witness attributes the single name Chaos. Its account of what proceeded from it belongs to the surrounding testimony."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-cdc4cf89c388a708",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n212/mode/1up",
-          "extent": "complete",
-          "originalSha256": "0dbba1c5d1138824a7c118fbf1486d87f308092dc4e6decac0c5db06715d5b7a",
-          "translationSha256": "7a85303a3ef2c980b2c41224cc608c03ad5069e2c959eb413e99de373c36847c"
         }
       ]
     },
@@ -1731,17 +1709,6 @@
           "start": 0,
           "incipit": "πορφυρευθῆναί ἀπὸ τῆς θαλάσσης.",
           "finding": "The passive infinitive concerns taking on a purple colour from the sea. The short quotation names no subject."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-92c3ec43b16cca2d",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n218/mode/1up",
-          "extent": "complete",
-          "originalSha256": "a85ecf65e8ae00a2f4a972c9b2d9d07e0274499b4e9028094c61db5ef6afd89c",
-          "translationSha256": "4e4d92633f83704e301e8a7eae3a75c90aea32ff160f9c3e5b2722b6f83f3ff7"
         }
       ]
     },
@@ -5555,26 +5522,6 @@
           "incipit": "θαυμασίως ὡς δυσανάπειστον",
           "finding": "The adverb intensifies the difficulty of persuading someone. No particular person is named in the fragment."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-fc9b8ba5ce404dd3",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/125/mode/1up",
-          "extent": "complete",
-          "originalSha256": "d3628f9c40f1869568caf2786810bd2919f11ae2cb9b19420a7b6f86972b95db",
-          "translationSha256": "509f9b9bab7b544c5ec34bb261dd49993d07ff99630a31489d9f1f6a131a126e"
-        },
-        {
-          "edition": "de-hermann-diels-28-b-22",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv12diel/page/164/mode/1up",
-          "extent": "complete",
-          "originalSha256": "d3628f9c40f1869568caf2786810bd2919f11ae2cb9b19420a7b6f86972b95db",
-          "translationSha256": "2bfe128049407105147d70baf436e9b4acbd039abc8ef639e0b0ea5ec5bbd040"
-        }
       ]
     },
     {
@@ -5628,26 +5575,6 @@
           "start": 0,
           "incipit": "μακάρων νῆσοι",
           "finding": "The noun is plural. The genitive names the blessed as the inhabitants or possessors of the islands."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-b21a19203bac35ac",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/125/mode/1up",
-          "extent": "complete",
-          "originalSha256": "f81436a6884cd3a7165db7deda2049bcacb84aec354f70e6ccfa44c509f0cb2e",
-          "translationSha256": "c189d98988348931f011329212fb99163682784bc9ac5fd8384aa74f301f3b13"
-        },
-        {
-          "edition": "de-hermann-diels-28-b-23",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv12diel/page/164/mode/1up",
-          "extent": "complete",
-          "originalSha256": "f81436a6884cd3a7165db7deda2049bcacb84aec354f70e6ccfa44c509f0cb2e",
-          "translationSha256": "c189d98988348931f011329212fb99163682784bc9ac5fd8384aa74f301f3b13"
         }
       ]
     },
@@ -6529,17 +6456,6 @@
           "start": 0,
           "incipit": "πλῆ",
           "finding": "Herodian cites πλῆ as the contracted feminine singular of πλέη. English “full” has the same form for every gender."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-hermann-diels-64-b-10",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv12diel/page/430/mode/1up",
-          "extent": "complete",
-          "originalSha256": "7774fa103d88f310a27b103d10f08cc283d342a7900be47a429e9e4b4b28af40",
-          "translationSha256": "7fa761e0ff27e1d266c867fc8319ea9fe25ad3299af3d3cf91438841c3d9cc02"
         }
       ]
     },
@@ -7447,17 +7363,6 @@
           "incipit": "Πενίαν",
           "finding": "Penia is the name Democritus gives for the mother of Eumaeus."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-2523631e9a7d3623",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/67/mode/1up",
-          "extent": "complete",
-          "originalSha256": "b83ab99e36b018c68bbdf23adaec0025884b8b329269be48a07a782a79e1b3ad",
-          "translationSha256": "ce2799d50e78132ccb266db0bccca6f67e62c5534331df9c8477bd328edbde97"
-        }
       ]
     },
     {
@@ -7737,17 +7642,6 @@
           "start": 0,
           "incipit": "ἄμβην",
           "finding": "The accusative noun survives alone."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-9d437546d33ab037",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/70/mode/1up",
-          "extent": "complete",
-          "originalSha256": "4e7d1786ea6ae618e1e9f6e19c9331a8fe5a357b3031c8d2190e938c26f0f73e",
-          "translationSha256": "066d6fa1f46802924875969c08f411c107e2f8e6acb0f3bb4cfc113f57392f00"
         }
       ]
     },
@@ -8443,17 +8337,6 @@
           "incipit": "γυνή",
           "finding": "The isolated lemma leaves its syntactic context unstated."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-2661084ba96ddeea",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/84/mode/1up",
-          "extent": "complete",
-          "originalSha256": "1ec33db6ed622d77ce5a2d8cb62d7d7d806fc1818708ab855a27b1e80354c06b",
-          "translationSha256": "5a04cea0e497d4efa9635f8218883e121a7c3ebe07fa77a99651c069e14e1450"
-        }
       ]
     },
     {
@@ -8500,17 +8383,6 @@
           "start": 0,
           "incipit": "δείκελον",
           "finding": "The noun alone does not identify what it depicts."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-1d1be42d58e91e03",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/84/mode/1up",
-          "extent": "complete",
-          "originalSha256": "bc08b3f82e0694d628d3729fa047309be500c89294b1fe79144ce39f6c06acd0",
-          "translationSha256": "49b3f80ea586f3aa881cee4d0f3548436fee40dbfa210219df78fe1966d2ee9d"
         }
       ]
     },
@@ -8858,17 +8730,6 @@
           "incipit": "φρενὶ θεῖα νοῦνται.",
           "finding": "The plural verb has no named subject here."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-a2636aa2a0969583",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "1303fb52365659aedc872ddf3010e4aadc4eebe824c17c7d43a8fa2e18ead918",
-          "translationSha256": "2f15ad019b57b2417c7f03d28f3e6da679b4dddefc1c1ca2c14094daa9bb37c0"
-        }
       ]
     },
     {
@@ -9037,17 +8898,6 @@
           "incipit": "ἀπάτητον",
           "finding": "The excerpt supplies no ground or path to qualify."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-2e50d2588f5efe34",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "e8bf73a901928ef1b046267979e661c6152d4afb153191bd05e2d153d22d5166",
-          "translationSha256": "b1d320e873b38dd705922b2f9f6e40b5563d304c2b2dd6857c82be7e05475c2a"
-        }
       ]
     },
     {
@@ -9189,17 +9039,6 @@
           "start": 0,
           "incipit": "βρόχος",
           "finding": "The noun carries no verb of tying or fastening."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-890c700e3c4f82a4",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "25daaa475383a1d8ebcd8e26232f82a624fb8471b76420b9f512aff39328ab1f",
-          "translationSha256": "efaed22328c69a197e0940e638cbb85f3d8d723de5071d42b76e917786f1a540"
         }
       ]
     },
@@ -9364,17 +9203,6 @@
           "start": 0,
           "incipit": "συγγονή",
           "finding": "The isolated noun gives no particular things that grow together."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-1a23b9bccac37332",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "9c2ad1913368eb9d6d770f250417bacadcaa7ae5a73297a2a2c1f6a2d8b365da",
-          "translationSha256": "f80bfc91404514217477d14b890dc8c8b189dee43a09bc7b4b875a1801ac8406"
         }
       ]
     },
@@ -9617,17 +9445,6 @@
           "start": 0,
           "incipit": "ἰδέα",
           "finding": "The one-word quotation does not specify a particular shape."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-c70a44567d13d9bf",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up",
-          "extent": "complete",
-          "originalSha256": "36bd62d8d1f5187fb89c34aa7f86c5b2e6a9c0f89440bbba69ed980fc2649b96",
-          "translationSha256": "12b1325205f85372504b792f90cb82d441e281dc759ce8123950e6ef4e6635fb"
         }
       ]
     },
@@ -11475,17 +11292,6 @@
           "incipit": "σκήνεος δὲ",
           "finding": "Bodily strength without reasoning does nothing to make the soul better. Diels retains the asymmetry."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-48da4167194b3581",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/99/mode/1up",
-          "extent": "complete",
-          "originalSha256": "a71a66eae5191f838d77997f62e7c7057cb07841458f5913efe561fd679cec61",
-          "translationSha256": "fb4bd916fcc1de9b64bf14a317304322fb0b79f4110b1c9dd7763060125787e8"
-        }
       ]
     },
     {
@@ -12031,17 +11837,6 @@
           "start": 0,
           "incipit": "ἀνοήμονες βιοῦσιν οὐ τερπόμενοι βιοτῇ.",
           "finding": "The failure to take pleasure lasts while these fools live."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-bf93cf479ae6cdd2",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/102/mode/1up",
-          "extent": "complete",
-          "originalSha256": "47dc9492f727f1110416cf0e699bc6ea16442f10483566ca3c575fe5d5fb39ba",
-          "translationSha256": "86232fecf020e35cb07e390a657eb4ecb5692a9524ed488716b2f6896f93bcae"
         }
       ]
     },
@@ -16634,17 +16429,6 @@
           "incipit": "φύσεως καὶ ἀσκήσεως διδασκαλία δεῖται·",
           "finding": "φύσεως and ἀσκήσεως name the two things that teaching requires, aptitude and practice."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-f8ebe019adbddac5",
-          "language": "de",
-          "translator": "Heinrich Gomperz",
-          "source": "https://archive.org/details/sophistikundrhe00gomp/page/81/mode/1up",
-          "extent": "complete",
-          "originalSha256": "977e67d58bfd52344e6b97df4f69d4a02c0933401d8b5accd4d966cc505dbcfc",
-          "translationSha256": "8899c9e99021f985634367e22027af388492c5fc6e776df8f4026f8a47b762aa"
-        }
       ]
     },
     {
@@ -16774,17 +16558,6 @@
           "start": 0,
           "incipit": "ܕܠܐ ܝܥܝܐ ܡܪܕܘܬܐ ܒܢܦܫܐ. ܐܠܐ",
           "finding": "The Syriac verb for sprouting makes education something that grows in the soul."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-140734c2064ab1ed",
-          "language": "de",
-          "translator": "Johann Gildemeister and Franz Bücheler",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/232/mode/1up",
-          "extent": "complete",
-          "originalSha256": "cd96b0c26cbe43d6d45e116a528bb58a45a9f374edafbde2f895fbd008c35e83",
-          "translationSha256": "2f8009e3c990dd3627daf1f68c4ffe025a6b0351b827fb43d94193aee66fe669"
         }
       ]
     },
@@ -18417,17 +18190,6 @@
           "start": 0,
           "incipit": "οἱ θεοὶ οὐχ ὁρῶσι τὰ",
           "finding": "The repeated verbs of seeing link the failure to see human affairs, overlooking justice and our own observation."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-b251a5c1d462290e",
-          "language": "de",
-          "translator": "Heinrich Gomperz",
-          "source": "https://archive.org/details/sophistikundrhe00gomp/page/50/mode/1up",
-          "extent": "complete",
-          "originalSha256": "5e28dbe905e321b7e71bc434184e23db5c4453656ad937895edc4a5139d1c16c",
-          "translationSha256": "3ed495c893f256d70ab99e7a13d10b53984f4d26fb09eadef8a4d82abaec7d54"
         }
       ]
     },

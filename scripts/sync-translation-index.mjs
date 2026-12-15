@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync} from 'node:fs';
-import {chapterTranslationIndex, isEnglishAI, preferredEdition} from '../site/reader-edition.js';
+import {chapterTranslationIndex, editionForLanguage, isDictionaryGloss, isEnglishAI, isExcerpt, preferredEdition} from '../site/reader-edition.js';
 
 const site = new URL('../site/', import.meta.url);
 const data = name => JSON.parse(readFileSync(new URL('data/' + name + '.json', site), 'utf8'));
@@ -35,7 +35,16 @@ for (const author of data('catalogue').entries) {
 const coverage = new URL('coverage/index.html', site);
 const old = readFileSync(coverage, 'utf8');
 const number = n => n.toLocaleString('en-US');
-const ai = reading.filter(f => isEnglishAI(preferredEdition(f))).length;
+const first = reading.map(f => preferredEdition(f));
+const human = first.filter(option => !isEnglishAI(option));
+const glosses = human.filter(option => isDictionaryGloss(option.reading)).length;
+const ai = reading.filter((_, i) => isEnglishAI(first[i]));
+const excerpts = ai.filter(f => {
+  const historical = editionForLanguage(f, 'human');
+  assert.ok(!historical || isExcerpt(historical), 'Complete English hidden for ' + f.id);
+  return historical;
+}).length;
+const multilingual = reading.filter(f => new Set(f.translations.map(o => o.language)).size > 1).length;
 const review = data('historical-english-review').entries;
 const count = result => number(review.filter(entry => entry.result === result).length);
 function updateCount(page, name, summary) {
@@ -44,8 +53,10 @@ function updateCount(page, name, summary) {
   return page.replace(pattern, '<span data-count="' + name + '">' + summary + '</span>');
 }
 const defaults = updateCount(old, 'first-reading',
-  `${number(reading.length - ai)} passages open with a human English translation and ${number(ai)} with AI.`);
-const page = updateCount(defaults, 'english-review',
+  `${number(human.length)} passages open with human English, including ${number(glosses)} dictionary glosses. Of the ${number(ai.length)} that open with AI, ${number(excerpts)} also have human excerpts and ${number(ai.length - excerpts)} have only AI English.`);
+const languages = updateCount(defaults, 'multilingual',
+  `${number(multilingual)} passages have translations in multiple languages.`);
+const page = updateCount(languages, 'english-review',
   `Of ${number(review.length)} references reviewed, ${count('complete')} have complete readings, ${count('excerpt')} have excerpts only, ${count('external edition')} link only to external editions and ${count('no verified edition')} have no verified historical English edition.`);
 if (process.argv.includes('--check')) assert.equal(page === old, true, 'Stale English coverage totals');
 else if (old !== page) writeFileSync(coverage, page);
