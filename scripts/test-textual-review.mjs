@@ -29,6 +29,51 @@ test('The Sages have individual reading links without changing the DK inventory'
   }
 });
 
+test('Attributed sayings retain a witness and a complete scope note in every edition', () => {
+  const {fragments} = data('corpus');
+  const {entries} = data('transmission');
+  for (const chapter of [14, 41, 45, 52, 54]) {
+    const first = fragments.find(f => f.id === chapter + '-X-1');
+    assert.equal(first.supplement, 'sayings');
+    assert.equal(entries[first.id].kind, 'supplement');
+    for (const f of fragments.filter(f => f.chapter === chapter && f.supplement)) {
+      for (const {id, reading} of f.translations) {
+        assert.equal(reading.greek, f.greek, id);
+        assert.match(reading.editionScopeNote, /[.!?]$/u, id);
+        assert.ok(entries[f.id].options[id].witnesses.some(w => w.sourceUrl && w.locator), id);
+      }
+    }
+  }
+  const rules = fragments.find(f => f.id === '14-X-2');
+  assert.match(rules.greek, /φορτίον μὴ συγκαθαιρεῖν, συνεπιτιθέναι δέ/u);
+  assert.match(rules.editionScopeNote, /unload/u);
+  assert.ok(rules.translations.some(t => t.reading.translator === 'R. D. Hicks'));
+});
+
+test('Diels continuations and variant endings are available with their scope intact', () => {
+  const byId = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  const partial = data('coverage').partialEntries;
+  const german = id => {
+    const f = byId.get(id);
+    const {reading} = f.translations.find(o => o.reading.fallbackTranslation?.translator === 'Hermann Diels');
+    assert.equal(reading.greek, f.greek);
+    assert.equal(reading.partialTranslation, false);
+    assert.equal(reading.fallbackTranslation.partial, false);
+    assert.ok(!partial.some(p => p.id === id && p.readerPath.includes('de-hermann-diels')));
+    return reading;
+  };
+  const cone = german('68-B-155').fallbackTranslation;
+  assert.match(cone.edition, /90–91/u);
+  assert.match(cone.text, /Zylinders.*ungereimt ist\.$/u);
+  assert.match(german('68-B-299').editionScopeNote, /eighty.*five/u);
+  assert.match(german('72-B-1').editionScopeNote, /Stobaeus/u);
+  const report = byId.get('24-B-2');
+  assert.ok(report.witnessContext.greek.includes('φησὶν Ἀλκμαίων'));
+  assert.equal(report.greek, report.witnessContext.parts.join(' '));
+  assert.ok(report.witnessEnglish.text.startsWith('Alcmaeon says'));
+  assert.ok(!report.english.includes('Alcmaeon'));
+});
+
 test('Quoted clauses stop at the ancient attribution and preserve the separate context', () => {
   const texts = new Map(data('corpus').fragments.map(f => [f.id, f]));
   assert.equal(texts.get('83-X-1').greek, 'ἐγγυητὴς ἀλλήλοις τῶν δικαίων.');
