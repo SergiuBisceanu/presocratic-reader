@@ -1,0 +1,184 @@
+{
+  "editions": {
+    "heath": {
+      "label": "Heath",
+      "year": 1921,
+      "credit": "Thomas L. Heath, A History of Greek Mathematics, vol. I (Oxford, Clarendon Press, 1921)"
+    },
+    "burnet": {
+      "label": "Burnet",
+      "year": 1914,
+      "credit": "John Burnet, Greek Philosophy, Part I, Thales to Plato (London, Macmillan, 1914)"
+    },
+    "diels": {
+      "label": "Diels",
+      "year": 1922,
+      "credit": "Hermann Diels, Die Fragmente der Vorsokratiker, 4th ed., vol. I (Berlin, Weidmann, 1922)"
+    },
+    "hultsch": {
+      "label": "Pappus, ed. Hultsch",
+      "year": 1876,
+      "credit": "Pappus, Collection III, prop. 15, ed. Friedrich Hultsch, vol. I (Berlin, Weidmann, 1876)"
+    },
+    "phillips": {
+      "label": "Phillips",
+      "year": 1916,
+      "credit": "H. B. Phillips, Differential Calculus (New York, John Wiley & Sons, 1916)"
+    },
+    "allman": {
+      "label": "Allman",
+      "year": 1889,
+      "credit": "George Johnston Allman, Greek Geometry from Thales to Euclid (Dublin, Hodges, Figgis & Co., 1889)"
+    },
+    "boethius": {
+      "label": "Boethius, ed. Friedlein",
+      "year": 1867,
+      "credit": "Boethius, De institutione arithmetica II.54, ed. Gottfried Friedlein (Leipzig, Teubner, 1867)"
+    }
+  },
+  "figures": [
+    {
+      "passage": "44-B-6",
+      "title": "The intervals of the octave",
+      "caption": "Boethius places a whole tone between two fourths. Together they span an octave.",
+      "plates": [
+        {
+          "file": "boethius-173.png",
+          "edition": "boethius",
+          "page": "p. 173",
+          "url": "https://archive.org/details/aniciimanliitor01friegoog/page/173/mode/1up",
+          "alt": "Arcs mark fourths from 6 to 8 and 9 to 12, fifths from 6 to 9 and 8 to 12, a whole tone from 8 to 9 and an octave from 6 to 12.",
+          "sha256": "59ae681e1d7482d491916a6305d6d191782823f23e3dbf7009b1899a7c76a672"
+        }
+      ]
+    },
+    {
+      "passage": "44-B-11",
+      "title": "The gnomon",
+      "caption": "In Heath’s reading of the analogy, each L-shaped band adds the next odd number of dots and makes a larger square.",
+      "plates": [
+        {
+          "file": "heath-77.png",
+          "edition": "heath",
+          "page": "p. 77",
+          "url": "https://www.wilbourhall.org/pdfs/heath/heathvoli.pdf#page=99",
+          "alt": "A square of seven rows of seven dots. Nested right angles separate bands of 1, 3, 5, 7, 9, 11 and 13 dots.",
+          "sha256": "de8013d291b6e0ded4b07f88555106d6312cd22dd7288e1675a977d1d75ee96a"
+        }
+      ]
+    },
+    {
+      "passage": "47-B-2",
+      "title": "The three means",
+      "caption": "Take three consecutive lengths from 12, 9, 6, 4, 3. Their middle terms give the arithmetic, geometric and harmonic means in turn.",
+      "plates": [
+        {
+          "file": "hultsch-79.png",
+          "edition": "hultsch",
+          "page": "pp. 79–81",
+          "url": "https://archive.org/download/pappialexandrin03pappgoog/pappialexandrin03pappgoog.pdf#page=113",
+          "alt": "Five vertical lines, labelled αβ, ζ, γ, η and θ, have lengths 12, 9, 6, 4 and 3 from left to right.",
+          "sha256": "265ef3392a06d7ed9951d8cb2c8a3aa6a307068b5f2fa5368c63b08469f1648d"
+        }
+      ]
+    },
+    {
+      "passage": "58-B-5",
+      "title": "Square and oblong",
+      "caption": "The square grows by odd numbers of dots (1, 3, 5), the oblong by even numbers (2, 4, 6).",
+      "plates": [
+        {
+          "file": "burnet-53.png",
+          "edition": "burnet",
+          "page": "p. 53",
+          "url": "https://archive.org/details/p1greekphilosoph00burnuoft/page/53/mode/1up",
+          "alt": "L-shaped partitions divide a three-by-three square into 1, 3 and 5 dots and a three-by-four rectangle into 2, 4 and 6 dots.",
+          "sha256": "0958b5107e87e3d851c08bf7fcdb898fb513f17654a30869cad17748ce031580"
+        }
+      ]
+    },
+    {
+      "passage": "58-B-15",
+      "title": "The tetractys",
+      "caption": "The first four numbers form a triangle of ten points.",
+      "plates": [
+        {
+          "file": "burnet-52.png",
+          "edition": "burnet",
+          "page": "p. 52",
+          "url": "https://archive.org/details/p1greekphilosoph00burnuoft/page/52/mode/1up",
+          "alt": "Ten dots arranged in four rows of one, two, three and four.",
+          "sha256": "415b17ef957fd6b01882ac3cb7557936c56bc215a18be1b4375062045c50b18d"
+        }
+      ]
+    },
+    {
+      "passage": "58-B-21",
+      "title": "The angles of a triangle",
+      "caption": "The two base angles meet the vertex angle along a straight line. Heath uses C for Γ and D for Δ.",
+      "plates": [
+        {
+          "file": "diels-350.png",
+          "edition": "diels",
+          "page": "p. 350",
+          "url": "https://archive.org/details/diefragmentederv01diel_0/page/350/mode/1up",
+          "alt": "Triangle ΑΒΓ with the line ΔΕ through Α parallel to the base ΒΓ. The adjacent angles at Α are ΔΑΒ, ΒΑΓ and ΓΑΕ.",
+          "sha256": "7421f70446350254a785d63e7b8234b98f7a9843d1f58bb58718b5d35da7e451"
+        },
+        {
+          "file": "heath-143.png",
+          "edition": "heath",
+          "page": "p. 143",
+          "url": "https://www.wilbourhall.org/pdfs/heath/heathvoli.pdf#page=165",
+          "alt": "Triangle ABC with the line DE through A parallel to the base BC. The adjacent angles at A are DAB, BAC and CAE.",
+          "sha256": "5e244bcdb74707268e9e2fa7c1f5f4dd4ab2b704bf7d9164d4dd398899cdd595"
+        }
+      ]
+    },
+    {
+      "passage": "58-X-3",
+      "title": "The tetractys",
+      "caption": "The four rows contain 1, 2, 3 and 4 points. Their sum is ten.",
+      "plates": [
+        {
+          "file": "heath-76.png",
+          "edition": "heath",
+          "page": "p. 76",
+          "url": "https://www.wilbourhall.org/pdfs/heath/heathvoli.pdf#page=98",
+          "alt": "Ten dots form an equilateral triangle with four dots on each side.",
+          "sha256": "70486f46b449f0e13f263036445126e24b8418b909bd5a45846acabc37d59c86"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-155",
+      "title": "The stepped cone",
+      "caption": "Phillips’ diagram illustrates one side of the dilemma. Unequal cylindrical layers leave steps along the cone.",
+      "plates": [
+        {
+          "file": "phillips-9b.png",
+          "edition": "phillips",
+          "page": "p. 9, fig. 9b",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Differential_calculus_%28IA_cu31924031254042%29.pdf#page=23",
+          "alt": "Four cylinders stacked inside a cone grow narrower towards the apex. Their rims touch the sloping sides.",
+          "sha256": "11396d41f113d3ba5460b979ba87ca65e0fecb5a3793c5a561f7357d0562063d"
+        }
+      ]
+    },
+    {
+      "passage": "87-B-13",
+      "title": "Antiphon’s polygons",
+      "caption": "Four new vertices turn the square into an octagon. The next doubling begins at the upper right.",
+      "plates": [
+        {
+          "file": "allman-65.png",
+          "edition": "allman",
+          "page": "p. 65",
+          "url": "https://archive.org/details/greekgeometryfr00allmgoog/page/n84/mode/1up",
+          "alt": "A square and an octagon inscribed in a circle. Perpendiculars run from the midpoints of the sides to the circle. The inscription reads “Antiphon’s fallacy”.",
+          "sha256": "f776c46071a1339c770593a4d38436216daa806112350c068628a2f6848d2d55"
+        }
+      ]
+    }
+  ]
+}
