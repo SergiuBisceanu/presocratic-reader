@@ -571,6 +571,39 @@ test('Supplementary readings have distinct quotations, citations and chapter-loc
   }
 });
 
+test('Athenaeus keeps the introducing prose outside each quotation and preserves the verse divisions', () => {
+  const page = readFileSync(new URL('../site/sources/athenaeus/index.html', import.meta.url), 'utf8');
+  const sections = new Map(Array.from(page.matchAll(/<section\b[^>]* id="(\d+-x-\d+)"[^>]*>([\s\S]*?)<\/section>/g),
+    ([, key, content]) => [key, content]));
+  const quotes = data('corpus').fragments.filter(f => f.sourceId === 'perseus-kaibel');
+  const unwrap = s => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+  assert.ok(quotes.length >= 19);
+  for (const f of quotes) {
+    const url = new URL(f.sourceUrl);
+    assert.equal(url.pathname, '/presocratic-reader/sources/athenaeus/');
+    const key = url.hash.slice(1);
+    const section = sections.get(key);
+    assert.ok(section?.includes('/#' + f.id + '"'), f.id);
+    assert.match(section, /<p [^>]*lang="grc">[^<]+<\/p>\s*<blockquote/);
+    const block = lang => unwrap(section.match(new RegExp('<blockquote [^>]*lang="' + lang + '">([^<]+)</blockquote>'))[1]);
+    assert.equal(block('grc'), f.greek, f.id);
+    for (const lang of ['en', 'pt']) {
+      const {reading} = f.translations.find(o => o.language === lang && o.reading.translationKind === 'ai');
+      const lines = (reading.english || reading.fallbackTranslation.text).split('\n');
+      assert.equal(lines.length, f.greek.split('\n').length, f.id);
+      assert.ok(lines.every(line => line.trim()));
+    }
+    const yonge = f.translations.find(o => o.reading.translator === 'Charles Duke Yonge');
+    if (yonge) {
+      assert.equal(yonge.reading.translationSourceUrl, f.sourceUrl + '-yonge');
+      assert.ok(section.includes('id="' + key + '-yonge"'));
+      assert.equal(block('en'), yonge.reading.english);
+    }
+    sections.delete(key);
+  }
+  assert.equal(sections.size, 0);
+});
+
 test('Checked English and the older renderings remain separately addressable', () => {
   const {fragments} = data('corpus');
   const byId = new Map(fragments.map(f => [f.id, f]));

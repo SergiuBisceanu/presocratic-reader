@@ -884,10 +884,13 @@ dialog .chapter-language, dialog .chapter-language-note { padding-inline: 0; fon
   .fragment-details .fragment-tools { flex-shrink: 1; }
 
 }
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 420px) {
   .masthead .brand { max-width: 150px; font-size: 16px; }
   .masthead .brand span { text-wrap: balance; }
   .brand::before { width: 23px; height: 23px; }
+}
+@media screen and (max-width: 340px) {
+  .masthead .brand { font-size: 14px; gap: 5px; }
 }
 @media print {
   .frontispiece, .fragment-edition { display: none; }

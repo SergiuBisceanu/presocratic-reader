@@ -27,6 +27,7 @@
 #meaning-progress::-moz-progress-bar{background:var(--accent);border-radius:3px}
 .meaning-results{max-width:960px;min-width:0;scroll-margin-top:calc(var(--header) + 16px)}
 .meaning-hit{min-width:0;padding:23px 0 25px;border-top:1px solid var(--rule)}
+.sources-page .meaning-hit[id],.sources-page .meaning-hit [id]{scroll-margin-block-start:calc(var(--header) + 12px)}
 .meaning-hit>header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:13px;font:12px/1.6 var(--sans);color:var(--muted)}
 .meaning-ref{font:600 13px/1.6 var(--sans);color:var(--accent)}
 .meaning-ref:hover{text-decoration:underline}
