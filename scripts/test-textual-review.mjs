@@ -507,6 +507,33 @@ test('Short verse quotations retain the line divisions of the source and transla
   }
 });
 
+test('The Orphic verses from the Berlin papyrus keep both columns and link to the quoted text', () => {
+  const fragment = data('corpus').fragments.find(f => f.id === '1-B-15a');
+  for (const text of [fragment.greek, fragment.english]) {
+    assert.deepEqual(text.split('\n\n').map(part => part.split('\n').length), [2, 3]);
+  }
+  assert.match(fragment.dielsReference.sourceUrl, /\/page\/174\//);
+  assert.match(fragment.dielsReference.plate.image, /\/220\.webp$/);
+});
+
+test('Corrections to the speeches agree with the expanded sources and alternate placements', () => {
+  const texts = [...data('corpus').fragments, ...data('originals').fragments];
+  for (const [id, phrase] of [
+    ['82-B-11a', 'No one willingly becomes'],
+    ['87-B-13', 'at right angles to the side'],
+    ['90-S-5', 'When asked, our opponents maintain'],
+    ['90-S-7', 'If the winning bean falls to such men'],
+  ]) {
+    const key = 'en-ai-reader-' + id.toLowerCase();
+    const readings = texts.flatMap(f => f.translations.filter(o => o.id === key).map(o => o.reading));
+    assert.equal(readings.length, id.startsWith('90-') ? 2 : 1, id);
+    for (const reading of readings) {
+      assert.ok(reading.english.includes(phrase), id);
+      assert.ok(reading.witnessEnglish.text.includes(phrase), id);
+    }
+  }
+});
+
 test('Each excerpt is listed once and links to the edition that actually contains it', () => {
   const {fragments} = data('corpus');
   const {summary, partialEntries} = data('coverage');

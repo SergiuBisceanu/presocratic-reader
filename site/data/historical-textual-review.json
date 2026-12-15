@@ -48168,7 +48168,7 @@
       "passage": "1-B-15a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/orpheus/#1-B-15a",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:15a/",
-      "originalSha256": "8afe8df8b35fa5c57b3153ab54154da87d2264d5551bddaf899780dc24c0c2f3",
+      "originalSha256": "1c3b2123eb277b06bf4cf8d6ea37af4a7b2163716dd761483c558cbb80d6285d",
       "finding": "The papyrus has substantial losses around foreknowledge and the coming lot. The English prints a continuous sentence.",
       "witnesses": [
         {
@@ -48178,8 +48178,8 @@
       ],
       "diels": {
         "status": "no-parallel-translation",
-        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/173/mode/1up",
-        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 173. The source is printed in the appendix without a parallel German translation by Diels."
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/174/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 174. The source is printed in the appendix without a parallel German translation by Diels."
       },
       "editions": [
         {
@@ -48194,7 +48194,7 @@
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/3/4/348/348-h/348-h.htm#linknoteref-2508:~:text=Witless%20are%20you%20mortals%20and%20dull%20to",
           "extent": "excerpt",
           "translationSha256": "09a8b19aeb3c23054b51b80cfade2857c501e88e96d7ac86378877b824d05ca2",
-          "editionOriginalSha256": "b85ad8b361401988fa791d51b7ed79626f060599bab6bb7b631aaffbed6ebd8e",
+          "editionOriginalSha256": "aa696a651f99e72e880fb26bb70ea49c3c8b2f08ee41d8f0cbd00fe6d7fa9e25",
           "lineReview": [
             {
               "start": 0,
@@ -53071,7 +53071,8 @@
           "source": "https://archive.org/details/diefragmentederv12diel/page/282/mode/1up",
           "extent": "excerpt",
           "translationSha256": "b3fc2af460764d171fd18cfe6db68ac132f737edb02e921fbcb5c0517a9c9519",
-          "editionOriginalSha256": "893212539082c32d49953bd110396dc337752f5bb1b9889f8920b4afe9851d9c"
+          "editionOriginalSha256": "893212539082c32d49953bd110396dc337752f5bb1b9889f8920b4afe9851d9c",
+          "lineReviewFinding": "Diels prints “Der” for “Des” and leaves ὀλβίου (“blessed”) untranslated."
         },
         {
           "edition": "en-5ccd64f4c51af",
@@ -60536,7 +60537,7 @@
       "passage": "89-S-3",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anonymus-iamblichi/#89-S-3",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1134.tlg001.1st1K-grc1:3/",
-      "originalSha256": "f111963d49c3c72138cd19460088022f626e89905da635e08c5c0e11bdd61b64",
+      "originalSha256": "ae45fa0f42eac5b7b2be393ad058d480227c520feac807e50a64b5b5e85bb786",
       "finding": "The gift can be used well and lawfully or badly and unlawfully. The last criterion of virtue is usefulness to the greatest number.",
       "witnesses": [
         {
@@ -60556,7 +60557,7 @@
           "source": "https://plato-scroll.netlify.app/s/iamb-protrepticus/#:~:text=when%20one%20desires%20anything%20he%20must%20pur",
           "extent": "excerpt",
           "translationSha256": "ec8fd781e2512f3dbfefb3187ebd4ad2a77ea3dce9c44d5d3d5ff7361db17ff9",
-          "editionOriginalSha256": "a4fce0d7f3e7e6ab70bf56078a14c92f4cc91f8ca7c62205e33e75ac0d6426c9",
+          "editionOriginalSha256": "9181082945e5a64b0e718694fbd6e6eba48a67e3b2e8e2f92133f16861da7527",
           "lineReview": [
             {
               "start": 0,
@@ -60567,13 +60568,13 @@
           "lineReviewFinding": "The gift can be used well and lawfully or badly and unlawfully. The last criterion of virtue is usefulness to the greatest number."
         }
       ],
-      "contextOriginalSha256": "1483c5c536b94002f43e6b8730dacb782528924d489937b110b8bc2ca3a990f4"
+      "contextOriginalSha256": "d88de3d2e5bea6d5fefef111f7821a1f9df5902ca3fac92a4aae80b781a6faa7"
     },
     {
       "passage": "89-S-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anonymus-iamblichi/#89-S-4",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1134.tlg001.1st1K-grc1:4/",
-      "originalSha256": "d1a68033b838cbacb28f81c8a987c42c7efd46009cceefb106262f8f63f7132b",
+      "originalSha256": "d1cc4d388945b52f16fc420a7ac9bf9e93b91aff7e949689fe0e693a32b803ad",
       "finding": "“An alien garment” develops the metaphor of wearing another’s adornment. The counterweight is the genuinely good person’s own virtue.",
       "witnesses": [
         {
@@ -60604,7 +60605,7 @@
           "lineReviewFinding": "“An alien garment” develops the metaphor of wearing another’s adornment. The counterweight is the genuinely good person’s own virtue."
         }
       ],
-      "contextOriginalSha256": "4ea7be806963fa1e7d09b6e491884a68e84692e757f94dcb696b9081ff1edac2"
+      "contextOriginalSha256": "7e3d99ec93c2d40da8ee75f6b9243434a5bee98a0daa7c6a8a9a76ee656225bd"
     },
     {
       "passage": "89-S-5",
@@ -60684,7 +60685,7 @@
       "passage": "89-S-7",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anonymus-iamblichi/#89-S-7",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1134.tlg001.1st1K-grc1:7/",
-      "originalSha256": "3c02020d3a1baefe0b7cdbb275449e84036c95ecb55761da94f1251b30188846",
+      "originalSha256": "3e0d8801a4f94d1761a91e7671d5137ff14a81d48ff3f0290ec204a7d2579282",
       "finding": "The Greek presents the opening as a parenthesis and includes three editorial supplies. Johnson gives the argument about private and common benefits continuously. The available German excerpt belongs later in the section.",
       "witnesses": [
         {
@@ -60727,7 +60728,7 @@
           "editionOriginalSha256": "b276c12b1b111fb0f414c7fdf47e27e320922c306a4b66acdc622fd8523ce981"
         }
       ],
-      "contextOriginalSha256": "e1389259661b048904230893cac1192cd1d81c821b120db228c98117fe2d749a"
+      "contextOriginalSha256": "6e8cec86de3a44d59d89c2bf1ddfcc284c92e769a5f65521a8fa2851c1055c01"
     },
     {
       "passage": "7-X-1",

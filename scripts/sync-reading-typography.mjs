@@ -51,6 +51,19 @@ function syncBlock(unit, pattern, expected, label) {
   });
 }
 
+// Keep qualifications visible next to the selected translation even when
+// the same wording also occurs inside a collapsed source panel.
+function syncScopeNote(unit, note, label) {
+  if (!note) return unit;
+  const expected = textEncoding(note.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'));
+  const existing = /(<p class="edition-scope-note"[^>]*>)([\s\S]*?)(?=<\/p>)/;
+  if (existing.test(unit)) return syncBlock(unit, existing, expected, label + ' scope note');
+  const credit = /<span class="source-label"[^>]*>[^<]*<\/span>/;
+  assert.ok(credit.test(unit), 'Missing translation credit for ' + label);
+  changed++;
+  return unit.replace(credit, match => match + '<p class="edition-scope-note" lang="en">' + expected + '</p>');
+}
+
 function syncCard(card, id) {
   const fragment = passages.get(id);
   if (!fragment) return card;
@@ -69,6 +82,7 @@ function syncCard(card, id) {
     total++;
     const translation = /(<div class="translation-text" lang="[^"]+">)([\s\S]*?)(?=<span class="source-label")/;
     unit = syncBlock(unit, translation, textEncoding(html), label);
+    unit = syncScopeNote(unit, reading.editionScopeNote, label);
     const intermediary = fragment.translationIntermediary;
     const witness = intermediary ? intermediaryTranslation(intermediary, reading) : reading.witnessEnglish;
     if (!witness) return unit;
