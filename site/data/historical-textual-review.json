@@ -1,12 +1,12 @@
 {
-  "reviewedOn": "2026-12-12",
+  "reviewedOn": "2026-12-15",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 975,
-    "editionPlacements": 3013,
+    "passages": 1002,
+    "editionPlacements": 3041,
     "editionsByLanguage": {
       "de": 760,
-      "en": 1358,
+      "en": 1386,
       "es": 47,
       "fr": 492,
       "it": 353,
@@ -30530,6 +30530,25 @@
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/514/mode/1up",
           "translationSha256": "4ca27c3d1425393fb2959a7fc096e08c1b9059446edbcfa84e7fde8579bf076a"
+        },
+        {
+          "edition": "en-hicks-1925-31-b-157",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4397-L4402",
+          "translationSha256": "9600060384693de01f83aa1749c3719af039907607099eac4a93fd11c2f3ac21",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἄκρον",
+              "finding": "ἄκρον qualifies the physician and Ἄκρου is his father’s name. The second line returns to the same sound in ἄκρος and ἀκροτάτης."
+            },
+            {
+              "start": 46,
+              "incipit": "κρύπτει",
+              "finding": "Hicks repeats “eminent” and “eminence” to echo the Greek wordplay. The new English uses “high cliff” for κρημνὸς ἄκρος and repeats “eminent” for the physician and his city."
+            }
+          ],
+          "lineReviewFinding": "Hicks repeats “eminent” and “eminence” to echo the Greek wordplay. The new English uses “high cliff” for κρημνὸς ἄκρος and repeats “eminent” for the physician and his city."
         }
       ]
     },
@@ -31043,8 +31062,8 @@
       "passage": "44-B-2",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/#44-B-2",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:2/",
-      "originalSha256": "d2df7ad2604d650b2898278cbd75295a5d7bf6c7f1e521ed2b21d1c3f51fe6a1",
-      "finding": "Limiting and unlimited things, and things made from both, are distinguished across the argument. Guthrie uses finite for what limits.",
+      "originalSha256": "ea946c427905cad5a90d5998d63e427de00ecd2dffed03877b433a8e77a1bf07",
+      "finding": "Limiting and unlimited things, and things made from both, are distinguished across the argument. Guthrie uses finite for what limits. In the final contrast the reading is οὐ περαίνοντι, “do not impose limits”.",
       "witnesses": [
         {
           "citation": "Stob. Ecl. I 21, 7a",
@@ -60402,6 +60421,897 @@
         }
       ],
       "contextOriginalSha256": "e1389259661b048904230893cac1192cd1d81c821b120db228c98117fe2d749a"
+    },
+    {
+      "passage": "7-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/?translation=en-ai-reader-7-x-1#7-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L813-L815",
+      "originalSha256": "36bf535f3ec2f6abe47c6478bfc5f8c8d053fc217e33dcfd6cf32b8074854408",
+      "finding": "Hicks calls this a last injunction. The closing infinitive ἐπεσκηφέναι conveys the charge, and the name Pherecydes is part of the message.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.117",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L813-L815"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-7-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L631-L633",
+          "translationSha256": "0ca5d032c947d9f8da2e930ffd7532d3774322aa2dec1da1d0be5323431c090b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἕλκυσόν",
+              "finding": "The first two imperatives concern where to lay the speaker. The burial is a later instruction for the citizens, after their victory."
+            }
+          ],
+          "lineReviewFinding": "Hicks calls this a last injunction. The closing infinitive ἐπεσκηφέναι conveys the charge, and the name Pherecydes is part of the message."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-1#11-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L276-L289",
+      "originalSha256": "95de2aef926aff847cfe8b5f166f480e3c535e83601989a61d516541631d746f",
+      "finding": "Hicks’s “understanding heart” interprets φρονίμην δόξαν. “Sound judgement” gives the sense of the opinion expressed.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.35",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L276-L289"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L239-L252",
+          "translationSha256": "9c4bb1b3749e6e6fb6af76dc249f2ad58ebad05e0ff5506af95ec13bbdfedc39",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὔ",
+              "finding": "The repeated ἕν τι pairs the search for wisdom with the choice of a good. The final δήσεις literally binds the tongues."
+            }
+          ],
+          "lineReviewFinding": "Hicks’s “understanding heart” interprets φρονίμην δόξαν. “Sound judgement” gives the sense of the opinion expressed."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-2#11-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L276-L289",
+      "originalSha256": "8ac3ee237eebe6f796f5350f99c80bb98a14dd9ebd1ba6e7337089f5106f5569",
+      "finding": "Hicks gives “uncreated” for ἀγένητον. The first line expresses the absence of a beginning without naming a creator.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.35",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L276-L289"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L239-L252",
+          "translationSha256": "c7db05961caad274df74a412ee59159fbb2f9f00bc2d0b6aa2b846794abeb81e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πρεσβύτατον",
+              "finding": "Each superlative is followed by a reason introduced by γάρ. The final four reasons repeat forms of the word for all."
+            }
+          ],
+          "lineReviewFinding": "Hicks gives “uncreated” for ἀγένητον. The first line expresses the absence of a beginning without naming a creator."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-3#11-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L291-L292",
+      "originalSha256": "3a81e903da97cd272e824f849ae409a4ad21cf4c99fb9bbe2ed46aaa8ea9004f",
+      "finding": "Hicks expresses priority as age. Both readings give night the advantage of exactly one day.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.36",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L291-L292"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L253-L254",
+          "translationSha256": "1b25ce451933f55644f1758b86685b8f8c03d8e62aca41ab00cf7ba67e3ab9bf",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἡ",
+              "finding": "The dative μιᾷ ἡμέρᾳ measures the difference, making a single day the point of the joke."
+            }
+          ],
+          "lineReviewFinding": "Hicks expresses priority as age. Both readings give night the advantage of exactly one day."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-4",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-4#11-X-4",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L291-L292",
+      "originalSha256": "971b02e85f955b341f330e4e32995c43312d65869a241a914caed6c339a09bd9",
+      "finding": "Hicks renders the condition as a means of living well. Both readings take the object of blame to be what we do.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.36",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L291-L292"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-4",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L253-L254",
+          "translationSha256": "e2b0a123f07cdbf7549ca1b351fa5218d14972816d684d41258523ab6977dbe1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐὰν",
+              "finding": "The conditional ἐάν introduces the answer. The emphatic αὐτοί turns the judgement of others back on ourselves."
+            }
+          ],
+          "lineReviewFinding": "Hicks renders the condition as a means of living well. Both readings take the object of blame to be what we do."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-5",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-5#11-X-5",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296",
+      "originalSha256": "e453857a0b100c65dd79a4c8eec4f020751d9847291234161a959e9e820baed2",
+      "finding": "Hicks’s “docile” carries the older sense of being teachable. The English makes the reference to learning explicit.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.37",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-5",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L255-L257",
+          "translationSha256": "feaf0f2a6c3fd0276772b80a48007851b6fa7309322f663b681afd7c07847440",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ",
+              "finding": "Three qualities correspond to σῶμα, ψυχή and φύσις. The last adjective, εὐπαίδευτος, describes readiness to be taught."
+            }
+          ],
+          "lineReviewFinding": "Hicks’s “docile” carries the older sense of being teachable. The English makes the reference to learning explicit."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-6",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-6#11-X-6",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296",
+      "originalSha256": "745245efb8de4d9c3132b191a65bd748e59585dc7b7df552343127a905f7d386",
+      "finding": "Hicks speaks of ill-gotten gains and of words that prejudice the listener against confidants. Both warnings address the same person.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.37",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-6",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L255-L257",
+          "translationSha256": "1bf711c7a99b0c073ae05b4351b9ed142ac2b2c7b1023772f76db3e845028ee1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "The adverb κακῶς qualifies the way wealth is gained. The second prohibition concerns speech that can estrange people bound by trust."
+            }
+          ],
+          "lineReviewFinding": "Hicks speaks of ill-gotten gains and of words that prejudice the listener against confidants. Both warnings address the same person."
+        }
+      ]
+    },
+    {
+      "passage": "11-X-7",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-7#11-X-7",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296",
+      "originalSha256": "85aa4ccff2d68db6af3417391cbf32a47b1b4234572c953c76b9b2f7ac995d8a",
+      "finding": "Hicks calls the contributions “provision”. The imperative προσδέχου asks the listener to expect a return.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.37",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L294-L296"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-11-x-7",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L255-L257",
+          "translationSha256": "b3b9dee3f865df0ee2a90ad94b91dd1b9d963ae84f56c2916cc1bbdfd9786e41",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὓς",
+              "finding": "The pairing οὓς … τοὺς αὐτούς makes the support given to parents the measure of what to expect from children."
+            }
+          ],
+          "lineReviewFinding": "Hicks calls the contributions “provision”. The imperative προσδέχου asks the listener to expect a return."
+        }
+      ]
+    },
+    {
+      "passage": "12-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaximander/?translation=en-ai-reader-12-x-1#12-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L875-L879",
+      "originalSha256": "3875028b40bd737d90978fa3a48894e967ee87101f2433c088de6dcb82dc3e04",
+      "finding": "Hicks uses a singular speaker and supplies the aim of pleasing the boys. The Greek has the plural ἡμῖν and gives the boys as the reason.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.2",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L875-L879"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-12-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L668-L671",
+          "translationSha256": "3cc8b4b3763ace7e4e1361db3422cf69c27dd8f4df74336cb5a7ca287d1ab2e7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βέλτιον",
+              "finding": "The verbal adjective ᾀστέον expresses necessity, and βέλτιον specifies a better performance."
+            }
+          ],
+          "lineReviewFinding": "Hicks uses a singular speaker and supplies the aim of pleasing the boys. The Greek has the plural ἡμῖν and gives the boys as the reason."
+        }
+      ]
+    },
+    {
+      "passage": "21-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-x-1#21-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6123-L6127",
+      "originalSha256": "db49ce45ad54ce618d216dbbeb7c75fac3214238e526f502319da878f4a364cf",
+      "finding": "Hicks also repeats “wise” for σοφόν in its two grammatical roles, first as a predicate and then as the person recognised.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.20",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6123-L6127"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-21-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4586-L4589",
+          "translationSha256": "8705b59fded36fd7d9eab64ecb3fbc5f7499c01fcc512b5285d1cc97286adf55",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰκότως,",
+              "finding": "εἰκότως answers the preceding remark. The explanation makes wisdom a condition of recognising it in another."
+            }
+          ],
+          "lineReviewFinding": "Hicks also repeats “wise” for σοφόν in its two grammatical roles, first as a predicate and then as the person recognised."
+        }
+      ]
+    },
+    {
+      "passage": "22-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-x-2#22-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6029-L6031",
+      "originalSha256": "f41d8e27f9ef4adf2078744626129a6167609a0957c84c5ae32870cfbf6645fd",
+      "finding": "Hicks’s “take part in your civil life” corresponds to πολιτεύεσθαι. μεθʼ ὑμῶν makes the prospect of joining these very people part of the taunt.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.3",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6029-L6031"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-22-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4521-L4523",
+          "translationSha256": "234f693c42b1d7eca27386c0e0d37fa28cbf57db3b893b305cc970156158184e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τί,",
+              "finding": "The first question addresses the onlookers with the insult κάκιστοι. The demonstrative in the second points to the game."
+            }
+          ],
+          "lineReviewFinding": "Hicks’s “take part in your civil life” corresponds to πολιτεύεσθαι. μεθʼ ὑμῶν makes the prospect of joining these very people part of the taunt."
+        }
+      ]
+    },
+    {
+      "passage": "22-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-x-3#22-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6066-L6069",
+      "originalSha256": "f64145bbbbb6855844650c93bd8d442d19e2cecafe980869350b070190a530d3",
+      "finding": "Hicks also gives λαλῆτε the teasing sense of idle chatter.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.12",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6066-L6069"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-22-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4546-L4549",
+          "translationSha256": "c884903eed7d173fd61aa20d614505565a3adf1c0175b31bc58dc96c5c627b74",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἵνʼ",
+              "finding": "ἵνα introduces the purpose of the silence. The explicit ὑμεῖς puts the emphasis on the people asking."
+            }
+          ],
+          "lineReviewFinding": "Hicks also gives λαλῆτε the teasing sense of idle chatter."
+        }
+      ]
+    },
+    {
+      "passage": "24-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/alcmaeon/?translation=en-ai-reader-24-x-1#24-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5950-L5953",
+      "originalSha256": "bbe35587c88e9dd48900e635cb164d8d6d1350586372ff480b2e0005e5a63bcd",
+      "finding": "Hicks also understands the number two as a pairing. Neither the Greek nor his rendering identifies particular pairs.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.83",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5950-L5953"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-24-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4471-L4473",
+          "translationSha256": "850287dd13c2dcc69ac6b174d2d0bfb2435320a8f22ca6222d322bd1d0debfac",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δύο",
+              "finding": "δύο is predicated of τὰ πολλά, qualified by τῶν ἀνθρωπίνων. The saying concerns most human things."
+            }
+          ],
+          "lineReviewFinding": "Hicks also understands the number two as a pairing. Neither the Greek nor his rendering identifies particular pairs."
+        }
+      ]
+    },
+    {
+      "passage": "29-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-x-1#29-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6178-L6179",
+      "originalSha256": "2b37a23e3705c2f7d19c7ec63e5eaa278ea4bd33e9c7ea92bd612df1c3cbae1e",
+      "finding": "Hicks likewise takes fear of what Zeno is enduring as the motive. νῦν makes the contrast immediate.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.27",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6178-L6179"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-29-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4624-L4625",
+          "translationSha256": "8bfb35c997776b0c194016429ac24c22b3e7c813b44ea146b33e6eb006ff5842",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "θαυμάζω",
+              "finding": "θαυμάζω introduces the speaker’s astonishment at the bystanders’ cowardice. δουλεύετε describes their servitude to the tyrant."
+            }
+          ],
+          "lineReviewFinding": "Hicks likewise takes fear of what Zeno is enduring as the motive. νῦν makes the contrast immediate."
+        }
+      ]
+    },
+    {
+      "passage": "29-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-x-2#29-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6189-L6193",
+      "originalSha256": "0a6410c72b2387af768a9369c5228d97470b0e0d21b021ca07aca05238505543",
+      "finding": "Hicks distinguishes a pretence in the first clause from actual awareness in the second. The new English keeps that distinction.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.29",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6189-L6193"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-29-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4630-L4633",
+          "translationSha256": "a6fcfacf8d7d452749365bc0fadce37ba37724c796e1dbde926f2487ce171037",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐὰν",
+              "finding": "The two passive participles describe what others say to Zeno. The conditional sets abuse against praise."
+            }
+          ],
+          "lineReviewFinding": "Hicks distinguishes a pretence in the first clause from actual awareness in the second. The new English keeps that distinction."
+        }
+      ]
+    },
+    {
+      "passage": "31-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-x-1#31-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5830-L5832",
+      "originalSha256": "396da89082faa46445839469ef35079528d389b55f8f4b5696c476ad508447a2",
+      "finding": "Hicks gives the Latin name Agrigentum. The new English keeps the Greek name Acragas and the contrast between tomorrow and eternity.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.63",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5830-L5832"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-31-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4392-L4394",
+          "translationSha256": "83554d6fa077dbf072b20d6bb913effbf398543e316ad646bbe75161e6d12849",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀκραγαντῖνοι",
+              "finding": "τρυφῶσι describes luxurious living. The second verb concerns the houses people build for themselves."
+            }
+          ],
+          "lineReviewFinding": "Hicks gives the Latin name Agrigentum. The new English keeps the Greek name Acragas and the contrast between tomorrow and eternity."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-1#58-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5552-L5553",
+      "originalSha256": "20452488f74281ffa2c17ca5cb5ff992471de80833afc2d4a58da3b79751b87a",
+      "finding": "Hicks calls the third figure a young man. The explanation immediately after the quotation identifies him as a mature man, distinct from the youth.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.10",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5552-L5553"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-58-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4193-L4194",
+          "translationSha256": "8513207ad6f791a6ee286408eb150f7a14e4697d0c063a75e6891ae5c0c32c77",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Παῖς",
+              "finding": "The four periods each last twenty years. Their order is repeated in the four seasons, beginning with spring."
+            }
+          ],
+          "lineReviewFinding": "Hicks calls the third figure a young man. The explanation immediately after the quotation identifies him as a mature man, distinct from the youth."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-2#58-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5591-L5594",
+      "originalSha256": "c9fa83ab06ab62178acf480f4d7879f8e26296a2cdc148839a2da8ebbfbb7bcf",
+      "finding": "Hicks renders the second verb as “achieve”. The Greek ἔρεξα allows the more neutral “do”.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.22",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5591-L5594"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-58-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4220-L4224",
+          "translationSha256": "defb9f73b2bb8be2f438fcdf57a4c31f3f108dce5cd61631a1a8a85fc9b708ff",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πῆ",
+              "finding": "πῆ asks where the speaker went astray. The second question asks about action, the third about an unfulfilled obligation."
+            }
+          ],
+          "lineReviewFinding": "Hicks renders the second verb as “achieve”. The Greek ἔρεξα allows the more neutral “do”."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-1#59-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L910-L912",
+      "originalSha256": "f129aad17ae356bbc57c2afe3b81249afd22523e3443d4642612b660ac86387e",
+      "finding": "Hicks gives the opening as “Gently” and renders πατρίς as fatherland. The answer echoes the same word used in the question.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.7",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L910-L912"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L693-L695",
+          "translationSha256": "81bcfb9db20cec86fb103864b203c56773809b2756674e8bb70a780d989d537e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐφήμει,",
+              "finding": "The imperative εὐφήμει checks the questioner’s words. The emphatic καὶ σφόδρα intensifies the declaration of concern."
+            }
+          ],
+          "lineReviewFinding": "Hicks gives the opening as “Gently” and renders πατρίς as fatherland. The answer echoes the same word used in the question."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-2#59-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L921-L922",
+      "originalSha256": "9e175744ad67ac4842c1977d5b2b34651a1c60edfb0b209057b9ef393b9de0f5",
+      "finding": "Hicks’s “study” stresses inquiry. “Contemplate” keeps the sense of sustained looking as well.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.10",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L921-L922"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L701-L702",
+          "translationSha256": "0b4065b2f194c5235f29441b66527f8279a4bb4a0c68f101507657529b1f1331",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰς",
+              "finding": "The phrase εἰς θεωρίαν expresses purpose. The three genitives name what Anaxagoras contemplates."
+            }
+          ],
+          "lineReviewFinding": "Hicks’s “study” stresses inquiry. “Contemplate” keeps the sense of sustained looking as well."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-3#59-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L921-L922",
+      "originalSha256": "9ce80cd7e3a9b717639c7d68af371613a79fa4c34a833a89d77806110dc1a043",
+      "finding": "Hicks renders οὐσία as an estate. His note on the chronology makes the setting historically impossible.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.10",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L921-L922"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L701-L702",
+          "translationSha256": "583f4f198bceb358355c2a7c85a50808fb936b39286a4b72da495d61ae836e10",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τάφος",
+              "finding": "The genitive λελιθωμένης agrees with οὐσίας. It is the wealth that has turned to stone, and the tomb is its image."
+            }
+          ],
+          "lineReviewFinding": "Hicks renders οὐσία as an estate. His note on the chronology makes the setting historically impossible."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-4",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-4#59-X-4",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L924-L926",
+      "originalSha256": "34420f633727e666961c6e8bf3623b92315985fbb980190d37b74c5adae4dc10",
+      "finding": "Hicks also understands the comparison to hold across all starting places. Both readings name Hades as the destination.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.11",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L924-L926"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-4",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L703-L705",
+          "translationSha256": "94c74e0053cd572559ad9c5a17a48738b74df904275f6b80f8c17dec69fd1682",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πανταχόθεν",
+              "finding": "The adverb πανταχόθεν concerns the point of departure. The descent is the subject of ὁμοία."
+            }
+          ],
+          "lineReviewFinding": "Hicks also understands the comparison to hold across all starting places. Both readings name Hades as the destination."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-5",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-5#59-X-5",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L932-L933",
+      "originalSha256": "60ab00782ba3805a898b67280e5d23a938fefc17582a5d8905dd9e418750f692",
+      "finding": "Hicks identifies the others as the judges and spells out the death sentence. The shorter reading keeps the Greek pronouns.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.13",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L932-L933"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-5",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L709-L710",
+          "translationSha256": "4f302e37e574f5036056189ae3b4730c0e93f0c3bc77a221ff63ffcf384f45cb",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "κἀκείνων",
+              "finding": "Nature is the subject of the judicial verb κατεψηφίσατο. The paired pronouns put both parties under the same sentence."
+            }
+          ],
+          "lineReviewFinding": "Hicks identifies the others as the judges and spells out the death sentence. The shorter reading keeps the Greek pronouns."
+        }
+      ]
+    },
+    {
+      "passage": "59-X-6",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-x-6#59-X-6",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L932-L933",
+      "originalSha256": "f028ab9c2668b64393cd905941875fe272cbd435308c4992c8379a0143d8d738",
+      "finding": "Hicks conveys the sons’ mortality through “born to die”. The active participle also gives the father a role in the opening phrase.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 2.13",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L932-L933"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-59-x-6",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L709-L710",
+          "translationSha256": "04bbddb6552312a285d1469b4c2b249f2e6bf83026e19485b4b70a8124c18ecd",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ᾔδειν",
+              "finding": "The participle γεννήσας refers to the father. The plural θνητούς describes the sons whose mortality he already knew."
+            }
+          ],
+          "lineReviewFinding": "Hicks conveys the sons’ mortality through “born to die”. The active participle also gives the father a role in the opening phrase."
+        }
+      ]
+    },
+    {
+      "passage": "72-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxarchus/?translation=en-ai-reader-72-x-1#72-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6425-L6426",
+      "originalSha256": "82db6badb431634940e445cb5e36debd3744f6cfd8f5f376f9082ee040efd224",
+      "finding": "Hicks likewise understands the missing item as a dish to be served. The Greek uses the verb for setting food before a guest.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.58",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6425-L6426"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-72-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4818-L4819",
+          "translationSha256": "d480ca06a96a60ccd961c59095e508914237e1ab4ef6696381d394fed87eeef1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὦ",
+              "finding": "ὦ βασιλεῦ addresses Alexander. The final indefinite τινός leaves the satrap unnamed in the remark itself."
+            }
+          ],
+          "lineReviewFinding": "Hicks likewise understands the missing item as a dish to be served. The Greek uses the verb for setting food before a guest."
+        }
+      ]
+    },
+    {
+      "passage": "72-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxarchus/?translation=en-ai-reader-72-x-2#72-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6428-L6433",
+      "originalSha256": "d0bbd9e7dabb99393b79f172504456a976a1f4f297250a06c6811dbaedaa3b49",
+      "finding": "Hicks takes θύλακος as a pouch containing the person. The repetition of Anaxarchus’ name preserves the contrast between the container and its occupant.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.59",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6428-L6433"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-72-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4820-L4822",
+          "translationSha256": "65499318d0d52704ede705638d04c3fb2111f04994b32dc5bb45a63c0e8749b2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πτίσσε",
+              "finding": "The first πτίσσε is an imperative. The second clause denies that the blow reaches Anaxarchus himself."
+            }
+          ],
+          "lineReviewFinding": "Hicks takes θύλακος as a pouch containing the person. The repetition of Anaxarchus’ name preserves the contrast between the container and its occupant."
+        }
+      ]
+    },
+    {
+      "passage": "72-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxarchus/?translation=en-ai-reader-72-x-3#72-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6435-L6440",
+      "originalSha256": "07651c8cd6a483543abbce7aad802bf6d9c7060ccd94b78c40dcaa1f37155c36",
+      "finding": "Hicks supplies “veins” to describe where the ichor flows. The new English follows the Greek dative without naming a part of the body.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.60",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6435-L6440"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Separate witness outside the numbered DK collection."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-72-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4823-L4827",
+          "translationSha256": "87bb035c5aee68b4ff85132a631c11276c3e9e178e4e1cd3379c2a309eb113f1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τουτὶ",
+              "finding": "τουτί points to the blood. The negation introduces a verse about the fluid of the gods."
+            }
+          ],
+          "lineReviewFinding": "Hicks supplies “veins” to describe where the ichor flows. The new English follows the Greek dative without naming a part of the body."
+        }
+      ]
     }
   ],
   "lineReviewKey": "Each entry follows one verse, saying or group of clauses in source order. The incipit quotes its opening words. The start is a zero-based Unicode code-point offset in the reviewed original."

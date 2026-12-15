@@ -1,5 +1,5 @@
 import {usableMeaningQuery} from './meaning-core.js';
-import {capitalizeTranslationOpening} from './reader-edition.js';
+import {capitalizeTranslationOpening, passageReference} from './reader-edition.js';
 import {editionText} from './dialogue.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,8 +36,8 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
   status.textContent=result.status==='zero'||!result.matches?.length?'No close English match.':`${result.matches.length} possible match${result.matches.length===1?'':'es'}`;
   results.innerHTML=meaningResults(result);
  }
- function showUnsupported(){status.textContent='This browser cannot run paraphrase search.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or DK reference</button></p>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').disabled=true;}
- function showError(){status.textContent='Search could not finish in this browser.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or DK reference</button></p><button type="button" data-meaning-retry>Try again</button>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';}
+ function showUnsupported(){status.textContent='This browser cannot run paraphrase search.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or reference</button></p>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').disabled=true;}
+ function showError(){status.textContent='Search could not finish in this browser.';results.innerHTML='<p><button type="button" class="text-link" data-action="search">Search by word or reference</button></p><button type="button" data-meaning-retry>Try again</button>';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';}
  function getWorker(){
   if(worker)return worker;
   worker=new Worker(new URL('./meaning-worker.js',import.meta.url),{type:'module'});

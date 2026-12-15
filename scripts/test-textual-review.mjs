@@ -32,7 +32,10 @@ test('Published collation identifies the exact original and translation of each 
       if (reading.witnessEnglish?.text) assert.equal(row.contextTranslationSha256, digest(reading.witnessEnglish.text), key);
       assert.equal(row.sourceEdition, reading.sourceUrl, key);
       assert.ok(row.finding && row.witnesses.length && row.witnesses.every(w => w.citation && w.url), key);
-      if (row.diels.status === 'transcribed') {
+      if (fragment.supplement) {
+        assert.equal(row.diels.status, 'outside-dk', fragment.id);
+        assert.equal(fragment.dielsReference, undefined, fragment.id);
+      } else if (row.diels.status === 'transcribed') {
         assert.ok(row.diels.editions.length, key);
         for (const edition of row.diels.editions) {
           const german = fragment.translations.find(o => o.id === edition.edition)?.reading.fallbackTranslation;
@@ -83,7 +86,10 @@ test('The two reviews cover every displayed passage and identify its historical 
       placements++;
     }
     assert.equal(editions.size, 0, row.passage);
-    if (row.diels.status === 'transcribed') {
+    if (fragment.supplement) {
+      assert.equal(row.diels.status, 'outside-dk', fragment.id);
+      assert.equal(fragment.dielsReference, undefined, fragment.id);
+    } else if (row.diels.status === 'transcribed') {
       for (const record of row.diels.editions) {
         const german = fragment.translations.find(o => o.id === record.edition)?.reading.fallbackTranslation;
         assert.equal(german?.translator, 'Hermann Diels', row.passage);
@@ -534,4 +540,107 @@ test('Papyrus readings preserve the breaks and keep shorter printed selections a
   assert.match(play.english, /Nephele[\s\S]+Theseus[\s\S]+every die has been cast/);
   assert.match(play.dielsReference.note, /1927/);
   assert.match(play.sourceDossier.greek, /πατὴ\[ρ ἁ\]μαρτὼν/);
+});
+
+test('Supplementary readings have distinct quotations, citations and chapter-local numbers', () => {
+  const {fragments} = data('corpus');
+  const extra = fragments.filter(f => f.supplement);
+  const {summary, chapters} = data('coverage');
+  const dk = new Set(chapters.flatMap(ch => ch.expectedIds));
+  const sources = data('transmission').entries;
+  const normal = s => s.normalize('NFD').toLowerCase().replace(/[^\p{L}]/gu, '');
+  const originals = fragments.filter(f => !f.aliasOf).map(f => [f.id, normal(f.greek)]);
+  assert.equal(extra.length, summary.supplementaryEntries);
+  assert.equal(originals.length, summary.displayedPassages);
+  assert.equal(originals.length - extra.length, summary.dkDisplayedPassages);
+  for (const f of extra) {
+    assert.ok(!dk.has(f.id));
+    assert.equal(f.id, f.chapter + '-X-' + f.number.slice(1));
+    assert.match(f.number, /^X[1-9]\d*$/);
+    const greek = normal(f.greek);
+    assert.ok(greek && !originals.some(([id, text]) => id !== f.id && text.includes(greek)), f.id);
+    const source = sources[f.id];
+    assert.equal(source.kind, 'supplement');
+    assert.equal(source.reference, f.number + ' · ' + f.displayReference);
+    for (const option of f.translations) {
+      const reading = option.reading;
+      assert.equal(reading.greek, f.greek, option.id);
+      assert.ok(reading.editionScopeNote?.trim(), option.id);
+      assert.ok(source.options[option.id].witnesses.some(w => w.locator && w.sourceUrl === f.sourceUrl), option.id);
+    }
+  }
+});
+
+test('Checked English and the older renderings remain separately addressable', () => {
+  const {fragments} = data('corpus');
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  assert.match(byId.get('44-B-2').greek, /περαίνοντί τε καὶ οὐ περαίνοντι/);
+  assert.match(byId.get('44-B-2').english, /neither .* nor /);
+  assert.match(byId.get('44-B-13').english, /brain/);
+  assert.match(byId.get('68-B-156').english, /“thing”.*“nothing”/);
+  assert.match(byId.get('22-X-1').greek, /νουμην\[ί\]ην.*πλεῦνας\.$/);
+  assert.match(byId.get('22-X-1').english, /\[the moon\]/);
+  assert.equal(byId.get('11-X-1').greek.split('\n').length, 4);
+  const credits = new Map(data('attribution').translations.map(c => [c.fragmentId + '/' + c.optionId, c]));
+  for (const id of ['11-X-1', '23-B-30', '31-B-157', '44-B-2', '44-B-13', '68-B-156', '75-B-3', '75-B-4']) {
+    const f = byId.get(id);
+    const options = f.translations.filter(o => o.language === 'en');
+    assert.ok(options.some(o => o.reading.translationKind === 'ai'), id);
+    assert.ok(options.some(o => o.reading.translationKind !== 'ai' && o.reading.translator && o.reading.translator !== 'AI translation'), id);
+    for (const o of options) {
+      const anchor = o.id === f.defaultTranslationId ? id : 'edition-' + id + '-' + o.id;
+      const link = credits.get(id + '/' + o.id).readerUrl;
+      assert.ok(link.endsWith('?translation=' + o.id + '#' + anchor), link);
+    }
+  }
+});
+
+test('Every historical text has a matching original and translation checksum in one register', () => {
+  const historical = data('historical-textual-review');
+  const ai = data('ai-textual-review');
+  const editions = new Map();
+  function record(key, value) {
+    assert.ok(!editions.has(key), key);
+    editions.set(key, value);
+  }
+  for (const row of historical.entries) {
+    for (const e of row.editions) {
+      record(row.passage + '/' + e.edition, {
+        ...e, originalSha256: e.editionOriginalSha256 || row.originalSha256
+      });
+    }
+  }
+  for (const row of ai.entries) {
+    for (const e of row.parallelEditions || []) record(row.passage + '/' + e.edition, e);
+  }
+  assert.equal(editions.size, historical.summary.editionPlacements + ai.summary.parallelEditionPlacements);
+  for (const f of [...data('corpus').fragments, ...data('originals').fragments]) {
+    if (f.aliasOf) continue;
+    for (const {id, reading} of f.translations) {
+      if (reading.translationKind === 'ai') continue;
+      const key = f.id + '/' + id;
+      const e = editions.get(key);
+      assert.ok(e, key);
+      assert.equal(e.originalSha256, digest(reading.greek || f.greek), key);
+      assert.equal(e.translationSha256, digest(reading.english || reading.fallbackTranslation.text), key);
+      assert.equal(e.source, reading.fallbackTranslation?.sourceUrl || reading.translationSourceUrl, key);
+      editions.delete(key);
+    }
+  }
+  assert.equal(editions.size, 0);
+});
+
+test('Static credits open the named edition even after a change of default', () => {
+  const html = readFileSync(new URL('../site/attribution/index.html', import.meta.url), 'utf8');
+  const links = new Map();
+  for (const [, id, link] of html.matchAll(/data-credit-option="([^"]+)" href="([^"]+)"/g)) {
+    assert.ok(!links.has(id), id);
+    links.set(id, link);
+  }
+  for (const credit of data('attribution').translations) {
+    const key = credit.fragmentId + '/' + credit.optionId;
+    assert.equal(links.get(key), credit.readerUrl, key);
+    links.delete(key);
+  }
+  assert.equal(links.size, 0);
 });

@@ -269,13 +269,28 @@ def validate_reader_data(output, base_path='/'):
     if english_units != summary['sourceEditionUnitsWithEnglish']:
         raise ValueError('English coverage disagrees with the Diels source selection.')
     inventory = json.loads((data / 'untranslated-fragments.json').read_bytes())
-    included = {f['id'] for f in fragments}
+    all_ids = {f['id'] for f in fragments}
+    included = {f['id'] for f in fragments if not f.get('supplement')}
+    supplements = all_ids - included
+    for f in fragments:
+        if f['id'] not in supplements:
+            continue
+        if (f['supplement'] not in ('quotations', 'sayings')
+                or f['id'] != f"{f['chapter']}-X-{f['number'][1:]}"
+                or not re.fullmatch(r'X[1-9][0-9]*', f['number'])
+                or transmission[f['id']]['kind'] != 'supplement'
+                or not f.get('greek') or not f.get('displayReference')
+                or not all(o['reading'].get('editionScopeNote') for o in f['translations'])):
+            raise ValueError('Incomplete supplementary quotation ' + f['id'])
     separate = {r['id'] for r in inventory['entries']}
     editorial = json.loads((data / 'non-fragments.json').read_bytes())['entries']
     excluded = {r['id'] for r in editorial if r['collection'] == 'DK'}
     excluded_sources = {r['id'] for r in editorial if r['collection'] == 'Diels 1922'}
     expected = {i for chapter in coverage['chapters'] for i in chapter['expectedIds']}
-    if (len(included) != len(fragments) or len(separate) != len(inventory['entries'])
+    if (len(all_ids) != len(fragments) or supplements & expected
+            or len(supplements) != summary['supplementaryEntries']
+            or len(included) != summary['translatedEntries']
+            or len(separate) != len(inventory['entries'])
             or included & separate or excluded & (included | separate)
             or included | separate | excluded != expected
             or inventory['entries'] != coverage['untranslatedEntries']
@@ -283,7 +298,7 @@ def validate_reader_data(output, base_path='/'):
         raise ValueError('The reader and inventory do not account for the expected DK references.')
     retired = excluded | excluded_sources
     if (len(retired) != len(editorial) or retired & {f['id'] for f in originals}
-            or set(transmission) != included | {f['id'] for f in originals}
+            or set(transmission) != all_ids | {f['id'] for f in originals}
             or summary['excludedReferences'] != len(excluded)
             or summary['excludedSourceUnits'] != len(excluded_sources)):
         raise ValueError('Excluded records disagree with the corpus or source directory.')
@@ -355,7 +370,7 @@ def validate_reader_data(output, base_path='/'):
 
 def build_concordance_collection(output):
     collection = json.loads((output / 'data/corpus.json').read_bytes())['fragments']
-    fields = ('id', 'chapter', 'number', 'dk', 'displayReference', 'defaultTranslationId', 'greek')
+    fields = ('id', 'chapter', 'number', 'dk', 'displayReference', 'supplement', 'defaultTranslationId', 'greek')
     originals = [{key: passage[key] for key in fields if key in passage}
                  for passage in collection if not passage.get('aliasOf') and not passage.get('originalEdition')]
     target = output / 'data/concordance.json'

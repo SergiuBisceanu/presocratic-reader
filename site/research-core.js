@@ -1,4 +1,4 @@
-import {findEdition} from './reader-edition.js';
+import {findEdition, passageReference} from './reader-edition.js';
 
 // Search the default originals in the included reading collection.
 // Morpheus/LSJ mappings supply candidates, never contextual disambiguation.
@@ -71,7 +71,7 @@ export function createResearchIndex(fragments, dictionary, authors = []) {
     seen.add(fragment.id);
     const {reading,translationId} = defaultOriginal(fragment), text = String(reading.greek || ''), tokens = tokenizeGreek(text);
     const author = authorMap.get(Number(fragment.chapter));
-    const passage = {id:fragment.id, chapter:Number(fragment.chapter), author:author?.name || fragment.author || '', slug:author?.slug || '', reference:fragment.displayReference || 'DK ' + (fragment.dk || fragment.id.replaceAll('-', ' ')), number:fragment.number ?? fragment.id, translationId, text, tokens};
+    const passage = {id:fragment.id, chapter:Number(fragment.chapter), author:author?.name || fragment.author || '', slug:author?.slug || '', reference:passageReference(fragment), number:fragment.number ?? fragment.id, translationId, text, tokens};
     for (const token of tokens) {
       if (!formCache.has(token.form)) formCache.set(token.form, dictionaryCandidates(dictionary, token.form));
       const lookup = formCache.get(token.form);

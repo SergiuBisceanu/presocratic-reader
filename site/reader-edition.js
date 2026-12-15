@@ -113,13 +113,21 @@ export const translationLanguages = {
   en: 'English', de: 'German', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese'
 };
 
+export const chapterEditions = {
+  diels: 'Hermann Diels · German', ai: 'English · AI translation'
+};
+
 export function isDielsEdition(option) {
   return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
 }
 
+export function isEnglishAI(option) {
+  return option.language === 'en' && option.reading.translationKind === 'ai';
+}
+
 export function editionForLanguage(fragment, language, remembered) {
   const options = fragment.translations.filter(option =>
-    language === 'diels' ? isDielsEdition(option) : option.language === language
+    language === 'diels' ? isDielsEdition(option) : language === 'ai' ? isEnglishAI(option) : option.language === language
   );
   if (remembered && options.includes(remembered)) return remembered;
   const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
@@ -127,9 +135,58 @@ export function editionForLanguage(fragment, language, remembered) {
   return candidates.find(option => option.reading.translationKind !== 'ai') || candidates[0];
 }
 
+// X numbers belong to this reader. The ancient citation travels with them
+// even outside the chapter (saved passages, searches and copied text).
+export function passageReference(fragment) {
+  const citation = fragment.displayReference || fragment.dk;
+  const extra = fragment.id?.match(/^\d+-X-(\d+)$/);
+  if (fragment.supplement || extra) {
+    if (/^X\d+\b/.test(citation)) return citation;
+    const number = fragment.number || (extra && 'X' + extra[1]);
+    return [number, citation].filter(Boolean).join(' · ');
+  }
+  return fragment.displayReference || 'DK ' + (fragment.dk || fragment.id.replaceAll('-', ' '));
+}
+
+// Keep the cards, jump selector and previous/next navigation in one order.
+export function chapterSections(passages, evidence = new Map()) {
+  const sections = [
+    {key:'main', label:'', members:[]},
+    {key:'words', label:'Words and expressions', members:[]},
+    {key:'testimony', label:'Indirect and disputed evidence', members:[]},
+    {key:'quotations', label:'Additional quotations', members:[]},
+    {key:'sayings', label:'Attributed sayings', members:[]}
+  ];
+  for (const passage of passages) {
+    const key = passage.supplement || evidence.get(passage.id)?.group;
+    const section = sections.find(item => item.key === key) || sections[0];
+    section.members.push(passage);
+  }
+  return sections.filter(section => section.members.length);
+}
+
+export function supplementQuery(value) {
+  const parts = value.match(/^(?:(\d+)[\s.·-]*)?x[\s.·-]*(\d+)$/i);
+  if (!parts) return null;
+  return {chapter:parts[1] ? Number(parts[1]) : null, section:'X', number:String(Number(parts[2]))};
+}
+
+export function matchesReference(base, ref) {
+  if (!ref || base.originalEdition) return false;
+  return [base.id, ...(base.aliases || [])].some(id => {
+    const m = id.match(/^(\d+)-([BSX])-(\d+[a-z]?)$/i);
+    if (!m || (ref.chapter != null && Number(m[1]) !== ref.chapter)) return false;
+    if (ref.section && m[2].toUpperCase() !== ref.section) return false;
+    if (!ref.number) return true;
+    const [first, last] = ref.number.split('-');
+    return last ? m[3].localeCompare(first, undefined, {numeric:true}) >= 0
+      && m[3].localeCompare(last, undefined, {numeric:true}) <= 0 : m[3].toLowerCase() === first;
+  });
+}
+
 // Relative edition URLs also work in the static reader under a project subpath.
 export function chapterTranslationIndex(fragments) {
-  const groups = {...translationLanguages, diels: 'Hermann Diels · German'};
+  const groups = {...translationLanguages, ...chapterEditions};
   const escape = value => String(value).replace(/[&<>"']/g, ch =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
   return Object.entries(groups).map(([code, name]) => {
@@ -139,7 +196,7 @@ export function chapterTranslationIndex(fragments) {
       if (!edition) continue;
       const anchor = edition.id === fragment.defaultTranslationId ? fragment.id : 'edition-' + fragment.id + '-' + edition.id;
       const href = '?translation=' + encodeURIComponent(edition.id) + '#' + encodeURIComponent(anchor);
-      const reference = fragment.displayReference || 'DK ' + fragment.dk;
+      const reference = passageReference(fragment);
       links.push('<a data-close-dialog href="' + escape(href) + '" aria-label="' + escape(reference + ' · ' + name) + '">' + escape(fragment.number) + '</a>');
     }
     if (!links.length) return '';

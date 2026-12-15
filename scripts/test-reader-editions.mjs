@@ -3,7 +3,13 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
-import {findEdition,readingForOption,readerSearchFields,capitalizeTranslationOpening,capitalizeTranslationMarkup} from '../site/reader-edition.js';
+import {
+  findEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
+  chapterSections, chapterTranslationIndex, editionForLanguage, passageReference, matchesReference, supplementQuery
+} from '../site/reader-edition.js';
+import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
+import {chunkTranslations} from '../site/meaning-core.js';
+import {createResearchIndex} from '../site/research-core.js';
 
 // A selector that changed the underlying fragment in place could otherwise appear
 // to agree with its own mutated "expected" value.
@@ -124,7 +130,16 @@ test('Every revised AI reading and every printed Diels plate has a source', () =
       }
       const record = fragment.dielsReference;
       const hasDiels = options.some(o => o.reading.fallbackTranslation?.translator === 'Hermann Diels');
-      assert.ok(hasDiels || record, fragment.id + ' has no Diels edition evidence');
+      if (fragment.supplement) {
+        assert.equal(file, 'corpus');
+        assert.ok(['quotations','sayings'].includes(fragment.supplement), fragment.id);
+        assert.match(fragment.number, /^X[1-9]\d*$/);
+        assert.equal(fragment.id, fragment.chapter + '-X-' + fragment.number.slice(1));
+        assert.ok(fragment.displayReference && fragment.sourceUrl && fragment.greek?.trim(), fragment.id);
+        assert.doesNotMatch(passageReference(fragment), /\bDK\b/);
+      } else {
+        assert.ok(hasDiels || record, fragment.id + ' has no Diels edition evidence');
+      }
       if (record) assert.ok(record.note && record.sourceUrl, fragment.id);
       if (record?.plate) {
         assert.match(record.plate.image, /^\/art\/diels\/[\w-]+\/\d+\.webp$/);
@@ -244,8 +259,7 @@ test('An English edition reused for the same witness has the same selected text'
   }
 });
 
-test('Chapter indexes link to the available language and the exact printed edition', async () => {
-  const {chapterTranslationIndex, editionForLanguage} = await import('../site/reader-edition.js');
+test('Chapter indexes link to the available language and the exact edition', () => {
   const make = (id, language, reading={}) => ({id,language,reading});
   const ai = make('ai','en',{translationKind:'ai'});
   const whole = make('whole','en');
@@ -255,12 +269,69 @@ test('Chapter indexes link to the available language and the exact printed editi
   const f = {id:'sample',dk:'1 B 2',number:'2',defaultTranslationId:whole.id,translations:[excerpt,ai,whole,other,diels]};
   assert.equal(editionForLanguage(f,'en'),whole);
   assert.equal(editionForLanguage(f,'en',ai),ai);
+  assert.equal(editionForLanguage(f,'ai',whole),ai);
   assert.equal(editionForLanguage(f,'diels'),diels);
   assert.equal(editionForLanguage(f,'pt'),undefined);
   const links=chapterTranslationIndex([f]);
   assert.match(links,/\?translation=whole#sample"/);
   assert.match(links,/\?translation=diels-de#edition-sample-diels-de"/);
+  assert.match(links,/English · AI translation/);
+  assert.match(links,/\?translation=ai#edition-sample-ai"/);
   assert.doesNotMatch(links,/Portuguese|translation=excerpt/);
+  const noEnglishAI = {...f, translations:[whole, make('ia','es',{translationKind:'ai'})]};
+  assert.equal(editionForLanguage(noEnglishAI,'ai',whole),undefined);
+  assert.doesNotMatch(chapterTranslationIndex([noEnglishAI]), /English · AI translation/);
+});
+
+test('Chapter navigation follows the cards with quotations and sayings after both evidence groups', () => {
+  const readings = freezeTree([
+    {id:'11-X-2',supplement:'sayings'}, {id:'11-B-4'}, {id:'11-B-1'},
+    {id:'11-X-1',supplement:'quotations'}, {id:'11-B-3'}, {id:'11-B-2'}
+  ]);
+  const evidence = new Map([
+    ['11-B-4',{group:'testimony'}], ['11-B-3',{group:'words'}], ['11-X-2',{group:'testimony'}]
+  ]);
+  const sections = chapterSections(readings, evidence);
+  assert.deepEqual(sections.map(s=>s.key), ['main','words','testimony','quotations','sayings']);
+  assert.deepEqual(sections.flatMap(s=>s.members.map(f=>f.id)),
+    ['11-B-1','11-B-2','11-B-3','11-B-4','11-X-1','11-X-2']);
+  assert.deepEqual(chapterSections([readings[0]]).map(s=>s.label), ['Attributed sayings']);
+});
+
+test('X citations stay distinct from DK references in the reader, source directory and search indexes', () => {
+  const author = {name:'Thales', slug:'thales', dk:11};
+  const authors = new Map([[11, author]]);
+  const extra = freezeTree({
+    id:'11-X-1', chapter:11, number:'X1', supplement:'quotations', displayReference:'Lives 1.35 · Song',
+    defaultTranslationId:'ai', greek:'λόγος', translations:[{id:'ai', language:'en',
+      reading:{translationKind:'ai',english:'A word.'}}]
+  });
+  const label = 'X1 · Lives 1.35 · Song';
+  assert.equal(passageReference(extra),label);
+  assert.equal(passageReference({dk:'11 B 1'}),'DK 11 B 1');
+  assert.match(chapterTranslationIndex([extra]),/\?translation=ai#11-X-1" aria-label="X1 · Lives 1.35 · Song · English · AI translation">X1<\/a>/);
+  assert.equal(chunkTranslations([extra],[author])[0].reference,label);
+  assert.equal(createResearchIndex([extra],{forms:{},entries:{}},[author]).passages[0].reference,label);
+
+  const data = {sources:[{id:'dl',name:'Diogenes Laertius',passages:[]}],entries:{}};
+  for (const id of ['11-B-1', '11-X-1', '11-X-10']) {
+    data.sources[0].passages.push({id,chapter:11,translationId:'ai'});
+    data.entries[id] = {defaultTranslationId:'ai',options:{ai:{}},reference:extra.displayReference};
+  }
+  for (const query of ['11 X 1','11-X-1','011x01','X1']) {
+    const ref = supplementQuery(query);
+    assert.ok(matchesReference(extra,ref));
+    assert.ok(!matchesReference({id:'11-B-1'},ref));
+    const groups = sourceGroups(data,authors,{query});
+    assert.deepEqual(groups[0].passages.map(p=>p.id),[extra.id]);
+    const markup = sourceDirectoryMarkup(groups,data,authors);
+    assert.ok(markup.includes('Thales · ' + label));
+    assert.match(markup,/witness=1#11-X-1/);
+    assert.doesNotMatch(markup,/\bDK\b/);
+  }
+  assert.equal(supplementQuery('DK 11 X1'),null);
+  assert.equal(matchesReference(extra,{chapter:11,section:'B'}),false);
+  assert.equal(matchesReference(extra,{chapter:11}),true);
 });
 
 test('Every chapter has a current translation index without JavaScript', () => {
