@@ -1701,6 +1701,20 @@
       "witness": "Clement, Stromata 5.119 · Diels 1922, p. 129",
       "note": "Clement quotes these verses under Epicharmus’s name. Diels prints the Republic under Chrysogonus and marks its attribution to Epicharmus as spurious.",
       "sourceUrl": "https://archive.org/details/diefragmentederv01dieluoft/page/129/mode/1up"
+    },
+    "70-B-3": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Athenaeus, The Learned Banqueters 4.82",
+      "note": "Athenaeus reports what Metrodorus wrote about Marsyas. The attribution interrupts the Greek sentence.",
+      "sourceUrl": "https://www.digitalathenaeus.org/tools/KaibelText/indexTOtext.php?T=1000&passage=4.82"
+    },
+    "70-B-6": {
+      "kind": "report",
+      "attribution": "indirect",
+      "witness": "Plutarch, Table Talk 6.2, 694a",
+      "note": "Plutarch reports the custom from Metrodorus’ Ionian history. His introduction is in the source context.",
+      "sourceUrl": "https://www.gutenberg.org/cache/epub/78851/pg78851-images.html"
     }
   }
 }

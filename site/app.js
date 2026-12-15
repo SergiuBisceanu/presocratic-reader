@@ -149,16 +149,20 @@ function availableLabel(a){const n=translatedCount(a.dk);return n?n+' translated
 function footer(){return `<footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts & licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer>`}
 
 function listedThinkers(){return state.authors.filter(avail).sort((a,b)=>a.dk-b.dk)}
-function thinkerSearchText(a){return norm([a.name,...(a.aliases||[]),briefs[a.dk]?.[0]||'',String(a.dk),'DK '+a.dk,'DK '+String(a.dk).padStart(2,'0')].join(' '))}
+function thinkerSearchText(a){return norm([a.name,...Object.keys(a.contributors||{}),...(a.aliases||[]),briefs[a.dk]?.[0]||'',String(a.dk),'DK '+a.dk,'DK '+String(a.dk).padStart(2,'0')].join(' '))}
 function bindCatalogue(){
  const input=$('#index-search');
  if(!input)return;
  const items=$$('.thinker-list .thinker'),context=$('#catalogue-context'),defaultText=context.textContent;
- const authors=new Map(), searchTerms=new Map(items.map(item=>[item,norm(item.textContent)]));
+ const authors=new Map(), contributors=new Map(), searchTerms=new Map(items.map(item=>[item,norm(item.textContent)]));
  function filter(){
   const query=norm(input.value).trim();let count=0;
   for(const item of items){
    const matches=searchTerms.get(item).includes(query);
+   if(contributors.has(item)){
+    const match=Object.entries(contributors.get(item)).find(([name])=>norm(name)===query);
+    item.hash=match ? match[1] : '';
+   }
    item.closest('li').hidden=!matches;
    if(matches)count++;
   }
@@ -170,7 +174,9 @@ function bindCatalogue(){
   for(const author of catalogue.entries)authors.set(author.slug,author);
   for(const item of items){
    const slug=new URL(item.href).pathname.split('/').filter(Boolean).pop();
-   if(authors.has(slug))searchTerms.set(item,thinkerSearchText(authors.get(slug)));
+   const author=authors.get(slug);
+   if(author)searchTerms.set(item,thinkerSearchText(author));
+   if(author?.contributors)contributors.set(item,author.contributors);
   }
   filter();
   const last=readStore('last',null),resume=$('a.home-action');
@@ -431,6 +437,12 @@ function chapterAppendices(sections) {
  );
  return links.length ? '<nav class="chapter-appendices" aria-label="Chapter appendices">' + links.join('') + '</nav>' : '';
 }
+function contributorLinks(a) {
+ if(!a.contributors)return '';
+ const links=Object.entries(a.contributors).map(([name,id])=>`<a href="#${esc(id)}">${esc(name)}</a>`);
+ if(a.dk===10)links.push('<a href="/read/thales/">Thales ↗</a>');
+ return `<nav class="chapter-contributors" aria-label="${esc(a.name)}">${links.join('')}</nav>`;
+}
 function chapterExtentLinks(a) {
  const poem = a.dk === 28 ? '<a class="poem-link" href="/read/parmenides/poem/">Read the surviving poem <span aria-hidden="true">→</span></a>' : '';
  const papyri = a.dk === 31 ? '<a class="poem-link" href="/read/empedocles/papyri/">Read the papyrus fragments <span aria-hidden="true">→</span></a>' : '';
@@ -447,7 +459,7 @@ function renderReader(a,id){
  state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
  document.title=a.name+' · The Presocratic Reader';document.body.classList.remove('home-page','attribution-document');document.body.classList.add('reader-page');$('.progress')?.remove();$('.reading-position')?.remove();document.body.insertAdjacentHTML('beforeend','<div class="progress" aria-hidden="true"><span></span></div><nav class="reading-position" aria-label="Passage navigation"><button data-action="previous-fragment" aria-label="Previous fragment" title="Previous fragment (K)">←</button><span class="reading-location" aria-live="off"></span><button data-action="next-fragment" aria-label="Next fragment" title="Next fragment (J)">→</button></nav>');
  const n=state.currentFragments.length,b=briefs[a.dk]||[],art=artworkFigure(a);const choices=getFragments(a.dk).length&&getOriginals(a.dk).length?`<select class="edition-select" id="edition-select" aria-label="Text edition"><option value="parallel" ${state.currentEdition==='parallel'?'selected':''}>Reading collection</option><option value="original" ${state.currentEdition==='original'?'selected':''}>Diels 1922</option></select>`:'';
- $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(sections)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a,sections):emptyAuthor(a)}</div></div>`;
+ $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}${contributorLinks(a)}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(sections)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a,sections):emptyAuthor(a)}</div></div>`;
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
@@ -605,6 +617,10 @@ function coverage(){
  if(!a){location.assign('/coverage/');return}
  const c=auditFor(a.dk), originals=getOriginals(a.dk).length;
  const extra = getFragments(a.dk).filter(f => f.supplement).length;
+ if(c?.expectedCount===0&&extra){
+  openInfo(a.name+' · Coverage',`<p>DK ${a.dk} has no numbered B section. The reader includes ${extra} separately numbered passages with English translations.</p><p><a href="/sources/?chapter=${a.dk}">Ancient sources</a> · <a href="/coverage/#chapter-${a.dk}">Full inventory</a></p>`);
+  return;
+ }
  openInfo(a.name+' · Coverage',`<p>DK ${a.dk} · ${c?`${c.includedCount} of ${c.expectedCount} references included. ${c.includedCount} have English translations.`:`${getFragments(a.dk).length} reading passages.`}</p>${extra ? `<p>${extra} additional ${extra===1?'passage':'passages'} outside the DK fragment numbering.</p>` : ''}${(c?.excludedIds?.length||c?.excludedSourceIds?.length)?`<p><a href="/coverage/#non-fragments-${a.dk}">References outside the reader</a></p>`:''}${c?.withheldIds.length?`<p><a href="/coverage/#gaps-${a.dk}" data-close-dialog>View ${c.withheldIds.length} omitted reference${c.withheldIds.length===1?'':'s'}</a></p>`:''}${originals?`<p>Diels 1922 supplies ${originals} overlapping source passage${originals===1?'':'s'} with its own numbering.</p>`:''}<p>${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</p><p><a href="/attribution/#editions" data-close-dialog>Text editions</a> · <a href="/coverage/" data-close-dialog>Full inventory</a></p>`);
 }
 function renderCoverage(){
@@ -819,7 +835,13 @@ function searchCollection(query,scope='all'){
  const q=query.trim().replace(/^"(.*)"$/s,'$1'),nq=searchText(q);
  const language=searchLanguage(scope);
  const namedThinker=language&&state.authors.find(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>name&&searchText(name)===nq));
- const reference=referenceQuery(q)||(namedThinker?{chapter:namedThinker.dk}:null);
+ let reference=referenceQuery(q)||(namedThinker?{chapter:namedThinker.dk}:null);
+ if(language&&!reference){
+  for(const author of state.authors){
+   const speaker=Object.keys(author.contributors||{}).find(name=>searchText(name)===nq);
+   if(speaker){reference={chapter:author.dk,speaker};break}
+  }
+ }
  if(!/[\p{L}\p{N}]/u.test(nq))return {q,reference,authors:[],hits:[],valid:false};
  const authors=reference||language||scope==='witnesses'?[]:state.authors.filter(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>searchText(name).includes(nq)));
  const texts=scope==='reading'?state.fragments:scope==='witnesses'?state.originals:[...state.fragments,...state.originals];

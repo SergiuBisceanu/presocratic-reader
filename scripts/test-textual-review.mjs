@@ -2,12 +2,47 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
+import {chapterSections, matchesReference} from '../site/reader-edition.js';
 
 function data(name) {
   return JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url)));
 }
 
 const digest = text => createHash('sha256').update(text, 'utf8').digest('hex');
+
+test('The Sages have individual reading links without changing the DK inventory', () => {
+  const {fragments} = data('corpus');
+  const {contributors} = data('catalogue').entries.find(a => a.dk === 10);
+  const sages = chapterSections(fragments.filter(f => f.chapter === 10)).flatMap(s => s.members);
+  assert.deepEqual(new Set(sages.map(f => f.speaker)), new Set(Object.keys(contributors)));
+  for (const [speaker, id] of Object.entries(contributors)) {
+    const matches = fragments.filter(f => matchesReference(f, {chapter:10, speaker}));
+    assert.equal(sages.find(f => f.speaker === speaker).id, id);
+    assert.deepEqual(matches, sages.filter(f => f.speaker === speaker));
+    assert.ok(matches.every(f => f.displayReference.startsWith(speaker + ' · ')));
+  }
+  for (const chapter of [10, 83]) {
+    const inventory = data('coverage').chapters.find(c => c.chapter === chapter);
+    assert.equal(inventory.expectedCount, 0);
+    const extra = fragments.filter(f => f.chapter === chapter);
+    assert.ok(extra.length && extra.every(f => f.supplement && f.type === 'X'));
+  }
+});
+
+test('Quoted clauses stop at the ancient attribution and preserve the separate context', () => {
+  const texts = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  assert.equal(texts.get('83-X-1').greek, 'ἐγγυητὴς ἀλλήλοις τῶν δικαίων.');
+  assert.equal(texts.get('83-X-2').greek, 'εὐγενείας μὲν οὖν ἀφανὲς τὸ κάλλος, ἐν λόγῳ δὲ τὸ σεμνόν.');
+  const reports = data('lexical-witnesses').entries;
+  for (const id of ['70-B-3', '70-B-6']) assert.equal(reports[id].attribution, 'indirect');
+  const custom = texts.get('70-B-6');
+  assert.ok(custom.witnessContext.greek.endsWith('ἱστορεῖ γὰρ ὅτι ' + custom.greek));
+  assert.ok(custom.greek.startsWith('Σμυρναῖοι'));
+  for (const {reading} of custom.translations) {
+    assert.equal(reading.greek, custom.greek);
+    assert.doesNotMatch(reading.english || reading.fallbackTranslation.text, /Metrodor|\n\n/iu);
+  }
+});
 
 test('Published collation identifies the exact original and translation of each reviewed AI edition', () => {
   const review = data('ai-textual-review');

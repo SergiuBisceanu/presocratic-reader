@@ -173,6 +173,7 @@ export function supplementQuery(value) {
 
 export function matchesReference(base, ref) {
   if (!ref || base.originalEdition) return false;
+  if (ref.speaker && base.speaker !== ref.speaker) return false;
   return [base.id, ...(base.aliases || [])].some(id => {
     const m = id.match(/^(\d+)-([BSX])-(\d+[a-z]?)$/i);
     if (!m || (ref.chapter != null && Number(m[1]) !== ref.chapter)) return false;
