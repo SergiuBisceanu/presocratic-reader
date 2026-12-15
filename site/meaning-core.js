@@ -1,3 +1,5 @@
+import {passageReference} from './reader-edition.js';
+
 // Semantic retrieval only: every returned word comes from the indexed reading.
 export const MEANING_DIMENSIONS = 384;
 // Conservative development-set gate; cosine similarity is not a probability.
@@ -24,7 +26,7 @@ export function chunkTranslations(fragments, authors=[], {maxWords=90, overlap=2
         const key=fragment.id+'|'+option.id+'|'+start+'|'+end;
         if(seen.has(key))return;
         seen.add(key);
-        const chunk={id:fragment.id,chapter:Number(fragment.chapter),author:author?.name||fragment.author||'',slug:author?.slug||'',reference:fragment.displayReference||'DK '+fragment.dk,translationId:option.id,text:text.slice(start,end),start,end,sourceTextLength:text.length,credit:[option.reading.translator||option.reading.englishCredit,option.reading.translationEdition].filter(Boolean).join(' · ')};
+        const chunk={id:fragment.id,chapter:Number(fragment.chapter),author:author?.name||fragment.author||'',slug:author?.slug||'',reference:passageReference(fragment),translationId:option.id,text:text.slice(start,end),start,end,sourceTextLength:text.length,credit:[option.reading.translator||option.reading.englishCredit,option.reading.translationEdition].filter(Boolean).join(' · ')};
         // A short sentence may begin in the middle of a verse quotation. Keep
         // its exact embedding but return enough original surrounding words.
         if(chunk.text.split(/\s+/u).length<30&&chunk.text.length<text.trim().length){

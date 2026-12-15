@@ -11,7 +11,8 @@ CARD = re.compile(r'((?:<span id="[^"]+" aria-hidden="true"></span>)?)'
 NOTE = re.compile(r'<p class="witness-evidence"[^>]*>.*?</p>', re.S)
 START, END = '<!-- reviewed evidence begins -->', '<!-- reviewed evidence ends -->'
 SUPPLEMENT = '<details class="original-edition-sources">'
-LABELS = {'words': 'Words and expressions', 'testimony': 'Indirect and disputed evidence'}
+LABELS = {'words': 'Words and expressions', 'testimony': 'Indirect and disputed evidence',
+          'quotations': 'Additional quotations', 'sayings': 'Attributed sayings'}
 STATUS = {'uncertain': 'Uncertain attribution', 'spurious': 'Spurious attribution',
           'reassigned': 'Reassigned', 'indirect': 'Indirect testimony'}
 FORMS = {'word': 'Isolated word', 'terms': 'Separate terms', 'expression': 'Expression',
@@ -31,9 +32,9 @@ def witness_note(entry, group):
             f'rel="external">{escape(entry["witness"])}</a></p>')
 
 
-def group_cards(section, register, order):
+def group_cards(section, register, order, supplements):
     matches = list(CARD.finditer(section))
-    if not matches or not any(m[3] in register for m in matches) and START not in section:
+    if not matches or not any(m[3] in register or m[3] in supplements for m in matches) and START not in section:
         return section
     if START in section:
         start, end = section.index(START), section.index(END) + len(END)
@@ -47,7 +48,9 @@ def group_cards(section, register, order):
     for match in sorted(matches, key=lambda match: order[match[3]]):
         alias, card, key = match.groups()
         card = NOTE.sub('', card)
-        if key in register:
+        if key in supplements:
+            groups[supplements[key]].append(alias + card)
+        elif key in register:
             entry = register[key]
             group = group_for(entry)
             cut = card.index('<div class="parallel-text">')
@@ -85,6 +88,7 @@ def sync(check):
                for row in json.loads((data / (name + '.json')).read_text())['fragments']
                if not row.get('aliasOf')]
     order = {row['id']: index for index, row in enumerate(records)}
+    supplements = {r['id']: r['supplement'] for r in records if r.get('supplement')}
     for key, entry in register.items():
         if (entry['kind'] not in FORMS or entry['attribution'] not in {'named', *STATUS}
                 or not entry['witness'] or not entry['note'] or not entry['sourceUrl'].startswith('https://')):
@@ -94,7 +98,7 @@ def sync(check):
     marked = set()
     for path in (SITE / 'read').glob('*/index.html'):
         page = path.read_text()
-        revised = SUPPLEMENT.join(group_cards(part, register, order) for part in page.split(SUPPLEMENT))
+        revised = SUPPLEMENT.join(group_cards(part, register, order, supplements) for part in page.split(SUPPLEMENT))
         for card in CARD.finditer(revised):
             if NOTE.search(card[2]):
                 marked.add(card[3])

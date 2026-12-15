@@ -1,8 +1,14 @@
+import {matchesReference, passageReference, supplementQuery} from './reader-edition.js';
+
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=value=>/^https?:\/\//.test(value||'')?value:'#';
 const scopeLabel = scope => scope === 'supporting-source-record' ? 'Supporting edition' : '';
 const displayLocator = value => String(value || '').replace(/\s+([,.;)])/g, '$1').trim();
-const reference = value => /^\d+\s/.test(value || '') ? 'DK ' + value : value;
+function reference(passage, entry) {
+ const value = passage.reference || entry.reference;
+ if (passage.id.includes('-X-')) return passageReference({id:passage.id, displayReference:value});
+ return /^\d+\s/.test(value) ? 'DK ' + value : value || passage.id;
+}
 const norm = value => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const link = (url, label) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
@@ -66,7 +72,8 @@ function witnessLocations(entry, passage, source) {
 export function sourceGroups(data, authors, {query = '', chapter = '', source = ''} = {}) {
  const dk = query.trim().match(/^(?:dk\s*)?(\d+)\s*[-.]?\s*([bs])\s*[-.]?\s*(\d+[a-z]?)$/i);
  const exactId = dk && norm([Number(dk[1]), dk[2], dk[3].replace(/^0+(?=\d)/, '')].join('-'));
- const words = exactId ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
+ const extra = supplementQuery(query.trim());
+ const words = exactId || extra ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
  const groups = [];
  for (const s of data.sources || []) {
   if (source && s.id !== source) continue;
@@ -74,8 +81,9 @@ export function sourceGroups(data, authors, {query = '', chapter = '', source = 
   for (const p of s.passages || []) {
    const e = data.entries[p.id], author = authors.get(Number(p.chapter));
    if (!e || !author || (exactId && norm(p.id) !== exactId) || (chapter && Number(p.chapter) !== Number(chapter))) continue;
+   if (extra && !matchesReference(p, extra)) continue;
    const locations = witnessLocations(e, p, s.id);
-   const fields = norm([s.name, author.name, reference(p.reference || e.reference), p.id, ...locations].join(' '));
+   const fields = norm([s.name, author.name, reference(p, e), p.id, ...locations].join(' '));
    if (words.some(word => !fields.includes(word))) continue;
    const rank = (p.translationId === e.defaultTranslationId ? 2 : 0) + (p.scope === 'selected-reading' ? 1 : 0);
    const previous = preferred.get(p.id);
@@ -93,7 +101,7 @@ export function sourceDirectoryMarkup(groups, data, authors, expand = false, bas
    const entry = data.entries[p.id], author = authors.get(Number(p.chapter));
    const location = p.locations || witnessLocations(entry, p, group.id);
    const detail = [...location, scopeLabel(p.scope)].filter(Boolean).join(' · ');
-   return `<li><a href="${esc(sourcePassageLink(p, entry, authors, base))}">${esc(author.name)} · ${esc(reference(p.reference || entry.reference || p.id))}</a>${detail ? '<small>' + esc(detail) + '</small>' : ''}</li>`;
+   return `<li><a href="${esc(sourcePassageLink(p, entry, authors, base))}">${esc(author.name)} · ${esc(reference(p, entry))}</a>${detail ? '<small>' + esc(detail) + '</small>' : ''}</li>`;
   }).join('');
   return `<details class="source-group" id="source-${esc(group.id)}" ${expand ? 'open' : ''}><summary><strong>${esc(group.name)}</strong><span>${group.passages.length} passage${group.passages.length === 1 ? '' : 's'}</span></summary><ul class="source-passages">${links}</ul></details>`;
  }).join('');

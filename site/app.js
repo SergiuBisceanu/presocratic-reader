@@ -1,5 +1,10 @@
 import {chapterArtwork} from './frontispiece.js';
-import {findEdition,readingForOption,translationReadingMarkup,translationReadingText,readerSearchFields,intermediaryTranslation,translationLanguages,isDielsEdition,editionForLanguage,chapterTranslationIndex} from './reader-edition.js';
+import {
+ findEdition, readingForOption, translationReadingMarkup, translationReadingText,
+ readerSearchFields, intermediaryTranslation, translationLanguages, chapterEditions,
+ isDielsEdition, isEnglishAI, editionForLanguage, chapterTranslationIndex,
+ passageReference, chapterSections, supplementQuery, matchesReference
+} from './reader-edition.js';
 import {readingQuotation} from './reading-quotations.js';
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
@@ -131,7 +136,7 @@ function resumeLink(author, id) {
  if (id || !saved) return '';
  const edition = selectedTranslation(saved, state.positions[author.slug]?.translation);
  if (saved.id === state.currentFragments[0]?.id && edition?.id === saved.defaultTranslationId) return '';
- return `<a class="resume-reading" href="${fragmentLink(saved,edition)}">Resume at ${esc(saved.displayReference||'DK '+saved.dk)} <span aria-hidden="true">→</span></a>`;
+ return `<a class="resume-reading" href="${fragmentLink(saved,edition)}">Resume at ${esc(passageReference(saved))} <span aria-hidden="true">→</span></a>`;
 }
 function authorFor(ch){return state.authors.find(a=>a.dk===Number(ch))}
 function getFragments(ch){return state.byChapter.get(ch)||[]}
@@ -170,7 +175,7 @@ function bindCatalogue(){
   filter();
   const last=readStore('last',null),resume=$('a.home-action');
   const author=last&&catalogue.entries.find(a=>a.dk===last.chapter);
-  if(resume&&author&&/^(?:\d+-[BS]-[\da-z-]+|ogl-\d+-[\da-z-]+)$/i.test(last.id)){
+  if(resume&&author&&/^(?:\d+-[BSX]-[\da-z-]+|ogl-\d+-[\da-z-]+)$/i.test(last.id)){
    resume.href=routeFor(author,last.id,last.translation);
    resume.querySelector('strong').textContent='Continue reading';
    const byline=document.createElement('span');
@@ -277,7 +282,7 @@ function translationLabel(f,option,full=false){
  const r=readingForOption(f,option),t=!r.english&&r.fallbackTranslation;
  const translator=t?.translator||r.translator||r.englishCredit;
  const edition=t?.edition||r.translationEdition;
- const credit=full?[translator,edition].filter(Boolean).join(' · '):shortCredit(translator,edition);
+ const credit=full?[translator,edition].filter(Boolean).join(' · '):r.translationKind==='ai'?'AI':shortCredit(translator,edition);
  const label=[languageName(option?.language||translationLanguage(r)),credit].filter(Boolean).join(' — ');
  if(r.translationForm==='lexical gloss')return label+' (lexical gloss)';
  return r.partialTranslation||t?.partial ? label+' (excerpt)' : label;
@@ -293,7 +298,7 @@ function editionLabels(fragment,options){
   return label+' · '+number;
  });
 }
-function translationControl(f){const options=translationOptions(f),selected=selectedTranslation(f),label=f.displayReference||'DK '+f.dk;if(options.length>1){const labels=editionLabels(f,options);return `<select class="translation-select" data-translation-select="${esc(f.id)}" aria-label="Translation and edition for ${esc(label)}" title="${esc(translationLabel(f,selected,true))}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${t.id===selected.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select>`}const r=readingForOption(f,selected),language=selected?.language||translationLanguage(r);return language?`<span class="translation-available" title="${esc(translationLabel(f,selected,true))}">${esc(languageName(language))}</span>`:''}
+function translationControl(f){const options=translationOptions(f),selected=selectedTranslation(f),label=passageReference(f);if(options.length>1){const labels=editionLabels(f,options);return `<select class="translation-select" data-translation-select="${esc(f.id)}" aria-label="Translation and edition for ${esc(label)}" title="${esc(translationLabel(f,selected,true))}">${options.map((t,i)=>`<option value="${esc(t.id)}" ${t.id===selected.id?'selected':''}>${esc(labels[i])}</option>`).join('')}</select>`}const r=readingForOption(f,selected),language=selected?.language||translationLanguage(r);return language?`<span class="translation-available" title="${esc(translationLabel(f,selected,true))}">${esc(languageName(language))}</span>`:''}
 function chooseTranslation(id,translationId,{render=true,focus=false}={}){
  const fragment=state.byId.get(id);
  const option=fragment&&findEdition(translationOptions(fragment),translationId);
@@ -315,21 +320,25 @@ function chooseTranslation(id,translationId,{render=true,focus=false}={}){
  return true;
 }
 function refreshFragment(f,focus=false,observe=true){const old=document.getElementById(f.id);if(!old?.classList.contains('fragment'))return;if(observe)state.observer?.disconnect();const top=focus?old.getBoundingClientRect().top:0,target=old.classList.contains('target'),open=new Map(['.transmission','.fragment-notes','.witness-context','.diels-facsimile','.translation-intermediary','.source-dossier','.edition-witness','.translation-review'].map(selector=>[selector,!!old.querySelector(selector)?.open]));const template=document.createElement('template');template.innerHTML=fragmentCard(f);const next=template.content.firstElementChild;const original=old.querySelector('.parallel-text > .original-text');if(original)next.querySelector('.parallel-text > .original-text').replaceWith(original);old.replaceWith(next);next.classList.toggle('target',target);for(const [selector,isOpen] of open){const panel=next.querySelector(selector);if(panel)panel.open=isOpen;}if(focus){next.querySelector('[data-translation-select]')?.focus({preventScroll:true});window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'})}if(observe)observeFragments()}
-function chapterLanguageMenu(fragments) {
+function chapterLanguageMenu(fragments, id='chapter-language') {
  const counts = new Map();
- let dielsCount = 0;
+ let hasChoice = false;
  for (const fragment of fragments) {
   const options = translationOptions(fragment);
-  if (options.some(isDielsEdition)) dielsCount++;
+  if (options.length > 1) hasChoice = true;
   const available = new Set(options.map(option => option.language));
+  if (options.some(isDielsEdition)) available.add('diels');
+  if (options.some(isEnglishAI)) available.add('ai');
   for (const language of available) counts.set(language, (counts.get(language) || 0) + 1);
  }
- if (counts.size < 2) return '';
- const choices = translationLanguageOrder.filter(language => counts.has(language)).map(language =>
-  `<option value="${language}">${languageName(language)} (${counts.get(language)})</option>`
- );
- const diels = dielsCount ? `<optgroup label="Translator"><option value="diels">Hermann Diels · German (${dielsCount})</option></optgroup>` : '';
- return `<label class="chapter-language">Chapter translation<select id="chapter-language"><option value="">Choose a translation…</option><optgroup label="Language">${choices.join('')}</optgroup>${diels}</select></label>`;
+ if (!hasChoice || counts.size < 2) return '';
+ function group(label, choices) {
+  const options = Object.entries(choices).filter(([code]) => counts.has(code)).map(([code, name]) =>
+   `<option value="${code}">${name} (${counts.get(code)})</option>`
+  );
+  return options.length ? `<optgroup label="${label}">${options.join('')}</optgroup>` : '';
+ }
+ return `<label class="chapter-language">Chapter translation<select id="${id}" aria-describedby="${id}-note"><option value="">Choose a translation…</option>${group('Language',translationLanguages)}${group('Edition',chapterEditions)}</select></label><small id="${id}-note" class="chapter-language-note">Passages without this edition keep their current translation.</small>`;
 }
 function applyChapterLanguage(language) {
  const passage = state.byId.get(state.currentId);
@@ -339,7 +348,9 @@ function applyChapterLanguage(language) {
  state.observer?.disconnect();
  for (const fragment of state.currentFragments) {
   const current = selectedTranslation(fragment);
-  const remembered = state.translationSelections[fragment.id] === current?.id ? current : null;
+  // English returns to a published edition where possible after selecting AI.
+  const remembered = current && state.translationSelections[fragment.id] === current.id
+   && !(language === 'en' && isEnglishAI(current)) ? current : null;
   const chosen = editionForLanguage(fragment, language, remembered);
   if (!chosen) continue;
   count++;
@@ -355,11 +366,12 @@ function applyChapterLanguage(language) {
   history.replaceState(null, '', fragmentLink(passage));
  }
  observeFragments();
- toast(`${language === 'diels' ? 'Hermann Diels' : languageName(language)} selected for ${count} ${count===1?'passage':'passages'}.`);
+ const unchanged = state.currentFragments.length - count;
+ toast(`${chapterEditions[language] || languageName(language)} selected for ${count} ${count===1?'passage':'passages'}.${unchanged ? ' ' + unchanged + ' unchanged.' : ''}`);
 }
 function translationAvailability(){const supplied=state.coverage?.summary.availableTranslationEntries;if(supplied&&typeof supplied==='object')return supplied;const counts={};for(const f of state.fragments){const options=translationOptions(f),languages=new Set(options.length?options.map(t=>t.language):[translationLanguage(f)].filter(Boolean));for(const language of languages)counts[language]=(counts[language]||0)+1}return counts}
 function availableLanguageCodes(){const counts=translationAvailability();return [...translationLanguageOrder,...Object.keys(counts).filter(k=>!translationLanguageOrder.includes(k))].filter(k=>counts[k]>0)}
-function defaultLanguageCounts(){const summary=state.coverage?.summary;if(summary)return {en:summary.translatedEntries,de:summary.germanFallbackEntries,fr:summary.frenchFallbackEntries,it:summary.italianFallbackEntries,es:summary.spanishFallbackEntries,pt:summary.portugueseFallbackEntries};const counts={};for(const f of state.fragments){const language=translationLanguage(defaultReading(f));if(language)counts[language]=(counts[language]||0)+1}return counts}
+function defaultLanguageCounts(){const summary=state.coverage?.summary;if(summary)return {en:summary.availableTranslationEntries.en,de:summary.germanFallbackEntries,fr:summary.frenchFallbackEntries,it:summary.italianFallbackEntries,es:summary.spanishFallbackEntries,pt:summary.portugueseFallbackEntries};const counts={};for(const f of state.fragments){const language=translationLanguage(defaultReading(f));if(language)counts[language]=(counts[language]||0)+1}return counts}
 function translationOptionCount(){return state.coverage?.summary.translationOptions??state.fragments.reduce((n,f)=>n+(translationOptions(f).length||(modernText(f)?1:0)),0)}
 function multilingualEntryCount(){return state.coverage?.summary.multilingualEntries??state.fragments.filter(f=>new Set(translationOptions(f).map(t=>t.language)).size>1).length}
 function reviewMarkup(f){
@@ -390,7 +402,7 @@ function textForCopy(markup) {
  ).filter(Boolean).join('\n\n');
 }
 function originalTextForCopy(f) { return f.greekHtml ? textForCopy(textMarkup(f, 'greek')) : f.greek || ''; }
-function copyReadingText(f){const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${f.displayReference||'DK '+f.dk}`,originalTextForCopy(f)||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)?textForCopy(translationMarkup(f)):'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
+function copyReadingText(f){const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${passageReference(f)}`,originalTextForCopy(f)||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)?textForCopy(translationMarkup(f)):'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
 function partialLabel(f){return f.english&&f.partialTranslation?'PARTIAL ENGLISH':!f.english&&f.fallbackTranslation?.partial?'PARTIAL '+languageName(f.fallbackTranslation.language).toUpperCase():''}
 function translationMarkup(f) {
  const t = !f.english && f.fallbackTranslation;
@@ -406,73 +418,79 @@ const papyrusParallels = new Map($$('article > .papyrus-parallels').map(note => 
 const chapterEvidence = new Map($$('article > .witness-evidence').map(note => [
  note.closest('article').id, {group: note.dataset.group, markup: note.outerHTML}
 ]));
-const evidenceGroups = [
- ['words', 'Words and expressions'],
- ['testimony', 'Indirect and disputed evidence']
-];
-function evidenceOrder(passage) {
- const group = chapterEvidence.get(passage.id)?.group;
- return group === 'testimony' ? 2 : group === 'words' ? 1 : 0;
+function chapterCards(sections) {
+ return sections.map(({key, label, members}, index) => {
+  const cards = members.map(fragmentCard).join('');
+  if (key === 'main') return cards;
+  return `<details class="witness-section" data-group="${key}"${index ? '' : ' open'}><summary>${label} <span>(${members.length})</span></summary>${cards}</details>`;
+ }).join('');
 }
-function chapterCards(passages) {
- const regular = passages.filter(passage => evidenceOrder(passage) === 0);
- let html = regular.map(fragmentCard).join('');
- for (const [group, label] of evidenceGroups) {
-  const members = passages.filter(passage => chapterEvidence.get(passage.id)?.group === group);
-  if (!members.length) continue;
-  html += `<details class="witness-section"${regular.length ? '' : ' open'}><summary>${label} <span>(${members.length})</span></summary>${members.map(fragmentCard).join('')}</details>`;
- }
- return html;
-}
-function chapterAppendices(passages) {
- const links = [];
- for (const [group, label] of evidenceGroups) {
-  const members = passages.filter(passage => chapterEvidence.get(passage.id)?.group === group);
-  if (members.length) links.push(`<a href="#${esc(members[0].id)}">${label} (${members.length})</a>`);
- }
+function chapterAppendices(sections) {
+ const links = sections.filter(section => section.key !== 'main').map(({label, members}) =>
+  `<a href="#${esc(members[0].id)}">${label} (${members.length})</a>`
+ );
  return links.length ? '<nav class="chapter-appendices" aria-label="Chapter appendices">' + links.join('') + '</nav>' : '';
 }
 function chapterExtentLinks(a) {
  const poem = a.dk === 28 ? '<a class="poem-link" href="/read/parmenides/poem/">Read the surviving poem <span aria-hidden="true">→</span></a>' : '';
  const papyri = a.dk === 31 ? '<a class="poem-link" href="/read/empedocles/papyri/">Read the papyrus fragments <span aria-hidden="true">→</span></a>' : '';
  const extent = [22, 28, 31].includes(a.dk) ? `<a href="/coverage/#extent-${a.dk}">What survives</a>` : '';
- const lunar = a.dk === 22 ? '<a href="/coverage/#oxyrhynchus-3710">Lunar papyrus</a>' : '';
+ const lunar = a.dk === 22 ? '<a href="/read/heraclitus/#22-X-1">Lunar papyrus</a>' : '';
  return poem + papyri + extent + lunar;
 }
-function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=f.displayReference||'DK '+f.dk;const notes=[...(f.notes||[]),...(f.originalEditorialNotes||[])];if(f.editorialNote)notes.push(f.editorialNote);if(f.translationNotes)notes.push(...(Array.isArray(f.translationNotes)?f.translationNotes:[f.translationNotes]));if(f.authenticityNote)notes.push(f.authenticityNote);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-edition">${translationControl(base)}<button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="${saved?'Remove saved fragment':'Save fragment'}">${icons.bookmark}</button></div></div>${papyrusParallels.get(base.id) || ''}${chapterEvidence.get(base.id)?.markup || ''}<div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':translationMarkup(f)}<span class="source-label" lang="en">${f.translationForm==='lexical gloss'?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${typeof f.translationScope==='string'&&f.translationScope?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${f.crossReferences?.length?`<p>Related passages: ${f.crossReferences.map(id=>{const target=state.byId.get(id);return target?`<a href="${routeFor(authorFor(target.chapter),id)}">${esc(target.displayReference||'DK '+target.dk)}</a>`:''}).join(' · ')}</p>`:''}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details><div class="fragment-tools">${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button></div></div></article>`}
+function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=passageReference(f);const notes=[...(f.notes||[]),...(f.originalEditorialNotes||[])];if(f.editorialNote)notes.push(f.editorialNote);if(f.translationNotes)notes.push(...(Array.isArray(f.translationNotes)?f.translationNotes:[f.translationNotes]));if(f.authenticityNote)notes.push(f.authenticityNote);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-edition">${translationControl(base)}<button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="${saved?'Remove saved fragment':'Save fragment'}">${icons.bookmark}</button></div></div>${papyrusParallels.get(base.id) || ''}${chapterEvidence.get(base.id)?.markup || ''}${base.supplement?editionScope(f):''}<div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':translationMarkup(f)}<span class="source-label" lang="en">${f.translationForm==='lexical gloss'?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${base.supplement?'':editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${typeof f.translationScope==='string'&&f.translationScope?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${f.crossReferences?.length?`<p>Related passages: ${f.crossReferences.map(id=>{const target=state.byId.get(id);return target?`<a href="${routeFor(authorFor(target.chapter),id)}">${esc(passageReference(target))}</a>`:''}).join(' · ')}</p>`:''}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details><div class="fragment-tools">${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button></div></div></article>`}
 function artworkFigure(a){const art=state.artworks.find(x=>x.chapter===a.dk);return art?chapterArtwork(art,'/attribution/#art-'+art.id):''}
 function renderReader(a,id){
- state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';state.currentFragments=[...(state.currentEdition==='original'?getOriginals(a.dk):getFragments(a.dk))].sort((a,b)=>evidenceOrder(a)-evidenceOrder(b));state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
+ state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';
+ const sections = chapterSections(state.currentEdition==='original' ? getOriginals(a.dk) : getFragments(a.dk), chapterEvidence);
+ state.currentFragments = sections.flatMap(section => section.members);
+ state.currentId=null;state.awaitingResume=!id&&!!savedPosition(a);const renderId=state.renderId=(state.renderId||0)+1;
  document.title=a.name+' · The Presocratic Reader';document.body.classList.remove('home-page','attribution-document');document.body.classList.add('reader-page');$('.progress')?.remove();$('.reading-position')?.remove();document.body.insertAdjacentHTML('beforeend','<div class="progress" aria-hidden="true"><span></span></div><nav class="reading-position" aria-label="Passage navigation"><button data-action="previous-fragment" aria-label="Previous fragment" title="Previous fragment (K)">←</button><span class="reading-location" aria-live="off"></span><button data-action="next-fragment" aria-label="Next fragment" title="Next fragment (J)">→</button></nav>');
  const n=state.currentFragments.length,b=briefs[a.dk]||[],art=artworkFigure(a);const choices=getFragments(a.dk).length&&getOriginals(a.dk).length?`<select class="edition-select" id="edition-select" aria-label="Text edition"><option value="parallel" ${state.currentEdition==='parallel'?'selected':''}>Reading collection</option><option value="original" ${state.currentEdition==='original'?'selected':''}>Diels 1922</option></select>`:'';
- $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(state.currentFragments)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a):emptyAuthor(a)}</div></div>`;
+ $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(sections)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek word to look it up.</p>'+readerContent(a,sections):emptyAuthor(a)}</div></div>`;
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
-function readerContent(a){const fs=state.currentFragments;return `<div class="reader-toolbar"><button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button><div class="view-switch" role="group" aria-label="Reading language"><button data-view="both" aria-pressed="${state.prefs.view==='both'}"  aria-label="Side by side"><span class="desktop-label">Side by side</span><span class="mobile-label">Both</span></button><button data-view="greek" aria-pressed="${state.prefs.view==='greek'}">Original</button><button data-view="english" aria-pressed="${state.prefs.view==='english'}" >Translation</button></div><div class="reading-options"><select id="fragment-jump" aria-label="Jump to fragment"><option value="">Jump to…</option>${fs.map(f=>`<option value="${esc(f.id)}">${esc(f.displayReference||'DK '+f.dk)}</option>`).join('')}</select><div class="font-buttons"><button data-action="smaller" aria-label="Decrease text size" title="Smaller type">A−</button><button data-action="larger" aria-label="Increase text size" title="Larger type">A+</button></div><button class="icon focus-toggle" data-action="focus" aria-label="Toggle focused reading" aria-pressed="${!!state.prefs.focus}" title="Focused reading">${icons.focus}</button><details class="reader-tools-menu"><summary aria-label="Reading tools" title="Reading tools">•••</summary><div class="reader-tools-panel">${chapterLanguageMenu(fs)}${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}<button data-action="coverage">Editions &amp; coverage</button><a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a><button data-action="dictionary">Greek dictionary</button><button data-action="print">Print / save PDF</button><button data-action="help">Reading guide</button><button data-action="reader-top">Back to the top</button></div></details></div></div><div class="column-heads"><span>${state.currentEdition==='original'?'Original text · Diels 1922':'Original text'}</span><span>Translation</span></div><div class="fragments">${chapterCards(fs)}</div>${readerEnd(a)}`}
+function readerContent(a,sections){const fs=state.currentFragments;return `<div class="reader-toolbar"><button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button><div class="view-switch" role="group" aria-label="Reading language"><button data-view="both" aria-pressed="${state.prefs.view==='both'}"  aria-label="Side by side"><span class="desktop-label">Side by side</span><span class="mobile-label">Both</span></button><button data-view="greek" aria-pressed="${state.prefs.view==='greek'}">Original</button><button data-view="english" aria-pressed="${state.prefs.view==='english'}" >Translation</button></div><div class="reading-options"><select id="fragment-jump" aria-label="Jump to fragment"><option value="">Jump to…</option>${fs.map(f=>`<option value="${esc(f.id)}">${esc(passageReference(f))}</option>`).join('')}</select><div class="font-buttons"><button data-action="smaller" aria-label="Decrease text size" title="Smaller type">A−</button><button data-action="larger" aria-label="Increase text size" title="Larger type">A+</button></div><button class="icon focus-toggle" data-action="focus" aria-label="Toggle focused reading" aria-pressed="${!!state.prefs.focus}" title="Focused reading">${icons.focus}</button><details class="reader-tools-menu"><summary aria-label="Reading tools" title="Reading tools">•••</summary><div class="reader-tools-panel">${chapterLanguageMenu(fs)}${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}<button data-action="coverage">Editions &amp; coverage</button><a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a><button data-action="dictionary">Greek dictionary</button><button data-action="print">Print / save PDF</button><button data-action="help">Reading guide</button><button data-action="reader-top">Back to the top</button></div></details></div></div><div class="column-heads"><span>${state.currentEdition==='original'?'Original text · Diels 1922':'Original text'}</span><span>Translation</span></div><div class="fragments">${chapterCards(sections)}</div>${readerEnd(a)}`}
 function emptyAuthor(a){const audit=auditFor(a.dk),hasExpected=(audit?.expectedCount||0)>0;return `<section class="empty-state"><div class="eyebrow">DK ${a.dk} · ${hasExpected?'COVERAGE NOTE':'TESTIMONIA & TRADITION'}</div><h2>${hasExpected?'A text still to be checked':'No B fragments in this chapter'}</h2><p>${hasExpected?'This chapter has entries in the B inventory that still require a checked source text. The coverage audit lists them.':'Diels–Kranz records no B fragments in this chapter. The ancient testimonia belong to section A, which is not yet included in this reader.'}</p><a class="text-link" href="/coverage/">Read the coverage audit ↗</a><a class="text-link" href="${esc(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open the reference chapter ↗</a><div><a class="inline-cta" href="${routeFor(authorFor(22))}">Read Heraclitus <span>→</span></a></div></section>${readerEnd(a)}`}
 function readerEnd(a){const active=listedThinkers();let before=active.filter(x=>x.dk<a.dk).at(-1),after=active.find(x=>x.dk>a.dk);return `<nav class="reader-end" aria-label="Continue reading"><div>${before?`<small>PREVIOUS THINKER</small><a href="${routeFor(before)}">← ${esc(before.name)}</a>`:'<a href="/catalogue/">← The collection</a>'}</div><div class="next-author">${after?`<small>NEXT THINKER</small><a href="${routeFor(after)}">${esc(after.name)} →</a>`:'<small>THE COLLECTION</small><a href="/catalogue/">Back to the index →</a>'}</div></nav>`}
 function toggleContents(){const dialog=$('#contents-dialog');if(!dialog)return;if(dialog.open){dialog.close();return}dialog.showModal();$('.sidebar-search')?.focus();const selected=$('.sidebar-author.active');if(selected)$('.reader-sidebar').scrollTop=Math.max(0,selected.offsetTop-150)}
 function bindReader(){
  for (const section of $$('.witness-section')) section.addEventListener('toggle', observeFragments);
- $('#chapter-language')?.addEventListener('change', event => {
-  const select = event.currentTarget;
-  if (select.value) applyChapterLanguage(select.value);
-  select.value = '';
- });
  const drawer=$('#contents-dialog');drawer?.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}});const search=$('.sidebar-search');search?.addEventListener('input',e=>{const q=norm(e.target.value).trim();$$('.sidebar-author').forEach(a=>a.hidden=!a.dataset.authorName.includes(q))});$('#fragment-jump')?.addEventListener('change',e=>{if(e.target.value)jumpTo(e.target.value,true,true)});$('#edition-select')?.addEventListener('change',e=>{const list=e.target.value==='original'?getOriginals(state.currentAuthor.dk):getFragments(state.currentAuthor.dk);if(list[0])location.href=routeFor(state.currentAuthor,list[0].id)});const selected=$('.sidebar-author.active');if(selected&&selected.offsetTop>400)$('.reader-sidebar').scrollTop=selected.offsetTop-200;const toolbar=$('.reader-toolbar'),header=$('.masthead');const updateOffset=()=>document.documentElement.style.setProperty('--reader-offset',readingTop()+'px');updateOffset();state.layoutObserver=new ResizeObserver(updateOffset);for(const element of [header,toolbar])if(element)state.layoutObserver.observe(element);}
 
 function readingTop(){const header=$('.masthead'),toolbar=$('.reader-toolbar');const fixed=header&&['fixed','sticky'].includes(getComputedStyle(header).position);return Math.min(Math.max(0,innerHeight-80),(fixed?header.getBoundingClientRect().height:0)+(toolbar?.getBoundingClientRect().height||0)+12)}
 function observeFragments(){
  state.observer?.disconnect();const elements=$$('.fragment').filter(el=>!el.closest('.witness-section:not([open])'));if(!elements.length)return;let frame=0;
- const update=()=>{frame=0;if(state.printing||!state.currentAuthor||!elements.length)return;const line=readingTop();let low=0,high=elements.length;while(low<high){const mid=(low+high)>>1;if(elements[mid].getBoundingClientRect().top<=line+1)low=mid+1;else high=mid}const element=elements[Math.max(0,low-1)];const inView=element.getBoundingClientRect().top<innerHeight*.8;setReadingPosition(element.dataset.fragment,inView)};
+ const update=()=>{
+  frame=0;
+  if(state.printing||!state.currentAuthor||!elements.length)return;
+  const line=readingTop();
+  // A short final section can reach the foot of the page before the
+  // requested passage reaches the toolbar. Keep the explicit selection.
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-1){
+   const target=document.getElementById(state.currentId);
+   if(target?.classList.contains('target') && elements.includes(target) && target.getBoundingClientRect().top>=line-1){
+    setReadingPosition(target.dataset.fragment);
+    return;
+   }
+  }
+  let low=0,high=elements.length;
+  while(low<high){
+   const mid=(low+high)>>1;
+   if(elements[mid].getBoundingClientRect().top<=line+1)low=mid+1;
+   else high=mid;
+  }
+  const element=elements[Math.max(0,low-1)];
+  setReadingPosition(element.dataset.fragment,element.getBoundingClientRect().top<innerHeight*.8);
+ };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
  state.observer={disconnect(){window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}};update();
 }
 function setReadingPosition(id,remember=true){
  const f=state.byId.get(id);if(!f||!state.currentAuthor)return;const i=state.currentFragments.findIndex(x=>x.id===id),n=state.currentFragments.length;if(i<0||!n)return;
- state.currentId=id;const bar=$('.progress span');if(bar)bar.style.width=((i+1)/n*100)+'%';const label=$('.reading-location');if(label)label.textContent=(f.displayReference||'DK '+f.dk)+' · '+(i+1)+' / '+n;
+ state.currentId=id;const bar=$('.progress span');if(bar)bar.style.width=((i+1)/n*100)+'%';const label=$('.reading-location');if(label)label.textContent=passageReference(f)+' · '+(i+1)+' / '+n;
  const previous=$('[data-action=previous-fragment]'),next=$('[data-action=next-fragment]');if(previous)previous.disabled=i===0;if(next)next.disabled=i===n-1;
  const jump=$('#fragment-jump');if(jump)jump.value=id;
  if(state.awaitingResume&&i>0)state.awaitingResume=false;
@@ -576,7 +594,7 @@ function openComparison(base){
  const options=translationOptions(base);if(options.length<2)return;
  const left=selectedTranslation(base),right=options.find(t=>t.id!==left.id);
  state.comparison={id:base.id,left:left.id,right:right.id};
- openInfo((authorFor(base.chapter)?.name||'')+' · '+(base.displayReference||'DK '+base.dk),'');$('#info-dialog').classList.add('comparison-dialog');renderComparison();
+ openInfo((authorFor(base.chapter)?.name||'')+' · '+passageReference(base),'');$('#info-dialog').classList.add('comparison-dialog');renderComparison();
 }
 
 function about(){openInfo('About the reader',`<p>Original texts in Diels–Kranz order, with historical editions and labelled AI translations. Each passage credits its sources.</p><p><a href="/coverage/" data-close-dialog>Corpus coverage</a> · <a href="/attribution/" data-close-dialog>Texts &amp; licences</a></p>`)}
@@ -586,7 +604,8 @@ function coverage(){
  const a=state.currentAuthor;
  if(!a){location.assign('/coverage/');return}
  const c=auditFor(a.dk), originals=getOriginals(a.dk).length;
- openInfo(a.name+' · Coverage',`<p>DK ${a.dk} · ${c?`${c.includedCount} of ${c.expectedCount} references included. ${c.includedCount} have English translations.`:`${getFragments(a.dk).length} reading passages.`}</p>${(c?.excludedIds?.length||c?.excludedSourceIds?.length)?`<p><a href="/coverage/#non-fragments-${a.dk}">References outside the reader</a></p>`:''}${c?.withheldIds.length?`<p><a href="/coverage/#gaps-${a.dk}" data-close-dialog>View ${c.withheldIds.length} omitted reference${c.withheldIds.length===1?'':'s'}</a></p>`:''}${originals?`<p>Diels 1922 supplies ${originals} overlapping source passage${originals===1?'':'s'} with its own numbering.</p>`:''}<p>${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</p><p><a href="/attribution/#editions" data-close-dialog>Text editions</a> · <a href="/coverage/" data-close-dialog>Full inventory</a></p>`);
+ const extra = getFragments(a.dk).filter(f => f.supplement).length;
+ openInfo(a.name+' · Coverage',`<p>DK ${a.dk} · ${c?`${c.includedCount} of ${c.expectedCount} references included. ${c.includedCount} have English translations.`:`${getFragments(a.dk).length} reading passages.`}</p>${extra ? `<p>${extra} additional ${extra===1?'passage':'passages'} outside the DK fragment numbering.</p>` : ''}${(c?.excludedIds?.length||c?.excludedSourceIds?.length)?`<p><a href="/coverage/#non-fragments-${a.dk}">References outside the reader</a></p>`:''}${c?.withheldIds.length?`<p><a href="/coverage/#gaps-${a.dk}" data-close-dialog>View ${c.withheldIds.length} omitted reference${c.withheldIds.length===1?'':'s'}</a></p>`:''}${originals?`<p>Diels 1922 supplies ${originals} overlapping source passage${originals===1?'':'s'} with its own numbering.</p>`:''}<p>${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</p><p><a href="/attribution/#editions" data-close-dialog>Text editions</a> · <a href="/coverage/" data-close-dialog>Full inventory</a></p>`);
 }
 function renderCoverage(){
  if(!$('#coverage-content')){location.assign('/coverage/');return}
@@ -595,9 +614,9 @@ function renderCoverage(){
  const target=id&&document.getElementById(id);if(target){const detail=target.closest('details');if(detail)detail.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
 }
 function help(){openInfo('Reading guide',`
- <p><strong>DK 22 B 50</strong> means chapter 22 (Heraclitus), section B, fragment 50. Chapters 89–90 use section numbers, such as DK 90 §5.</p>
- <h3>Read and compare</h3><p>Choose an edition beside the passage. In <strong>Reading tools</strong>, select a language or Hermann Diels for the chapter. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
- <h3>Find a passage</h3><p>Search by wording, thinker or DK reference. The <a href="/concordance/" data-close-dialog>Greek concordance</a> finds inflected forms. <a href="/find/" data-close-dialog>Find a saying</a> matches an English paraphrase.</p>
+ <p><strong>DK 22 B 50</strong> means chapter 22 (Heraclitus), section B, fragment 50. Chapters 89–90 use section numbers, such as DK 90 §5. <strong>X</strong> marks an additional quotation or attributed saying. Search by thinker and number, e.g. <strong>Thales X1</strong>.</p>
+ <h3>Read and compare</h3><p>Choose an edition beside the passage. In <strong>Reading tools</strong>, select a language, Hermann Diels or AI English for the chapter. Passages without that option keep their current translation. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
+ <h3>Find a passage</h3><p>Search by wording, thinker or reference. The <a href="/concordance/" data-close-dialog>Greek concordance</a> finds inflected forms. <a href="/find/" data-close-dialog>Find a saying</a> matches an English paraphrase.</p>
  <h3>Look up Greek</h3><p>Select a Greek word to look it up. On a keyboard, Tab to the Greek, move with ← or → and press Enter.</p>
  <h3>Keep a passage</h3><p>Bookmarks stay in this browser. Share a link to the selected edition or copy the text with its citation. Print from <strong>Reading tools</strong>.</p>
  <label><input id="single-key-shortcuts" type="checkbox" ${state.prefs.singleKeyShortcuts?'checked':''}> Enable single-key shortcuts (/, J, K)</label>
@@ -619,7 +638,7 @@ function bookmarks(){
  const list=items.map(base=>{
   const selected=selectedTranslation(base,editions[base.id]);
   const f=readingForOption(base,selected),text=modernText(f)||f.greek||'',author=authorFor(f.chapter);
-  return `<div class="bookmark-item"><a data-close-dialog href="${fragmentLink(base,selected)}">${esc(author.name)} · ${esc(f.displayReference||'DK '+f.dk)}<small>${esc(text.slice(0,125))}${text.length>125?'…':''}</small></a><button class="icon saved" data-action="save" data-id="${esc(f.id)}" aria-label="Remove ${esc(f.dk||f.displayReference)} from saved fragments">${icons.bookmark}</button></div>`;
+  return `<div class="bookmark-item"><a data-close-dialog href="${fragmentLink(base,selected)}">${esc(author.name)} · ${esc(passageReference(f))}<small>${esc(text.slice(0,125))}${text.length>125?'…':''}</small></a><button class="icon saved" data-action="save" data-id="${esc(f.id)}" aria-label="Remove ${esc(passageReference(f))} from saved fragments">${icons.bookmark}</button></div>`;
  }).join('');
  const empty='<div class="empty-state" style="padding:30px 0"><h3>No saved fragments</h3><p>Bookmark a fragment to keep it here after you close the tab.</p></div>';
  openInfo('Saved fragments',notice+(list||(!unavailable?empty:'')));
@@ -630,7 +649,7 @@ function refreshBookmarkButtons(){
   if(!passage)continue;
   const saved=state.bookmarks.has(passage.id);
   if(button.getAttribute('aria-pressed')===String(saved))continue;
-  const label=passage.displayReference||'DK '+passage.dk;
+  const label=passageReference(passage);
   button.classList.toggle('saved',saved);
   button.setAttribute('aria-pressed',String(saved));
   button.setAttribute('aria-label',(saved?'Unsave ':'Save ')+label);
@@ -723,11 +742,15 @@ function excerpt(text,q){const range=matchRange(text,q),at=range?.[0]??0,start=a
 function highlight(text,q){const range=matchRange(text,q);return range?esc(text.slice(0,range[0]))+'<mark>'+esc(text.slice(range[0],range[1]))+'</mark>'+esc(text.slice(range[1])):esc(text)}
 function referenceQuery(q){
  const raw=searchText(q),explicit=/^dk\s*/.test(raw);let value=raw.replace(/^dk\s*/,'');
- // A named reference uses the same DK numbering as a numeric one.
+ // A thinker’s name can replace a chapter number for both DK and X references.
  for(const a of state.authors){
   const names=[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].filter(Boolean).map(searchText).sort((a,b)=>b.length-a.length);
   const name=names.find(n=>value.startsWith(n+' '));
-  if(name){const tail=value.slice(name.length).trim();if(/^(?:[bβs§]|section\b|fragment\b|\d)/.test(tail))value=a.dk+' '+(tail.replace(/^fragment\s*/,'').match(/^\d/)?(a.dk>=89?'s ':'b '):'')+tail.replace(/^fragment\s*/,'');break}
+  if(name){const tail=value.slice(name.length).trim();if(/^(?:[bβs§x]|section\b|fragment\b|\d)/.test(tail))value=a.dk+' '+(tail.replace(/^fragment\s*/,'').match(/^\d/)?(a.dk>=89?'s ':'b '):'')+tail.replace(/^fragment\s*/,'');break}
+ }
+ if (!explicit) {
+  const extra = supplementQuery(value);
+  if (extra) return extra;
  }
  let m=value.match(/^(\d+)[\s.·-]*([abcβ])[\s.·-]*(\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?)?$/i);
  if(m&&Number(m[1])>=1&&Number(m[1])<=90)return {chapter:Number(m[1]),section:m[2]==='β'?'B':m[2].toUpperCase(),number:m[3]?.replace(/\s/g,'').replace(/\b0+(?=\d)/g,'')||null};
@@ -735,16 +758,6 @@ function referenceQuery(q){
  if(m)return {chapter:Number(m[1]),section:'S',number:String(Number(m[2]))};
  if(explicit&&/^\d+$/.test(value)&&Number(value)>=1&&Number(value)<=90)return {chapter:Number(value),section:Number(value)>=89?'S':'B',number:null};
  return null;
-}
-function matchesReference(base,ref){
- if(!ref||base.originalEdition)return false;
- return [base.id,...(base.aliases||[])].some(id=>{
-  const m=id.match(/^(\d+)-([BS])-(\d+[a-z]?)$/i);
-  if(!m||Number(m[1])!==ref.chapter||m[2].toUpperCase()!==ref.section)return false;
-  if(!ref.number)return true;
-  const [first,last]=ref.number.split('-');
-  return last?m[3].localeCompare(first,undefined,{numeric:true})>=0&&m[3].localeCompare(last,undefined,{numeric:true})<=0:m[3].toLowerCase()===first;
- });
 }
 const searchCache=new WeakMap();
 function searchVariants(base){
@@ -769,7 +782,7 @@ function searchReading(base,nq,reference,language=''){
  const ordered=[first,...variants.filter(v=>v!==first)];
  if(reference)return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
  for(const kind of (language?['translation','intermediary','intermediary-translation']:['translation','original','context','context-translation','intermediary','intermediary-translation','dossier','edition','gloss']))for(const variant of ordered){const field=variant.fields[kind];if(field&&(!language||field.language===language)&&field.value.includes(nq))return {...variant,kind,text:field.text,language:field.language}}
- if(!language&&searchText(base.displayReference||base.dk||'').includes(nq))return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
+ if(!language&&searchText(base.supplement ? passageReference(base) : base.displayReference||base.dk||'').includes(nq))return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
  return null;
 }
 let papyrusSearchRequest, papyrusTexts;
@@ -806,7 +819,7 @@ function searchCollection(query,scope='all'){
  const q=query.trim().replace(/^"(.*)"$/s,'$1'),nq=searchText(q);
  const language=searchLanguage(scope);
  const namedThinker=language&&state.authors.find(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>name&&searchText(name)===nq));
- const reference=referenceQuery(q)||(namedThinker?{chapter:namedThinker.dk,section:namedThinker.dk>=89?'S':'B',number:null}:null);
+ const reference=referenceQuery(q)||(namedThinker?{chapter:namedThinker.dk}:null);
  if(!/[\p{L}\p{N}]/u.test(nq))return {q,reference,authors:[],hits:[],valid:false};
  const authors=reference||language||scope==='witnesses'?[]:state.authors.filter(a=>[a.name,...(a.aliases||[]),briefs[a.dk]?.[0]].some(name=>searchText(name).includes(nq)));
  const texts=scope==='reading'?state.fragments:scope==='witnesses'?state.originals:[...state.fragments,...state.originals];
@@ -824,16 +837,16 @@ function renderSearchPage(page=0,focus=false){
  const scope=$('#search-scope').value;
  const counts=[authors.length?authors.length+' thinker'+(authors.length===1?'':'s'):null,scope==='witnesses'?null:readingCount+' reading passage'+(readingCount===1?'':'s'),witnessCount||scope==='witnesses'?witnessCount+' source witness'+(witnessCount===1?'':'es'):null].filter(Boolean);
  if(result.papyri?.length)counts.push(result.papyri.length+' papyrus '+(result.papyri.length===1?'match':'matches'));
- $('#search-status').textContent=(result.valid?counts.join(' · '):'Enter a word, a name, or a DK reference.')+(state.originalsUnavailable&&$('#search-scope').value!=='reading'?' · Diels 1922 could not load; results cover the reading collection only.':'');
+ $('#search-status').textContent=(result.valid?counts.join(' · '):'Enter a word, a name, or a reference.')+(state.originalsUnavailable&&$('#search-scope').value!=='reading'?' · Diels 1922 could not load; results cover the reading collection only.':'');
  $('#search-results').innerHTML=paged.items.map(hit=>{
   if(hit.papyrus)return `<a class="result" data-close-dialog href="/read/empedocles/papyri/#${esc(hit.papyrus)}"><div class="result-ref">Empedocles · ${esc(hit.label)}</div><p lang="${esc(hit.language)}">${highlight(hit.text,q)}</p></a>`;
   if(hit.author){const a=hit.author,available=avail(a);return `<a class="result" data-close-dialog href="${available?routeFor(a):'/coverage/#chapter-'+a.dk}"><div class="result-ref">${available?'THINKER':'INVENTORY'} · DK ${a.dk} · ${available?availableLabel(a):'No included entries · See coverage'}</div><p>${highlight(a.name,q)}</p></a>`}
-  const {f,option,kind,text}=hit,a=authorFor(f.chapter),label=f.displayReference||'DK '+f.dk;
+  const {f,option,kind,text}=hit,a=authorFor(f.chapter),label=passageReference(f);
   const section=searchSections[kind],language=hit.language||translationLanguage(f)||markupLanguage(f.originalLanguage);
   const show=kind==='original'?'original':kind==='translation'||kind==='reference'&&searchLanguage(scope)?'translation':'';
   const credit=['translation','reference','edition'].includes(kind)&&modernText(f)?translationLabel(f,option):'';
   return `<a class="result" data-close-dialog data-fragment-id="${esc(f.id)}" data-search-kind="${kind}" ${option?`data-translation-id="${esc(option.id)}"`:''} href="${esc(fragmentLink(f,option,{context:section?kind:'',show}))}"><div class="result-ref">${esc(a.name)} · ${esc(label)}${credit?' · '+esc(credit):''}${section?' · '+esc(section.label):kind==='original'?' · Original text':''}</div><p lang="${esc(language)}">${reference?esc(excerpt(text,'')):highlight(excerpt(text,q),q)}</p></a>`;
- }).join('')||(!result.valid?'':searchLanguage(scope)?`<div class="no-results">No ${esc(languageName(searchLanguage(scope)))} translation matches this search. <button class="text-link" data-action="search-all">Search all texts</button>${scope==='english'&&reference&&authorFor(reference.chapter)?.sourceLabel?.startsWith('Freeman,')?` · <a href="${esc(authorFor(reference.chapter).sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</div>`:result.withheld?.length?`<div class="no-results">${esc(result.withheld[0].reason)} <a data-close-dialog href="/coverage/#untranslated-${esc(result.withheld[0].id)}">See the source record ↗</a></div>`:reference&&$('#search-scope').value==='witnesses'?'<div class="no-results">DK references use the reading edition. Choose All collections or Reading collection above.</div>':'<div class="no-results">No matches. Try a shorter phrase, an unaccented Greek form, or a reference such as 22 B 50.</div>');
+ }).join('')||(!result.valid?'':searchLanguage(scope)?`<div class="no-results">No ${esc(languageName(searchLanguage(scope)))} translation matches this search. <button class="text-link" data-action="search-all">Search all texts</button>${scope==='english'&&reference&&reference.section!=='X'&&authorFor(reference.chapter)?.sourceLabel?.startsWith('Freeman,')?` · <a href="${esc(authorFor(reference.chapter).sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}</div>`:result.withheld?.length?`<div class="no-results">${esc(result.withheld[0].reason)} <a data-close-dialog href="/coverage/#untranslated-${esc(result.withheld[0].id)}">See the source record ↗</a></div>`:reference&&$('#search-scope').value==='witnesses'?'<div class="no-results">These references use the reading edition. Choose All collections or Reading collection above.</div>':'<div class="no-results">No matches. Try a shorter phrase, an unaccented Greek form, or a reference such as 22 B 50.</div>');
  const nav=$('#search-pagination');nav.hidden=paged.pages===1;
  nav.innerHTML=paged.pages>1?`<button data-search-page="${paged.page-1}" ${paged.page===0?'disabled':''} aria-label="Previous search results">← Previous</button><span>${paged.page*SEARCH_PAGE_SIZE+1}–${Math.min((paged.page+1)*SEARCH_PAGE_SIZE,paged.total)} of ${paged.total.toLocaleString('en-GB')}</span><button data-search-page="${paged.page+1}" ${paged.page===paged.pages-1?'disabled':''} aria-label="Next search results">Next →</button>`:'';
  $('#search-results').scrollTop=0;if(focus)$('#search-results').focus({preventScroll:true});
@@ -944,7 +957,8 @@ document.addEventListener('click',async e=>{
  switch(action.dataset.action){
   case 'search':openSearch();break;
   case 'chapter-translations':
-   if(state.currentAuthor)openInfo(state.currentAuthor.name+' · Translations',chapterTranslationIndex(state.currentFragments));
+   if(state.currentAuthor)openInfo(state.currentAuthor.name+' · Translations',
+    chapterLanguageMenu(state.currentFragments, 'dialog-chapter-language') + chapterTranslationIndex(state.currentFragments));
    break;
   case 'search-all':$('#search-scope').value='all';renderSearch($('#global-search').value);$('#global-search').focus();break;
   case 'reload':location.reload();break;
@@ -969,6 +983,15 @@ document.addEventListener('click',async e=>{
  }
 });
 document.addEventListener('change',e=>{
+ if(e.target.matches('.chapter-language select')){
+  if(e.target.value){
+   e.target.closest('dialog')?.close();
+   closeReadingTools(e.target.closest('.reader-tools-menu'),true);
+   applyChapterLanguage(e.target.value);
+   e.target.value='';
+  }
+  return;
+ }
  if(e.target.id==='single-key-shortcuts'){state.prefs.singleKeyShortcuts=e.target.checked;savePrefs();return}
  const comparison=e.target.closest('[data-comparison-side]');if(comparison&&state.comparison){
  const side=comparison.dataset.comparisonSide,other=side==='left'?'right':'left';
