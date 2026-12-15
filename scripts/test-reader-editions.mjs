@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {
   findEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
-  chapterSections, chapterTranslationIndex, editionForLanguage, passageReference, matchesReference, supplementQuery
+  chapterSections, chapterTranslationIndex, editionForLanguage, preferredEdition, passageReference, matchesReference, supplementQuery
 } from '../site/reader-edition.js';
 import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
 import {chunkTranslations} from '../site/meaning-core.js';
@@ -337,4 +337,51 @@ test('X citations stay distinct from DK references in the reader, source directo
 test('Every chapter has a current translation index without JavaScript', () => {
   const script = fileURLToPath(new URL('sync-translation-index.mjs', import.meta.url));
   execFileSync(process.execPath, [script, '--check']);
+});
+
+test('First reading prefers coverage, human authorship and then recency without changing the saved edition', () => {
+  const make = (id, fields) => ({id, language:'en', reading:fields});
+  const older = make('older', {translationEdition:'First translation (1898)'});
+  const later = make('later', {translationEdition:'Revised edition (1920), p. 12'});
+  const excerpt = make('excerpt', {translationEdition:'Selections (1930)', partialTranslation:true});
+  const ai = make('ai', {translationKind:'ai', translationEdition:'Reader (2026)'});
+  const passage = freezeTree({defaultTranslationId:ai.id, translations:[ai, older, excerpt, later]});
+  assert.equal(preferredEdition(passage), later);
+  assert.equal(editionForLanguage(passage, 'en'), later);
+  assert.equal(editionForLanguage(passage, 'ai'), ai);
+  assert.equal(editionForLanguage(passage, 'en', older), older);
+  assert.equal(preferredEdition(passage, [excerpt, ai]), ai);
+  assert.equal(preferredEdition(passage, [older, ai]), older);
+  assert.equal(preferredEdition(passage, []), undefined);
+  assert.equal(preferredEdition({translations:[later, {...later, id:'tie'}]}), later);
+  assert.match(chapterTranslationIndex([{...passage,id:'1-B-1',dk:'1 B 1',number:'1'}]), /translation=later#edition-1-B-1-later/);
+});
+
+test('Every complete human English edition takes priority over AI on first visit', () => {
+  const examples = new Map([
+    ['1-B-17', 'Gilbert Murray'], // a later edition only translates part of the text
+    ['21-B-1', 'Arthur Fairbanks'], // Burnet omits part of the list
+    ['21-B-2', 'John Burnet'],
+    ['58-B-5', 'Thomas Taylor'], // preserves the order of the opposing terms
+    ['21-X-2', 'Frank Cole Babbitt'],
+    ['31-B-36', 'William Ellery Leonard'],
+    ['47-X-4', 'William Armistead Falconer'],
+    ['68-B-1', 'Thomas Taylor'],
+    ['83-X-1', 'Benjamin Jowett'], // Ellis is an older translation in a newer printing
+    ['88-B-25', 'Michael Wodhull']
+  ]);
+  for (const file of ['corpus','originals']) {
+    const {fragments} = JSON.parse(readFileSync(new URL('../site/data/' + file + '.json', import.meta.url)));
+    for (const f of fragments.filter(f => !f.aliasOf)) {
+      const first = preferredEdition(f);
+      assert.equal(first, editionForLanguage(f,'en'), f.id);
+      const full = f.translations.filter(o => o.language === 'en' &&
+        o.reading.translationKind !== 'ai' && !o.reading.partialTranslation);
+      if (full.length) assert.ok(full.includes(first), f.id);
+      if (!examples.has(f.id)) continue;
+      assert.equal(first.reading.translator, examples.get(f.id), f.id);
+      examples.delete(f.id);
+    }
+  }
+  assert.equal(examples.size, 0);
 });

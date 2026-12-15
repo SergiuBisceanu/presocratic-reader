@@ -2,19 +2,19 @@
   "reviewedOn": "2026-12-15",
   "scope": "AI translations in the DK collection, additional quotations and sayings, and the Diels selection. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation. For passages outside the historical review, parallelEditions records the sources and checksums of the accompanying historical texts.",
   "summary": {
-    "editionPlacements": 1092,
-    "distinctEditions": 1078,
+    "editionPlacements": 1100,
+    "distinctEditions": 1086,
     "distinctEditionsByLanguage": {
-      "en": 703,
+      "en": 711,
       "es": 160,
       "pt": 215
     },
     "placementsByLanguage": {
-      "en": 717,
+      "en": 725,
       "pt": 215,
       "es": 160
     },
-    "parallelEditionPlacements": 218
+    "parallelEditionPlacements": 216
   },
   "entries": [
     {
@@ -9686,11 +9686,11 @@
         "editions": [
           {
             "edition": "de-hermann-diels-31-b-158",
-            "url": "https://archive.org/details/diefragmentederv12diel/page/282/mode/1up"
+            "url": "https://archive.org/details/b24869673/page/228/mode/1up"
           }
         ]
       },
-      "finding": "The participle describes being deprived of a blessed life. “Blessed” renders the adjective that Diels’s brief German leaves implicit.",
+      "finding": "The participle describes being deprived of a blessed life. “Blessed” renders ὀλβίου, absent from Diels’s shorter text.",
       "changes": [
         "source comparison"
       ],
@@ -9707,14 +9707,14 @@
       "checks": [
         "The passive participle says that someone has been deprived. The subject is absent in this short selection.",
         "ὀλβίου qualifies the life lost as blessed or fortunate.",
-        "The participle describes being deprived of a blessed life. “Blessed” renders the adjective that Diels’s brief German leaves implicit."
+        "The participle describes being deprived of a blessed life. “Blessed” renders ὀλβίου, absent from Diels’s shorter text."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ὀλβίου αἰῶνος ἀμερθείς",
-          "finding": "The participle describes being deprived of a blessed life. “Blessed” renders the adjective that Diels’s brief German leaves implicit."
+          "finding": "The participle describes being deprived of a blessed life. “Blessed” renders ὀλβίου, absent from Diels’s shorter text."
         }
       ]
     },
@@ -10017,13 +10017,13 @@
           }
         ]
       },
-      "finding": "The first contrast concerns the soul’s activity while the body is inert. “Thrives” suggested prosperity or growth.",
+      "finding": "Viget, videt and vivit share one subject. The three parallel clauses preserve the progression from torpor to blindness to death.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "7874424f2f4fe284689155921b790ed10dcbaad7107a2e6137f1dbcaa0fb7aae",
-      "translationSha256": "be749f2c5cd1a7848f6bad42bec30760f11132af34d17de2714cdfa1991c6f2b",
+      "translationSha256": "420a3c7818c3d520e90f47b3822de02921584478a551cb41d06882e90e8032c6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/hippo/?translation=en-ai-reader-38-b-4#38-B-4",
       "comparison": {
         "translator": "Hermann Diels",
@@ -10040,7 +10040,7 @@
         {
           "start": 0,
           "incipit": "longe aliud anima, aliud corpus",
-          "finding": "The soul remains the subject of all three verbs. Each is paired with an opposed state of the body."
+          "finding": "Viget, videt and vivit share one subject. The three parallel clauses preserve the progression from torpor to blindness to death."
         }
       ],
       "parallelEditions": [
@@ -10076,14 +10076,14 @@
           }
         ]
       },
-      "finding": "The many proportions and the tiny margin both matter. The translation leaves the particular work of art unstated.",
+      "finding": "The many numerical relations in Diels’s Zahlenverhältnisse contrast with the small margin on which success depends. The Greek names no particular art.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "ccbd126dc985b6136c55624e1cb9bf157f0b50d661832a09283343bf2258e925",
-      "translationSha256": "70f5c7908eb3c14731cbdf7074638ee1e37a0fe1d1517c8294d2895555d030a5",
+      "translationSha256": "c1a2c3daabf48e9ac4ea340b51a3829e933a526803f671c081feca281549f11a",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/polyclitus/?translation=en-ai-reader-40-b-2#edition-40-B-2-en-ai-reader-40-b-2",
       "comparison": {
         "translator": "Hermann Diels",
@@ -10101,7 +10101,7 @@
         {
           "start": 0,
           "incipit": "τὸ εὖ παρὰ μικρὸν διὰ",
-          "finding": "The many proportions and the tiny margin both matter. The translation leaves the particular work of art unstated."
+          "finding": "The many numerical relations in Diels’s Zahlenverhältnisse contrast with the small margin on which success depends. The Greek names no particular art."
         }
       ]
     },
@@ -10548,17 +10548,6 @@
           "start": 256,
           "incipit": "καὶ τούτων μενόντων",
           "finding": "The body regains its life after becoming fit for reanimation; the survival of the bonds and ember permits recovery."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-763111c8de4a0901",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/55/mode/1up",
-          "extent": "complete",
-          "originalSha256": "876ed3e1317e4086dab433a4f2ff4ca7e472a568dd90d18f31eec96e8de9dc3e",
-          "translationSha256": "8dabb3fca1e36faf51b834d969ac32f54cc888540741380dff6bd35d0e52a059"
         }
       ]
     },
@@ -11228,17 +11217,6 @@
           "start": 0,
           "incipit": "Ὅμηρος φύσεως λαχὼν θεαζούσης ἐπέων",
           "finding": "παντοίων modifies the verses, κόσμον their ordered whole."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-19c8e29172c349f1",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/67/mode/1up",
-          "extent": "complete",
-          "originalSha256": "5c0ff5bf8b445ad90847152f9cfb5b1792d2513f002fb65eb98b2d711f0b4793",
-          "translationSha256": "43d36259191c534f967fed278e58f67da847d1700da0e464e515255493295751"
         }
       ]
     },
@@ -37607,10 +37585,10 @@
         "ἀσκοί denotes bags made of hide, not merely pieces of skin. πεφυσιαμένοι indicates inflation.",
         "Diels’s Aufgeblasene Bälge likewise gives the whole answer as a short noun phrase."
       ],
-      "finding": "The image is of hollow bags inflated with air.",
+      "finding": "The question asks about human nature itself. The plural answer retains the image of inflated bags, as in Diels’s Aufgeblasene Bälge.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "ca773f00f410aec1b7b3a7f8326054e28ed2a75e92cda0deae8da8295790fc57",
-      "translationSha256": "eadca808202fa2528fb834af72cb94e444116d3ca03222538763a0a6f9624d4e",
+      "translationSha256": "3737af9d01be7ecca8b7be98f5c80720a5ca614a98f4de0f78c13b83758ada53",
       "lineReview": [
         {
           "start": 0,
@@ -51493,7 +51471,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/lycophron/?translation=en-ai-reader-83-x-1#83-X-1",
       "qualification": "Aristotle quotes this phrase about law in Politics III.9. How far the attribution extends beyond it is uncertain. (DK 83 A3)",
@@ -51502,15 +51481,15 @@
         "ἐγγυητής is a guarantor, with τῶν δικαίων specifying what is guaranteed.",
         "The reciprocal ἀλλήλοις ties the rights of each party to the others. The subsequent objection is Aristotle’s."
       ],
-      "finding": "ἐγγυητής is a guarantor, with τῶν δικαίων specifying what is guaranteed.",
+      "finding": "The reciprocal ἀλλήλοις makes the guarantee mutual. Law is the subject supplied by Aristotle outside the surviving phrase.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "4136418aebc41b9ee52ab68eacdf2e39e817aed448bcf225ecd484c65f238dd3",
-      "translationSha256": "7231c86e697c39fe79857272dca235d0036af0bad76abe7627c222e025cbeed4",
+      "translationSha256": "934c464fde4f813b6a9be575e3d1bc284a294e1cdafe3de690fce9d8ffba487e",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἐγγυητὴς ἀλλήλοις",
-          "finding": "Aristotle introduces these words by naming Lycophron. The subject, law, is in the introductory clause."
+          "finding": "The reciprocal ἀλλήλοις makes the guarantee mutual. Law is the subject supplied by Aristotle outside the surviving phrase."
         }
       ]
     },
@@ -51729,7 +51708,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/archytas/?translation=en-ai-reader-47-x-1#47-X-1",
       "qualification": "Simplicius quotes Eudemus’ account of a question posed by Archytas (DK 47 A 24).",
@@ -51738,15 +51718,15 @@
         "The sphere is an example (οἷον). Both the hand and the staff reach outward, beyond the limit.",
         "DK ends the quoted question at ἢ οὔ. The ensuing argument about place and body is excluded."
       ],
-      "finding": "DK ends the quoted question at ἢ οὔ. The ensuing argument about place and body is excluded.",
+      "finding": "The single verb of extension governs both the hand and the staff. The question ends at ἢ οὔ, before the argument about place.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "e7d42b60accd1194e6bc6b06b4637fd9b50cd97efa2f2581548fe3c7486b55bc",
-      "translationSha256": "99bafb9987c37fc0fb1ad12911181f9af0b7290040dc2a1e8d33a4b66db7a07e",
+      "translationSha256": "180abae403f635234a6c905ce0fc4e53590959f4ec33688ba4df572f56c69246",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἐν τῷ",
-          "finding": "The first-person optative ἐκτείναιμι with ἄν asks what would be possible from the imagined position."
+          "finding": "The single verb of extension governs both the hand and the staff. The question ends at ἢ οὔ, before the argument about place."
         }
       ]
     },
@@ -51856,15 +51836,15 @@
         "ἄκανθα and ἀκανθῶδες link a sharp bone with a prickly character. Stanley also brings out the sharpness of the fishbones.",
         "The two things are hard to find, not impossible. The final two adjectives preserve δολερόν and ἀκανθῶδες."
       ],
-      "finding": "Restored the order of the comparison and made the link between the sharp bone and the prickly character audible.",
+      "finding": "The image of a fishbone is echoed in ἀκανθῶδες. Both halves say that the search is hard, not that it is impossible.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "f2fdea6ddee4095f5240ac9ef55cd576ddeb206fda398e2b78882a9350141138",
-      "translationSha256": "30b5d739e5021fb35b08dd77a5c5b8f1b92b9c5c2878358c6537add9fb88c286",
+      "translationSha256": "29aae224a6e071a6e7ccd6246d6d3f2ea43ce615697e4baae9e00deec26f2f33",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ὥσπερ ἔργον",
-          "finding": "Restored the order of the comparison and made the link between the sharp bone and the prickly character audible."
+          "finding": "The image of a fishbone is echoed in ἀκανθῶδες. Both halves say that the search is hard, not that it is impossible."
         }
       ]
     },
@@ -54388,7 +54368,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pythagoras/?translation=en-ai-reader-14-x-6#14-X-6",
       "qualification": "Sosicrates attributes this comparison of life to a festival to Pythagoras. Diogenes inserts “he said” midway through it.",
@@ -54402,15 +54383,15 @@
         "The competitors, traders and spectators form three groups. The last are called the best.",
         "θηραταί governs fame and gain, then truth by ellipsis. Hicks likewise ends on truth."
       ],
-      "finding": "The competitors, traders and spectators form three groups. The last are called the best.",
+      "finding": "The spectators are the best of the three groups. The same image of hunting links both pursuits in the final contrast.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "de0bf7b41d755165f22f2e147ff87153aa07916cf57719ff68f852c652611597",
-      "translationSha256": "0d69d864c70f97e7115d7ea4d0f03ec87b325dc4dc411681a0569b9ab40ecd76",
+      "translationSha256": "21e079d6893ba27610873bd5b0f6e83f16a7e739f0d07562f0f3b0257133a3d7",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ὡς οὖν",
-          "finding": "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside."
+          "finding": "The spectators are the best of the three groups. The same image of hunting links both pursuits in the final contrast."
         }
       ]
     },
@@ -54432,7 +54413,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pythagoras/?translation=en-ai-reader-14-x-7#14-X-7",
       "qualification": "Diogenes gives this precept in indirect speech in his account of writings attributed to Pythagoras. Their authorship is uncertain.",
@@ -54446,15 +54428,15 @@
         "μηδένα applies the rule to everyone. συμμετρία is due measure.",
         "Drink precedes food both here and in Hicks. The next precept has its own introduction."
       ],
-      "finding": "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+      "finding": "The single prohibition governs both food and drink. The measure applies to each.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "7e463c934626e97657d8ad78fdb9dec291d0c7bcc39a9e14b21d5b19888a9207",
-      "translationSha256": "e79f3a1f5fbb00b8d12addc46707a6d063d8fa27c58aa89729cd8b6a1369d2dc",
+      "translationSha256": "2c96271bb7cbadda552e798b136e7d3789873067dc925e40de123c16194c6335",
       "lineReview": [
         {
           "start": 0,
           "incipit": "μὴ παραβαίνειν",
-          "finding": "Only the injunction after λέγων belongs to this sentence."
+          "finding": "The single prohibition governs both food and drink. The measure applies to each."
         }
       ]
     },
@@ -55066,6 +55048,358 @@
           "start": 0,
           "incipit": "τοὺς μέλλοντας",
           "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-30",
+      "edition": "en-ai-reader-10-x-30",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.86",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-30#10-X-30",
+      "qualification": "In a storm, Bias’s impious shipmates began calling on the gods. Diogenes gives this as his reply.",
+      "comparison": {
+        "translator": "R. D. Hicks",
+        "edition": "Diogenes Laertius, Lives of Eminent Philosophers (1925), 1.86",
+        "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L492-L493"
+      },
+      "checks": [
+        "The plural σιγᾶτε addresses the passengers. The intervening ἔφη is the narrator’s.",
+        "The subject of αἴσθωνται is the gods just invoked. The joke turns on their discovering the passengers, not the ship.",
+        "Hicks expands the verb of perception into hearing and becoming aware. The Greek expresses one apprehension with μή."
+      ],
+      "finding": "The subject of αἴσθωνται is the gods just invoked. The joke turns on their discovering the passengers, not the ship.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "b7df157f6c59b88cc9b4c4228dc3fdda6aa584b764f54837d74522885b8b07d9",
+      "translationSha256": "d6e7ba2234ac370dc7a9adccab345a60412706a0291a7c897ec5508d357daf06",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "σιγᾶτε, μὴ",
+          "finding": "The plural σιγᾶτε addresses the passengers. The intervening ἔφη is the narrator’s."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-31",
+      "edition": "en-ai-reader-10-x-31",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.86",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-31#10-X-31",
+      "qualification": "An impious man had asked Bias what piety was, then asked why he had received no answer.",
+      "comparison": {
+        "translator": "R. D. Hicks",
+        "edition": "Diogenes Laertius, Lives of Eminent Philosophers (1925), 1.86",
+        "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L492-L493"
+      },
+      "checks": [
+        "The reply starts with the first-person present σιωπῶ. Only Diogenes’ ἔφη interrupts it.",
+        "The person asking the question is addressed in the singular. Οὐδέν intensifies the lack of concern.",
+        "Hicks and Apelt both keep the reason introduced by ὅτι inside the answer. The next question is separate."
+      ],
+      "finding": "The person asking the question is addressed in the singular. Οὐδέν intensifies the lack of concern.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "a28fc4be6e8a11de8892333c697cc2db7f5316189b11fd97dc57f5fd3c3922c7",
+      "translationSha256": "44db03a718ddae1e80093b5d8997b31a512799c3568287f606e2e5ffdff23150",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "σιωπῶ, ὅτι",
+          "finding": "The reply starts with the first-person present σιωπῶ. Only Diogenes’ ἔφη interrupts it."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-32",
+      "edition": "en-ai-reader-10-x-32",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.97",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-32#10-X-32",
+      "qualification": "Diogenes gives this as Periander’s answer when asked why he ruled as a tyrant.",
+      "comparison": {
+        "translator": "R. D. Hicks",
+        "edition": "Diogenes Laertius, Lives of Eminent Philosophers (1925), 1.97",
+        "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L536-L544"
+      },
+      "checks": [
+        "Ὅτι begins the reason Periander gives. The preceding question remains outside his reply.",
+        "The first infinitive is voluntary. The second is passive, marking the loss of power by force.",
+        "Καί … καί coordinates two dangers. Hicks makes them equal in degree, which is not explicit in the Greek."
+      ],
+      "finding": "The first infinitive is voluntary. The second is passive, marking the loss of power by force.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "c96be0b350cec3a0f37de7824a4a15caddd25313864e6a391cef07f77a9336c9",
+      "translationSha256": "7a239d113ced44759c5e98ca577167c3f46841144e581a70e81fe9f1a1a905a0",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὅτι καὶ",
+          "finding": "Ὅτι begins the reason Periander gives. The preceding question remains outside his reply."
+        }
+      ]
+    },
+    {
+      "passage": "47-X-4",
+      "edition": "en-ai-reader-47-x-4",
+      "language": "en",
+      "sourceLanguage": "la",
+      "sourceEdition": "https://www.thelatinlibrary.com/cicero/amic.shtml#88",
+      "witnesses": [
+        {
+          "citation": "Cicero, On Friendship 23.88",
+          "url": "https://www.thelatinlibrary.com/cicero/amic.shtml#88"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/archytas/?translation=en-ai-reader-47-x-4#47-X-4",
+      "qualification": "Cicero’s Laelius tentatively attributes this saying to Archytas, citing an oral tradition. It survives here in Latin indirect speech.",
+      "comparison": {
+        "translator": "William Armistead Falconer",
+        "edition": "Cicero, De amicitia (Loeb Classical Library, 1923), 23.88",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/Laelius_de_Amicitia/text*.html#88"
+      },
+      "checks": [
+        "The saying starts at si quis after Cicero’s attribution. Sic natura is the speaker’s comment, outside the quotation.",
+        "Naturam mundi and pulchritudinem siderum are distinct objects of perspexisset. Wonder itself gives no pleasure without a listener.",
+        "Quae resumes admirationem. The superlative iucundissima belongs to the contrary condition introduced by si aliquem, preserved by Falconer."
+      ],
+      "finding": "Naturam mundi and pulchritudinem siderum are distinct objects of perspexisset. Wonder itself gives no pleasure without a listener.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "c8072a1f44f07a0fa4aa4a906701e05bba2d105aaa2e279d88ad38b98c2ac62e",
+      "translationSha256": "40cc7523146a1056f3db7a4377a231265386cec83e07aa6427e21f49aa9f7ffb",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "si quis",
+          "finding": "The saying starts at si quis after Cicero’s attribution. Sic natura is the speaker’s comment, outside the quotation."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-7",
+      "edition": "en-ai-reader-58-x-7",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L410-L412",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 18.83",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L410-L412"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-7#58-X-7",
+      "qualification": "Pythagorean oral teaching recorded by Iamblichus.",
+      "comparison": {
+        "translator": "Thomas Taylor",
+        "edition": "Iamblichus, Life of Pythagoras (1818), ch. XVIII, p. 60",
+        "url": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#Page_60"
+      },
+      "checks": [
+        "The three prohibitions form a single precept. The previous example, about footwear, has its own introductory ὅτι.",
+        "The shared basin is a vessel for ritual sprinkling. The object of dipping is understood. Purity here is ritual.",
+        "Taylor’s “whether those who use them are pure” preserves the uncertainty of εἰ after ἄδηλον."
+      ],
+      "finding": "The shared basin is a vessel for ritual sprinkling. The object of dipping is understood. Purity here is ritual.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "28393fec86acf3b504be791790785a454bde8e4ab8bf2606a75a60098cfb7b53",
+      "translationSha256": "456225f45d192fc7c3ffda5b14f77612a50d8d57397ac70b92b95395ed39fe06",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐ δεῖ",
+          "finding": "The three prohibitions form a single precept. The previous example, about footwear, has its own introductory ὅτι."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-8",
+      "edition": "en-ai-reader-58-x-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L414-L416",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 18.84",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L414-L416"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-8#58-X-8",
+      "qualification": "Pythagorean oral teaching recorded by Iamblichus.",
+      "comparison": {
+        "translator": "Thomas Taylor",
+        "edition": "Iamblichus, Life of Pythagoras (1818), ch. XVIII, p. 61",
+        "url": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#Page_61"
+      },
+      "checks": [
+        "The prescription begins at σπένδειν and ends before the ring. The plural θεοῖς is retained.",
+        "Οὖς is the cup’s handle. The instruction distinguishes the point of pouring from the point of drinking.",
+        "Taylor supplies the reference of τοῦ αὐτοῦ in brackets. Both the omen and the practical aim belong to the instruction."
+      ],
+      "finding": "Οὖς is the cup’s handle. The instruction distinguishes the point of pouring from the point of drinking.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "0686ab03404f6c626b19a35ef9c4e271866038c5be98f97a97373772c7d626ed",
+      "translationSha256": "0da04109317767ff86858ab50f9245f2158c2b0b96b23ad6c552b47c6f03250a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "σπένδειν τοῖς",
+          "finding": "The prescription begins at σπένδειν and ends before the ring. The plural θεοῖς is retained."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-9",
+      "edition": "en-ai-reader-58-x-9",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L418-L420",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 18.85",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L418-L420"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-9#58-X-9",
+      "qualification": "Pythagorean oral teaching recorded by Iamblichus.",
+      "comparison": {
+        "translator": "Thomas Taylor",
+        "edition": "Iamblichus, Life of Pythagoras (1818), ch. XVIII, p. 61",
+        "url": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#Page_61"
+      },
+      "checks": [
+        "Iamblichus gives the injunction and its reason together. The next precept concerns toil.",
+        "The middle participle denotes the person seeking advice. Nothing short of the best renders μηδὲν παρὰ τὸ βέλτιστον.",
+        "The repetition of counsel carries the shared root of συμβουλεύειν and συμβουλή. Taylor retains ἱερόν as sacred."
+      ],
+      "finding": "The middle participle denotes the person seeking advice. Nothing short of the best renders μηδὲν παρὰ τὸ βέλτιστον.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "0fafd03066f0b75d46a29b1dca685ddd02813e5a985e49424d5b69ef0fcf6e6d",
+      "translationSha256": "a7b0318ce06a26d91f27c8e0c0a82de96455cb3d70108926b127400f4893cee8",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καὶ συμβουλεύειν",
+          "finding": "Iamblichus gives the injunction and its reason together. The next precept concerns toil."
+        }
+      ]
+    },
+    {
+      "passage": "58-X-10",
+      "edition": "en-ai-reader-58-x-10",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L418-L420",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 18.85",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L418-L420"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-10#58-X-10",
+      "qualification": "Pythagorean oral teaching recorded by Iamblichus.",
+      "comparison": {
+        "translator": "Thomas Taylor",
+        "edition": "Iamblichus, Life of Pythagoras (1818), ch. XVIII, p. 61",
+        "url": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#Page_61"
+      },
+      "checks": [
+        "Πόνοι and ἡδοναί are generic plurals with opposite predicates. The command about sacrifice begins a new precept.",
+        "The qualification ἐκ παντὸς τρόπου goes with κακόν. The repeated punishment preserves κολάσει and κολασθῆναι.",
+        "Taylor supplies “into the present life” with ἐλθόντας. The Greek leaves the destination unexpressed."
+      ],
+      "finding": "The qualification ἐκ παντὸς τρόπου goes with κακόν. The repeated punishment preserves κολάσει and κολασθῆναι.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "7aacd1605bdf852274b12f06220bffcf09c1ba266a8c2c491461b11c8ea78d84",
+      "translationSha256": "6e364b4a8c440a2dff74a019065bf53adf727ae6c5d73a571b1fbcb762e73c70",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἀγαθὸν οἱ",
+          "finding": "Πόνοι and ἡδοναί are generic plurals with opposite predicates. The command about sacrifice begins a new precept."
         }
       ]
     }

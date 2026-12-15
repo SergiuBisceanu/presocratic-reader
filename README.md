@@ -2,7 +2,7 @@
 
 By Sergiu Alexandru Bîsceanu.
 
-Read the early Greek philosophers in Diels–Kranz order. Choose an edition beside a passage or open **Translations** to change the whole chapter. **English** selects a published rendering where available. **English · AI translation** and **Hermann Diels · German** select specific editions. Passages without the requested edition keep their current translation. The original stays in place. The same index links directly to the texts without JavaScript.
+Read the early Greek philosophers in Diels–Kranz order. Choose an edition beside a passage or open **Translations** to change the whole chapter. The reader opens with the most recent complete human English translation that matches the displayed text. An excerpt or dictionary gloss stays in the menu when the only complete English version is labelled AI. **English** returns to the recommended edition after a language switch. Saved choices and links to specific editions take precedence. **English · AI translation** and **Hermann Diels · German** select specific editions. Passages without the requested edition keep their current translation. The original stays in place. The same index links directly to the texts without JavaScript.
 
 Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. The ancient-source directory links each passage to the work that preserves it.
 
