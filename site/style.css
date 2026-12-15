@@ -652,7 +652,12 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 .diels-facsimile figure { margin: 1rem 0; }
 .diels-facsimile img { display: block; max-width: 100%; width: 48rem; height: auto; }
 .diels-facsimile figcaption { margin-top: .4rem; }
-.parallel-text .edition-scope-note { margin: .6rem 0 0; }
+.parallel-text .translation-text .edition-scope-note {
+  margin: .6rem 0 0;
+  padding-inline-start: .75rem;
+  border-inline-start: 2px solid var(--rule);
+  color: var(--muted);
+}
 @media print {
   .diels-facsimile:not([open]), .witness-context:not([open]) { display: none; }
   .diels-facsimile img { max-height: 75vh; object-fit: contain; }
@@ -937,6 +942,7 @@ dialog .chapter-language, dialog .chapter-language-note { padding-inline: 0; fon
 .chapter-language-group > summary small { margin-inline-start: .65em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .chapter-language-links { display: flex; flex-wrap: wrap; gap: .25rem .4rem; padding: 0 0 .65rem; }
 .chapter-language-links a { min-width: 2rem; padding: .35rem; text-align: center; font-variant-numeric: tabular-nums; }
+.chapter-language-links a small { color: var(--muted); }
 
 .reader-page .coverage-line .poem-link { color: var(--accent); font-weight: 650; }
 .poem-link span { margin-inline-start: .2em; }

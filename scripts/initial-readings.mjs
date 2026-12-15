@@ -4,21 +4,39 @@ import assert from 'node:assert/strict';
 import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {preferredEdition} from '../site/reader-edition.js';
+import {transmissionMarkup} from '../site/transmission.js';
 
 const root = process.argv[2];
 const moved = new Map();
 const read = file => JSON.parse(readFileSync(join(root, 'data', file + '.json'), 'utf8'));
+const sources = read('transmission').entries;
+const base = new URL(process.argv[3] || '/', 'https://publication.invalid/');
 const separator = '<details class="fragment-notes alternate-reading" data-static-option="';
 const column = /<div class="translation-text" lang="[^"]+">[\s\S]*?<\/div>/;
 const scope = /<p class="edition-scope-note"[^>]*>[\s\S]*?<\/p>/;
 const menu = /(<p class="available-translations"[^>]*>)([\s\S]*?)<\/p>/;
 const menuLink = /<a [^>]+>[^<]+<\/a>/g;
+const context = /<details class="(?:witness-context|translation-intermediary)">[\s\S]*?<\/details>/g;
+const translatedWitness = /<div class="witness-text" [^>]+>(?:(?!<\/div>)[\s\S])*?<span class="source-label"[^>]*>[^<]*<\/span><\/div>/;
+const sourcePanel = /<details class="transmission"[^>]*>[\s\S]*?<\/div>\s*<\/details>/;
+
+function sourceForEdition(id, edition) {
+  const entry = sources[id];
+  assert.ok(entry?.options[edition], 'No ancient source record for ' + id + ' / ' + edition);
+  const body = transmissionMarkup(entry, edition, base).replaceAll(base.origin + '/', '/');
+  return '<details class="transmission" data-transmission-id="' + id + '" data-transmission-option="' + edition +
+    '"><summary>Ancient sources</summary><div class="transmission-content">' + body + '</div></details>';
+}
 
 function initialCard(card, fragment) {
   const id = fragment.id;
   const previous = fragment.defaultTranslationId;
   assert.ok(card.includes('data-default-translation-id="' + previous + '"'), 'Stale source edition in ' + id);
-  const preferred = preferredEdition(fragment).id;
+  const first = preferredEdition(fragment);
+  const preferred = first.id;
+  const badge = '<span class="tag">Textual variant</span>';
+  if (!first.reading.editionVariant) card = card.replace(badge, '');
+  else if (!card.includes(badge)) card = card.replace(/(<a class="fragment-ref"[^>]*>[^<]*)/, '$1' + badge);
   if (previous === preferred) return card;
   const oldAnchor = 'edition-' + id + '-' + previous;
   moved.set(id, previous);
@@ -42,16 +60,31 @@ function initialCard(card, fragment) {
   const top = main.slice(0, notesStart);
   const oldScope = top.replace(oldColumn, '').match(scope)?.[0] || '';
   const newScope = unit.slice(0, newNotes).replace(newColumn, '').match(scope)?.[0] || '';
+  // The full printed translations belong to their respective translators.
+  // When the new edition only translates the extract, keep the ancient
+  // context alone and return the former translation to its own disclosure.
+  const oldContexts = top.match(context) || [];
+  assert.ok(oldContexts.length <= 1, 'Multiple source disclosures for ' + id);
+  const oldContext = oldContexts[0] || '';
+  const newContext = (unit.slice(0, newNotes).match(context) || []).join('') ||
+    (fragment.witnessContext ? oldContext.replace(translatedWitness, '') : '');
+  if (fragment.witnessContext) {
+    assert.ok(newContext, 'Missing ancient context in ' + id);
+    assert.equal(translatedWitness.test(newContext), Boolean(first.reading.witnessEnglish), 'Wrong printed translation in ' + id);
+  }
+  assert.ok(sourcePanel.test(top), 'Missing source panel in ' + id);
   // Move the credit and notes with each text. Keep the promoted edition's
   // old anchor so citations still work without client-side routing.
   const primary = top.replace('data-default-translation-id="' + previous + '"', 'data-default-translation-id="' + preferred + '"')
+    .replace(context, '')
+    .replace(sourcePanel, () => newContext + sourceForEdition(id, preferred))
     .replace(menu, () => opening + [label, ...links].join(' · ') + '</p>')
     .replace(oldScope, '')
     .replace('<div class="parallel-text">', () => newScope + '<div class="parallel-text">')
     .replace(oldColumn, () => newColumn.replace('<div ', '<div id="' + newAnchor + '" '))
     + unit.trimEnd().slice(newNotes, -'</details>'.length).replace('<details>', '<details class="fragment-notes">');
   others[index] = previous + '"><summary>' + oldLabel + '</summary><div class="alternate-translation" id="' + oldAnchor + '">'
-    + oldColumn + '</div>' + oldScope + main.slice(notesStart) + '</details>';
+    + oldColumn + '</div>' + oldScope + oldContext + main.slice(notesStart) + '</details>';
   return primary + others.map(unit => separator + unit).join('') + '</article>';
 }
 

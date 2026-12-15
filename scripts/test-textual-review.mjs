@@ -523,7 +523,7 @@ test('Extracted words mark interruptions and retain the language of the quotatio
   assert.equal(fragments.get('87-B-76').witnessContext.originalLanguage, 'mul');
   const en = fragments.get('44-B-22').english;
   assert.match(en, /incorporeal\.\.\.\n\nThe soul/);
-  assert.match(fragments.get('22-B-128').english, /do not ⟨demand/);
+  assert.match(fragments.get('22-B-128').english, /never ⟨ask for anything in return, as if⟩ they did\./);
 });
 
 test('Short verse quotations retain the line divisions of the source and translator', () => {
