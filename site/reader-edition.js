@@ -151,7 +151,7 @@ export function editionForLanguage(fragment, language, remembered) {
     language === 'diels' ? isDielsEdition(option) : language === 'ai' ? isEnglishAI(option) : option.language === language
   );
   if (remembered && options.includes(remembered)) return remembered;
-  // A dictionary entry or an isolated clause cannot stand in for the whole passage.
+  // A gloss can cover a single quoted word. Excerpts always yield to complete readings.
   const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
   const candidates = complete.length ? complete : options;
   const published = candidates.filter(option => option.reading.translationKind !== 'ai');

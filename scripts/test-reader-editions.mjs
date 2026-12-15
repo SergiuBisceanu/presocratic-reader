@@ -367,6 +367,9 @@ test('Every complete human English edition takes priority over AI on first visit
     ['31-B-36', 'William Ellery Leonard'],
     ['47-X-4', 'William Armistead Falconer'],
     ['68-B-1', 'Thomas Taylor'],
+    ['68-B-165', 'Laurie Magnus'], // Stanley also translates the complete definition
+    ['73-B-7', 'C. H. Oldfather'], // fourteen selections, with gaps
+    ['82-B-29', 'Charis Messis and Ingela Nilsson'],
     ['83-X-1', 'Benjamin Jowett'], // Ellis is an older translation in a newer printing
     ['88-B-25', 'Michael Wodhull']
   ]);
@@ -384,4 +387,26 @@ test('Every complete human English edition takes priority over AI on first visit
     }
   }
   assert.equal(examples.size, 0);
+});
+
+test('Complete lexical translations belong to single words, excerpts stay secondary', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  for (const f of fragments) {
+    const {reading} = preferredEdition(f);
+    if (reading.translationForm === 'lexical gloss' && reading.translationKind !== 'ai') {
+      assert.equal(f.greek.trim().split(/\s+/).length, 1, f.id);
+      assert.equal(Boolean(reading.partialTranslation), false, f.id);
+    }
+  }
+  for (const [id, text] of [['28-B-15a','rooted in water'], ['87-B-22','eternal being'], ['88-B-59','to go on drinking']]) {
+    const f = byId.get(id);
+    assert.equal(preferredEdition(f).reading.english, text, id);
+    assert.ok(editionForLanguage(f,'ai').reading.english, id);
+  }
+  for (const id of ['87-B-13','87-B-44','88-B-42']) {
+    const f = byId.get(id);
+    assert.ok(f.translations.some(o => o.language === 'en' && o.reading.partialTranslation), id);
+    assert.equal(preferredEdition(f).reading.translationKind, 'ai', id);
+  }
 });

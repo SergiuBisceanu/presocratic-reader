@@ -2,11 +2,11 @@
   "reviewedOn": "2026-12-15",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 1101,
-    "editionPlacements": 3617,
+    "passages": 1116,
+    "editionPlacements": 3645,
     "editionsByLanguage": {
-      "de": 853,
-      "en": 1549,
+      "de": 862,
+      "en": 1568,
       "es": 150,
       "fr": 602,
       "it": 446,
@@ -53988,7 +53988,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/parmenides/#28-B-15a",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:15a/",
       "originalSha256": "e543119ad06867c2e7b4fff32c1fb2a2387e83b66032d22cc77316361084d3f2",
-      "finding": "Only the compound “rooted in water” is quoted.",
+      "finding": "“Rooted in water” renders both parts of the compound, as does Diels’s “im Wasser gewurzelt”.",
       "witnesses": [
         {
           "citation": "Scholia on Basil, Scholia on the Hexaemeron, 25, p. 201.2 Pasquali",
@@ -54009,16 +54009,20 @@
           "edition": "en-h-g-liddell-r-scott-and-h-s-jones-1940-28-b-15a",
           "language": "en",
           "source": "https://logeion.uchicago.edu/%E1%BD%91%CE%B4%CE%B1%CF%84%CF%8C%CF%81%CE%B9%CE%B6%CE%BF%CF%82",
-          "extent": "excerpt",
           "translationSha256": "b011c5f780c52cdc5caa283cde4de732a1e657b5dddc7275db03f055588ea154",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ὑδατόριζον",
-              "finding": "Only the compound “rooted in water” is quoted."
+              "finding": "The scholion gives ὑδατόριζον as the epithet Parmenides applied to the earth."
             }
           ],
-          "lineReviewFinding": "Only the compound “rooted in water” is quoted."
+          "lineReviewFinding": "“Rooted in water” renders both parts of the compound, as does Diels’s “im Wasser gewurzelt”.",
+          "checks": [
+            "The scholion gives ὑδατόριζον as the epithet Parmenides applied to the earth.",
+            "“Rooted in water” renders both parts of the compound, as does Diels’s “im Wasser gewurzelt”.",
+            "The entire quoted word is translated. The surrounding attribution belongs to the scholion."
+          ]
         },
         {
           "edition": "de-hermann-diels-28-b-15a",
@@ -58755,6 +58759,25 @@
             }
           ],
           "lineReviewFinding": "Osiris names the sun and Isis the moon. The Greek calls the pair eternal and first. Booth expands the description of the universe that the ancient Egyptians contemplated."
+        },
+        {
+          "edition": "en-c-h-oldfather-73-b-7",
+          "language": "en",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A%2A.html#11.1",
+          "translationSha256": "c94f39e8f961f53adbc6860973a1bd9b6597794c342c18617c5db31e98ca72dc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The fourteen separate units follow the Greek selection printed in Diels, from the first two gods to the two genealogies after Cronus and Rhea. There is no parallel Diels German translation here."
+            }
+          ],
+          "lineReviewFinding": "In 1.11.5 the three seasons exclude autumn. The sun gives fire and spirit, the moon wet and dry, and both give air. The five parts recur in 1.11.6 in the order of the Greek.",
+          "checks": [
+            "The fourteen separate units follow the Greek selection printed in Diels, from the first two gods to the two genealogies after Cronus and Rhea. There is no parallel Diels German translation here.",
+            "In 1.11.5 the three seasons exclude autumn. The sun gives fire and spirit, the moon wet and dry, and both give air. The five parts recur in 1.11.6 in the order of the Greek.",
+            "The gaps in 1.12 preserve only the selected names and explanations, including Oceanê as Fostering-mother. The last two omissions fall after the discovery of fire and after the rule of Zeus and Hera."
+          ]
         }
       ]
     },
@@ -59443,6 +59466,25 @@
             }
           ],
           "lineReviewFinding": "The glossary gives meanings for the lemma; the ancient witness qualifies the neuter plural by distinguishing appearances from the things actually seen."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-87-b-4",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/173/mode/1up",
+          "translationSha256": "796c985cc82da7e0cb4bfcb45d43c893fbd29b79e7602fb7cb595b153aef731c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἄοπτα",
+              "finding": "The lexicon cites Antiphon the Sophist 4 for this passive sense."
+            }
+          ],
+          "lineReviewFinding": "The English adjective applies to the neuter plural ἄοπτα. Harpocration contrasts things never actually seen with what merely seemed to be seen.",
+          "checks": [
+            "The lexicon cites Antiphon the Sophist 4 for this passive sense.",
+            "The English adjective applies to the neuter plural ἄοπτα. Harpocration contrasts things never actually seen with what merely seemed to be seen.",
+            "The quotation ends at ἄοπτα, before ἀντὶ τοῦ. Diels prints the testimony without a German translation."
+          ]
         }
       ],
       "contextOriginalSha256": "752a1bf5de938f513426ded45fc3302123e3905d2186cb389df89f37c03feeba"
@@ -59489,7 +59531,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-53",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:53/",
       "originalSha256": "bd048bd287ec30c41b5ea27467d1e506ab7d20775de862dfc9b4e7b06fb29534",
-      "finding": "The dictionary's expression matches the infinitive διοπτεύειν and the act of looking into something. It covers this verb alone.",
+      "finding": "The lexicon explicitly cites Critias 53 under “look into”. No object follows in the quotation.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.58",
@@ -59506,16 +59548,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1927-88-b-53",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/434/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "82d23114ca3a5fe771924e925236b7d714ac9c31fca40296a0f7c06a7806ed81",
           "lineReview": [
             {
               "start": 0,
               "incipit": "διοπτεύειν",
-              "finding": "The dictionary's expression matches the infinitive διοπτεύειν and the act of looking into something. It covers this verb alone."
+              "finding": "Pollux assigns the infinitive διοπτεύειν to both Critias and Antiphon."
             }
           ],
-          "lineReviewFinding": "The dictionary's expression matches the infinitive διοπτεύειν and the act of looking into something. It covers this verb alone."
+          "lineReviewFinding": "The lexicon explicitly cites Critias 53 under “look into”. No object follows in the quotation.",
+          "checks": [
+            "Pollux assigns the infinitive διοπτεύειν to both Critias and Antiphon.",
+            "The lexicon explicitly cites Critias 53 under “look into”. No object follows in the quotation.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "dee59fa69a801acfeaf478f4a1f9b0c6eb19f7d57ba0451c886373f6d2b7c087"
@@ -59676,6 +59722,26 @@
             }
           ],
           "lineReviewFinding": "The sides of the inscribed polygon are said to coincide with the circumference owing to their smallness. Heath keeps an ellipsis before the conclusion about squaring the circle, just where the paired Greek breaks."
+        },
+        {
+          "edition": "en-george-johnston-allman-87-b-13",
+          "language": "en",
+          "source": "https://archive.org/details/greekgeometryfr00allmgoog/page/n84/mode/1up",
+          "translationSha256": "c5f8612c83d49afd9585fa050cc494a439088fe169f02f65b90171f50dd6219e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ",
+              "finding": "Page 65 starts with the inscribed polygon and square, continues through the four triangles, then bisects the eight sides."
+            }
+          ],
+          "lineReviewFinding": "Page 66 gives the sixteen sides, repeated doubling, exhaustion and claimed coincidence with the circumference. Diels prints the Greek without a parallel German rendering.",
+          "checks": [
+            "Page 65 starts with the inscribed polygon and square, continues through the four triangles, then bisects the eight sides.",
+            "Page 66 gives the sixteen sides, repeated doubling, exhaustion and claimed coincidence with the circumference. Diels prints the Greek without a parallel German rendering.",
+            "The last sentence omits ὡς ἐν τοῖς Στοιχείοις παρελάβομεν. The reader marks this omission and stops before Simplicius’s criticism."
+          ],
+          "extent": "excerpt"
         }
       ],
       "contextOriginalSha256": "37ce5edde7bce57500c5307425d0719014054c6e83b5f29d2ab1f857231716d9"
@@ -59762,7 +59828,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-22",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:22/",
       "originalSha256": "3e1a1ae2a52cdf716d6ffd6777e0b7880146deab59702e647389fae37d1cc51d",
-      "finding": "The coinage for eternal being corresponds to the ancient gloss referring to eternity and perpetual constancy.",
+      "finding": "“Eternal being” keeps the force of ἀεί and of remaining the same, which the witness explains with ἀιδιότητα.",
       "witnesses": [
         {
           "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἀειεστώ",
@@ -59779,16 +59845,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-87-b-22",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n46/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "0907568fad5bd7ef456a5e254b6123db2885609a07a8e7c7ea3f716c06344cfb",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀειεστώ",
-              "finding": "The coinage for eternal being corresponds to the ancient gloss referring to eternity and perpetual constancy."
+              "finding": "Harpocration attributes ἀειεστώ to the second book of Truth."
             }
           ],
-          "lineReviewFinding": "The coinage for eternal being corresponds to the ancient gloss referring to eternity and perpetual constancy."
+          "lineReviewFinding": "“Eternal being” keeps the force of ἀεί and of remaining the same, which the witness explains with ἀιδιότητα.",
+          "checks": [
+            "Harpocration attributes ἀειεστώ to the second book of Truth.",
+            "“Eternal being” keeps the force of ἀεί and of remaining the same, which the witness explains with ἀιδιότητα.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "20f27209c145eea764994dd6a2892305aa6e375bb753847ac39afee2232d8349"
@@ -59912,7 +59982,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-31",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:31/",
       "originalSha256": "5611a73757498c082c29b1dff3b031643be5c430fc696fbcd4975cc0b163a194",
-      "finding": "The infinitive describes wrinkling; the ancient gloss specifically compares the earth's trembling to becoming wrinkled.",
+      "finding": "The lexicon cites Antiphon 31 for “become wrinkled”. The earth is supplied by the glossator.",
       "witnesses": [
         {
           "citation": "Anonymous, Etymologicum Genuinum, s.v. γρυπανίζειν",
@@ -59929,16 +59999,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1926-87-b-31",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/361/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "04e866290aecdbae4f5da60ad4f15af8b535f09d6a2e87c5f8d15bb4aa3b7714",
           "lineReview": [
             {
               "start": 0,
               "incipit": "γρυπανίζειν",
-              "finding": "The infinitive describes wrinkling; the ancient gloss specifically compares the earth's trembling to becoming wrinkled."
+              "finding": "Harpocration quotes the infinitive γρυπανίζειν before describing an earthquake."
             }
           ],
-          "lineReviewFinding": "The infinitive describes wrinkling; the ancient gloss specifically compares the earth's trembling to becoming wrinkled."
+          "lineReviewFinding": "The lexicon cites Antiphon 31 for “become wrinkled”. The earth is supplied by the glossator.",
+          "checks": [
+            "Harpocration quotes the infinitive γρυπανίζειν before describing an earthquake.",
+            "The lexicon cites Antiphon 31 for “become wrinkled”. The earth is supplied by the glossator.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "6b3c7c8c785f9864d28d1bb00fae948e750fdf20df15c6546c4465bf44a4259b"
@@ -59948,7 +60022,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-35",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:35/",
       "originalSha256": "c50315cd45b83041e7d4e8e33f713c59f7b33ee613c92029e4f53c0635474f55",
-      "finding": "The two glosses express the adjective's connection with blood. Pollux distinguishes this form from his example ἔναιμον.",
+      "finding": "The two equivalents “bloody, like blood” apply to the neuter in -ῶδες. The second brings out the likeness.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.215",
@@ -59965,16 +60039,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-87-b-35",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n491/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "ac4d35b895c4c54d2b5352b2fb7490c631935f3a5f73d8e7439ba0468cb8d650",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἐναιμῶδες",
-              "finding": "The two glosses express the adjective's connection with blood. Pollux distinguishes this form from his example ἔναιμον."
+              "finding": "Pollux identifies ἐναιμῶδες as Antiphon’s word. The earlier adjective is outside this quotation."
             }
           ],
-          "lineReviewFinding": "The two glosses express the adjective's connection with blood. Pollux distinguishes this form from his example ἔναιμον."
+          "lineReviewFinding": "The two equivalents “bloody, like blood” apply to the neuter in -ῶδες. The second brings out the likeness.",
+          "checks": [
+            "Pollux identifies ἐναιμῶδες as Antiphon’s word. The earlier adjective is outside this quotation.",
+            "The two equivalents “bloody, like blood” apply to the neuter in -ῶδες. The second brings out the likeness.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "1bb0fbbbb0d864a55ed17328b7a9a4dbab46324d672b86c2a332dfbe1bf0b8cd"
@@ -60057,7 +60135,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-41",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:41/",
       "originalSha256": "f44e0df79a5801d2263e7334e79c5d737573257ef268543d07792ab584b72f2a",
-      "finding": "The plural adjective describes ingenuity in securing a livelihood. “Getting a living” renders βιο- within the compound.",
+      "finding": "The uninflected English adjective “clever” with “at getting a living” renders the plural adjective and both elements of the compound.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 7.189",
@@ -60074,16 +60152,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1926-87-b-41",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/316/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "93633f6186f2e2cc6cb52e1f60158efdd1f9d29ac2c94d4895ba6e40924fc2e5",
           "lineReview": [
             {
               "start": 0,
               "incipit": "βιομήχανοι",
-              "finding": "The plural adjective describes ingenuity in securing a livelihood. “Getting a living” renders βιο- within the compound."
+              "finding": "Pollux marks βιομήχανοι alone with ὡς Ἀντιφῶν."
             }
           ],
-          "lineReviewFinding": "The plural adjective describes ingenuity in securing a livelihood. “Getting a living” renders βιο- within the compound."
+          "lineReviewFinding": "The uninflected English adjective “clever” with “at getting a living” renders the plural adjective and both elements of the compound.",
+          "checks": [
+            "Pollux marks βιομήχανοι alone with ὡς Ἀντιφῶν.",
+            "The uninflected English adjective “clever” with “at getting a living” renders the plural adjective and both elements of the compound.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "1d3b30d9a5a7b2a2a3e006e455667244f1d675d7940c3ed4039271f06f478fe0"
@@ -60129,7 +60211,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-43",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:43/",
       "originalSha256": "7e87393071169b83d764f8519386261031ad9b2677d880b7ce7e0784e1511e22",
-      "finding": "The accusative adjective is explicitly used for a wealthy person in the ancient explanation. Its meaning here overrides its apparent negative prefix.",
+      "finding": "The second entry in the lexicon names Antiphon for the intensive sense “wealthy”, confirmed by πλούσιος.",
       "witnesses": [
         {
           "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἄβιος",
@@ -60150,17 +60232,21 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1925-87-b-43",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/2/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "093a169186a726bc60073d0fd7f413afda4269064717b21e536362d5be9e33b4",
           "editionOriginalSha256": "8e10a4aa2fb07bf1702d30ae0365864a8ccc682e7b7294b4163c1ca3a864efde",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἄβιον",
-              "finding": "The accusative adjective is explicitly used for a wealthy person in the ancient explanation. Its meaning here overrides its apparent negative prefix."
+              "finding": "Both lexical witnesses give ἄβιος. Harpocration also quotes ἄβιον in the accusative."
             }
           ],
-          "lineReviewFinding": "The accusative adjective is explicitly used for a wealthy person in the ancient explanation. Its meaning here overrides its apparent negative prefix."
+          "lineReviewFinding": "The second entry in the lexicon names Antiphon for the intensive sense “wealthy”, confirmed by πλούσιος.",
+          "checks": [
+            "Both lexical witnesses give ἄβιος. Harpocration also quotes ἄβιον in the accusative.",
+            "The second entry in the lexicon names Antiphon for the intensive sense “wealthy”, confirmed by πλούσιος.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "762de1e875f3de617d23dfcc26a1df15f1ca3fc15f6438c417225a5007714010"
@@ -60207,7 +60293,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-67",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:67/",
       "originalSha256": "fb697b30807ee620355c7bce450b84edd04396b1c8178603973bf17d13b7a571",
-      "finding": "The dictionary records two senses for the adjective. The witness gives it as a synonym of ἀθέατος, unseen.",
+      "finding": "The lexicon’s “not seen, not to be seen” is passive and matches the adjective.",
       "witnesses": [
         {
           "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἀθεώρητος",
@@ -60224,16 +60310,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1925-87-b-67",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/31/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "ae675e80617fa42e86b88942e634a25f2aca7359d23c6315fd88153a198d87dd",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀθεώρητος",
-              "finding": "The dictionary records two senses for the adjective. The witness gives it as a synonym of ἀθέατος, unseen."
+              "finding": "The ancient entry explicitly equates ἀθεώρητος with ἀθέατος and names On Concord."
             }
           ],
-          "lineReviewFinding": "The dictionary records two senses for the adjective. The witness gives it as a synonym of ἀθέατος, unseen."
+          "lineReviewFinding": "The lexicon’s “not seen, not to be seen” is passive and matches the adjective.",
+          "checks": [
+            "The ancient entry explicitly equates ἀθεώρητος with ἀθέατος and names On Concord.",
+            "The lexicon’s “not seen, not to be seen” is passive and matches the adjective.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "66fea8cdebd0411b399b70aaf1137e798ae243c6caca72ecf64a41d78edadd6c"
@@ -60320,7 +60410,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-72",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:72/",
       "originalSha256": "0e197455d8e4d581811b7a9d559988b35526f4735c3ac057331752b995cf862d",
-      "finding": "The abstract noun means disobedience in relation to authority. “To command” explains the compound rather than quoting additional Greek words.",
+      "finding": "“Disobedience to command” gives the whole noun, including the reference to authority.",
       "witnesses": [
         {
           "citation": "Anonymous, Antiatticist, p. 78.20 Bekker",
@@ -60337,16 +60427,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-87-b-72",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n187/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "6bc0552085825bfc493324a8562c316a5ee0ec266030a8e745fc8e1e1b6fb850",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀπειθαρχία",
-              "finding": "The abstract noun means disobedience in relation to authority. “To command” explains the compound rather than quoting additional Greek words."
+              "finding": "The Antiatticist names Antiphon’s Political Discourse after the noun ἀπειθαρχία."
             }
           ],
-          "lineReviewFinding": "The abstract noun means disobedience in relation to authority. “To command” explains the compound rather than quoting additional Greek words."
+          "lineReviewFinding": "“Disobedience to command” gives the whole noun, including the reference to authority.",
+          "checks": [
+            "The Antiatticist names Antiphon’s Political Discourse after the noun ἀπειθαρχία.",
+            "“Disobedience to command” gives the whole noun, including the reference to authority.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "7de56e845a9a0eeef3495cee17fee31bb8baf78a7705104b179774da2f1765ea"
@@ -60428,7 +60522,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-89",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:89/",
       "originalSha256": "97bbdf7c7449fa8d9d054b0a64b443ff41e8e5f17a9047209c0e2e308753e56b",
-      "finding": "The glosses give a person quickly annoyed or difficult to please. The ancient lexicon specifically mentions distress at small matters.",
+      "finding": "“Soon vexed, ill to please” keeps the sense of an easily distressed disposition.",
       "witnesses": [
         {
           "citation": "Harpocration, Lexicon of the Ten Orators, s.v. δυσάνιος",
@@ -60445,16 +60539,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-87-b-89",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n412/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "203c56d470eb30f7a610df5e6887673b2d5347a2c9387da86e823eb46416fd70",
           "lineReview": [
             {
               "start": 0,
               "incipit": "δυσάνιος",
-              "finding": "The glosses give a person quickly annoyed or difficult to please. The ancient lexicon specifically mentions distress at small matters."
+              "finding": "Harpocration explains δυσάνιος as a person upset by even the slightest thing."
             }
           ],
-          "lineReviewFinding": "The glosses give a person quickly annoyed or difficult to please. The ancient lexicon specifically mentions distress at small matters."
+          "lineReviewFinding": "“Soon vexed, ill to please” keeps the sense of an easily distressed disposition.",
+          "checks": [
+            "Harpocration explains δυσάνιος as a person upset by even the slightest thing.",
+            "“Soon vexed, ill to please” keeps the sense of an easily distressed disposition.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "026b106a6caa9e45dfbfd5dd65afad0a451d9db357cdb80c65bd6eb969d0803d"
@@ -60536,7 +60634,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-97",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:97/",
       "originalSha256": "f4cbd568f0fbaf7123ace9c0355d7dab5043c0428bd36bb473e4b93d885fcb50",
-      "finding": "The dictionary's “want of eloquence” gives a sense of the abstract noun ἀγλωττία. Pollux transmits only the word and its attribution.",
+      "finding": "The lexicon cites this usage under ἀγλωσσία. “Want of eloquence” describes the lack of facility in speaking.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.109",
@@ -60553,16 +60651,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1925-87-b-97",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/11/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "758baea0a734fe0b10922fefeef9b009c28f28b07710f5644c799dd54f2b7022",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀγλωττίαν",
-              "finding": "The dictionary's “want of eloquence” gives a sense of the abstract noun ἀγλωττία. Pollux transmits only the word and its attribution."
+              "finding": "Pollux quotes the Attic ἀγλωττίαν before the attribution to Antiphon."
             }
           ],
-          "lineReviewFinding": "The dictionary's “want of eloquence” gives a sense of the abstract noun ἀγλωττία. Pollux transmits only the word and its attribution."
+          "lineReviewFinding": "The lexicon cites this usage under ἀγλωσσία. “Want of eloquence” describes the lack of facility in speaking.",
+          "checks": [
+            "Pollux quotes the Attic ἀγλωττίαν before the attribution to Antiphon.",
+            "The lexicon cites this usage under ἀγλωσσία. “Want of eloquence” describes the lack of facility in speaking.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "c6b49ac3b8601dbb9f091a8c701fa308f4e9b377eb719d10d3d80af07aa1d0f1"
@@ -60649,7 +60751,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-101",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:101/",
       "originalSha256": "3d5ab3b6c6120234ae7728bbc4dba06ccd32af9ccb9a633fe78371b61896405b",
-      "finding": "Thought, purpose and contrivance give the range of senses for the one noun. Pollux supplies no example from a sentence to distinguish them.",
+      "finding": "The English alternatives refer to a thing thought out or devised. No particular invention is specified.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.228",
@@ -60666,16 +60768,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-87-b-101",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n566/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "0d385d1e7fd0c79310418634914f4fd25baf6457a9f475e19f730d77ff917a69",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἐπινόημα",
-              "finding": "Thought, purpose and contrivance give the range of senses for the one noun. Pollux supplies no example from a sentence to distinguish them."
+              "finding": "Pollux gives just the name of Antiphon and the noun ἐπινόημα."
             }
           ],
-          "lineReviewFinding": "Thought, purpose and contrivance give the range of senses for the one noun. Pollux supplies no example from a sentence to distinguish them."
+          "lineReviewFinding": "The English alternatives refer to a thing thought out or devised. No particular invention is specified.",
+          "checks": [
+            "Pollux gives just the name of Antiphon and the noun ἐπινόημα.",
+            "The English alternatives refer to a thing thought out or devised. No particular invention is specified.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "d73b73e8d0f84ef962b9faf73510ecc21ec7d268ee9ec1abde4f3d1b5b061602"
@@ -60685,7 +60791,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-105",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:105/",
       "originalSha256": "847ffcdcc8d2761a400fbf029c4f7bfb413b9db403183ae82eb5f9afc83a28e3",
-      "finding": "The speaker is wise only in their own estimation. The Greek compound and the lexicon's phrasing agree on that qualification.",
+      "finding": "The lexicon preserves the compound’s distinction between being wise and thinking oneself wise.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 4.9",
@@ -60702,16 +60808,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1927-87-b-105",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/442/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "1265269d97596f1d23fba4a08d95494d5d35dfc27f97c7d1a6ca2285d714a50c",
           "lineReview": [
             {
               "start": 0,
               "incipit": "δοκησίσοφος",
-              "finding": "The speaker is wise only in their own estimation. The Greek compound and the lexicon's phrasing agree on that qualification."
+              "finding": "Pollux attributes the adjective δοκησίσοφος to Antiphon."
             }
           ],
-          "lineReviewFinding": "The speaker is wise only in their own estimation. The Greek compound and the lexicon's phrasing agree on that qualification."
+          "lineReviewFinding": "The lexicon preserves the compound’s distinction between being wise and thinking oneself wise.",
+          "checks": [
+            "Pollux attributes the adjective δοκησίσοφος to Antiphon.",
+            "The lexicon preserves the compound’s distinction between being wise and thinking oneself wise.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "8aca9e529cb5347e8c835ed7bda173ba03178dc9364b5a6385524f6edebe7248"
@@ -60758,7 +60868,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-107",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:107/",
       "originalSha256": "cb16862ff9924776b4c004da12bb9052b2ddbef48cbde1407dc6889c9b551956",
-      "finding": "The dictionary expressly assigns Antiphon's noun to the sense of withholding a person's due; the full list includes other names for wrongful conduct.",
+      "finding": "The lexicon cites this passage for “withholding what is due”, the specific sense of deprivation used here.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 5.141",
@@ -60775,16 +60885,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1926-87-b-107",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/219/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "263eb0854194e859b4ac96bbee4bc020d175173a70bd9404042b56a13b51a450",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀποστέρησις",
-              "finding": "The dictionary expressly assigns Antiphon's noun to the sense of withholding a person's due; the full list includes other names for wrongful conduct."
+              "finding": "After a list of other terms Pollux attributes only ἀποστέρησις to Antiphon."
             }
           ],
-          "lineReviewFinding": "The dictionary expressly assigns Antiphon's noun to the sense of withholding a person's due; the full list includes other names for wrongful conduct."
+          "lineReviewFinding": "The lexicon cites this passage for “withholding what is due”, the specific sense of deprivation used here.",
+          "checks": [
+            "After a list of other terms Pollux attributes only ἀποστέρησις to Antiphon.",
+            "The lexicon cites this passage for “withholding what is due”, the specific sense of deprivation used here.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "7f8a58beb3c4f4c7ac3d14183fd9291484e148747a8609cbd436191d3d5dc4bb"
@@ -60831,7 +60945,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/#87-B-110",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:110/",
       "originalSha256": "16b43ad0b9c76f400416c165b47118a1128d63e1f3586d3fb54720d36b8889df",
-      "finding": "The dictionary cites this Antiphon occurrence for yearning or desire. Pollux's quotation identifies no object of desire.",
+      "finding": "The lexicon places Antiphon under “yearning, desire”, distinguishing the feeling from the object desired.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 6.183",
@@ -60848,16 +60962,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-revised-b-1929-87-b-110",
           "language": "en",
           "source": "https://archive.org/details/b31364949_0001/page/634/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "d0805c1e195dfa00a99923e08d36bd5f14676d4a7c60ea94a014f87018d3666a",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἐπιθύμημα",
-              "finding": "The dictionary cites this Antiphon occurrence for yearning or desire. Pollux's quotation identifies no object of desire."
+              "finding": "The single noun ἐπιθύμημα follows Antiphon’s name in Pollux."
             }
           ],
-          "lineReviewFinding": "The dictionary cites this Antiphon occurrence for yearning or desire. Pollux's quotation identifies no object of desire."
+          "lineReviewFinding": "The lexicon places Antiphon under “yearning, desire”, distinguishing the feeling from the object desired.",
+          "checks": [
+            "The single noun ἐπιθύμημα follows Antiphon’s name in Pollux.",
+            "The lexicon places Antiphon under “yearning, desire”, distinguishing the feeling from the object desired.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "736967118b61114eebde89efc67412c1eadb81e18a760920bdee78f389ce8a55"
@@ -61111,7 +61229,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-38",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:38/",
       "originalSha256": "5dca6c310039efefec997a564cb23cceac5fdb25ff8ac117b8f27e7cfde30772",
-      "finding": "“Breeches” corresponds to the plural garment name cited by the lexicographer.",
+      "finding": "The lexicon cites the same passage in Pollux. The ninth edition, p. 1605, cites Critias 38 explicitly. “Breeches” preserves the plural and the garment.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 7.59",
@@ -61128,16 +61246,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-38",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n1415/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "86c38e9fa9b240cae56542031606d5e7c562728828bfe9b13129efa0ff9f51e3",
           "lineReview": [
             {
               "start": 0,
               "incipit": "σκέλεας",
-              "finding": "“Breeches” corresponds to the plural garment name cited by the lexicographer."
+              "finding": "Pollux attributes the plural σκέλεας to Critias in the Constitutions and equates it with ἀναξυρίδας."
             }
           ],
-          "lineReviewFinding": "“Breeches” corresponds to the plural garment name cited by the lexicographer."
+          "lineReviewFinding": "The lexicon cites the same passage in Pollux. The ninth edition, p. 1605, cites Critias 38 explicitly. “Breeches” preserves the plural and the garment.",
+          "checks": [
+            "Pollux attributes the plural σκέλεας to Critias in the Constitutions and equates it with ἀναξυρίδας.",
+            "The lexicon cites the same passage in Pollux. The ninth edition, p. 1605, cites Critias 38 explicitly. “Breeches” preserves the plural and the garment.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "f4bbfd0eeeed707c2c2ffb0a736ca977f0506910e92434c6ed05c880a2efebd3"
@@ -61147,7 +61269,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-54",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:54/",
       "originalSha256": "66b9dde3005f2af80153080fa7a707f2b17a176fc211a769c78cf8c5fc918b75",
-      "finding": "The headword names a person who speaks. The Greek and the English item are both singular.",
+      "finding": "“A speaker” agrees with the ancient definition. The accent changes before the following article.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.122",
@@ -61164,16 +61286,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-54",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n920/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "6a5d29a01054d2be4b30fb6a66a3d58883509e6d8ccfef238813c0bd647144b3",
           "lineReview": [
             {
               "start": 0,
               "incipit": "λογεὺς",
-              "finding": "The headword names a person who speaks. The Greek and the English item are both singular."
+              "finding": "Pollux gives λογεύς as Critias’s term for ὁ ῥήτωρ."
             }
           ],
-          "lineReviewFinding": "The headword names a person who speaks. The Greek and the English item are both singular."
+          "lineReviewFinding": "“A speaker” agrees with the ancient definition. The accent changes before the following article.",
+          "checks": [
+            "Pollux gives λογεύς as Critias’s term for ὁ ῥήτωρ.",
+            "“A speaker” agrees with the ancient definition. The accent changes before the following article.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "44755355b087509e1f09639631afeb2e63d3a268a1df37d5d91f40509000f51d"
@@ -61183,7 +61309,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-55",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:55/",
       "originalSha256": "075362750f6d508b03818e8851fdcb77efd4dc8f63226c37365f06f33cd7729b",
-      "finding": "“Quick of hand” makes both elements of the Greek compound explicit.",
+      "finding": "“Quick of hand” gives both elements of the adjective and “nimble” its idiomatic equivalent.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 2.148",
@@ -61200,16 +61326,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-55",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n1552/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "8d0f7d04329b2036c22b6add19c3a42f7fabac2107e849d1fae7701cdd3f92e5",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ταχύχειρ",
-              "finding": "“Quick of hand” makes both elements of the Greek compound explicit."
+              "finding": "Pollux quotes ταχύχειρ with the attribution ὡς Κριτίας."
             }
           ],
-          "lineReviewFinding": "“Quick of hand” makes both elements of the Greek compound explicit."
+          "lineReviewFinding": "“Quick of hand” gives both elements of the adjective and “nimble” its idiomatic equivalent.",
+          "checks": [
+            "Pollux quotes ταχύχειρ with the attribution ὡς Κριτίας.",
+            "“Quick of hand” gives both elements of the adjective and “nimble” its idiomatic equivalent.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "df75f2b9d7874e8ff5d5d3f49aa8fd64ed5c8fe842f46606f22a1eff5cb3259f"
@@ -61219,7 +61349,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-56",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:56/",
       "originalSha256": "6b82155b436ba2e8513576afb375815f467ffd5374556ddec791fd6f558a8c40",
-      "finding": "The lexical equivalent “sordidness” retains the abstract character of the noun.",
+      "finding": "The lexicon cites Pollux under the figurative “sordidness”, as distinct from physical dirt.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 3.116",
@@ -61236,16 +61366,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-56",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n1389/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "72224b2ef07bf668c69c4971589faac3080e8a435c49e56c52f83194a14181da",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ῥυπαρία",
-              "finding": "The lexical equivalent “sordidness” retains the abstract character of the noun."
+              "finding": "Pollux names Critias immediately before ῥυπαρία."
             }
           ],
-          "lineReviewFinding": "The lexical equivalent “sordidness” retains the abstract character of the noun."
+          "lineReviewFinding": "The lexicon cites Pollux under the figurative “sordidness”, as distinct from physical dirt.",
+          "checks": [
+            "Pollux names Critias immediately before ῥυπαρία.",
+            "The lexicon cites Pollux under the figurative “sordidness”, as distinct from physical dirt.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "76352c8ef8d9ef059189d2adaee3a21d5debcde054c5ed4fd08fb89272500ed5"
@@ -61291,7 +61425,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-58",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:58/",
       "originalSha256": "ad185dc154c2fbab1d911ae2ef12ce5b4f67f576d895fae71706a348c6b46493",
-      "finding": "“At that price” explains the adjective of value. The price is two drachmas.",
+      "finding": "“Worth two drachms” gives the value in the adjective. The English expression applies equally to several items.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 4.165",
@@ -61308,16 +61442,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-58",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n387/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "22e6ea5c1fac8236728dffdba94edf28c1489fe3a7cc24c7d6dd760497cb57b8",
           "lineReview": [
             {
               "start": 0,
               "incipit": "διδραχμιαῖοι",
-              "finding": "“At that price” explains the adjective of value. The price is two drachmas."
+              "finding": "Pollux attributes the plural adjective διδραχμιαῖοι to Critias."
             }
           ],
-          "lineReviewFinding": "“At that price” explains the adjective of value. The price is two drachmas."
+          "lineReviewFinding": "“Worth two drachms” gives the value in the adjective. The English expression applies equally to several items.",
+          "checks": [
+            "Pollux attributes the plural adjective διδραχμιαῖοι to Critias.",
+            "“Worth two drachms” gives the value in the adjective. The English expression applies equally to several items.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "22a277a6905256806c6e6028e7d71bd0937b6d6ce33d6e0a3f20a0e015967ab8"
@@ -61327,7 +61465,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-59",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:59/",
       "originalSha256": "5ba7463066dddb52253024484d417ad8b8d181b027354586bff654b3c6176080",
-      "finding": "The infinitive is given its continuative sense of going on drinking.",
+      "finding": "“To go on drinking” keeps the infinitive and the continuation marked by περαιτέρω.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 6.31",
@@ -61344,16 +61482,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-59",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n561/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "ad5875dc0dafabbf2182a0fef06f0b8c735deb48d6126b328a4e8d5dfc8b8824",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἐπικωθωνίζεσθαι",
-              "finding": "The infinitive is given its continuative sense of going on drinking."
+              "finding": "Pollux quotes ἐπικωθωνίζεσθαι and explains it by τὸ περαιτέρω πίνειν."
             }
           ],
-          "lineReviewFinding": "The infinitive is given its continuative sense of going on drinking."
+          "lineReviewFinding": "“To go on drinking” keeps the infinitive and the continuation marked by περαιτέρω.",
+          "checks": [
+            "Pollux quotes ἐπικωθωνίζεσθαι and explains it by τὸ περαιτέρω πίνειν.",
+            "“To go on drinking” keeps the infinitive and the continuation marked by περαιτέρω.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "86fdf47c81dddce6722cf619193580495746db7773389bf0e873facbb63e2871"
@@ -61508,7 +61650,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-67",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:67/",
       "originalSha256": "90afa08cb2e183d6a695b235d258cbaf2314b6bb374cdc9a63664bd3ae8b7618",
-      "finding": "The dealer’s wares are musical strings. The Greek names a seller rather than a maker.",
+      "finding": "“A dealer in musical strings” supplies both the goods and the occupation in this compound.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 7.154",
@@ -61525,16 +61667,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-67",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n1754/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "9384d83ac3c60bc7dd421de7d75651f379ea71c39cc1a86530a7eeadffc5ac51",
           "lineReview": [
             {
               "start": 0,
               "incipit": "χορδοπώλης",
-              "finding": "The dealer’s wares are musical strings. The Greek names a seller rather than a maker."
+              "finding": "Pollux attributes χορδοπώλης alone to Critias."
             }
           ],
-          "lineReviewFinding": "The dealer’s wares are musical strings. The Greek names a seller rather than a maker."
+          "lineReviewFinding": "“A dealer in musical strings” supplies both the goods and the occupation in this compound.",
+          "checks": [
+            "Pollux attributes χορδοπώλης alone to Critias.",
+            "“A dealer in musical strings” supplies both the goods and the occupation in this compound.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "10a7392e43634e345e6537e275f817fb2995b1cf3b9eeb7eb1b60fb8c0fdca32"
@@ -61544,7 +61690,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-68",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:68/",
       "originalSha256": "a4fe984e627c61761ac2884ba51703b40871233dae2628931cc44e5d4a702ba4",
-      "finding": "Both the descriptive gloss about preparing unguents and the word “perfumer” belong to the dictionary definition.",
+      "finding": "The lexicon gives the preparation of unguents and the occupation “a perfumer”. Both identify the same person.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 7.177",
@@ -61561,16 +61707,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-68",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n1006/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "2c8118338614b34327676a57960c6d1c71afbf92b64f8534b65f43d007117d5e",
           "lineReview": [
             {
               "start": 0,
               "incipit": "μυρεψός",
-              "finding": "Both the descriptive gloss about preparing unguents and the word “perfumer” belong to the dictionary definition."
+              "finding": "The noun μυρεψός precedes Pollux’s explanation that Critias used this name."
             }
           ],
-          "lineReviewFinding": "Both the descriptive gloss about preparing unguents and the word “perfumer” belong to the dictionary definition."
+          "lineReviewFinding": "The lexicon gives the preparation of unguents and the occupation “a perfumer”. Both identify the same person.",
+          "checks": [
+            "The noun μυρεψός precedes Pollux’s explanation that Critias used this name.",
+            "The lexicon gives the preparation of unguents and the occupation “a perfumer”. Both identify the same person.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "39572466f00fef3cacd5a0e115e852f9608e89e50a07e95948eb28f0ee79a008"
@@ -61652,7 +61802,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-72",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:72/",
       "originalSha256": "c2825e484836b94b460271b458ffdb4f7748812f282ad75bedb4fefaa638a40b",
-      "finding": "“Always living in the city” interprets the compound’s suggestion of frequenting town.",
+      "finding": "The lexicon identifies the habitual association with the city in “always living in the city”.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 9.17",
@@ -61669,16 +61819,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-72",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n259/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "5a271e8d934b0da3ec7cc71709f0fbd668b6778bfc2c609139d85a46df304826",
           "lineReview": [
             {
               "start": 0,
               "incipit": "ἀστύτριψ",
-              "finding": "“Always living in the city” interprets the compound’s suggestion of frequenting town."
+              "finding": "The article and attribution in Pollux precede ἀστύτριψ, the whole epithet used by Critias."
             }
           ],
-          "lineReviewFinding": "“Always living in the city” interprets the compound’s suggestion of frequenting town."
+          "lineReviewFinding": "The lexicon identifies the habitual association with the city in “always living in the city”.",
+          "checks": [
+            "The article and attribution in Pollux precede ἀστύτριψ, the whole epithet used by Critias.",
+            "The lexicon identifies the habitual association with the city in “always living in the city”.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "dd8031e0043d12c62edbd7b80317f2a679d0761363d100e76a1bf2f46869f795"
@@ -61688,7 +61842,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/#88-B-73",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:73/",
       "originalSha256": "1ff118a10f25356ad9043cc3659d9b06b60b653aa1da7d60b497ca5c5749cf0e",
-      "finding": "“Shrewdness” gives the positive quality of quick or good understanding conveyed by the abstract noun.",
+      "finding": "The lexicon cites the word under εὐσυνεσία. “Shrewdness” gives the sense of ready understanding.",
       "witnesses": [
         {
           "citation": "Pollux, Onomasticon, 9.161",
@@ -61705,16 +61859,20 @@
           "edition": "en-henry-george-liddell-and-robert-scott-1883-88-b-73",
           "language": "en",
           "source": "https://archive.org/details/greekenglishlex00liddrich/page/n637/mode/1up",
-          "extent": "excerpt",
           "translationSha256": "fb138b4d02ad67495e1fcab5d39a5f19d33acd90378ca849d3169efbb1860f56",
           "lineReview": [
             {
               "start": 0,
               "incipit": "εὐξυνεσία",
-              "finding": "“Shrewdness” gives the positive quality of quick or good understanding conveyed by the abstract noun."
+              "finding": "Pollux distinguishes εὐξυνεσία in Critias from the preceding word ascribed to Euripides."
             }
           ],
-          "lineReviewFinding": "“Shrewdness” gives the positive quality of quick or good understanding conveyed by the abstract noun."
+          "lineReviewFinding": "The lexicon cites the word under εὐσυνεσία. “Shrewdness” gives the sense of ready understanding.",
+          "checks": [
+            "Pollux distinguishes εὐξυνεσία in Critias from the preceding word ascribed to Euripides.",
+            "The lexicon cites the word under εὐσυνεσία. “Shrewdness” gives the sense of ready understanding.",
+            "The entire quoted word is translated. Diels prints the Greek without a parallel German rendering."
+          ]
         }
       ],
       "contextOriginalSha256": "14a90f3a362fbb9156ecf14c636b980769c16962c78fa1e682725bde86e7aac2"
@@ -74496,6 +74654,735 @@
           "translationSha256": "43d36259191c534f967fed278e58f67da847d1700da0e464e515255493295751"
         }
       ]
+    },
+    {
+      "passage": "47-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/archytas/?translation=en-ai-reader-47-x-1#47-X-1",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/archytas-tarentum-testimonies-faa-aa.grc.md?plain=1#L134-L136",
+      "originalSha256": "e7d42b60accd1194e6bc6b06b4637fd9b50cd97efa2f2581548fe3c7486b55bc",
+      "finding": "Heaven of the fixed stars follows ἀπλανεῖ οὐρανῷ. Heath preserves both alternatives, χεῖρα and ῥάβδον.",
+      "witnesses": [
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics 467.26–28",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/archytas-tarentum-testimonies-faa-aa.grc.md?plain=1#L134-L136"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-thomas-l-heath-47-x-1",
+          "language": "en",
+          "source": "https://archive.org/details/historyofgreekma01heat/page/214/mode/1up",
+          "translationSha256": "81c8ab9fe079a2c55f5a4961508912682380148cf766cd1435cd90f2d4977f13",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "Heath cites the same passage in Simplicius as DK 47 A 24. This supplementary entry has no German Diels translation."
+            }
+          ],
+          "lineReviewFinding": "Heaven of the fixed stars follows ἀπλανεῖ οὐρανῷ. Heath preserves both alternatives, χεῖρα and ῥάβδον.",
+          "checks": [
+            "Heath cites the same passage in Simplicius as DK 47 A 24. This supplementary entry has no German Diels translation.",
+            "Heaven of the fixed stars follows ἀπλανεῖ οὐρανῷ. Heath preserves both alternatives, χεῖρα and ῥάβδον.",
+            "The question stops at ἢ οὔ. The ensuing inference about body or space lies outside the quotation."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "23-B-41",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-41#23-B-41",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:41/",
+      "originalSha256": "0e80a2f7924ca286b2bbfc4858c6509981ed888e4c62d7b9fd1385bf1cac48f3",
+      "finding": "Diels keeps the verbal play in nachbedenken and vorbedenken. Cumberland takes μετανοεῖν as regretting a decision.",
+      "witnesses": [
+        {
+          "citation": "— flor. (III) 1, 10",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:41/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-4a5f77f7ecef9c33",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-richard-cumberland-23-b-41",
+          "language": "en",
+          "source": "https://archive.org/details/b28747033_0003/page/116/mode/1up",
+          "translationSha256": "ba2adfc73e16781b45878ee56426d35b810d8799c6360fbd526c395dded4eae9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐ",
+              "finding": "Cumberland’s first maxim on p. 116 corresponds to Stobaeus III.1.10. The next maxim concerns anger."
+            }
+          ],
+          "lineReviewFinding": "Diels keeps the verbal play in nachbedenken and vorbedenken. Cumberland takes μετανοεῖν as regretting a decision.",
+          "checks": [
+            "Cumberland’s first maxim on p. 116 corresponds to Stobaeus III.1.10. The next maxim concerns anger.",
+            "The wise man renders τὸν ἄνδρα τὸν σοφόν. Cumberland reverses the order of μετανοεῖν and προνοεῖν, keeping the contrast between hindsight and foresight.",
+            "Diels keeps the verbal play in nachbedenken and vorbedenken. Cumberland takes μετανοεῖν as regretting a decision."
+          ]
+        },
+        {
+          "edition": "de-4a5f77f7ecef9c33",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
+          "extent": "complete",
+          "originalSha256": "0e80a2f7924ca286b2bbfc4858c6509981ed888e4c62d7b9fd1385bf1cac48f3",
+          "translationSha256": "baa5a2d2193cb0090e242e0527750b353d824c4844812288ad997d3315269ae8"
+        }
+      ]
+    },
+    {
+      "passage": "23-B-42",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-42#23-B-42",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:42/",
+      "originalSha256": "5e86609fc5dc188afcc41944f1b0c3e5e149d95dcf1e6d74b76c920a759ec973",
+      "finding": "Diels likewise warns against losing one’s temper over Kleinigkeiten. The English ends before the contrast with reason.",
+      "witnesses": [
+        {
+          "citation": "— — 20, 8",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:42/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-4cdc9c80945b4e52",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-richard-cumberland-23-b-42",
+          "language": "en",
+          "source": "https://archive.org/details/b28747033_0003/page/116/mode/1up",
+          "translationSha256": "a4f1e3bf973a312dcc85d0741c034aa0ee43006a6112f14cebf9aad80ebe0201",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "The first injunction in Cumberland’s pair on anger matches Stobaeus III.20.8. The next sentence belongs to III.20.9."
+            }
+          ],
+          "lineReviewFinding": "Diels likewise warns against losing one’s temper over Kleinigkeiten. The English ends before the contrast with reason.",
+          "checks": [
+            "The first injunction in Cumberland’s pair on anger matches Stobaeus III.20.8. The next sentence belongs to III.20.9.",
+            "The second-person prohibition μὴ … δείκνυε becomes “Throw not away”. The cause of the outburst, ἐπὶ μικροῖς, remains “upon trifles”.",
+            "Diels likewise warns against losing one’s temper over Kleinigkeiten. The English ends before the contrast with reason."
+          ]
+        },
+        {
+          "edition": "de-4cdc9c80945b4e52",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
+          "extent": "complete",
+          "originalSha256": "5e86609fc5dc188afcc41944f1b0c3e5e149d95dcf1e6d74b76c920a759ec973",
+          "translationSha256": "68485a57588fd857cea791311fbd328bc92dd944ea2d5e6977fb7a8d235de9a4"
+        }
+      ]
+    },
+    {
+      "passage": "23-B-43",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-43#23-B-43",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:43/",
+      "originalSha256": "f9693df347ea3bac27852410a8cfc377e80ece80ace2cec6fd2ef1f6792e1edb",
+      "finding": "Diels keeps the image of floating on top in ἐπιπολάζειν. Cumberland renders its force as “govern”.",
+      "witnesses": [
+        {
+          "citation": "— — 20, 9",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:43/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-623fdb8c7bd2e58a",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-richard-cumberland-23-b-43",
+          "language": "en",
+          "source": "https://archive.org/details/b28747033_0003/page/116/mode/1up",
+          "translationSha256": "d1533e954dd6559f98f16cee089b65f67924220856c8f3e4ea31b7ecfd5ec5e6",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐπιπολάζειν",
+              "finding": "The second sentence in Cumberland’s pair on anger corresponds to Stobaeus III.20.9. The injunction about trifles is a separate fragment."
+            }
+          ],
+          "lineReviewFinding": "Diels keeps the image of floating on top in ἐπιπολάζειν. Cumberland renders its force as “govern”.",
+          "checks": [
+            "The second sentence in Cumberland’s pair on anger corresponds to Stobaeus III.20.9. The injunction about trifles is a separate fragment.",
+            "Cumberland places νόον first and θυμόν second. He keeps χρῆ as “should” and assigns precedence to reason.",
+            "Diels keeps the image of floating on top in ἐπιπολάζειν. Cumberland renders its force as “govern”."
+          ]
+        },
+        {
+          "edition": "de-623fdb8c7bd2e58a",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
+          "extent": "complete",
+          "originalSha256": "f9693df347ea3bac27852410a8cfc377e80ece80ace2cec6fd2ef1f6792e1edb",
+          "translationSha256": "c835ce7ff0e36889e04c41f8e0b1915f41cd966b610ae74a4ac62c4a35c3eea3"
+        }
+      ]
+    },
+    {
+      "passage": "88-B-9",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/?translation=en-ai-reader-88-b-9#88-B-9",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:9/",
+      "originalSha256": "79c2c9e9e6ead7df05cac41172b67e987e01cca0c06b87d6f398da6ec3ad362d",
+      "finding": "Harbottle gives a single translation for Critias and the parallel saying of Democritus. The line covers the full comparison in Critias.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology, 3.29.11",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:9/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/316/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 316. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-thomas-benfield-harbottle-88-b-9",
+          "language": "en",
+          "source": "https://archive.org/details/dictionaryofquot00harbiala/page/n491/mode/1up",
+          "translationSha256": "80734df5834fbd7b19a1a1abed881980e92c4ae1eff7ea45054c7f3f814a1223",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐκ",
+              "finding": "Harbottle prints the saying under Critias immediately below the related maxim of Democritus. One English sentence serves both Greek texts."
+            }
+          ],
+          "lineReviewFinding": "Harbottle gives a single translation for Critias and the parallel saying of Democritus. The line covers the full comparison in Critias.",
+          "checks": [
+            "Harbottle prints the saying under Critias immediately below the related maxim of Democritus. One English sentence serves both Greek texts.",
+            "The comparative πλείους ἢ is preserved, with μελέτης rendered as “training” and φύσεως as “nature”. The English supplies a verb for the elliptical Greek.",
+            "Diels II (1922), p. 316, prints Stobaeus III.29.11 with ἀγαθοί. Harbottle numbers the quotation XXIX.10 and prints ἀγαθούς. There is no parallel German version in Diels."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "82-B-29",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?translation=en-ai-reader-82-b-29#82-B-29",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/gorgias-leontini-nature-nonbeing-eme-ab.grc.md?plain=1#L202",
+      "originalSha256": "c3b424e5ed92bb3f26cc51cade76aedf5b25ca1487f075619952a40ae9a66df3",
+      "finding": "The marginal saying explicitly attributed to Gorgias covers both halves of the comparison in the Vatican collection. The opening attribution is omitted, the first letter capitalized and “ressembles” corrected.",
+      "witnesses": [
+        {
+          "citation": "Vatican gnomology, Gnomologium Vaticanum, Vaticanus gr. 743, no. 166 (Sternbach)",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/gorgias-leontini-nature-nonbeing-eme-ab.grc.md?plain=1#L202"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/266/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 266. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-charis-messis-and-ingela-nilsson-82-b-29",
+          "language": "en",
+          "source": "https://journals.lub.lu.se/sjbmgs/article/download/25902/22710#page=16",
+          "translationSha256": "403c08699ff5abaa124c53e0a2b5e183ebefd7dc935e1d303f5d04c1579f3ce3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The Greek in note 1 explicitly names Gorgias. The quoted sentence begins at τοὺς φιλοσοφίας and ends at ἐμίγνυντο. The introductory attribution lies outside the reading."
+            }
+          ],
+          "lineReviewFinding": "The marginal saying explicitly attributed to Gorgias covers both halves of the comparison in the Vatican collection. The opening attribution is omitted, the first letter capitalized and “ressembles” corrected.",
+          "checks": [
+            "The Greek in note 1 explicitly names Gorgias. The quoted sentence begins at τοὺς φιλοσοφίας and ends at ἐμίγνυντο. The introductory attribution lies outside the reading.",
+            "Diels II (1922), p. 266, prints Vaticanus graecus 743, no. 166 without parallel German. The same comparison is preserved in the marginal note, with τὴν Πηνελόπην for Πηνελόπην and θεραπαινίσιν for θεραπαίναις.",
+            "The generic singular “He who” translates the Greek plural. The contrast between philosophy and general studies and both sides of the comparison with the suitors are intact. The journal page prints “ressembles” for “resembles”."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "c158ab15c4de716acd376ce90de7572ad2e245e65c43eaa966414d7eac3425e6"
+    },
+    {
+      "passage": "68-B-34",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-34#68-B-34",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:34/",
+      "originalSha256": "56df1597bdd649c229f0d9e13f8041844086a5eb01699bfe7f8f437399407919",
+      "finding": "The dative phrase ἀνθρώπῳ μικρῷ κόσμῳ ὄντι becomes a clause with “is” for ὄντι. “A little world” corresponds to Diels’s “eine kleine Welt.”",
+      "witnesses": [
+        {
+          "citation": "DAVID Prol. 38; 14 Busse",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:34/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-33d6b888a3022442",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/72/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-george-perrigo-conger-68-b-34",
+          "language": "en",
+          "source": "https://archive.org/details/theoriesofmacroc00con/page/33/mode/1up",
+          "translationSha256": "cffd59b02efc8fee51e9d366f94f0c4de9116205d23a7414123f978523d3e58d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνθρώπῳ",
+              "finding": "Conger identifies David’s Prolegomena XII and Diels fragment 34 on p. 6. He gives the English wording on p. 33 in his discussion of the three classes of beings."
+            }
+          ],
+          "lineReviewFinding": "The dative phrase ἀνθρώπῳ μικρῷ κόσμῳ ὄντι becomes a clause with “is” for ὄντι. “A little world” corresponds to Diels’s “eine kleine Welt.”",
+          "checks": [
+            "Conger identifies David’s Prolegomena XII and Diels fragment 34 on p. 6. He gives the English wording on p. 33 in his discussion of the three classes of beings.",
+            "The dative phrase ἀνθρώπῳ μικρῷ κόσμῳ ὄντι becomes a clause with “is” for ὄντι. “A little world” corresponds to Diels’s “eine kleine Welt.”",
+            "The English clause begins after “according to Democritus” and ends with “world.” The surrounding account of the divisions of the soul is excluded."
+          ]
+        },
+        {
+          "edition": "de-33d6b888a3022442",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/72/mode/1up",
+          "extent": "complete",
+          "originalSha256": "56df1597bdd649c229f0d9e13f8041844086a5eb01699bfe7f8f437399407919",
+          "translationSha256": "5507b9324911c06b75f15befdd6502d17a41c78d145ecd40756c44bdca8a6baf"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-142",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-142#68-B-142",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:142/",
+      "originalSha256": "1ce2dcaa233472c757ec680dc312fb7b69081910a9c4c0e5afc3ed567a5e6769",
+      "finding": "“Vocal images” renders the plural ἀγάλματα and its adjective φωνήεντα. Diels gives the same figure in “Redende Bilder.”",
+      "witnesses": [
+        {
+          "citation": "Commentator on Plato’s Philebus, Commentary on Plato’s Philebus, 24 (p. 242 Stallbaum)",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-15fa2c11832f2a4c",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-thomas-taylor-68-b-142",
+          "language": "en",
+          "source": "https://classicalliberalarts.com/resources/taylor_plato_philebus.pdf#page=5",
+          "translationSha256": "0123f9ff6acfdd556ad1424a62a38624a052b04d08275b55a8dbb96e7ef2a22b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀγάλματα",
+              "finding": "Taylor’s note, signed T., translates the commentary he attributes to Olympiodorus and names Democritus as the authority for the expression."
+            }
+          ],
+          "lineReviewFinding": "“Vocal images” renders the plural ἀγάλματα and its adjective φωνήεντα. Diels gives the same figure in “Redende Bilder.”",
+          "checks": [
+            "Taylor’s note, signed T., translates the commentary he attributes to Olympiodorus and names Democritus as the authority for the expression.",
+            "“Vocal images” renders the plural ἀγάλματα and its adjective φωνήεντα. Diels gives the same figure in “Redende Bilder.”",
+            "The two words alone belong to the excerpt. The references to names, gods and Democritus belong to the framing question."
+          ]
+        },
+        {
+          "edition": "de-15fa2c11832f2a4c",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up",
+          "extent": "complete",
+          "originalSha256": "1ce2dcaa233472c757ec680dc312fb7b69081910a9c4c0e5afc3ed567a5e6769",
+          "translationSha256": "8983da78ea1baa6253131f2056c2e506d41e701a7efa5d9120153afd43faa522"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-165",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-165#68-B-165",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:165/",
+      "originalSha256": "4cb870e178a7906a40f0fd6fe7023a878dddd58cd6b74ae5715d02d4ec145edc",
+      "finding": "The pause after “is” precedes the whole relative clause ὃ πάντες ἴδμεν. Diels’s “was allen bekannt ist” has the same universal force.",
+      "witnesses": [
+        {
+          "citation": "Sextus Empiricus, Against the Mathematicians VII.265",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:165/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-57b4611e19a391de",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/94/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-laurie-magnus-68-b-165",
+          "language": "en",
+          "source": "https://archive.org/details/greekthinkershis01gomp/page/492/mode/1up",
+          "translationSha256": "b5b7abced2f5bb27e87ca4d96534e7c821289f1bafddf25b30184f06f6af04b5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἄνθρωπός",
+              "finding": "Gomperz’s note identifies Sextus, Against the Mathematicians 7.265 and quotes the five Greek words."
+            }
+          ],
+          "lineReviewFinding": "The pause after “is” precedes the whole relative clause ὃ πάντες ἴδμεν. Diels’s “was allen bekannt ist” has the same universal force.",
+          "checks": [
+            "Gomperz’s note identifies Sextus, Against the Mathematicians 7.265 and quotes the five Greek words.",
+            "The pause after “is” precedes the whole relative clause ὃ πάντες ἴδμεν. Diels’s “was allen bekannt ist” has the same universal force.",
+            "The phrase about the universe in the source context is outside the definition. The quotation ends before the reference to Aristotle."
+          ]
+        },
+        {
+          "edition": "de-57b4611e19a391de",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/94/mode/1up",
+          "extent": "complete",
+          "originalSha256": "4cb870e178a7906a40f0fd6fe7023a878dddd58cd6b74ae5715d02d4ec145edc",
+          "translationSha256": "54f2dd3b95f43f89062f68880e63c033c5a2351e8a81fb3733c846c0716970ab"
+        },
+        {
+          "edition": "en-thomas-stanley-68-b-165",
+          "language": "en",
+          "source": "https://archive.org/details/b30450494/page/492/mode/1up",
+          "translationSha256": "01528ffda9743ae7bb796bfbb14f095d8bafd6381c97b7cc098487cd85e9ead6",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἄνθρωπός",
+              "finding": "Stanley gives the same definition in the parallel account in Sextus, Outlines of Pyrrhonism 2.23. The quotation begins after the attribution to Democritus."
+            }
+          ],
+          "lineReviewFinding": "The type on p. 492 reads “know”, the present sense of ἴδμεν, corresponding to Diels’s “bekannt ist”.",
+          "checks": [
+            "Stanley gives the same definition in the parallel account in Sextus, Outlines of Pyrrhonism 2.23. The quotation begins after the attribution to Democritus.",
+            "The type on p. 492 reads “know”, the present sense of ἴδμεν, corresponding to Diels’s “bekannt ist”.",
+            "The English ends before Sextus objects that we also know a dog. The reader prints the wording from Against the Mathematicians 7.265."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "63fcd0e1319fca56aad0e02f7f0f845bb3a7bc71467f8614245d81b55ad6ed7b"
+    },
+    {
+      "passage": "68-B-128",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-128#68-B-128",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:128/",
+      "originalSha256": "4f6d90103e9e5e851fb1e94151b122fcae82901b1e24a0038e2dc08035d3fe53",
+      "finding": "The English keeps both the drilling and its direction. Diels tentatively supplies the object in “Gradgebohrtes Loch (?)”.",
+      "witnesses": [
+        {
+          "citation": "Herodian, On General Prosody, I.355.19 Lentz",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+        },
+        {
+          "citation": "Theognostus, Canons, p. 79",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-a39da903d6dfaf31",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-68-b-128",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/825/mode/1up",
+          "translationSha256": "0374b1fd7b22d8f7a1c91e2cb1a426b170943fa217c60d8bf3df1f6e54583db9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἰθύτρην",
+              "finding": "The entry cites Democritus 128 for the exact form ἰθύτρην, neuter singular."
+            }
+          ],
+          "lineReviewFinding": "The English keeps both the drilling and its direction. Diels tentatively supplies the object in “Gradgebohrtes Loch (?)”.",
+          "checks": [
+            "The entry cites Democritus 128 for the exact form ἰθύτρην, neuter singular.",
+            "The English keeps both the drilling and its direction. Diels tentatively supplies the object in “Gradgebohrtes Loch (?)”.",
+            "Only the adjective survives. Herodian’s grammatical explanation is outside the quotation."
+          ]
+        },
+        {
+          "edition": "de-a39da903d6dfaf31",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
+          "extent": "complete",
+          "originalSha256": "4f6d90103e9e5e851fb1e94151b122fcae82901b1e24a0038e2dc08035d3fe53",
+          "translationSha256": "5f9c8d4c2dd60ade1b4b80d0d3066000999ad1027483a805bccf55b7cec0c387"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-132",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-132#68-B-132",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:132/",
+      "originalSha256": "15b19bf248ddb962ae5cf045e68883960d949663ea12beef7043c0fce1cd74e2",
+      "finding": "“Equilateral” corresponds to Diels’s “Gleichseitiges”. The lexicon records a conjecture about the spelling.",
+      "witnesses": [
+        {
+          "citation": "Hesychius of Alexandria, Lexicon s.v. ἀσκαληρές",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:132/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-f563c2768394e5b4",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-68-b-132",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/257/mode/1up",
+          "translationSha256": "6dda009eaf424d2b185c16d048517044e11cdd451675cc7f5d00ed8b7bac002d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀσκαληρές",
+              "finding": "The entry cites Democritus 132 for ἀσκαληρής, with the neuter ending -ές found in Hesychius."
+            }
+          ],
+          "lineReviewFinding": "“Equilateral” corresponds to Diels’s “Gleichseitiges”. The lexicon records a conjecture about the spelling.",
+          "checks": [
+            "The entry cites Democritus 132 for ἀσκαληρής, with the neuter ending -ές found in Hesychius.",
+            "“Equilateral” corresponds to Diels’s “Gleichseitiges”. The lexicon records a conjecture about the spelling.",
+            "The entire quotation is the adjective ἀσκαληρές. Its explanation belongs to Hesychius."
+          ]
+        },
+        {
+          "edition": "de-f563c2768394e5b4",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
+          "extent": "complete",
+          "originalSha256": "15b19bf248ddb962ae5cf045e68883960d949663ea12beef7043c0fce1cd74e2",
+          "translationSha256": "5f61db5b88b0e3a8c08b6a5c449d6e94092136d9a158013d5848b821b2afa32d"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-133",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-133#68-B-133",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:133/",
+      "originalSha256": "14a4cd2ab637b1dc902d607615ce60f8b8ec1dfd005fcb2fae585041f193eb55",
+      "finding": "“Damp” preserves the sense of moisture in Diels’s “Feuchtartig”.",
+      "witnesses": [
+        {
+          "citation": "Hesychius of Alexandria, Lexicon s.v. βροχμώδης",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:133/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-b070a701729b2bca",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-68-b-133",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/331/mode/1up",
+          "translationSha256": "1b0cf192c14f7e5c25e19354136ccde952bb7b427dbc512472520ae1f324cd41",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βροχμώδης",
+              "finding": "The entry cites Democritus 133 alone for βροχμώδης."
+            }
+          ],
+          "lineReviewFinding": "“Damp” preserves the sense of moisture in Diels’s “Feuchtartig”.",
+          "checks": [
+            "The entry cites Democritus 133 alone for βροχμώδης.",
+            "“Damp” preserves the sense of moisture in Diels’s “Feuchtartig”.",
+            "Hesychius supplies the explanation. The one adjective before it is the entire quotation."
+          ]
+        },
+        {
+          "edition": "de-b070a701729b2bca",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
+          "extent": "complete",
+          "originalSha256": "14a4cd2ab637b1dc902d607615ce60f8b8ec1dfd005fcb2fae585041f193eb55",
+          "translationSha256": "f4c571564d87d7db7d868e11aeddb788fcdfbe40977973887ad4752c7b7b1ceb"
+        }
+      ]
+    },
+    {
+      "passage": "87-B-109",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-109#87-B-109",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:109/",
+      "originalSha256": "98427f22030ce429a715e78968693b1b94ede2fc31d6ea2154f5ffb3015ccc50",
+      "finding": "Pollux quotes the contracted form κακόνους. Both English adjectives express an unfriendly disposition.",
+      "witnesses": [
+        {
+          "citation": "Pollux, Onomasticon, 6.169",
+          "url": "https://archive.org/details/pollucisonomasti02polluoft/page/44/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/307/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 307. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-87-b-109",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/862/mode/1up",
+          "translationSha256": "fab29c9f9f3cabe27437196b847bed944088a6d0609d386c3ffa5fe6523296dc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "κακόνους",
+              "finding": "The entry for κακόνοος cites Antiphon the Sophist 109 under the sense opposed to εὔνους."
+            }
+          ],
+          "lineReviewFinding": "Pollux quotes the contracted form κακόνους. Both English adjectives express an unfriendly disposition.",
+          "checks": [
+            "The entry for κακόνοος cites Antiphon the Sophist 109 under the sense opposed to εὔνους.",
+            "Pollux quotes the contracted form κακόνους. Both English adjectives express an unfriendly disposition.",
+            "Only the adjective precedes the attribution ὡς Ἀντιφῶν. Diels supplies no German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "7b24e2329b63b1d16fb33a03d8a88a25ac8ba1ca971926ce4f68bcffae90413c"
+    },
+    {
+      "passage": "87-B-34",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-34#87-B-34",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:34/",
+      "originalSha256": "5181f62e0a42779d5a798a94955d1d9ad5cc463dc2ff08602ad253848fbc9a72",
+      "finding": "“Stupefy” gives the causative sense. Pollux has just described the heaviness of the head that food or drink can induce.",
+      "witnesses": [
+        {
+          "citation": "Pollux, Onomasticon, 2.41",
+          "url": "https://archive.org/details/pollucisonomasti01polluoft/page/94/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/297/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 297. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-87-b-34",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/879/mode/1up",
+          "translationSha256": "95148de0d7327cfd13940249b2d317a3b16f9ffc05d2b86836698cd39323f499",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καροῦν",
+              "finding": "The lexicon identifies Antiphon 34 under the effect of wine. The transmitted word is the infinitive καροῦν."
+            }
+          ],
+          "lineReviewFinding": "“Stupefy” gives the causative sense. Pollux has just described the heaviness of the head that food or drink can induce.",
+          "checks": [
+            "The lexicon identifies Antiphon 34 under the effect of wine. The transmitted word is the infinitive καροῦν.",
+            "“Stupefy” gives the causative sense. Pollux has just described the heaviness of the head that food or drink can induce.",
+            "The infinitive is the whole citation, followed by Ἀντιφῶν φησίν. Diels prints the Greek without a parallel German rendering."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "edd89041dd3ab3a6714675aaf9e97c74396995b25a61e9ff6fc080279ae77aa6"
+    },
+    {
+      "passage": "87-B-103",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-103#87-B-103",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:103/",
+      "originalSha256": "6926f09523195a1144804a5e7f4f32705d2f1c15e4cd5314c240c664077151b7",
+      "finding": "The infinitive φιλοχρηματεῖν adds fondness to the financial sense of χρηματίζειν. The lexicon gives the base form of the English verb.",
+      "witnesses": [
+        {
+          "citation": "Pollux, Onomasticon, 3.113",
+          "url": "https://archive.org/details/pollucisonomasti01polluoft/page/191/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/307/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 307. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-87-b-103",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0002/page/1942/mode/1up",
+          "translationSha256": "a8cc36f3b9e82478e8828c4cfe4aa8c26e3aeb70fd4417b3c9a21a44d86b2f69",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "φιλοχρηματεῖν",
+              "finding": "The first citation under φιλοχρηματέω on the printed page is Antipho Soph. 103."
+            }
+          ],
+          "lineReviewFinding": "The infinitive φιλοχρηματεῖν adds fondness to the financial sense of χρηματίζειν. The lexicon gives the base form of the English verb.",
+          "checks": [
+            "The first citation under φιλοχρηματέω on the printed page is Antipho Soph. 103.",
+            "The infinitive φιλοχρηματεῖν adds fondness to the financial sense of χρηματίζειν. The lexicon gives the base form of the English verb.",
+            "The word follows ὡς Ἀντιφῶν in Pollux. The preceding verb is the context for the quotation. Diels prints the Greek without a parallel German rendering."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "cb4d2792bb8e3279423d234b46b1f9655de4aaf6d40de6ad4f03d63ebf686dfb"
     }
   ],
   "lineReviewKey": "Each entry follows one verse, saying or group of clauses in source order. The incipit quotes its opening words. The start is a zero-based Unicode code-point offset in the reviewed original."

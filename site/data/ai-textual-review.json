@@ -14,7 +14,7 @@
       "pt": 215,
       "es": 160
     },
-    "parallelEditionPlacements": 216
+    "parallelEditionPlacements": 207
   },
   "entries": [
     {
@@ -7644,17 +7644,6 @@
           "incipit": "οὐ μετανοεῖν ἀλλὰ προνοεῖν χρὴ",
           "finding": "The opposition is temporal. The wise man exercises foresight instead of reconsidering after the event."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-4a5f77f7ecef9c33",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
-          "extent": "complete",
-          "originalSha256": "0e80a2f7924ca286b2bbfc4858c6509981ed888e4c62d7b9fd1385bf1cac48f3",
-          "translationSha256": "baa5a2d2193cb0090e242e0527750b353d824c4844812288ad997d3315269ae8"
-        }
       ]
     },
     {
@@ -7702,17 +7691,6 @@
           "start": 0,
           "incipit": "μὴ (ἐ)πὶ μικροῖς αὐτὸς αὐτὸν",
           "finding": "The parenthesis restores a spelling in the preposition. It does not add a qualification to the injunction against quick temper."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-4cdc9c80945b4e52",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
-          "extent": "complete",
-          "originalSha256": "5e86609fc5dc188afcc41944f1b0c3e5e149d95dcf1e6d74b76c920a759ec973",
-          "translationSha256": "68485a57588fd857cea791311fbd328bc92dd944ea2d5e6977fb7a8d235de9a4"
         }
       ]
     },
@@ -7762,17 +7740,6 @@
           "start": 0,
           "incipit": "ἐπιπολάζειν οὔ τι χρῆ τὸν",
           "finding": "The injunction compares what floats uppermost. The image applies in turn to anger and to understanding."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-623fdb8c7bd2e58a",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
-          "extent": "complete",
-          "originalSha256": "f9693df347ea3bac27852410a8cfc377e80ece80ace2cec6fd2ef1f6792e1edb",
-          "translationSha256": "c835ce7ff0e36889e04c41f8e0b1915f41cd966b610ae74a4ac62c4a35c3eea3"
         }
       ]
     },
@@ -11924,17 +11891,6 @@
           "start": 0,
           "incipit": "ἀνθρώπῳ μικρῷ κόσμῳ ὄντι",
           "finding": "The dative depends on David’s preceding ἐν. The excerpt gives the image of a human being as a little world."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-33d6b888a3022442",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/72/mode/1up",
-          "extent": "complete",
-          "originalSha256": "56df1597bdd649c229f0d9e13f8041844086a5eb01699bfe7f8f437399407919",
-          "translationSha256": "5507b9324911c06b75f15befdd6502d17a41c78d145ecd40756c44bdca8a6baf"
         }
       ]
     },
@@ -16451,17 +16407,6 @@
           "incipit": "ἰθύτρην",
           "finding": "The uncertainty belongs to the gloss of this isolated word."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-a39da903d6dfaf31",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "4f6d90103e9e5e851fb1e94151b122fcae82901b1e24a0038e2dc08035d3fe53",
-          "translationSha256": "5f9c8d4c2dd60ade1b4b80d0d3066000999ad1027483a805bccf55b7cec0c387"
-        }
       ]
     },
     {
@@ -16751,17 +16696,6 @@
           "incipit": "ἀσκαληρές",
           "finding": "The geometrical adjective leaves the particular figure unspecified."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-f563c2768394e5b4",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "15b19bf248ddb962ae5cf045e68883960d949663ea12beef7043c0fce1cd74e2",
-          "translationSha256": "5f61db5b88b0e3a8c08b6a5c449d6e94092136d9a158013d5848b821b2afa32d"
-        }
       ]
     },
     {
@@ -16808,17 +16742,6 @@
           "start": 0,
           "incipit": "βροχμώδης",
           "finding": "No particular liquid or wet object is named."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-b070a701729b2bca",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "14a4cd2ab637b1dc902d607615ce60f8b8ec1dfd005fcb2fae585041f193eb55",
-          "translationSha256": "f4c571564d87d7db7d868e11aeddb788fcdfbe40977973887ad4752c7b7b1ceb"
         }
       ]
     },
@@ -17351,17 +17274,6 @@
           "start": 0,
           "incipit": "ἀγάλματα φωνήεντα",
           "finding": "The excerpt consists of this noun and its adjective."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-15fa2c11832f2a4c",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up",
-          "extent": "complete",
-          "originalSha256": "1ce2dcaa233472c757ec680dc312fb7b69081910a9c4c0e5afc3ed567a5e6769",
-          "translationSha256": "8983da78ea1baa6253131f2056c2e506d41e701a7efa5d9120153afd43faa522"
         }
       ]
     },
@@ -17922,17 +17834,6 @@
           "start": 0,
           "incipit": "ἄνθρωπός ἐστιν ὃ πάντες ἴδμεν.",
           "finding": "The fragment breaks off with the formula defining a human being."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-57b4611e19a391de",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/94/mode/1up",
-          "extent": "complete",
-          "originalSha256": "4cb870e178a7906a40f0fd6fe7023a878dddd58cd6b74ae5715d02d4ec145edc",
-          "translationSha256": "54f2dd3b95f43f89062f68880e63c033c5a2351e8a81fb3733c846c0716970ab"
         }
       ]
     },
