@@ -10,7 +10,7 @@
     "placementsByLanguage": {
       "en": 733
     },
-    "parallelEditionPlacements": 178
+    "parallelEditionPlacements": 174
   },
   "entries": [
     {
@@ -1599,17 +1599,6 @@
           "start": 0,
           "incipit": "Ὠκεανὸς δὲ γαμεῖ Τηθὺν ἑαυτοῦ",
           "finding": "Ocean marries his own sister. Achelous is eldest and most honoured among the rivers born to them."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-98ca43ee0b28a5b9",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n217/mode/1up",
-          "extent": "complete",
-          "originalSha256": "b52247e85ae1cf6e3d2775be40ddc77187aa2213780a9f9776cdd1f8e611d76f",
-          "translationSha256": "46b18b99cf666655b350ab2236143a8fe44ea885cdf8e5bc18594cfb41e17bd7"
         }
       ]
     },
@@ -5291,17 +5280,6 @@
           "incipit": "ἄνθρωπον τῶν ἄλλων διαφέρειν ὅτι",
           "finding": "Only humans understand in this comparison. The others have perception, a capacity explicitly distinguished from understanding."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-a3d82d88b71565a5",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/103/mode/1up",
-          "extent": "complete",
-          "originalSha256": "20ab254228585d521728e2fc09553e02809f09a63fe27d3ca962849cc01cf06b",
-          "translationSha256": "8789070a265243b2a5698016d77a4f0531bac5ce63803ee3c31177044ff196c8"
-        }
       ]
     },
     {
@@ -8166,17 +8144,6 @@
           "incipit": "ἐπιτηδειέστατον",
           "finding": "No object or person modified by the adjective is present."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-a7cd1e34c1b1c5bf",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/84/mode/1up",
-          "extent": "complete",
-          "originalSha256": "c3d63bd7155037b48d869ae3f2d110e2379c2d600c0e7f15dfd87f370dc8d6c6",
-          "translationSha256": "8833604b45f2977bf409df1f388ec06ca651fdab012f9648264a0ef9c3440945"
-        }
       ]
     },
     {
@@ -9031,17 +8998,6 @@
           "start": 0,
           "incipit": "δεξαμεναί",
           "finding": "The anatomical application comes from the explanation surrounding the word."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-d84b73c61119c5db",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
-          "extent": "complete",
-          "originalSha256": "e97402e6042a0135885285660ea6ac05718253bbf8487a6d5fb389e44a067d61",
-          "translationSha256": "ffb63336456ff61092ee6d00e65ca111e92f448c789d43b1f9a291467147b2b3"
         }
       ]
     },

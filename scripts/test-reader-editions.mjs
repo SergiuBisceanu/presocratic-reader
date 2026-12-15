@@ -559,6 +559,55 @@ test('A complete dictionary phrase is labelled and keeps its ancient spelling', 
   assert.equal(preferredEdition(f, [first, prose]), prose);
 });
 
+test('The Acusilaus and Alcmaeon quotations start and end inside their source narratives', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  for (const [id, translator, passage] of [
+    ['9-B-21', 'George W. Botsford', /^Oceanus married Tethys, his own sister; .*three thousand rivers, and Acheloüs is the eldest and most highly honored\.$/],
+    ['24-B-1a', 'George M. Stratton', /^Man differs .*he alone has the power to understand\. Other creatures perceive by sense but do not understand\.$/]
+  ]) {
+    const f = fragments.find(item => item.id === id);
+    const first = preferredEdition(f);
+    assert.equal(first.reading.translator, translator);
+    assert.match(first.reading.english, passage);
+    assert.ok(!first.reading.partialTranslation && !isDictionaryGloss(first.reading));
+    assert.ok(!f.externalEnglishEditions?.some(link => link.translator === translator));
+    assert.equal(readingForOption(f, editionForLanguage(f,'ai')).greek, first.reading.greek);
+  }
+});
+
+test('Complete lists of glosses preserve Greek order and leave shorter selections accessible', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  for (const [id, words] of [
+    ['3-B-26', ['Eternity', 'Nature']],
+    ['87-B-6', ['to look into', 'visible']],
+    ['87-B-8', ['smells', 'fragrance']],
+    ['87-B-106', ['proportions', 'hard to measure']],
+    ['88-B-61', ['false witnesses', 'a false witness', 'to bear false witness']]
+  ]) {
+    const f = fragments.find(item => item.id === id);
+    const {reading} = preferredEdition(f);
+    assert.ok(isDictionaryGloss(reading) && !reading.partialTranslation, id);
+    assert.equal(f.greek.split(/\n+/).length, words.length, id);
+    assert.deepEqual(reading.english.split(/\n+/), words, id);
+    if (f.chapter === 87) {
+      assert.ok(f.translations.some(t => t.language === 'en' && t.reading.partialTranslation), id);
+    }
+  }
+});
+
+test('Johnson’s closing argument on tyranny stays an excerpt of section seven', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const f = fragments.find(item => item.id === '89-S-7');
+  const o = f.translations.find(t => t.reading.translator === 'Thomas Moore Johnson');
+  assert.equal(o.reading.greek, f.greek.split('\n\n').slice(-5).join('\n\n'));
+  assert.equal(o.reading.english.split('\n\n').length, 5);
+  assert.match(o.reading.english, /^But tyranny,/);
+  assert.match(o.reading.translationScope, /12–16/);
+  assert.ok(o.reading.partialTranslation);
+  assert.equal(preferredEdition(f).reading.translationKind, 'ai');
+  assert.equal(readingForOption(f, o).greek, f.greek);
+});
+
 test('Chapter links distinguish a single translated line from a full edition', () => {
   const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
   const selected = fragments.filter(f => ['90-S-5', '90-S-2'].includes(f.id));
