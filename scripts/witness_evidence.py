@@ -53,7 +53,10 @@ def group_cards(section, register, order, supplements):
         elif key in register:
             entry = register[key]
             group = group_for(entry)
-            cut = card.index('<div class="parallel-text">')
+            # Keep the attribution caveat ahead of any later illustration.
+            cut = card.find('<figure class="argument-figure">')
+            if cut < 0:
+                cut = card.index('<div class="parallel-text">')
             destination = regular if group == 'passage' else groups[group]
             destination.append(alias + card[:cut] + witness_note(entry, group) + card[cut:])
         else:
