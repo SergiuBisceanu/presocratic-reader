@@ -43,7 +43,7 @@ def reading_for(passage):
     # The dictionary gloss translates the whole quoted epithet in a longer scholion.
     if number == '15a' and reading['greek'] != 'ὑδατόριζον':
         raise ValueError('Recheck the word attributed to Parmenides in B15a')
-    if number != '15a' and reading.get('partialTranslation'):
+    if reading.get('partialTranslation'):
         raise ValueError(f'Incomplete verse translation for B{number}')
     return choices[0]
 
