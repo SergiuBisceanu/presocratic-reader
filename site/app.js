@@ -1,6 +1,6 @@
 import {chapterArtwork} from './frontispiece.js';
 import {
- findEdition, readingForOption, translationReadingMarkup, translationReadingText,
+ findEdition, preferredEdition, readingForOption, translationReadingMarkup, translationReadingText,
  readerSearchFields, intermediaryTranslation, translationLanguages, chapterEditions,
  isDielsEdition, isEnglishAI, editionForLanguage, chapterTranslationIndex,
  passageReference, chapterSections, supplementQuery, matchesReference
@@ -135,7 +135,7 @@ function resumeLink(author, id) {
  const saved = savedPosition(author);
  if (id || !saved) return '';
  const edition = selectedTranslation(saved, state.positions[author.slug]?.translation);
- if (saved.id === state.currentFragments[0]?.id && edition?.id === saved.defaultTranslationId) return '';
+ if (saved.id === state.currentFragments[0]?.id && edition?.id === preferredEdition(saved)?.id) return '';
  return `<a class="resume-reading" href="${fragmentLink(saved,edition)}">Resume at ${esc(passageReference(saved))} <span aria-hidden="true">→</span></a>`;
 }
 function authorFor(ch){return state.authors.find(a=>a.dk===Number(ch))}
@@ -280,9 +280,12 @@ function editionWitness(fragment, option) {
  const language = markupLanguage(witness.originalLanguage) || 'grc';
  return `<details class="edition-witness"><summary>Original used in this edition</summary><div class="witness-text" lang="${esc(language)}">${textMarkup({...fragment,...witness},'greek')}</div>${witness.sourceUrl?`<p><a href="${esc(witness.sourceUrl)}" target="_blank" rel="noopener noreferrer">Edition source ↗</a></p>`:''}${witness.originalLicense?`<p>${esc(witness.originalLicense)}</p>`:''}</details>`;
 }
-function selectedTranslation(f,id,stored=true){const options=translationOptions(f);const saved=stored&&state.translationSelections&&typeof state.translationSelections==='object'?state.translationSelections[f.id]:null;return findEdition(options,id||saved)||findEdition(options,f.defaultTranslationId)||options[0]}
+function selectedTranslation(f,id){
+ const options=translationOptions(f);
+ const saved=state.translationSelections[f.id];
+ return findEdition(options,id) || findEdition(options,saved) || preferredEdition(f,options);
+}
 function readingFor(f,id){return readingForOption(f,selectedTranslation(f,id))}
-function defaultReading(f){return readingForOption(f,selectedTranslation(f,null,false))}
 function translationLanguage(f){return f.english?'en':f.fallbackTranslation?.language||''}
 function translationLabel(f,option,full=false){
  const r=readingForOption(f,option),t=!r.english&&r.fallbackTranslation;
@@ -794,7 +797,9 @@ function searchReading(base,nq,reference,language=''){
  const variants=searchVariants(base).filter(v=>!language||translationLanguage(v.f)===language||
   !reference&&(v.fields.intermediary?.language===language||v.fields['intermediary-translation']?.language===language));
  if(!variants.length)return null;
- const selected=selectedTranslation(base),first=variants.find(v=>v.option?.id===selected?.id)||variants[0];
+ const selected=selectedTranslation(base);
+ const first=variants.find(v=>v.option?.id===selected?.id)
+  || (language==='en' && variants.find(v=>v.option===preferredEdition(base))) || variants[0];
  const ordered=[first,...variants.filter(v=>v!==first)];
  if(reference)return {...first,kind:'reference',text:modernText(first.f)||first.f.greek||''};
  for(const kind of (language?['translation','intermediary','intermediary-translation']:['translation','original','context','context-translation','intermediary','intermediary-translation','dossier','edition','gloss']))for(const variant of ordered){const field=variant.fields[kind];if(field&&(!language||field.language===language)&&field.value.includes(nq))return {...variant,kind,text:field.text,language:field.language}}

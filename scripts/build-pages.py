@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import re
 from collections import Counter
 from html.parser import HTMLParser
@@ -521,6 +522,7 @@ def build(base_url, destination):
         target.write_bytes(data)
     if is_reader:
         write_chapter_files(destination, base_path)
+        subprocess.run(["node", root / "scripts/initial-readings.mjs", destination], check=True)
         # Local facsimile paths acquire the Pages project prefix during export.
         corpus_path = Path('data/corpus.json')
         index_path = Path('data/meaning-index.json')

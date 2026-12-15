@@ -125,14 +125,48 @@ export function isEnglishAI(option) {
   return option.language === 'en' && option.reading.translationKind === 'ai';
 }
 
+// Dates belong to translations, not the digitization or a later impression.
+// Ellis's Politics was already in print in 1778 (the reader cites Dent, 1912).
+function englishYear({translator, translationEdition = ''}) {
+  if (translator === 'William Ellis' && /Treatise on Government/.test(translationEdition)) return 1778;
+  if (/Yonge$/.test(translator) && /Lives and Opinions/.test(translationEdition)) return 1853;
+  return Number(translationEdition?.match(/\b(?:1[5-9]|20)\d{2}\b/)?.[0]) || 0;
+}
+
+// These printings follow a different text or sequence from the one on screen.
+// Keep them selectable, but prefer a closer human reading when one is available.
+const variantEnglish = new Set([
+  'en-94e82d6ecaf59',     // Xenophanes B1. Burnet omits the Centaurs in line 22.
+  'en-6b3bf8564412f3df'  // Pythagorean table B5. Fairbanks reverses odd and even.
+]);
+
+function englishOrder(a, b) {
+  return Number(a.reading.translationForm === 'lexical gloss') - Number(b.reading.translationForm === 'lexical gloss')
+    || Number(variantEnglish.has(a.id)) - Number(variantEnglish.has(b.id))
+    || englishYear(b.reading) - englishYear(a.reading);
+}
+
 export function editionForLanguage(fragment, language, remembered) {
   const options = fragment.translations.filter(option =>
     language === 'diels' ? isDielsEdition(option) : language === 'ai' ? isEnglishAI(option) : option.language === language
   );
   if (remembered && options.includes(remembered)) return remembered;
+  // A dictionary entry or an isolated clause cannot stand in for the whole passage.
   const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
   const candidates = complete.length ? complete : options;
-  return candidates.find(option => option.reading.translationKind !== 'ai') || candidates[0];
+  const published = candidates.filter(option => option.reading.translationKind !== 'ai');
+  if (language === 'en') {
+    // Stable ties retain the editor's ordering (e.g. Burnet and Leonard, 1908).
+    published.sort(englishOrder);
+  }
+  return published[0] || candidates[0];
+}
+
+// defaultTranslationId identifies the source record and existing citation anchors.
+// The first edition shown to a reader can change as new translations arrive.
+export function preferredEdition(fragment, options = fragment.translations || []) {
+  return editionForLanguage({translations:options}, 'en')
+    || findEdition(options, fragment.defaultTranslationId) || options[0];
 }
 
 // X numbers belong to this reader. The ancient citation travels with them
