@@ -470,11 +470,44 @@ test('Complete lexical translations belong to single words, excerpts stay second
     assert.equal(preferredEdition(f).reading.english, text, id);
     assert.ok(editionForLanguage(f,'ai').reading.english, id);
   }
-  for (const id of ['44-B-2','68-B-223','87-B-13','87-B-32','87-B-44','88-B-42']) {
+  for (const id of ['68-B-223','87-B-13','87-B-32','87-B-44','88-B-42']) {
     const f = byId.get(id);
     assert.ok(f.translations.some(o => o.language === 'en' && o.reading.partialTranslation), id);
     assert.equal(preferredEdition(f).reading.translationKind, 'ai', id);
   }
+});
+
+test('Glosses distinguish a translation of the quoted form from an excerpt of its dictionary entry', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  for (const [id, text] of [['87-B-11', 'needs'], ['87-B-20', 'interweaving or dovetailing']]) {
+    const f = byId.get(id);
+    const {reading} = preferredEdition(f);
+    assert.ok(isDictionaryGloss(reading), id);
+    assert.equal(reading.english, text, id);
+    assert.match(reading.editionScopeNote, /plural/);
+    assert.ok(f.translations.some(o => o.language === 'en' && o.reading.partialTranslation), id);
+  }
+  const parallel = preferredEdition(byId.get('87-B-111')).reading;
+  assert.ok(isDictionaryGloss(parallel));
+  assert.match(parallel.editionScopeNote, /Apollodorus/);
+});
+
+test('Gulick’s dramatic quotations preserve the Greek line count and speaker changes', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  for (const id of ['23-X-1','23-X-3','23-X-4','36-X-1','36-X-11','36-X-12','36-X-14']) {
+    const f = byId.get(id);
+    const {reading} = preferredEdition(f);
+    assert.equal(reading.translator, 'Charles Burton Gulick', id);
+    assert.equal(reading.english.split('\n').length, f.greek.split('\n').length, id);
+    assert.doesNotMatch(reading.english, /^[AB]\. /m);
+  }
+  assert.equal(preferredEdition(byId.get('23-X-1')).reading.english.match(/^— /gm).length, 3);
+  const speech = preferredEdition(byId.get('23-X-4')).reading.english;
+  assert.match(speech, /^Dining with him/);
+  assert.match(speech, /no more of me than a flogging/);
+  assert.match(speech, /done to death/);
 });
 
 test('Full historical readings lead while shorter versions and AI stay available', () => {
@@ -482,7 +515,9 @@ test('Full historical readings lead while shorter versions and AI stay available
   const byId = new Map(fragments.map(f => [f.id, f]));
   for (const [id, translator, count, excerpt] of [
     ['23-B-53', 'W. Y. Sellar', 5, 'Roland G. Kent'],
-    ['68-B-11', 'Robert B. English', 2, 'Charles M. Bakewell']
+    ['44-B-2', 'Robert Scoon', 1, 'Kenneth Sylvan Guthrie'],
+    ['68-B-11', 'Robert B. English', 2, 'Charles M. Bakewell'],
+    ['88-B-2', 'Charles Burton Gulick', 15, 'C. D. Yonge']
   ]) {
     const f = byId.get(id);
     const first = preferredEdition(f);
@@ -493,6 +528,12 @@ test('Full historical readings lead while shorter versions and AI stay available
     assert.equal(editionForLanguage(f, 'ai').reading.translationKind, 'ai');
     assert.equal(readingForOption(f, first).greek, f.greek);
   }
+  const philolaus = preferredEdition(byId.get('44-B-2')).reading;
+  assert.match(philolaus.editionScopeNote, /limiting solely/);
+  assert.match(philolaus.english, /limiting things altogether, or of unlimited things altogether/);
+  const critias = preferredEdition(byId.get('88-B-2')).reading;
+  assert.equal(critias.english.split('\n')[3], '…');
+  assert.match(critias.english, /Chios, Oenopion/);
   const p = byId.get('28-B-22');
   assert.equal(preferredEdition(p).reading.translator, 'Harold North Fowler');
   assert.ok(p.translations.some(o => o.reading.translator === 'Benjamin Jowett'));

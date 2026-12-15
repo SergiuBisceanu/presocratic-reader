@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-12-15",
+  "reviewedOn": "2026-12-16",
   "scope": "English AI translations in the DK collection, additional quotations and sayings, and the Diels selection. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation. For passages outside the historical review, parallelEditions records the sources and checksums of the accompanying historical texts.",
   "summary": {
     "editionPlacements": 733,
@@ -10,7 +10,7 @@
     "placementsByLanguage": {
       "en": 733
     },
-    "parallelEditionPlacements": 185
+    "parallelEditionPlacements": 178
   },
   "entries": [
     {
@@ -1030,17 +1030,6 @@
           "incipit": "ἀστέρας",
           "finding": "The word for stars is cited alone. The comparison with flashes of light belongs to the scholiast."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-bd3bffe37cfa0385",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n194/mode/1up",
-          "extent": "complete",
-          "originalSha256": "535dca010302288d3fe954ace0d6a3475c9bf4b8a449ea2448ddafd247299ab7",
-          "translationSha256": "0e73c1d2702b32556647205ee58c7bba32c559494117f7d92a0a076617e32f15"
-        }
       ]
     },
     {
@@ -1757,17 +1746,6 @@
           "start": 0,
           "incipit": "ἀργέστην",
           "finding": "The epithet belongs to Zephyrus, one of the three winds named in the scholion."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "it-2069b00c9582e007",
-          "language": "it",
-          "translator": "Michele Losacco",
-          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n218/mode/1up",
-          "extent": "complete",
-          "originalSha256": "a984be5fed61120559e2219a8dfd297797bfd85854c346211c758c59bca91db1",
-          "translationSha256": "146c5b07d1d72d82490770d0913ad4bfc9dcefa3ea7ac48e3eabdefa307cd823"
         }
       ]
     },
@@ -6295,17 +6273,6 @@
           "incipit": "ἀρχὰν γὰρ οὐδὲ τὸ γνωσούμενον",
           "finding": "The conditional genitive absolute makes unlimited things the obstacle to even one possible object of knowledge."
         }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-109aad999e1b17c3",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/240/mode/1up",
-          "extent": "complete",
-          "originalSha256": "98f363f3c20a8c749286e54e14df6ba959b99abef468b70dd938077086dd9cb0",
-          "translationSha256": "bee0efcc1fbbdcd7f1dd56b284c9003f9b5cad2539d168bf9776aea04ed47a08"
-        }
       ]
     },
     {
@@ -6949,17 +6916,6 @@
           "start": 0,
           "incipit": "ἐμεῦ, ἐμέο",
           "finding": "Repeating the gloss distinguishes the spellings without assigning them different meanings."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-ce924ba23605cdea",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/62/mode/1up",
-          "extent": "complete",
-          "originalSha256": "2d66d06c25f821033e07d9ea2263ee544d684a2fb30bf7016cc64f47b2742896",
-          "translationSha256": "b701ac0c04a003a7396e3d12f8c0bcb8ce6b6ef7286c28dd654fe94de177105a"
         }
       ]
     },
@@ -7690,17 +7646,6 @@
           "start": 0,
           "incipit": "ἡμεῖς, ὑμεῖς, σφεῖς",
           "finding": "English you here addresses several people."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-34e7798ad265eabe",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/70/mode/1up",
-          "extent": "complete",
-          "originalSha256": "1341421ee84694af0d942e846ac4e288da31086495151ba89c533e49e7c49168",
-          "translationSha256": "f8ebf3599ca130f9779ee71a9114a19833147e001190f160fc35f7903f5da01c"
         }
       ]
     },
@@ -9663,17 +9608,6 @@
           "start": 0,
           "incipit": "ἀναβήσομαι",
           "finding": "The verb by itself specifies returning, with the destination supplied in the gloss."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-50530c6dc0d8e0cf",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/87/mode/1up",
-          "extent": "complete",
-          "originalSha256": "94933a4de8c8c7da91fd31aee08fc99a30788161e05ba38b1e35f8f171ab714e",
-          "translationSha256": "79e0799bd1379d0d1df75bf4402ddc7e402a8515a94e6aca18d78ecb5784e1ea"
         }
       ]
     },
@@ -14786,17 +14720,6 @@
           "start": 0,
           "incipit": "ἅ",
           "finding": "The English supplies an indefinite noun for the neuter plural."
-        }
-      ],
-      "parallelEditions": [
-        {
-          "edition": "de-b1ac2db232f13961",
-          "language": "de",
-          "translator": "Hermann Diels",
-          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/121/mode/1up",
-          "extent": "complete",
-          "originalSha256": "3385a4a78bcaae44d2638947657d36b0989785362f5eb4d0d8f734fd79ec5378",
-          "translationSha256": "1b60465d226f87688b244340ab9e2ff8ea9fd9a4aea71db98c26ed24d92762b2"
         }
       ]
     },
