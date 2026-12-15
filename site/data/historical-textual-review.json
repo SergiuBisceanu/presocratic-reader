@@ -2,14 +2,14 @@
   "reviewedOn": "2026-12-16",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 1179,
-    "editionPlacements": 3747,
+    "passages": 1192,
+    "editionPlacements": 3770,
     "editionsByLanguage": {
-      "de": 886,
-      "en": 1641,
+      "de": 889,
+      "en": 1660,
       "es": 150,
       "fr": 602,
-      "it": 451,
+      "it": 452,
       "pt": 17
     }
   },
@@ -59651,6 +59651,25 @@
             }
           ],
           "lineReviewFinding": "The dictionary's expression matches the infinitive διοπτεύειν and the act of looking into something. It covers this verb alone."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-87-b-6",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/375/mode/1up",
+          "translationSha256": "9a6a08ed71ea16a801547e06760e787099cc364c73cc3e68c3968dd3a751a779",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διοπτεύειν",
+              "finding": "Pollux attributes the infinitive to both Critias and Antiphon, then quotes the adjective from Antiphon alone."
+            }
+          ],
+          "lineReviewFinding": "The sense “to look into” is the one the ninth edition cites for Antiphon. The second word is a plural adjective. Its English form “visible” is unchanged in the plural. Compare the direct citations of Antiphon in the ninth edition, pp. 434 and 496.",
+          "checks": [
+            "Pollux attributes the infinitive to both Critias and Antiphon, then quotes the adjective from Antiphon alone.",
+            "The sense “to look into” is the one the ninth edition cites for Antiphon. The second word is a plural adjective. Its English form “visible” is unchanged in the plural. Compare the direct citations of Antiphon in the ninth edition, pp. 434 and 496.",
+            "Both forms are glossed in the order of the quotation. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "6f75c17fe5d90c8922f359bff2d2946e183fae558f7776a60c7bf076f4a0a510"
@@ -59728,6 +59747,25 @@
             }
           ],
           "lineReviewFinding": "The English names fragrance; the cited Antiphon form εὐοδμία is the variant supplied by Pollux."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-87-b-8",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/1083/mode/1up",
+          "translationSha256": "01d1c4f9f944b291cbebfaac6d0164bf80edb6a4008ab3b8de6315bbacc376c8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὀδμὰς",
+              "finding": "Pollux singles out Antiphon’s use of ὀδμάς and εὐοδμίαν in prose. The first is plural, the second singular."
+            }
+          ],
+          "lineReviewFinding": "The lexicon identifies ὀδμή as the older form of ὀσμή and uses “smells” in its discussion of the plural. It records εὐοδμία under εὐοσμία, “fragrance, perfume”.",
+          "checks": [
+            "Pollux singles out Antiphon’s use of ὀδμάς and εὐοδμίαν in prose. The first is plural, the second singular.",
+            "The lexicon identifies ὀδμή as the older form of ὀσμή and uses “smells” in its discussion of the plural. It records εὐοδμία under εὐοσμία, “fragrance, perfume”.",
+            "Both forms are glossed in the order of the quotation. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "2995c4b2c571d802655883e6a0a564ccbcbd87c0e90aac301ba2027c57cae539"
@@ -60103,6 +60141,25 @@
             }
           ],
           "lineReviewFinding": "“Placing in order” singles out the ordering sense of διάθεσις. The ancient witness also lists a disposition of mind and an exposition."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-87-b-24a",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/345/mode/1up",
+          "translationSha256": "665c08c04775bf4e1d9efd4c442f2da5efd3dfa24bab493dc55ed72a5f25b3b2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διάθεσις",
+              "finding": "The Suda first explains διάθεσις in terms of γνώμη or διάνοια, then records two further uses. Only the headword is quoted."
+            }
+          ],
+          "lineReviewFinding": "The second sense in Liddell and Scott explicitly includes disposition of mind. The sense of arrangement, which the Suda assigns to On Truth II, is given separately in the ninth edition.",
+          "checks": [
+            "The Suda first explains διάθεσις in terms of γνώμη or διάνοια, then records two further uses. Only the headword is quoted.",
+            "The second sense in Liddell and Scott explicitly includes disposition of mind. The sense of arrangement, which the Suda assigns to On Truth II, is given separately in the ninth edition.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "9154ff995b0c7c04eb90d19388b7d3fbb775dbb3b0243e085438c670161fb792"
@@ -60373,6 +60430,25 @@
             }
           ],
           "lineReviewFinding": "“A weighing” gives the action noun's dictionary sense. The quoting author specifies βάρος, weight, for Antiphon's use."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-87-b-42",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/276/mode/1up",
+          "translationSha256": "0844df8fee9eeadaa344bc7e1a7ae769602eba35e773c2093c8fb9c3e5ead14e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ταλάντωσις",
+              "finding": "Pollux explains Antiphon’s ταλάντωσις by the noun βάρος. The definition fixes the sense here."
+            }
+          ],
+          "lineReviewFinding": "Liddell and Scott give “weight” for βάρος. Their earlier gloss “a weighing” for ταλάντωσις names the process instead.",
+          "checks": [
+            "Pollux explains Antiphon’s ταλάντωσις by the noun βάρος. The definition fixes the sense here.",
+            "Liddell and Scott give “weight” for βάρος. Their earlier gloss “a weighing” for ταλάντωσις names the process instead.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "eae528c9513df59e97e40b9a96d9fd124d438f57c8fa4b25a29f921b0b59ce62"
@@ -60572,6 +60648,25 @@
             }
           ],
           "lineReviewFinding": "The dictionary's list is singular. Antiphon is cited for a plural noun denoting deceptions."
+        },
+        {
+          "edition": "en-hugh-g-evelyn-white-87-b-71",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/348/pg348-images.html#:~:text=smiles%20and%20deceits",
+          "translationSha256": "9cbbe5d658132fb47887f2767964191ee8d1993487aa5900205c6db373008b7d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "φηλώματα",
+              "finding": "Harpocration explains the plural φηλώματα in On Concord by ἐξαπάτας, then gives the corresponding verbs."
+            }
+          ],
+          "lineReviewFinding": "Evelyn-White translates precisely the form ἐξαπάτας as “deceits”. The smiles and other gifts in the Hesiodic list lie outside the gloss.",
+          "checks": [
+            "Harpocration explains the plural φηλώματα in On Concord by ἐξαπάτας, then gives the corresponding verbs.",
+            "Evelyn-White translates precisely the form ἐξαπάτας as “deceits”. The smiles and other gifts in the Hesiodic list lie outside the gloss.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "2e4dc389a0f18dec552b1d4556c741be4f2178e7a03c852a8d955a3038c35218"
@@ -61034,6 +61129,25 @@
             }
           ],
           "lineReviewFinding": "This option renders only the adjective about being hard to measure. The companion word in the fuller citation lies outside its extent."
+        },
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-87-b-106",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/1460/mode/1up",
+          "translationSha256": "c16515fd1579ad5c33984eb02d3e262ab51fbaeb711922c3c8dcb252e08fdde2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "συμμετρίας",
+              "finding": "Pollux quotes συμμετρίας and δυσμέτρητον separately. The second word does not modify the first."
+            }
+          ],
+          "lineReviewFinding": "The plural example under συμμετρία gives “the proportions”. The Greek here has no article. For δυσμέτρητος the lexicon cites Antiphon in Pollux directly.",
+          "checks": [
+            "Pollux quotes συμμετρίας and δυσμέτρητον separately. The second word does not modify the first.",
+            "The plural example under συμμετρία gives “the proportions”. The Greek here has no article. For δυσμέτρητος the lexicon cites Antiphon in Pollux directly.",
+            "Both forms are glossed in the order of the quotation. Diels supplies no separate German translation here."
+          ]
         }
       ],
       "contextOriginalSha256": "425c1811e5c7bd51ac3445d129ddaa833e6364b280fdebbdad511c1aaebc8cb3"
@@ -62376,7 +62490,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anonymus-iamblichi/#89-S-7",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1134.tlg001.1st1K-grc1:7/",
       "originalSha256": "3e0d8801a4f94d1761a91e7671d5137ff14a81d48ff3f0290ec204a7d2579282",
-      "finding": "The Greek presents the opening as a parenthesis and includes three editorial supplies. Johnson gives the argument about private and common benefits continuously. The available German excerpt belongs later in the section.",
+      "finding": "Johnson’s last five paragraphs preserve the argument from lawlessness to tyranny, including the contrast between adamant and flesh. The next sentence belongs to Iamblichus.",
       "witnesses": [
         {
           "citation": "Iamblichus, Protrepticus, chapter 20, p. 101, 11 Pistelli",
@@ -62396,18 +62510,43 @@
         {
           "edition": "en-thomas-moore-johnson-1907-89-s-7",
           "language": "en",
-          "source": "https://plato-scroll.netlify.app/s/iamb-protrepticus/#:~:text=One%20should%20learn%20about%20law%20and%20anarch",
+          "source": "https://plato-scroll.netlify.app/s/iamb-protrepticus/#:~:text=But%20tyranny%2C%20which%20is%20so%20great%20and%20such%20an%20evil%2C%20comes%20fr",
           "extent": "excerpt",
-          "translationSha256": "4caa9b743c83833c4dbec230552aacfdeea2280f5009fd68e7083b9e7617248d",
-          "editionOriginalSha256": "a69997f7d3727064f890c28ab045eb1b12de0895cefe38ba7167f0de589b00b7",
+          "translationSha256": "6f5855f5d6acdb62bbdc44c81f189952d8eb415011497e9162dc750ff6757f43",
+          "editionOriginalSha256": "a8cb0bd6b88de40d3766711172ec2b08c7664c16025b16d972b0b5d0191b3f6b",
           "lineReview": [
             {
               "start": 0,
-              "incipit": "(μαθεῖν δὲ ἄξιον καὶ ταῦτα",
-              "finding": "The Greek presents the opening as a parenthesis and includes three editorial supplies. Johnson gives the argument about private and common benefits continuously. The available German excerpt belongs later in the section."
+              "incipit": "γίνεται δὲ καὶ ἡ τυραννίς,",
+              "finding": "The question is how tyranny arises from lawlessness, and who bears responsibility for lost freedom."
+            },
+            {
+              "start": 335,
+              "incipit": "ὅστις γὰρ ἡγεῖται βασιλέα ",
+              "finding": "The two causes are lawlessness and greed. Johnson preserves the need for law and justice."
+            },
+            {
+              "start": 557,
+              "incipit": "ὅταν οὖν ταῦτα τὰ δύο ἐκ τ",
+              "finding": "Custody of law and justice passes to one person. Johnson expands συμφέροντος as “profitable to and preservative of”."
+            },
+            {
+              "start": 790,
+              "incipit": "δεῖ γὰρ τὸν ἄνδρα τοῦτον, ",
+              "finding": "The conditional argument begins here with the power a single man would need to strip the multitude of justice and law."
+            },
+            {
+              "start": 995,
+              "incipit": "σάρκινος δὲ καὶ ὅμοιος τοῖ",
+              "finding": "The final contrast is between adamant and flesh. Power comes through restoring abandoned laws."
             }
           ],
-          "lineReviewFinding": "The Greek presents the opening as a parenthesis and includes three editorial supplies. Johnson gives the argument about private and common benefits continuously. The available German excerpt belongs later in the section."
+          "lineReviewFinding": "Johnson’s last five paragraphs preserve the argument from lawlessness to tyranny, including the contrast between adamant and flesh. The next sentence belongs to Iamblichus.",
+          "checks": [
+            "The five paragraphs begin at γίνεται δὲ καὶ ἡ τυραννίς and stop at ἐνίους τῶν ἀνθρώπων λανθάνει. Iamblichus’s following appeal to philosophy is excluded.",
+            "Johnson renders ἀνομία as “anarchy” and πλεονεξία as “greed”. The argument moves from the loss of freedom to the custody of law by one man.",
+            "The last two paragraphs contrast a man of adamant with a man of flesh who gains power by restoring the laws. Diels’s German phrase for §5 falls outside this excerpt."
+          ]
         },
         {
           "edition": "de-hermann-diels-89-s-7",
@@ -78551,6 +78690,580 @@
         }
       ],
       "contextOriginalSha256": "0c269e3d26fa99f7c3155d5a6e21d5f8484762324b66fbba8888f0e48322464d"
+    },
+    {
+      "passage": "9-B-21",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/acusilaus/?translation=en-ai-reader-9-b-21#9-B-21",
+      "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/209/mode/1up",
+      "originalSha256": "b52247e85ae1cf6e3d2775be40ddc77187aa2213780a9f9776cdd1f8e611d76f",
+      "finding": "The complete quotation follows the introductory comment about the first book, which is not part of this fragment. There is no separate German version by Diels here.",
+      "witnesses": [
+        {
+          "citation": "MACR. Sat. V 18, 9",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/209/mode/1up"
+        },
+        {
+          "citation": "Didymus of Alexandria, Fragment preserved in Macrobius’s Saturnalia, 5.18.9–10 (p. 85 Schmidt)",
+          "url": "https://penelope.uchicago.edu/Thayer/l/roman/texts/Macrobius/Saturnalia/5*.html#18.9"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/209/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 209. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-george-w-botsford-9-b-21",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924006655496/page/110/mode/1up",
+          "translationSha256": "7038194f01b960edeb5f2b5ab39afbe5bfcc677ce3d93e40927f6fd2f83beaf7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ὠκεανὸς",
+              "finding": "The translation signed G. W. B. on p. 110 begins here after “for he says”. Botsford renders the two historical presents γαμεῖ and γίνονται in the past."
+            }
+          ],
+          "lineReviewFinding": "The complete quotation follows the introductory comment about the first book, which is not part of this fragment. There is no separate German version by Diels here.",
+          "checks": [
+            "The translation signed G. W. B. on p. 110 begins here after “for he says”. Botsford renders the two historical presents γαμεῖ and γίνονται in the past.",
+            "“His own sister” and “three thousand rivers” preserve both the kinship and the number. Acheloüs is both eldest and most highly honored, as in πρεσβύτατος καὶ τετίμηται μάλιστα.",
+            "The complete quotation follows the introductory comment about the first book, which is not part of this fragment. There is no separate German version by Diels here."
+          ]
+        },
+        {
+          "edition": "it-98ca43ee0b28a5b9",
+          "language": "it",
+          "translator": "Michele Losacco",
+          "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n217/mode/1up",
+          "extent": "complete",
+          "originalSha256": "b52247e85ae1cf6e3d2775be40ddc77187aa2213780a9f9776cdd1f8e611d76f",
+          "translationSha256": "46b18b99cf666655b350ab2236143a8fe44ea885cdf8e5bc18594cfb41e17bd7"
+        }
+      ],
+      "contextOriginalSha256": "6dbb7c0f39eb33e054a05ed79e04a24d42d72a37d9765f9277f7e06029a34f97"
+    },
+    {
+      "passage": "24-B-1a",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/alcmaeon/?translation=en-ai-reader-24-b-1a#24-B-1a",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/103/mode/1up",
+      "originalSha256": "20ab254228585d521728e2fc09553e02809f09a63fe27d3ca962849cc01cf06b",
+      "finding": "Stratton’s Greek on p. 88 reads μόνος. Note 75 records Diels’s μόνον. Both English “he alone” and German “er allein” refer the qualification to man.",
+      "witnesses": [
+        {
+          "citation": "Theophrastus, On the Senses, 25",
+          "url": "https://archive.org/details/diefragmentederv01dieluoft/page/103/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-a3d82d88b71565a5",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/103/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-george-m-stratton-24-b-1a",
+          "language": "en",
+          "source": "https://archive.org/details/theophrastusgree00stra/page/89/mode/1up",
+          "translationSha256": "934284bdb60b2167b87702db8f4014f9cc4aaa4851bd975d025db3d243fb29e3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἄνθρωπον",
+              "finding": "The opening “For” and “he says” correspond to γάρ φησι in the witness and are omitted with that frame. The quotation ends at οὐ ξυνίησι δέ, before Theophrastus comments on Empedocles."
+            }
+          ],
+          "lineReviewFinding": "Stratton’s Greek on p. 88 reads μόνος. Note 75 records Diels’s μόνον. Both English “he alone” and German “er allein” refer the qualification to man.",
+          "checks": [
+            "The opening “For” and “he says” correspond to γάρ φησι in the witness and are omitted with that frame. The quotation ends at οὐ ξυνίησι δέ, before Theophrastus comments on Empedocles.",
+            "Stratton distinguishes perceiving by sense from understanding in both parts of the contrast. Diels likewise contrasts wahrnehmen with denken.",
+            "Stratton’s Greek on p. 88 reads μόνος. Note 75 records Diels’s μόνον. Both English “he alone” and German “er allein” refer the qualification to man."
+          ]
+        },
+        {
+          "edition": "de-a3d82d88b71565a5",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv01dieluoft/page/103/mode/1up",
+          "extent": "complete",
+          "originalSha256": "20ab254228585d521728e2fc09553e02809f09a63fe27d3ca962849cc01cf06b",
+          "translationSha256": "8789070a265243b2a5698016d77a4f0531bac5ce63803ee3c31177044ff196c8"
+        }
+      ],
+      "contextOriginalSha256": "919c53cc18a864829474c17c4990e5d86c4bcb9eb200c742a03d3e47c00956f8"
+    },
+    {
+      "passage": "7-B-9",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/?translation=en-ai-reader-7-b-9#7-B-9",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L62",
+      "originalSha256": "ef78e35eb9b388f0f88b4898bc8c3aca9f06c4c5e58b8d405ca96fcffc82efd0",
+      "finding": "The English name covers the single nominative. No separate Diels German translation accompanies this word.",
+      "witnesses": [
+        {
+          "citation": "Herodian, On Unique Diction, p. 7.4",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L62"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/204/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 204. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-7-b-9",
+          "language": "en",
+          "source": "https://archive.org/details/cu31924012909697/page/1358/mode/1up",
+          "translationSha256": "4cfcc0421af179aa45a34f44bcf33abc933c22f344468572916711eb981eee0c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ῥῆ",
+              "finding": "Herodian contrasts Ῥέα with the form Ῥῆ peculiar to Pherecydes. Only the latter is quoted in the reader."
+            }
+          ],
+          "lineReviewFinding": "The English name covers the single nominative. No separate Diels German translation accompanies this word.",
+          "checks": [
+            "Herodian contrasts Ῥέα with the form Ῥῆ peculiar to Pherecydes. Only the latter is quoted in the reader.",
+            "Liddell and Scott explicitly cite Ῥῆ from Pherecydes via Herodian under the entry giving the English name Rhea.",
+            "The English name covers the single nominative. No separate Diels German translation accompanies this word."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "4921afd4d5a7f7d11b40a74fe3b5312c0c635440b1606269ae4e508a0d1403eb"
+    },
+    {
+      "passage": "3-B-26",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epimenides/?translation=en-ai-reader-3-b-26#3-B-26",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:26/",
+      "originalSha256": "1292030b08aa16437592a0094d45e1a2f9f3867c1cb5003d9b408666fd6678da",
+      "finding": "The two glosses follow the order and separate lines of the quoted names. The witness’s explanation is excluded. No separate Diels German translation accompanies them.",
+      "witnesses": [
+        {
+          "citation": "John Lydus, On the Months, 4.17",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:26/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/194/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 194. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-james-donnegan-revised-by-r-b-patton-3-b-26",
+          "language": "en",
+          "source": "https://archive.org/details/newgreekenglishl00donn_0/page/41/mode/1up",
+          "translationSha256": "91a95f8ae93da621b9f41b58c01c727a4ba9bdced6c08bd62a4e38818ee8b94c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αἰῶνα",
+              "finding": "John Lydus, On the Months 4.17, gives αἰῶνα and φύσιν as the names of the male and female figures respectively."
+            }
+          ],
+          "lineReviewFinding": "The two glosses follow the order and separate lines of the quoted names. The witness’s explanation is excluded. No separate Diels German translation accompanies them.",
+          "checks": [
+            "John Lydus, On the Months 4.17, gives αἰῶνα and φύσιν as the names of the male and female figures respectively.",
+            "Donnegan gives “eternity” for αἰών and “nature” for φύσις. Here the accusatives name personifications associated with the monad and dyad.",
+            "The two glosses follow the order and separate lines of the quoted names. The witness’s explanation is excluded. No separate Diels German translation accompanies them."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "266f956259f466abd53360e5f845b6c8b825b014e5fdebf8f82dd264626bef17"
+    },
+    {
+      "passage": "7-B-7",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/?translation=en-ai-reader-7-b-7#7-B-7",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L54",
+      "originalSha256": "d6fc37d407f6b07bc6b6747c4746c0304e9ea6ea9d7c58bddec6764c24822b6c",
+      "finding": "The gloss names the outflow. Its interpretation as semen belongs to the surrounding discussion, outside the quotation. There is no separate German version by Diels.",
+      "witnesses": [
+        {
+          "citation": "Porphyry, To Gaurus, p. 34.26 Kalbfleisch",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/pherecydes-syros-cosmology-bcw-ab.grc.md?plain=1#L54"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/204/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 204. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-henry-george-liddell-and-robert-scott-revised-by-henry-stuart-jones-and-roderick-mckenzie-7-b-7",
+          "language": "en",
+          "source": "https://archive.org/details/b31364949_0001/page/519/mode/1up",
+          "translationSha256": "de5a69af900bf98b75ef39af5a29c7041c6d0c10cfe57864ec1ef7cfb9ae50f9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὴν",
+              "finding": "Porphyry names three terms in parallel, among them τὴν Στύγα and τὴν ἐκροήν. The article introduces the name in each case."
+            }
+          ],
+          "lineReviewFinding": "The gloss names the outflow. Its interpretation as semen belongs to the surrounding discussion, outside the quotation. There is no separate German version by Diels.",
+          "checks": [
+            "Porphyry names three terms in parallel, among them τὴν Στύγα and τὴν ἐκροήν. The article introduces the name in each case.",
+            "The entry for ἐκροή explicitly cites Pherecydes of Syros 7 under sense I, referring to ἔκροος I, “outflow”. Sense II, an outlet, is distinct.",
+            "The gloss names the outflow. Its interpretation as semen belongs to the surrounding discussion, outside the quotation. There is no separate German version by Diels."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "6d185bd5fb9b9b4ec23bfee576683d56717ed457c96f9c993e763af17ac6a967"
+    },
+    {
+      "passage": "68-B-121",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-121#68-B-121",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:121/",
+      "originalSha256": "c3d63bd7155037b48d869ae3f2d110e2379c2d600c0e7f15dfd87f370dc8d6c6",
+      "finding": "In Hippocrates 7 Adams translates τὸ ἐπιτηδειότατον as “the most suitable”. Both forms are singular superlatives of ἐπιτήδειος. Democritus has no article.",
+      "witnesses": [
+        {
+          "citation": "EUSTATH. zu β 190 p. 1441",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:121/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-a7cd1e34c1b1c5bf",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/84/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-francis-adams-68-b-121",
+          "language": "en",
+          "source": "https://classics.mit.edu/Hippocrates/airwatpl.7.7.html#:~:text=most%20suitable",
+          "translationSha256": "3c9b391999b77ecc618237a0143846def3bf39f6edd0c7ad88da453a76b6ee59",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐπιτηδειέστατον",
+              "finding": "Eustathius on Odyssey 2.190, p. 1441.16, quotes ἐπιτηδειέστατον. Liddell and Scott explicitly cite Democritus there for the alternative superlative in -έστατος."
+            }
+          ],
+          "lineReviewFinding": "In Hippocrates 7 Adams translates τὸ ἐπιτηδειότατον as “the most suitable”. Both forms are singular superlatives of ἐπιτήδειος. Democritus has no article.",
+          "checks": [
+            "Eustathius on Odyssey 2.190, p. 1441.16, quotes ἐπιτηδειέστατον. Liddell and Scott explicitly cite Democritus there for the alternative superlative in -έστατος.",
+            "In Hippocrates 7 Adams translates τὸ ἐπιτηδειότατον as “the most suitable”. Both forms are singular superlatives of ἐπιτήδειος. Democritus has no article.",
+            "Diels’s “Geeignetesten” likewise preserves the superlative. The water and the illness in the Hippocratic example are absent from this entry."
+          ]
+        },
+        {
+          "edition": "de-a7cd1e34c1b1c5bf",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/84/mode/1up",
+          "extent": "complete",
+          "originalSha256": "c3d63bd7155037b48d869ae3f2d110e2379c2d600c0e7f15dfd87f370dc8d6c6",
+          "translationSha256": "8833604b45f2977bf409df1f388ec06ca651fdab012f9648264a0ef9c3440945"
+        }
+      ]
+    },
+    {
+      "passage": "68-B-135",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-135#68-B-135",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:135/",
+      "originalSha256": "e97402e6042a0135885285660ea6ac05718253bbf8487a6d5fb389e44a067d61",
+      "finding": "Brock’s “reservoirs” renders the same word in the plural, δεξαμενῶν, for structures that collect fluid within the body. Hesychius gives the nominative, Galen the genitive.",
+      "witnesses": [
+        {
+          "citation": "Hesychius of Alexandria, Lexicon s.v. δεξαμεναί",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:135/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-d84b73c61119c5db",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up"
+          }
+        ]
+      },
+      "editions": [
+        {
+          "edition": "en-arthur-john-brock-68-b-135",
+          "language": "en",
+          "source": "https://archive.org/details/galenonnaturalfa00galeuoft/page/37/mode/2up",
+          "translationSha256": "55ad71b382508ae9a681fafe0ee6ff7db79f4b4548d92f8fd1ccad49ae5d5996",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δεξαμεναί",
+              "finding": "Hesychius gives δεξαμεναί, first of containers for water and then of veins in the body. The latter use is the one attributed to Democritus."
+            }
+          ],
+          "lineReviewFinding": "Brock’s “reservoirs” renders the same word in the plural, δεξαμενῶν, for structures that collect fluid within the body. Hesychius gives the nominative, Galen the genitive.",
+          "checks": [
+            "Hesychius gives δεξαμεναί, first of containers for water and then of veins in the body. The latter use is the one attributed to Democritus.",
+            "Brock’s “reservoirs” renders the same word in the plural, δεξαμενῶν, for structures that collect fluid within the body. Hesychius gives the nominative, Galen the genitive.",
+            "Diels has “Behälter” and identifies the bodily referent in a bracketed note. Neither that explanation nor the comparison οἷον in Galen belongs in this gloss."
+          ]
+        },
+        {
+          "edition": "de-d84b73c61119c5db",
+          "language": "de",
+          "translator": "Hermann Diels",
+          "source": "https://archive.org/details/diefragmentederv02dieluoft/page/86/mode/1up",
+          "extent": "complete",
+          "originalSha256": "e97402e6042a0135885285660ea6ac05718253bbf8487a6d5fb389e44a067d61",
+          "translationSha256": "ffb63336456ff61092ee6d00e65ca111e92f448c789d43b1f9a291467147b2b3"
+        }
+      ]
+    },
+    {
+      "passage": "88-B-61",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/?translation=en-ai-reader-88-b-61#88-B-61",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:61/",
+      "originalSha256": "a8640eb7d285fe3dd07613418c259111304a49eebd9efe4a4bc676d795ce2787",
+      "finding": "Thayer cites Pollux, lists the form ψευδομάρτυς and gives both noun forms in English. His entry for the verb on the same page gives the full infinitive.",
+      "witnesses": [
+        {
+          "citation": "Pollux, Onomasticon, 6.152–153",
+          "url": "https://archive.org/details/pollucisonomasti02polluoft/page/40/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/328/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 328. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-joseph-henry-thayer-88-b-61",
+          "language": "en",
+          "source": "https://archive.org/details/greekenglishlex00grim/page/676/mode/1up",
+          "translationSha256": "ecf627e42bc5bdb0c1ac47809b996f9598532dc059f36c5d527557fcf0c21009",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ψευδομάρτυρες",
+              "finding": "Pollux 6.152–153 lists a plural noun, a singular noun and an infinitive. The surrounding comment οὐκ οἶδ’ ὅπου belongs to Pollux."
+            }
+          ],
+          "lineReviewFinding": "Thayer cites Pollux, lists the form ψευδομάρτυς and gives both noun forms in English. His entry for the verb on the same page gives the full infinitive.",
+          "checks": [
+            "Pollux 6.152–153 lists a plural noun, a singular noun and an infinitive. The surrounding comment οὐκ οἶδ’ ὅπου belongs to Pollux.",
+            "Thayer cites Pollux, lists the form ψευδομάρτυς and gives both noun forms in English. His entry for the verb on the same page gives the full infinitive.",
+            "The three glosses follow the order in Pollux. Only the plural noun is needed from Thayer’s example for 1 Corinthians 15.15. No separate Diels German equivalent accompanies these forms."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "4db92af25b2c26c651896a6d9fb8741db915243c4a1112ea10ff185f9dd0a12d"
+    },
+    {
+      "passage": "87-B-16",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-16#87-B-16",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:16/",
+      "originalSha256": "af6660aadd81fd5cc61b0341fe223931a09101020a71bb0ed32f40f53553d5b5",
+      "finding": "Jones translates the same present participle of διήκω as “extending”. Strabo has the nominative, the lexicon the genitive. The words “from Parnassus” belong to Strabo alone.",
+      "witnesses": [
+        {
+          "citation": "Anonymous, Lexicon VI (Bekker, Anecdota Graeca), p. 470.25",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:16/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/295/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 295. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-horace-leonard-jones-87-b-16",
+          "language": "en",
+          "source": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0099.tlg001.perseus-eng3:9.3/#:~:text=extending%20from%20Parnassus",
+          "translationSha256": "318b6e5110e85f88aaa8fd971eff87f9274367d5036ae4548114ebd193d52459",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀφήκοντος",
+              "finding": "Lexicon VI in Bekker’s Anecdota Graeca glosses Antiphon’s ἀφήκοντος with διήκοντος."
+            }
+          ],
+          "lineReviewFinding": "Jones translates the same present participle of διήκω as “extending”. Strabo has the nominative, the lexicon the genitive. The words “from Parnassus” belong to Strabo alone.",
+          "checks": [
+            "Lexicon VI in Bekker’s Anecdota Graeca glosses Antiphon’s ἀφήκοντος with διήκοντος.",
+            "Jones translates the same present participle of διήκω as “extending”. Strabo has the nominative, the lexicon the genitive. The words “from Parnassus” belong to Strabo alone.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "e9b982f22338520ed065c65f0cbb2d1748dec040d8a8fd2cbdb6311893ca20fa"
+    },
+    {
+      "passage": "87-B-19",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-19#87-B-19",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:19/",
+      "originalSha256": "c5ab4c27a30404bc45c7c3697dff8ef75a48a01d23a79dcdbd304121041a08a3",
+      "finding": "Yonge renders the same third-person singular ἥκει as “has come” in Menander. Theophilus is named only there. The second lexicon offers a different equation, καθήκει.",
+      "witnesses": [
+        {
+          "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἀνήκει",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:19/"
+        },
+        {
+          "citation": "Anonymous, Lexicon VI (Bekker, Anecdota Graeca), p. 403.5",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:19/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/296/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 296. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-charles-duke-yonge-87-b-19",
+          "language": "en",
+          "source": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0008.tlg001.perseus-eng2:11/#:~:text=Theophilus%20has%20come",
+          "translationSha256": "8ce3fd9013213478d624e1a9a4ec7891d56242a0c18b817b8d7b2ae663da707c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνήκει",
+              "finding": "Harpocration gives ἥκει as his first explanation of Antiphon’s ἀνήκει in On Truth I. He also considers the sense of having advanced."
+            }
+          ],
+          "lineReviewFinding": "Yonge renders the same third-person singular ἥκει as “has come” in Menander. Theophilus is named only there. The second lexicon offers a different equation, καθήκει.",
+          "checks": [
+            "Harpocration gives ἥκει as his first explanation of Antiphon’s ἀνήκει in On Truth I. He also considers the sense of having advanced.",
+            "Yonge renders the same third-person singular ἥκει as “has come” in Menander. Theophilus is named only there. The second lexicon offers a different equation, καθήκει.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "3de42590c70bc7208b9c408332c1d7223d4c498be7f426915491748703e1e450"
+    },
+    {
+      "passage": "87-B-92",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-92#87-B-92",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:92/",
+      "originalSha256": "bc56c6c465976019f5c970236c4f28146515b0f88d34975fb4737a3d608d9fc9",
+      "finding": "Crawley’s “stone-masons” renders the corresponding plural in the passage about the fortifications at Nisaea. Thucydides has the nominative, Moeris the accusative.",
+      "witnesses": [
+        {
+          "citation": "Moeris, Attic Lexicon, p. 203.2 Bekker",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:92/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/306/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 306. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-richard-crawley-87-b-92",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/7142/pg7142-images.html#:~:text=Iron%2C%20stone-masons",
+          "translationSha256": "6529481665cc8577a5cda0d31b7ee2c628d8087e75d34212685a7bc47ea905a2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "λιθοκόπους",
+              "finding": "Moeris pairs Thucydides’ λιθουργούς with Antiphon’s λιθοκόπους. Both denote workers in stone."
+            }
+          ],
+          "lineReviewFinding": "Crawley’s “stone-masons” renders the corresponding plural in the passage about the fortifications at Nisaea. Thucydides has the nominative, Moeris the accusative.",
+          "checks": [
+            "Moeris pairs Thucydides’ λιθουργούς with Antiphon’s λιθοκόπους. Both denote workers in stone.",
+            "Crawley’s “stone-masons” renders the corresponding plural in the passage about the fortifications at Nisaea. Thucydides has the nominative, Moeris the accusative.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "a9557a0b6724f6963d2978bdef6a6f165dd3b92175e3b855702afc1aafc1eb59"
+    },
+    {
+      "passage": "87-B-68",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-68#87-B-68",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:68/",
+      "originalSha256": "3fd62c30f1532dae5cfd3d3564476a7b54cfff2c764f0c363768f1dd630f537e",
+      "finding": "Jowett gives “passing the night” for exactly this participle. Thucydides adds ἔξω, “outside the walls”, which is absent from Antiphon’s quotation.",
+      "witnesses": [
+        {
+          "citation": "Harpocration, Lexicon of the Ten Orators, s.v. αὐλιζόμενοι",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:68/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/304/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 304. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-benjamin-jowett-87-b-68",
+          "language": "en",
+          "source": "https://www.handprint.com/SC/THU/pelwar.bj.html#:~:text=passing%20the%20night%20outside%20the%20walls",
+          "translationSha256": "722ccbc593d2e1b8b845adc3a26248815f90e41e719ee3bd12763eebbe3fb59a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐλιζόμενοι",
+              "finding": "Harpocration explains the plural participle αὐλιζόμενοι from On Concord by κοιμώμενοι, “sleeping”."
+            }
+          ],
+          "lineReviewFinding": "Jowett gives “passing the night” for exactly this participle. Thucydides adds ἔξω, “outside the walls”, which is absent from Antiphon’s quotation.",
+          "checks": [
+            "Harpocration explains the plural participle αὐλιζόμενοι from On Concord by κοιμώμενοι, “sleeping”.",
+            "Jowett gives “passing the night” for exactly this participle. Thucydides adds ἔξω, “outside the walls”, which is absent from Antiphon’s quotation.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "1f3929f1cc31615462cf14812e419b24cea29e709cd73088cab5fc3ba8b4ce99"
+    },
+    {
+      "passage": "87-B-102",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-102#87-B-102",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:102/",
+      "originalSha256": "b67d8d1ced4723ef9bf9dda161dd6c3ef5b5faf3a11e93c9d6995f8cbc39ec92",
+      "finding": "Dakyns renders ἀθυμοῦσι as “they are out of heart”. The movable final ν in Pollux leaves the sense unchanged. The reason for the soldiers’ discouragement belongs to Xenophon.",
+      "witnesses": [
+        {
+          "citation": "Pollux, Onomasticon, 2.230",
+          "url": "https://archive.org/details/pollucisonomasti01polluoft/page/153/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/307/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 307. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "editions": [
+        {
+          "edition": "en-h-g-dakyns-87-b-102",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/1170/pg1170-images.html#:~:text=they%20are%20out%20of%20heart%20at%20their%20exodus",
+          "translationSha256": "909f1087c6f0d341fad902abc8d453212a5ef5012184961773e80d7296dab9b4",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀθυμοῦσιν",
+              "finding": "Pollux quotes only ἀθυμοῦσιν from Antiphon. The verb is in the third person plural, present tense."
+            }
+          ],
+          "lineReviewFinding": "Dakyns renders ἀθυμοῦσι as “they are out of heart”. The movable final ν in Pollux leaves the sense unchanged. The reason for the soldiers’ discouragement belongs to Xenophon.",
+          "checks": [
+            "Pollux quotes only ἀθυμοῦσιν from Antiphon. The verb is in the third person plural, present tense.",
+            "Dakyns renders ἀθυμοῦσι as “they are out of heart”. The movable final ν in Pollux leaves the sense unchanged. The reason for the soldiers’ discouragement belongs to Xenophon.",
+            "Only the quoted word is translated. Diels supplies no separate German translation here."
+          ]
+        }
+      ],
+      "contextOriginalSha256": "54baed944b7d05ef2af5cc55112bb334c4210a12d4bb35a510252ed3b837025d"
     }
   ],
   "lineReviewKey": "Each entry follows one verse, saying or group of clauses in source order. The incipit quotes its opening words. The start is a zero-based Unicode code-point offset in the reviewed original."
