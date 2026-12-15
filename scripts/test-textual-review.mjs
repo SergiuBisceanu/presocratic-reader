@@ -29,10 +29,35 @@ test('The Sages have individual reading links without changing the DK inventory'
   }
 });
 
+test('Lycophron’s separate examples stay paired across editions', () => {
+  const {fragments} = data('corpus');
+  for (const id of ['83-X-3', '83-X-4']) {
+    const f = fragments.find(item => item.id === id);
+    assert.equal(f.supplement, 'quotations');
+    assert.equal(f.greek.split('\n').length, 2);
+    assert.ok(f.translations.some(t => t.reading.translator === 'John Henry Freese'));
+    for (const {reading} of f.translations) {
+      assert.equal(reading.greek, f.greek);
+      assert.equal((reading.english || reading.fallbackTranslation.text).split('\n').length, 2);
+    }
+  }
+});
+
+test('The reporting verb in Epicharmus 46 is available only in the full context', () => {
+  const f = data('corpus').fragments.find(f => f.id === '23-B-46');
+  assert.match(f.witnessContext.greek, /quicunque, ait, minus/u);
+  assert.equal(f.witnessContext.parts.join(' '), f.greek);
+  for (const {reading} of f.translations) {
+    assert.equal(reading.greek, f.greek);
+    assert.doesNotMatch(reading.english || '', /he says/u);
+    if (reading.translationKind === 'ai') assert.match(reading.witnessEnglish.text, /he says/u);
+  }
+});
+
 test('Attributed sayings retain a witness and a complete scope note in every edition', () => {
   const {fragments} = data('corpus');
   const {entries} = data('transmission');
-  for (const chapter of [14, 41, 45, 52, 54]) {
+  for (const chapter of [14, 19, 41, 45, 52, 54, 55]) {
     const first = fragments.find(f => f.id === chapter + '-X-1');
     assert.equal(first.supplement, 'sayings');
     assert.equal(entries[first.id].kind, 'supplement');
@@ -65,6 +90,12 @@ test('Diels continuations and variant endings are available with their scope int
   const cone = german('68-B-155').fallbackTranslation;
   assert.match(cone.edition, /90–91/u);
   assert.match(cone.text, /Zylinders.*ungereimt ist\.$/u);
+  const pleasure = german('68-B-235').fallbackTranslation;
+  assert.match(pleasure.edition, /107–108/u);
+  assert.match(pleasure.text, /⟨und langwierig⟩.*dasselbe Bedürfnis ein\.$/u);
+  const children = german('68-B-278').fallbackTranslation;
+  assert.match(children.edition, /117–118/u);
+  assert.match(children.text, /Vorteil von seinem Sprößling erwartet\.$/u);
   assert.match(german('68-B-299').editionScopeNote, /eighty.*five/u);
   assert.match(german('72-B-1').editionScopeNote, /Stobaeus/u);
   const report = byId.get('24-B-2');

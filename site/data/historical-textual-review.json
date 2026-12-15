@@ -2,15 +2,15 @@
   "reviewedOn": "2026-12-15",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 1069,
-    "editionPlacements": 3432,
+    "passages": 1089,
+    "editionPlacements": 3558,
     "editionsByLanguage": {
-      "de": 831,
-      "en": 1503,
-      "es": 105,
-      "fr": 573,
-      "it": 415,
-      "pt": 5
+      "de": 844,
+      "en": 1526,
+      "es": 141,
+      "fr": 594,
+      "it": 439,
+      "pt": 14
     }
   },
   "entries": [
@@ -146,6 +146,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Ph%C3%A8dre_(Platon,_trad._Cousin)#61",
           "translationSha256": "b158e3ac2e3e2d768bc2d7063316540cfb25683eadbe12ebf36d3bb69e8f25b2"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-1-b-2a",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf02257.pdf#page=46",
+          "translationSha256": "8a22100c4710ab275db909c78938857f22279760e100f3a780a49ab1b555cbb9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two clauses alone appear inside the quotation before Se puede admitir ó desechar."
+            }
+          ],
+          "lineReviewFinding": "Azcárate compresses the cause of the divine name into the phrase el que da alas.",
+          "checks": [
+            "The two clauses alone appear inside the quotation before Se puede admitir ó desechar.",
+            "The distinction between Ἔρωτα and Πτέρωτα appears as Eros and Pteros, with a different wing image in each half.",
+            "Verified the article el before Pteros. The line break at the semicolon follows the two Greek lines."
+          ]
         }
       ],
       "contextOriginalSha256": "19a987c5c7c896746ae518affe86e68f2ca2324d1f969ffe70468ff7d68efe99"
@@ -232,6 +251,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Les_Lois_(trad._Cousin)/Livre_quatri%C3%A8me#233",
           "translationSha256": "575659c4d5f1ceff5ee211e304baf4c04b1ccfca09ce4d386287dde72a848524"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-1-b-6",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf09193.pdf#page=21",
+          "translationSha256": "ccf14f9d23ef1ae7e27916d959c609ae61117823833c5047d7eef13277e16391",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ",
+              "finding": "Starts after Ciudadanos, les diremos. The next sentence about the happy man falls outside this Greek passage."
+            }
+          ],
+          "lineReviewFinding": "Azcárate describes God as the beginning, middle and end of all things.",
+          "checks": [
+            "Starts after Ciudadanos, les diremos. The next sentence about the happy man falls outside this Greek passage.",
+            "The old tradition, three temporal terms, straight path and punishment by justice occur in the same argument. Azcárate turns ἔχων into an identification.",
+            "The note explicitly calls the tradition Orphic. Joined justicia across pp. 213–214 and removed the note number."
+          ]
         }
       ],
       "reviewedOn": "2026-12-03",
@@ -822,6 +860,25 @@
             "Sempre, mentirosos, bestas roins and ventres preguiçosos carry ἀεί, ψεῦσται, κακὰ θηρία and γαστέρες ἀργαί. Diels prints the Greek without German. Luther likewise retains the final image of lazy bellies.",
             "The 1848 title credits Almeida. The scan of the left column on page 235 confirms roins and preguiçosos. Compared with the earlier type on page 456 of the 1681 edition."
           ]
+        },
+        {
+          "edition": "pt-comissao-da-traducao-brasileira-3-b-1",
+          "language": "pt",
+          "source": "https://pt.wikisource.org/wiki/Tradu%C3%A7%C3%A3o_Brasileira_da_B%C3%ADblia/Tito/I",
+          "translationSha256": "8af5bcb8be732609fefa842862a7e7bfc7d5c6da22d300e14a742e43ca37a650",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Κρῆτες",
+              "finding": "The verse starts after the introduction of the Cretans’ own prophet. The judgement on his testimony belongs to verse 13."
+            }
+          ],
+          "lineReviewFinding": "The Brazilian committee uses glutões where Almeida and Figueiredo have ventres. The spelling is that of the public-domain transcription.",
+          "checks": [
+            "The verse starts after the introduction of the Cretans’ own prophet. The judgement on his testimony belongs to verse 13.",
+            "Sempre is the force of ἀεί. Más bestas retains κακὰ θηρία. Glutões preguiçosos interprets γαστέρες ἀργαί as the people described by the image of idle bellies.",
+            "The Wikisource transcription, revision 196933, gives all three predicates and names the translation committee. Sociedade Bíblica do Brasil dates the complete Tradução Brasileira to 1917."
+          ]
         }
       ],
       "contextOriginalSha256": "b2911b8c4f83e4ea0081433732ef4b9e6eaf1b6dc35642258278a97749eae7bf"
@@ -978,6 +1035,25 @@
           "translationSha256": "9710c9fe303ea76c5877543347a4e0f0180f0a5b2d23f244a510d0e1ca55b3ae",
           "editionOriginalSha256": "a7e267eba98aa7ef95d08daf298e5c832abf531b04c82d21b84b838799006ccd",
           "extent": "excerpt"
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-3-b-10",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Las_vidas_paralelas_de_Plutarco_-_Tomo_I_(1879).pdf#page=187",
+          "translationSha256": "fa6575048d81a75264c14d2eb7d70ddc44514d8ea23cad8d560c3922d30a3d15",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "Only the quotation after exclamó is included. The preceding mention of Munychia and the subsequent anecdote of Thales are distinct."
+            }
+          ],
+          "lineReviewFinding": "The Spanish points to the site as este rincon, leaving its name in the narrative.",
+          "checks": [
+            "Only the quotation after exclamó is included. The preceding mention of Munychia and the subsequent anecdote of Thales are distinct.",
+            "The opening pairs τυφλόν with ciego. The conditional still makes the Athenians act with their own teeth if they could foresee the trouble.",
+            "Checked the lower-case con after the exclamation, the period spelling rincon and the accented cuántas on p. 171."
+          ]
         }
       ],
       "contextOriginalSha256": "ed547cfe888b4b8733660b441430cdae2740671d2ed8217ecc56d80522f64727"
@@ -2748,6 +2824,25 @@
           "source": "https://archive.org/details/diefragmentederv12diel/page/61/mode/1up",
           "translationSha256": "063877df5c9c2c2cfc26a5267086682cc5783e393ccd871ec4315b8ec7bc8d2c",
           "extent": "excerpt"
+        },
+        {
+          "edition": "it-luigi-lechi-21-b-20",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Epimenide",
+          "translationSha256": "99bb28e6ad66f7bb0eace032956475a69b3d4ef381d863c462538e90e21a105c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τέτταρα",
+              "finding": "The number follows the explicit mention of Xenophanes of Colophon."
+            }
+          ],
+          "lineReviewFinding": "The two other reported ages precede this one and belong to different sources.",
+          "checks": [
+            "The number follows the explicit mention of Xenophanes of Colophon.",
+            "The age adds up to 154 in both the Greek and Diels.",
+            "Verified Lechi’s text in Vita di Epimenide, 63."
+          ]
         }
       ],
       "contextOriginalSha256": "45796faa0a1a44683ff6e415f9eeebf3f4d1993a43bed51a0d7e61b85c16479e"
@@ -3735,6 +3830,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/114/mode/1up",
           "translationSha256": "0345b15e954926e0045af4c4bcff440d1ac64ece9825c272eeebe0988950e49c"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-22-b-8",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc01211.htm",
+          "translationSha256": "91402269c4fc048a5ca1494a031d49df62ddab516ba932c006fb75ab75ea1c1f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "The quoted sentence follows the attribution to Heraclitus. The subsequent contrary position attributed to Empedocles is separate."
+            }
+          ],
+          "lineReviewFinding": "Azcárate renders the usefulness of opposition, the finest harmony and the origin of things in discord together.",
+          "checks": [
+            "The quoted sentence follows the attribution to Heraclitus. The subsequent contrary position attributed to Empedocles is separate.",
+            "All three clauses survive. Azcárate reads συμφέρον as useful, preserves the superlative with armonía and uses discordia for strife.",
+            "Verified the two internal semicolons on the Spanish page at the discussion of friendship, p. 213."
+          ]
         }
       ]
     },
@@ -3810,6 +3924,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/115/mode/1up",
           "translationSha256": "0b6767de7a759bc12b5d7719fa447fdbe85e3b5b5719e3185fc9e39ce1eab72b"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-22-b-9",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc01277.htm",
+          "translationSha256": "11f614aafd841726f283bed60d28938a37f9fbc69eb2106cacd8020866a2e428",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὄνους",
+              "finding": "The line occurs immediately after the name Heráclito and before Aristotle explains the food preference."
+            }
+          ],
+          "lineReviewFinding": "The Spanish describes a single representative animal.",
+          "checks": [
+            "The line occurs immediately after the name Heráclito and before Aristotle explains the food preference.",
+            "Escogería keeps the potential sense of ἂν ἑλέσθαι. Each of the two objects occurs once.",
+            "The singular asno belongs to the quoted line. The following explanatory prose returns to the plural."
+          ]
         }
       ]
     },
@@ -6422,6 +6555,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/137/mode/1up",
           "translationSha256": "2ac375f7d3c0b7d4a2c64f2b48dc843b70c83e716c504e22b13608d4385d5f25"
+        },
+        {
+          "edition": "es-jacinto-diaz-de-miranda-22-b-71",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Obras_de_los_moralistas_griegos._Marco_Aurelio-Teofrasto-Epicteto-Cebes_(1888).pdf#page=133",
+          "translationSha256": "ad43c7131b31bf6ac4d5736c647ed5e9ec6062fdfe600ad141064ba77360bb46",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μεμνῆσθαι",
+              "finding": "Starts after the previous observation on the turning of the elements and ends before y cómo los más."
+            }
+          ],
+          "lineReviewFinding": "The Spanish keeps the contrast between remembering and forgetting.",
+          "checks": [
+            "Starts after the previous observation on the turning of the elements and ends before y cómo los más.",
+            "Both μεμνῆσθαι and the opposed act of forgetting are present. The translator describes where one was supposed to go.",
+            "Removed the footnote after camino. Checked the gap between olvidó and del in the print on p. 75."
+          ]
         }
       ]
     },
@@ -6536,6 +6688,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/138/mode/1up",
           "translationSha256": "20022dc6d8227dba17e5d40b9879caa7d0c210b439c39d82e74115c4872ffef0"
+        },
+        {
+          "edition": "es-jacinto-diaz-de-miranda-22-b-73",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Obras_de_los_moralistas_griegos._Marco_Aurelio-Teofrasto-Epicteto-Cebes_(1888).pdf#page=133",
+          "translationSha256": "6acf003370eb33af62fe4592f654d883b921f8a7399e405f8c83725e91bdf91e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐ",
+              "finding": "Starts at the prohibition after conservar en la memoria que and stops at the semicolon before tampoco te olvides."
+            }
+          ],
+          "lineReviewFinding": "The author’s reminder remains outside the quotation. The Spanish speaks of dreaming for the Greek sleeping.",
+          "checks": [
+            "Starts at the prohibition after conservar en la memoria que and stops at the semicolon before tampoco te olvides.",
+            "Both doing and speaking occur twice in the Greek. Díaz de Miranda reverses their order in both halves.",
+            "Read the italic phrases cuando soñamos and mucho on p. 75. A final stop replaces the joining semicolon."
+          ]
         }
       ]
     },
@@ -6645,6 +6816,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/138/mode/1up",
           "translationSha256": "2744e7ce15220699dbbaff5403331739bb0213fd6929eb5295c98b5705acf01a"
+        },
+        {
+          "edition": "es-jacinto-diaz-de-miranda-22-b-75",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Obras_de_los_moralistas_griegos._Marco_Aurelio-Teofrasto-Epicteto-Cebes_(1888).pdf#page=179",
+          "translationSha256": "48f2003613e165cce12aa91fbae1979ab0774075cc183ed13b62b9d92ee33281",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐργάτας",
+              "finding": "Only the predicate after los dormidos son is selected. The subject belongs to the surrounding sentence in Marcus Aurelius."
+            }
+          ],
+          "lineReviewFinding": "The Greek and Spanish predicates both leave their subject in the surrounding narrative.",
+          "checks": [
+            "Only the predicate after los dormidos son is selected. The subject belongs to the surrounding sentence in Marcus Aurelius.",
+            "Operarios renders ἐργάτας and coadyuvan turns συνεργούς into a verb of cooperation.",
+            "Checked the final words on p. 121 before Bien es verdad. No reference to the next example is included."
+          ]
         }
       ],
       "contextOriginalSha256": "60deb5f32bfb46a31f9320b758310a21417edabc0952d4beb398ef959a6351bb"
@@ -7025,6 +7215,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/140/mode/1up",
           "translationSha256": "411ec9fa1316779fa764374efc220b91798023f600c5e4bbfce13cfb1e0a73d3"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-22-b-82",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf02095.pdf#page=24",
+          "translationSha256": "511a361517702b35fd4187ab9bfb5b402787a51d99c9f23023908c9eae1fff71",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πιθήκων",
+              "finding": "The clause after la palabra de Heráclito ends at especie humana. The comparison with a pot belongs to Socrates."
+            }
+          ],
+          "lineReviewFinding": "The attributed clause is presented as an independent assertion.",
+          "checks": [
+            "The clause after la palabra de Heráclito ends at especie humana. The comparison with a pot belongs to Socrates.",
+            "The superlative κάλλιστος is limited to the monkeys. Humanity supplies the point of comparison.",
+            "Read the scan of p. 116, retaining the comma after feo and removing the interrogative frame."
+          ]
         }
       ]
     },
@@ -7082,6 +7291,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/141/mode/1up",
           "translationSha256": "9a81061aa8304f3d656f371e2ec3c0cebbb729881b3e6552a2f5e90dcd68c087"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-22-b-83",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf02095.pdf#page=24",
+          "translationSha256": "6bb562d96879606a098c6127883bfed31f12d47ffad7b63d2bee91aece71a7f7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνθρώπων",
+              "finding": "The second reference to Heraclitus follows the comparison of a girl with a goddess and ends before the next question."
+            }
+          ],
+          "lineReviewFinding": "Azcárate conveys the three qualifications by calling the man the wisest, most beautiful and most perfect.",
+          "checks": [
+            "The second reference to Heraclitus follows the comparison of a girl with a goddess and ends before the next question.",
+            "Azcárate distributes wisdom, beauty and the other respects across three superlatives attached to the human subject.",
+            "The comparison ends with capital Dios on p. 116. The question mark belonged to the surrounding question about Heraclitus."
+          ]
         }
       ]
     },
@@ -7308,6 +7536,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/141/mode/1up",
           "translationSha256": "c97f332261c26ae1926c7a19ab0bd2b4ac49f151b0d2bb9aeccdf13efaa9d7f9"
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-22-b-85",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Las_vidas_paralelas_de_Plutarco_-_Tomo_II_(1879).pdf#page=71",
+          "translationSha256": "a92c51e6373b354b9d3ca3270c9c492cd580f870efbde6741933add33eff7607",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "θυμῶι",
+              "finding": "The two isolated lines follow la sentencia del que dijo. The later verse comparing Coriolanus to Odysseus is separate."
+            }
+          ],
+          "lineReviewFinding": "Ranz casts the saying in two verse lines and uses the sense of anger appropriate to Plutarch’s narrative.",
+          "checks": [
+            "The two isolated lines follow la sentencia del que dijo. The later verse comparing Coriolanus to Odysseus is separate.",
+            "Ranz takes θυμός as anger. The second line retains both the purchase and its price, interpreting ψυχή as life.",
+            "Verified the colon after empeño and the accent in Cómprase on p. 73."
+          ]
         }
       ]
     },
@@ -7365,6 +7612,25 @@
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/141/mode/1up",
           "translationSha256": "22b32323c54ab36d6ced79340ee7911d0185ef555a5f3101439033941cc10c58"
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-22-b-86",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Las_vidas_paralelas_de_Plutarco_-_Tomo_II_(1879).pdf#page=88",
+          "translationSha256": "d2a66f1102ce29d866722cf96ed19130507414b3268cff79a3fd33c6164a6688",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλὰ",
+              "finding": "The opening Mas corresponds to ἀλλά. Removed only the inserted attribution como decia Heráclito and its commas."
+            }
+          ],
+          "lineReviewFinding": "Ranz describes mistrust as the chief impediment to knowing divine things.",
+          "checks": [
+            "The opening Mas corresponds to ἀλλά. Removed only the inserted attribution como decia Heráclito and its commas.",
+            "La desconfianza corresponds to ἀπιστίηι. Ranz shifts τὰ πολλά to the degree of the obstacle, más nos estorba.",
+            "Checked the single sentence on p. 90 through conocerlas, before the next paragraph turns back to Marcio."
+          ]
         }
       ],
       "contextOriginalSha256": "8097545125e15c9cb3520f496330ad00d647b2199a77e41f848b0d413ef444c4"
@@ -10569,6 +10835,25 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401311/page/n203/mode/1up",
           "translationSha256": "4b241d678f776f3330d1eccaae338e31292886926f627a257541bcde55519e3d"
+        },
+        {
+          "edition": "it-luigi-lechi-23-b-4",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Terzo/Vita_di_Platone",
+          "translationSha256": "07cad2aee0b30c7c78d7caf609d6a6e332cb4afe4e9cb500701b8bddaadf4a17",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Εὔμαιε,",
+              "finding": "The address to Eumaeus and the extension of understanding to all living things agree with Diels."
+            }
+          ],
+          "lineReviewFinding": "Lechi gives eight Italian lines. The following E di nuovo introduces another passage.",
+          "checks": [
+            "The address to Eumaeus and the extension of understanding to all living things agree with Diels.",
+            "The image of the hen brooding rather than bearing live young runs through the final statement about nature.",
+            "Verified Lechi’s text in Vita di Platone, 224."
+          ]
         }
       ],
       "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698",
@@ -10725,6 +11010,25 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401311/page/n204/mode/1up",
           "translationSha256": "d3cbfe2990f8bd96638c262f87a77e6d22c58994f926a6072d4e4ea11a8e1ca6"
+        },
+        {
+          "edition": "it-luigi-lechi-23-b-6",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Terzo/Vita_di_Platone",
+          "translationSha256": "fa878a62171a99314174d2a088d85201c55325b15590f9861945d125d1d6b7c2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "The memory of the sayings precedes the removal of their verse form."
+            }
+          ],
+          "lineReviewFinding": "The last two lines continue on the next page before the return to Plato.",
+          "checks": [
+            "The memory of the sayings precedes the removal of their verse form.",
+            "The purple robe and the final wrestling contrast both survive in Lechi and Diels.",
+            "Verified Lechi’s text in Vita di Platone, 224–225."
+          ]
         }
       ],
       "reviewedOn": "2026-12-03"
@@ -10950,6 +11254,25 @@
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/93/mode/1up",
           "translationSha256": "a25d9642242a82cd21d38338484327d25915b68b8ca30d974ae5731b325dbd07"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-23-b-14",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc10374.htm",
+          "translationSha256": "51c2e4406b13c9a4b11302b59b815de0846dea9e0bfbac48a751bc675fa7b090",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρτίως",
+              "finding": "The Greek selection starts with ἀρτίως τε γὰρ. The preceding generalization and Epicarmus’ name are omitted."
+            }
+          ],
+          "lineReviewFinding": "Azcárate makes the defect explicit as falsehood.",
+          "checks": [
+            "The Greek selection starts with ἀρτίως τε γὰρ. The preceding generalization and Epicarmus’ name are omitted.",
+            "Desde el momento en que se habla gives the immediate succession of speaking and seeing the defect.",
+            "Checked the clause following the semicolon after falso through the end of the paragraph."
+          ]
         }
       ],
       "contextOriginalSha256": "7a0db9079b2c84b471a7e0a5638cdde150b1701faffb67b78a0e4f131a1a4aa0"
@@ -11039,6 +11362,44 @@
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/93/mode/1up",
           "translationSha256": "849b06e157f4215703f7e645905087687f0bfac7eb8fbc5755aff87f41c559bf"
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-23-b-19",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_II/Chapitre_21#250",
+          "translationSha256": "7775ad75118aad2425f73c2a8d90356b2158aadf86dc60438a8eacb5f895d4e0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνδρὶ",
+              "finding": "Health is presented as the highest human good, as in Diels."
+            }
+          ],
+          "lineReviewFinding": "Ruelle uses a plural voice for the personal qualification.",
+          "checks": [
+            "Health is presented as the highest human good, as in Diels.",
+            "Kept the first-person qualification and ended before Aristotle comments on common opinion.",
+            "Compared the wording with Charles-Émile Ruelle on p. 250 of the cited edition."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-23-b-19",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n310/mode/1up",
+          "translationSha256": "75d13606488b8168af7882e503e0ed27367924206ae2a49bed414c1e2773deb2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνδρὶ",
+              "finding": "Health is presented as the highest human good, as in Diels."
+            }
+          ],
+          "lineReviewFinding": "The parenthesis is Caro’s rendering of ὥς γ’ ἐμὶν δοκεῖ.",
+          "checks": [
+            "Health is presented as the highest human good, as in Diels.",
+            "Kept the first-person qualification and ended before Aristotle comments on common opinion.",
+            "Compared the wording with Annibal Caro on p. 201 of the cited edition."
+          ]
         }
       ]
     },
@@ -11083,6 +11444,44 @@
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/94/mode/1up",
           "translationSha256": "b108bd011309847fcf38cdee8ff7060d970c81ecb1bd2e5a3166c1c692f3ac1c"
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-23-b-20",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_II/Chapitre_21#251",
+          "translationSha256": "cc1a11160bd30c97521990c21d2c2f0ea2e247448bae83062f2fd823c895d700",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "θνατὰ",
+              "finding": "The excerpt begins after a different maxim about anger."
+            }
+          ],
+          "lineReviewFinding": "The repeated mortel mirrors the Greek repetition.",
+          "checks": [
+            "The excerpt begins after a different maxim about anger.",
+            "Both the positive counsel and the negative contrast with immortality are preserved.",
+            "Compared the wording with Charles-Émile Ruelle on p. 251 of the cited edition."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-23-b-20",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n311/mode/1up",
+          "translationSha256": "ea1a7d0ab45c73e262c28ace948f6a2fd89d8d4f9484777a6ad24974bf9b401f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "θνατὰ",
+              "finding": "The excerpt begins after a different maxim about anger."
+            }
+          ],
+          "lineReviewFinding": "The paired lines retain the mortal and eternal contrast.",
+          "checks": [
+            "The excerpt begins after a different maxim about anger.",
+            "Both the positive counsel and the negative contrast with immortality are preserved.",
+            "Compared the wording with Annibal Caro on p. 202 of the cited edition."
+          ]
         }
       ]
     },
@@ -11590,8 +11989,8 @@
       "passage": "23-B-46",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/#23-B-46",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:46/",
-      "originalSha256": "be3363ef9e881e874083b92b5cab9672ce50f6e53a65c718dab2bff7409c0f84",
-      "finding": "The Latin witness distinguishes the man who sins least from complete innocence, which it denies to everyone. The subject is a person, not a kind of action.",
+      "originalSha256": "b10ee2450ca38641cac4b396887bc07cc93bbee8a0a6887058f3479770e0c582",
+      "finding": "Both Kennedy and Diels give the maxim without the parenthetic ait.",
       "witnesses": [
         {
           "citation": "Philo of Alexandria, Questions and Answers on Genesis, 4.203 (Aucher, p. 406)",
@@ -11616,7 +12015,7 @@
           "lineReview": [
             {
               "start": 0,
-              "incipit": "quicunque, ait, minus delinquit optimus",
+              "incipit": "quicunque minus",
               "finding": "The Latin sets doing less wrong against universal vulnerability to reproach. Diels keeps the superlative of optimus."
             }
           ],
@@ -11628,7 +12027,8 @@
           "source": "https://archive.org/details/diefragmentederv01dieluoft/page/96/mode/1up",
           "translationSha256": "fe0fff6fe9f9b8dacd129507f8f23998803b3e3c0903bd19a7252c3d761f64ca"
         }
-      ]
+      ],
+      "contextOriginalSha256": "be3363ef9e881e874083b92b5cab9672ce50f6e53a65c718dab2bff7409c0f84"
     },
     {
       "passage": "23-B-47",
@@ -12029,6 +12429,25 @@
           "source": "https://commons.wikimedia.org/w/index.php?title=File:Burnet_-_L%27aurore_de_la_philosophie_grecque,_trad_Reymond,_1919.djvu&page=234",
           "translationSha256": "274fc0095da959f6846f300940055c1287c73f6ebbb75a4705433a5c3581be2b",
           "extent": "excerpt"
+        },
+        {
+          "edition": "it-luigi-lechi-24-b-1",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Ottavo/Vita_di_Alcmeone",
+          "translationSha256": "375907edf8c7d6a4cb56e357ce6a5873b6381744f0c067646df0f98e379b7441",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀλκμαίων",
+              "finding": "The author, father, city and all three addressees remain in the opening as in Diels."
+            }
+          ],
+          "lineReviewFinding": "The text ends before Diogenes adds e ciò che segue.",
+          "checks": [
+            "The author, father, city and all three addressees remain in the opening as in Diels.",
+            "The divine knowledge of the hidden and mortal is followed by human conjecture.",
+            "Verified Lechi’s text in Vita di Alcmeone, 225."
+          ]
         }
       ]
     },
@@ -14099,6 +14518,25 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n280/mode/1up",
           "translationSha256": "197af44f90ea32f57d34eb7e5731354233cdfe2bc7245e45d21f66fd17314c07"
+        },
+        {
+          "edition": "it-luigi-lechi-29-b-4",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Nono/Vita_di_Pirrone",
+          "translationSha256": "07963718f7495d28703995b1a46ef213ba7027a408265b7cc19c95531dbea315",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "Both alternatives retain the negative, as in Diels."
+            }
+          ],
+          "lineReviewFinding": "The introduction about Zeno and the following Democritus are outside the fragment.",
+          "checks": [
+            "Both alternatives retain the negative, as in Diels.",
+            "The final è at the beginning of page 301 completes the contrast.",
+            "Verified Lechi’s text in Vita di Pirrone, 300–301."
+          ]
         }
       ],
       "contextOriginalSha256": "724fc8ae5fa27f1d2763e897aa44f7959c9a31d2ee03082bdb29fd8d6c488db4"
@@ -25661,6 +26099,25 @@
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/475/mode/1up",
           "translationSha256": "3b4d84209b6653e7e6568cf87d39b4e5aba750ec549dfb7036fca9071cf2a913"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-31-b-106",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc10135.htm",
+          "translationSha256": "589f5391d848fd6ed779f03080c93007ec4d19032e58f36d2a74c182018e4c07",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πρὸς",
+              "finding": "This is the single line after the attribution to Empedocles, immediately before note 170."
+            }
+          ],
+          "lineReviewFinding": "The translation relates thought to the impression of the moment.",
+          "checks": [
+            "This is the single line after the attribution to Empedocles, immediately before note 170.",
+            "Impresión del momento interprets πρὸς παρεόν. Azcárate uses a relation of dependence where ἀέξεται denotes growth.",
+            "The introductory prose on our changing state and the second citation after Y en otro pasaje are outside this line."
+          ]
         }
       ]
     },
@@ -25831,6 +26288,25 @@
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/476/mode/1up",
           "translationSha256": "3755882a3fb20fa1036208f90d00306cf4b95ae0990df18d278de55f23c66cd6"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-31-b-108",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc10135.htm",
+          "translationSha256": "a05d531708c939918044a2af4a5882bbb00192aa7c03f1b3dee0ab256ae07782",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὅσσον",
+              "finding": "The second Empedocles citation begins after Y en otro pasaje dice and ends before the reference to Parmenides."
+            }
+          ],
+          "lineReviewFinding": "The two lines describe the corresponding changes in people and thought. Aristotle quotes this same pair of verses.",
+          "checks": [
+            "The second Empedocles citation begins after Y en otro pasaje dice and ends before the reference to Parmenides.",
+            "The comparison of a change in people with a corresponding change in thought preserves the two sides of ὅσσον … τόσον.",
+            "The break before El cambio is explicit in the transcription. Note 171 is excluded."
+          ]
         }
       ]
     },
@@ -30827,6 +31303,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/La_R%C3%A9publique_(trad._Cousin)/Livre_troisi%C3%A8me#154",
           "translationSha256": "0cf14b7500c5b2a026dba60968fa27b540a20f4367569be3ba781129f9d374e4"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-37-b-9",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf07147.pdf#page=24",
+          "translationSha256": "4b7f6971306e11c31336216508cf00e5dfdfb3a75f7e1b73c11aac4154857c4b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐνόπλιόν",
+              "finding": "The first three names follow the reference to Damon on p. 170. The other two are in the next sentence on p. 171."
+            }
+          ],
+          "lineReviewFinding": "Only the metrical names are shown, without Socrates’ descriptions of long and short syllables.",
+          "checks": [
+            "The first three names follow the reference to Damon on p. 170. The other two are in the next sentence on p. 171.",
+            "The five extracted terms match ἐνόπλιον, δάκτυλον, ἡρῷον, ἴαμβον and τροχαῖον in order.",
+            "Checked the printed forms including énople, heróico and tróqueo. The separate lines mirror the reader’s list."
+          ]
         }
       ],
       "contextOriginalSha256": "52fcd5e58e3418ba60a0a0ba2f3f9d73b9ffafc20c506734e1d8c44a15cec3f1"
@@ -31132,6 +31627,25 @@
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n265/mode/1up",
           "translationSha256": "2d7f1241c5e2830e50edf95c8d26a1899fe8ea618ce309a5c81111eda4b2cbc6"
+        },
+        {
+          "edition": "it-luigi-lechi-44-b-1",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Ottavo/Vita_di_Filolao",
+          "translationSha256": "d84c21f2ce5f33ce656817f19102831d3115dd5944dcabedb3a17ffabaa9b59b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἁ",
+              "finding": "Kept both aspects of the ordered world, its entirety and its contents."
+            }
+          ],
+          "lineReviewFinding": "Only the incipit follows the statement about publication.",
+          "checks": [
+            "Kept both aspects of the ordered world, its entirety and its contents.",
+            "Lechi interprets the pair as infiniti and finiti, comparable with Diels’ Unbegrenztem and Begrenztem.",
+            "Verified Lechi’s text in Vita di Filolao, 227."
+          ]
         }
       ]
     },
@@ -35396,6 +35910,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_IX#219",
           "translationSha256": "f8ea7bd671e45dcf2e9de33924c62ed6aa71fae61ee62d0150d1006a1057238c"
+        },
+        {
+          "edition": "it-luigi-lechi-64-b-1",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Nono/Vita_di_Diogene_appoloniate",
+          "translationSha256": "6e1077a9afdab40fbbdffbe246064f1c9a6e4ca17d1fadb5d3d7e30335637c44",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "λόγου",
+              "finding": "The opening repeats principio, corresponding to ἀρχόμενον and ἀρχήν."
+            }
+          ],
+          "lineReviewFinding": "The excerpt starts after the reporting words Così comincia il suo libro.",
+          "checks": [
+            "The opening repeats principio, corresponding to ἀρχόμενον and ἀρχήν.",
+            "Both simplicity and dignity of expression remain, as in Diels.",
+            "Verified Lechi’s text in Vita di Diogene appoloniate, 292."
+          ]
         }
       ]
     },
@@ -38272,6 +38805,25 @@
             "For preserves γάρ and the final negative statement has no one as subject and me as object.",
             "The sentence is from Diogenes 9.36, also paralleled in Latin in Cicero’s Tusculan Disputations."
           ]
+        },
+        {
+          "edition": "it-luigi-lechi-68-b-116",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Nono/Vita_di_Democrito",
+          "translationSha256": "ede6566465e2c2019ba30da4d519d855fc6f83c95d728c9f9b9d41d8148ae338",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἦλθον",
+              "finding": "The first-person arrival in Athens is followed by the failure to be recognized."
+            }
+          ],
+          "lineReviewFinding": "Removed the inserted reporting verb dice.",
+          "checks": [
+            "The first-person arrival in Athens is followed by the failure to be recognized.",
+            "The negative agrees with οὔ τίς and Diels. The preceding account about Socrates is excluded.",
+            "Verified Lechi’s text in Vita di Democrito, 281."
+          ]
         }
       ]
     },
@@ -38329,6 +38881,25 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n280/mode/1up",
           "translationSha256": "e64057976c6c8e054251fd13ade2afc12dbb91d6ce8a094fa8134b9e80dc5906"
+        },
+        {
+          "edition": "it-luigi-lechi-68-b-117",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Nono/Vita_di_Pirrone",
+          "translationSha256": "5370f9196355d66e3757afeeac5c77d6942ebe8f748358ac138ff3da2a5ab3a8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐτεῇ",
+              "finding": "Kept the denial of knowledge and the explanatory image of depth."
+            }
+          ],
+          "lineReviewFinding": "Lechi’s Vero and verità preserve the repeated truth motif.",
+          "checks": [
+            "Kept the denial of knowledge and the explanatory image of depth.",
+            "The previous observation on qualities, atoms and void is a distinct fragment.",
+            "Verified Lechi’s text in Vita di Pirrone, 301."
+          ]
         }
       ]
     },
@@ -40013,8 +40584,40 @@
           "edition": "de-hermann-diels-68-b-235",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv02dieluoft/page/107/mode/1up",
-          "translationSha256": "f0c178e77f82eebe8525ab1e8e2e9cd1b96c0d893d0974781ff2a92a913e96b9",
-          "extent": "excerpt"
+          "translationSha256": "dd784454bd136ad72b04116309661434ff0aa5b4093a1aa2d133f822f079b3ad",
+          "checks": [
+            "The German crosses from essen und on p. 107 to trinken on p. 108. The restored ⟨und langwierig⟩ matches 〈καὶ μακραί〉.",
+            "The sentence beginning Diese Begierde gives the repeated craving expressed by ἀεὶ τῶν αὐτῶν.",
+            "The last phrase dasselbe Bedürfnis ein matches αὖθις τῶν αὐτῶν δεῖ and ends before 236."
+          ],
+          "lineReviewFinding": "Completed the German from the printed translation on pp. 107–108.",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὅσοι ἀπὸ",
+              "finding": "The opening concerns going beyond due measure in eating, drinking or sex. Stanley’s wording suggests the expenditure of time."
+            },
+            {
+              "start": 104,
+              "incipit": "τοῖσι πᾶσιν",
+              "finding": "Pleasures are short and last only during consumption."
+            },
+            {
+              "start": 204,
+              "incipit": "αἱ δὲ λῦπαι",
+              "finding": "The pains are many. Diels includes the conjectural additional words “and long” in parentheses. Stanley’s text ends this clause after “griefs.”"
+            },
+            {
+              "start": 237,
+              "incipit": "τοῦτο μὲν γὰρ",
+              "finding": "The same desire is continually present, even when the desired things are obtained."
+            },
+            {
+              "start": 325,
+              "incipit": "διὰ ταχέος",
+              "finding": "The pleasure passes quickly and the need recurs."
+            }
+          ]
         }
       ]
     },
@@ -41095,7 +41698,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/#68-B-278",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:278/",
       "originalSha256": "cf8b380b65885d3817f233b2fc3dd2c1899d9eb826c8fda36d7f89b5a107cb9f",
-      "finding": "Animals care for offspring without expectation of return; a specifically human custom allows an expected benefit. Diels’s available excerpt stops earlier.",
+      "finding": "Animals care for their offspring without expectation of return. A distinctively human custom allows an expected benefit.",
       "witnesses": [
         {
           "citation": "— — 33",
@@ -41150,8 +41753,40 @@
           "edition": "de-hermann-diels-68-b-278",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv02dieluoft/page/117/mode/1up",
-          "translationSha256": "fed96aafbcb880b40d536634f91bf395faa1a1dfe38886424428713e119c1c4f",
-          "extent": "excerpt"
+          "translationSha256": "b80187728de38725082be6d1796f19c98b0c70fd13e3fc6c8ec4905af9ea1a34",
+          "checks": [
+            "The printed p. 117 reads steht es. The continuation describes the rearing of animals’ young and their concern for them.",
+            "The sentence crosses from allen Wesen on p. 117 to die eine Seele besitzen on p. 118, matching ὅσσα ψυχὴν ἔχει.",
+            "The closing remark contrasts human custom with the natural impulse. Sprößling erwartet precedes the separate maxim numbered 279."
+          ],
+          "lineReviewFinding": "Completed the German from the printed translation on pp. 117–118.",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀνθρώποισι",
+              "finding": "The opening connects procreation with both nature and an ancient human institution. Diels’s German excerpt covers this comparison."
+            },
+            {
+              "start": 96,
+              "incipit": "δῆλον δὲ",
+              "finding": "Other creatures beget their young without a view to advantage."
+            },
+            {
+              "start": 196,
+              "incipit": "ἀλλ’ ὅταν",
+              "finding": "The parent toils, nourishes the offspring and fears for them while they are small."
+            },
+            {
+              "start": 315,
+              "incipit": "ἡ μὲν φύσις",
+              "finding": "The account of parental concern extends to all living creatures."
+            },
+            {
+              "start": 365,
+              "incipit": "τῷ δὲ δὴ",
+              "finding": "Human custom makes it possible to receive a benefit from one’s offspring."
+            }
+          ]
         }
       ]
     },
@@ -42667,6 +43302,44 @@
           "source": "https://fr.wikisource.org/wiki/Rhétorique_(trad._Ruelle)/Livre_II/Chapitre_24",
           "translationSha256": "494a162d3ea7980f94faf0ec6883bd544b999acecd2e0b8ee821f4af264453d7",
           "editionOriginalSha256": "3ec6e7ae26ad8a2e3491918e6950b2fcb0056501c27ea0a4f3b95876f19f95d5"
+        },
+        {
+          "edition": "it-annibal-caro-80-b-6b",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n347/mode/1up",
+          "translationSha256": "0384dc7bfca4d8ace828b9cfbd2427892bb76365b1e181efc478b47410f927c0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "Only the phrase describing the weaker and stronger arguments is extracted."
+            }
+          ],
+          "lineReviewFinding": "Caro uses ragion in the argumentative sense.",
+          "checks": [
+            "Only the phrase describing the weaker and stronger arguments is extracted.",
+            "The comparative contrast and the act of transforming the argument are retained.",
+            "Compared the wording with Annibal Caro on p. 238 of the cited edition."
+          ]
+        },
+        {
+          "edition": "de-heinrich-knebel-80-b-6b",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n144/mode/1up",
+          "translationSha256": "ec763f1403547a8a87d9fa14497ecdd451cbf879a0f84ae862bbd020ee189ed0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "Only the phrase describing the weaker and stronger arguments is extracted."
+            }
+          ],
+          "lineReviewFinding": "The comparative bessern is printed without an additional e.",
+          "checks": [
+            "Only the phrase describing the weaker and stronger arguments is extracted.",
+            "The comparative contrast and the act of transforming the argument are retained.",
+            "Compared the wording with Heinrich Knebel on p. 129 of the cited edition."
+          ]
         }
       ]
     },
@@ -42793,6 +43466,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/M%C3%A9non_(trad._Cousin)#154",
           "translationSha256": "b9ebe475bd6a1270d247c311204c00f99518cdc6b8b4933aaeb6a3f51df761ba"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-82-b-4",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf04275.pdf#page=22",
+          "translationSha256": "d47cb01de2561624fa621acb2013703b08e71414236ea8d076eb5c6aa26ec169",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔστιν",
+              "finding": "Starts after the reference to Pindar and ends before Meno approves the answer."
+            }
+          ],
+          "lineReviewFinding": "Only the definition of colour in the Gorgian manner is selected.",
+          "checks": [
+            "Starts after the reference to Pindar and ends before Meno approves the answer.",
+            "The plural figuras reflects σχημάτων. Proporcionada á la vista and sensible give the two predicates of the effluence.",
+            "Read the unaccented emanacion and the accented preposition á in the printed line."
+          ]
         }
       ],
       "contextOriginalSha256": "60c09cd797e0e58767b4f02d31e3e256a8d73d0fc4543cd9902c604db1973d5e"
@@ -42868,6 +43560,25 @@
           "language": "it",
           "source": "https://archive.org/details/bub_gb_Gnvqsm7IBA4C/page/n414/mode/1up",
           "translationSha256": "597ea258ee1ed6c267f817a5cb0f12735df9bc81afa70edf4a10f0e042f7e0c9"
+        },
+        {
+          "edition": "de-heinrich-knebel-82-b-7",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n179/mode/1up",
+          "translationSha256": "47b8ec964a99b05b710e9dc642b82f088cb5011d18ba24877f7b4949079b6a69",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ὑπὸ",
+              "finding": "The vocative addresses Greeks, not the narrower Athenian audience."
+            }
+          ],
+          "lineReviewFinding": "Männer follows at the top of page 167.",
+          "checks": [
+            "The vocative addresses Greeks, not the narrower Athenian audience.",
+            "The clause ends before Aristotle identifies the people being praised.",
+            "Compared the wording with Heinrich Knebel on pp. 166–167 of the cited edition."
+          ]
         }
       ],
       "contextOriginalSha256": "dbf012a57603dd9194c462c87f8e418793ecfeb0848b4851907cc32ebf41f3cc"
@@ -42944,6 +43655,44 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Rhétorique_(trad._Ruelle)/Livre_III/Chapitre_14",
           "translationSha256": "cf7dfedad5b3bab4e765798ffbfc9dc8e5c4057dd043f5139a64370795f87910"
+        },
+        {
+          "edition": "it-annibal-caro-82-b-10",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n421/mode/1up",
+          "translationSha256": "14be80acbb4e95bca53cc2b5ebb17cea41b51a479cf2125bd8370bb7be96f37c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἦλις",
+              "finding": "The quoted opening follows the comparison with an unprepared combatant."
+            }
+          ],
+          "lineReviewFinding": "Felice is Caro’s rendering of εὐδαίμων.",
+          "checks": [
+            "The quoted opening follows the comparison with an unprepared combatant.",
+            "Both the place name and the epithet modifying city survive.",
+            "Compared the wording with Annibal Caro on p. 312 of the cited edition."
+          ]
+        },
+        {
+          "edition": "de-heinrich-knebel-82-b-10",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n183/mode/1up",
+          "translationSha256": "f90ce0689faf588f87c4132d02a0e71f5ac595659f1719d68d7c723c59ef928b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἦλις",
+              "finding": "The quoted opening follows the comparison with an unprepared combatant."
+            }
+          ],
+          "lineReviewFinding": "Knebel renders εὐδαίμων as gesegnete.",
+          "checks": [
+            "The quoted opening follows the comparison with an unprepared combatant.",
+            "Both the place name and the epithet modifying city survive.",
+            "Compared the wording with Heinrich Knebel on p. 170 of the cited edition."
+          ]
         }
       ],
       "contextOriginalSha256": "42d22c7ce380b807e1db7bd52c3ee8280b8f105cd3c7aceafe741b1ee7a106cc"
@@ -42985,6 +43734,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Rhétorique_(trad._Ruelle)/Livre_III/Chapitre_18",
           "translationSha256": "030c67a306d7be426cd023c27e289eabb5b158f2de6ce7a9677cfa248fc8accf"
+        },
+        {
+          "edition": "it-annibal-caro-82-b-12",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n440/mode/1up",
+          "translationSha256": "72d8825f8167023523feb281e75355862f978418cadb8b6cbad8127509121aa7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δεῖν",
+              "finding": "Both directions of the contrast between earnestness and laughter are present."
+            }
+          ],
+          "lineReviewFinding": "Omitted the parenthetical attribution come dice Gorgia.",
+          "checks": [
+            "Both directions of the contrast between earnestness and laughter are present.",
+            "The extract omits Aristotle’s approval and ends before his reference to the Poetics.",
+            "Compared the wording with Annibal Caro on p. 331 of the cited edition."
+          ]
         }
       ],
       "contextOriginalSha256": "91ab2dc2b4c82814a43d8bacce420f96f3a857f6c9a471cce34891ea3d10d400"
@@ -43026,6 +43794,25 @@
           "language": "it",
           "source": "https://archive.org/details/bub_gb_Gnvqsm7IBA4C/page/n366/mode/1up",
           "translationSha256": "1a6cda08a3d9aeaa0630d40779a2df638449805917eedc71e37600b8cbdc9cc8"
+        },
+        {
+          "edition": "de-heinrich-knebel-82-b-15",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n155/mode/1up",
+          "translationSha256": "b02e663e57543a2c12579586c46e77d42821c41e64a5c338b18c84ddba40e431",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πτωχομουσοκόλακας,",
+              "finding": "Included the compound describing the flatterer, followed by both kinds of oath-taker."
+            }
+          ],
+          "lineReviewFinding": "The last two substantives retain their inflected forms in Knebel.",
+          "checks": [
+            "Included the compound describing the flatterer, followed by both kinds of oath-taker.",
+            "The opposition between false and true swearing is retained, without the next examples from Alcidamas.",
+            "Compared the wording with Heinrich Knebel on p. 142 of the cited edition."
+          ]
         }
       ],
       "contextOriginalSha256": "839c66747ca5bf1807cf41d61b6962b509a39d25405978a078925b06e00e25d0"
@@ -43061,6 +43848,63 @@
             }
           ],
           "lineReviewFinding": "Literally, speech does not desert him. The translator puts the same thought in terms of always having a topic."
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-82-b-17",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_III/Chapitre_17#358",
+          "translationSha256": "34e71ba62943769d0f90b39ff50da1072ff7c7a1e78605ecc5250e20ec9f8708",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐχ",
+              "finding": "Only the statement about never running out of things to say is included."
+            }
+          ],
+          "lineReviewFinding": "The translator treats λόγος as the subject matter of discourse.",
+          "checks": [
+            "Only the statement about never running out of things to say is included.",
+            "The examples of praise beginning with Achilles are outside the quotation.",
+            "Compared the wording with Charles-Émile Ruelle on p. 358 of the cited edition."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-82-b-17",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n434/mode/1up",
+          "translationSha256": "b209be5504214fb140db64d5a2715b5034a26dd5497cb0acc3afba8dd1b18f52",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐχ",
+              "finding": "Only the statement about never running out of things to say is included."
+            }
+          ],
+          "lineReviewFinding": "Caro retains indirect speech in the conditional.",
+          "checks": [
+            "Only the statement about never running out of things to say is included.",
+            "The examples of praise beginning with Achilles are outside the quotation.",
+            "Compared the wording with Annibal Caro on p. 325 of the cited edition."
+          ]
+        },
+        {
+          "edition": "de-heinrich-knebel-82-b-17",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n190/mode/1up",
+          "translationSha256": "200c3da3533c3c4174d2557852ec4e3596eec1613624ac767164c69a53e8e434",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐχ",
+              "finding": "Only the statement about never running out of things to say is included."
+            }
+          ],
+          "lineReviewFinding": "Knebel retains the subjunctive of indirect speech.",
+          "checks": [
+            "Only the statement about never running out of things to say is included.",
+            "The examples of praise beginning with Achilles are outside the quotation.",
+            "Compared the wording with Heinrich Knebel on p. 177 of the cited edition."
+          ]
         }
       ],
       "contextOriginalSha256": "0af57f4f3c89ab1c311b8b6ee2541b13995efd0af03808c5a634e8de873ceb0b"
@@ -43122,6 +43966,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/M%C3%A9non_(trad._Cousin)#141",
           "translationSha256": "120861eda00fe73c5191ba93cffce3511941343d170e10dc59bb390cc89bd00c"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-82-b-19",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf04275.pdf#page=11",
+          "translationSha256": "355ff1267a81dc8c9e26dce400645b2b8762193e858b6504175bca174b04d16e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πρῶτον",
+              "finding": "Starts with πρῶτον μὲν εἰ βούλει, after Meno’s introductory La cosa no es difícil de explicar, Sócrates. Ends before the analogy of the swarm."
+            }
+          ],
+          "lineReviewFinding": "The passage is Meno’s account of virtue in a reply about Gorgias.",
+          "checks": [
+            "Starts with πρῶτον μὲν εἰ βούλει, after Meno’s introductory La cosa no es difícil de explicar, Sócrates. Ends before the analogy of the swarm.",
+            "The public and household duties, two sexes, ages and legal conditions follow the Greek. The last sentence explicitly applies the analogy to vice.",
+            "Joined uno y otro sexo over the page break. Checked the repeated questions and the sequence profesion, edad, accion against pp. 285–286."
+          ]
         }
       ]
     },
@@ -43156,6 +44019,25 @@
             }
           ],
           "lineReviewFinding": "Cimon acquires wealth to use it and uses it to win honour. The two clauses are joined by the repeated verb of use."
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-82-b-20",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Las_vidas_paralelas_de_Plutarco_-_Tomo_III_(1879).pdf#page=105",
+          "translationSha256": "bb7f04ba12cdb5be2ac12a466656c40a62e60196cf44805c75b62543c0731a3a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The attribution Gorgias Leontino dice además que is excluded. Critias introduces the next quotation."
+            }
+          ],
+          "lineReviewFinding": "Ranz describes expenditure as the use of wealth. Both reporting conjunctions are outside the extracted clauses.",
+          "checks": [
+            "The attribution Gorgias Leontino dice además que is excluded. Critias introduces the next quotation.",
+            "Ranz preserves the sequence of acquisition, use and honour. Usar de ella is broader than spending.",
+            "The repeated que of indirect speech on p. 107 is also omitted when extracting the two clauses. The semicolon separates the two purposes."
+          ]
         }
       ],
       "contextOriginalSha256": "a73e4422aa9229aeffe6d143675213dc6b9e6a8f6983af62bd3e45553eb807a7"
@@ -43513,6 +44395,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Euthyd%C3%A8me_(trad._Cousin)#430",
           "translationSha256": "2ff08005a6caeea9af2adfa0dc5b79e0dd803506a0ca68ad78b4408bc50d9fa2"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-84-b-6",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/azc03303.htm",
+          "translationSha256": "0555e67b5d192aa0d16dab25983aadceacfbd48e76b572dcd2e7f7d91b634c02",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μεθόρια",
+              "finding": "The phrase begins immediately after the citation of Prodicus and ends before the assessment of these men."
+            }
+          ],
+          "lineReviewFinding": "The Spanish names the two fields in place of their practitioners.",
+          "checks": [
+            "The phrase begins immediately after the citation of Prodicus and ends before the assessment of these men.",
+            "The two sides of the border remain politics and philosophy. Azcárate puts them in reverse order.",
+            "The page number 345 interrupts the phrase following entre. Removed that marker."
+          ]
         }
       ],
       "contextOriginalSha256": "2984261e73e0b10ea659654286c62d1b3d399c134848882e266329f933f14377"
@@ -44522,6 +45423,25 @@
             }
           ],
           "lineReviewFinding": "The motion for recall, its public proposal in speech and writing, and the image of the speaker’s seal occur in sequence."
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-88-b-5",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Las_vidas_paralelas_de_Plutarco_-_Tomo_II_(1879).pdf#page=40",
+          "translationSha256": "ffbc705b9ba3383f80a0686c8a9715ee10dd537d5557ac964896cefbbf605a55",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γνώμη",
+              "finding": "The three lines follow Plutarch’s attribution to Critias and stop before the people assemble."
+            }
+          ],
+          "lineReviewFinding": "Ranz places the writing of the decree before its public proposal.",
+          "checks": [
+            "The three lines follow Plutarch’s attribution to Critias and stop before the people assemble.",
+            "The motion for the return, public proposal and personal authorship recur in the first two lines. Lengua and sello preserve the image in the third.",
+            "Verified the three indented verse lines, fué and unaccented mia on p. 42."
+          ]
         }
       ],
       "contextOriginalSha256": "521d08d96c9d126e7e451b8120e13f46f6d6a929136c60c698fe72c8c31e09eb",
@@ -45526,6 +46446,25 @@
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Charmide_(trad._Cousin)#295",
           "translationSha256": "bbcd1090757b53c5f0447a802c3a296c4ebc3bbba61e40bab11fae3b1720f4ff"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-88-b-41a",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/azc01209.htm",
+          "translationSha256": "a8d65b8695995dea0eda04e2c501d3fc98b38752d92c59d326b47c92b6e028c3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "σωφροσύνη",
+              "finding": "Charmides reports this definition immediately before inviting Socrates to examine it."
+            }
+          ],
+          "lineReviewFinding": "Azcárate uses the title term of his dialogue, sabiduría, for σωφροσύνη.",
+          "checks": [
+            "Charmides reports this definition immediately before inviting Socrates to examine it.",
+            "The words hacer lo que nos es propio match τὰ ἑαυτοῦ πράττειν. The translator chooses sabiduría for σωφροσύνη.",
+            "Checked the first occurrence before the page marker 223 and its repetition by Socrates after that marker."
+          ]
         }
       ],
       "contextOriginalSha256": "26cbe3fb039f0dce07e2a96991bddea7f980baec0e0acd2c52263553251dd00b"
@@ -45670,6 +46609,25 @@
             }
           ],
           "lineReviewFinding": "Cimon puts the Spartans’ interest first. The men he persuades to go to their aid are explicitly hoplites."
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-88-b-52",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Las_vidas_paralelas_de_Plutarco_-_Tomo_III_(1879).pdf#page=113",
+          "translationSha256": "09e7ee9e17b8a664b4bbda6ee8bfbd549898148e489f682b4400d70eb455a0f1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Κίμωνά",
+              "finding": "Selected the sentence between the mention of Critias and Ion’s explanation on p. 115."
+            }
+          ],
+          "lineReviewFinding": "The translation retains the charge of preferring Sparta to one’s own country.",
+          "checks": [
+            "Selected the sentence between the mention of Critias and Ion’s explanation on p. 115.",
+            "The Lacedaemonians’ interest takes precedence over Cimon’s own country. Infantería renders the hoplite force generally.",
+            "Ranz makes Cimon the subject of both convenció and salió. The Greek infinitive follows the persuasion of the people."
+          ]
         }
       ],
       "contextOriginalSha256": "80d421f497fdf787532bab2ec9865c9cbb52aea23a3ff9a40af8dcb435255273"
@@ -52935,6 +53893,25 @@
           "language": "it",
           "source": "https://archive.org/details/bignone-poeti-filosofi-della-grecia-empedocle/page/476/mode/1up",
           "translationSha256": "596d42ea3cf8afe425a4bc534d746baf118aaca5b15335a1f60a5d19b369b78d"
+        },
+        {
+          "edition": "es-patricio-de-azcarate-31-b-109",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc10107.htm",
+          "translationSha256": "57c7494301d9a41519a0baa3e4ae3f272d351caf0e69a7162a66f9e2160e163d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γαίηι",
+              "finding": "Selected the three italic lines after the explanation that like knows like. The next sentence belongs to Aristotle."
+            }
+          ],
+          "lineReviewFinding": "Azcárate uses the paired names Amistad and Discordia.",
+          "checks": [
+            "Selected the three italic lines after the explanation that like knows like. The next sentence belongs to Aristotle.",
+            "The four elemental pairs lead to the two paired forces. Aire for αἰθήρ parallels Diels’s Luft.",
+            "Checked the two printed line divisions, initial capitals of the forces and the ending before note 130."
+          ]
         }
       ]
     },
@@ -57687,6 +58664,25 @@
             }
           ],
           "lineReviewFinding": "Dinsdale’s “is real” interprets the existential verb at the end of Isocrates’ reported assertion."
+        },
+        {
+          "edition": "pt-diario-carioca-82-b-1",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/093092/per093092_1930_00744.pdf#page=4",
+          "translationSha256": "dd650b34e21de67af9990bc4e537b43f5340733a1ff658764a7466161112b526",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐδὲν",
+              "finding": "The article names Gorgias immediately before the quoted words. Its comments on his position after isto é fall outside the quotation."
+            }
+          ],
+          "lineReviewFinding": "The newspaper prints the complete claim in quotation marks without naming a translator or an ancient edition.",
+          "checks": [
+            "The article names Gorgias immediately before the quoted words. Its comments on his position after isto é fall outside the quotation.",
+            "The negative οὐδὲν τῶν ὄντων has the full scope of nada. Existe gives ἔστιν its existential sense.",
+            "The two words give the complete claim in Isocrates. The longer argument on knowledge and communication belongs to a different passage. Initial capital and closing point are supplied for separate reading."
+          ]
         }
       ],
       "contextOriginalSha256": "aaf55c382e27598ba3b2a6a97e3f4e3cfd75c3702529e82d28571c23cbad7d7b"
@@ -62376,6 +63372,25 @@
             "The greater part corresponds to τὰ πολλά, and the subject matter is human affairs.",
             "Yonge understands δύο as the two sides of an affair. Hicks speaks of pairs."
           ]
+        },
+        {
+          "edition": "es-patricio-de-azcarate-24-x-1",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/ari/azc10066.htm",
+          "translationSha256": "d95fec70959b6e3cb0b0ec02ddf1d0bb5c51766523b0fb5144f91934d5982e98",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δύο",
+              "finding": "Aristotle explicitly attributes the clause to Alcmaeon. The examples of contrasting properties that follow are outside the saying."
+            }
+          ],
+          "lineReviewFinding": "Aristotle also preserves Alcmaeon’s saying on pairs.",
+          "checks": [
+            "Aristotle explicitly attributes the clause to Alcmaeon. The examples of contrasting properties that follow are outside the saying.",
+            "La mayor parte and dobles correspond to τὰ πολλά and δύο. The translator gives τῶν ἀνθρωπίνων the wider sense de este mundo.",
+            "Checked the clause after Dice, en efecto, que and before the words señalando al efecto, just before p. 68."
+          ]
         }
       ]
     },
@@ -63491,6 +64506,25 @@
             "The sameness expressed by ὁμοία applies to the descent, wherever it begins.",
             "Yonge’s historical rendering of ᾅδου here is hell. Hicks uses Hades."
           ]
+        },
+        {
+          "edition": "pt-marmota-fluminense-r-59-x-4",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/706906/per706906_1853_00344.pdf#page=6",
+          "translationSha256": "3bcd1c724495292a906ba14c76976753d36a8df363a359abfa7a1d3c736e7ac2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πανταχόθεν",
+              "finding": "The excerpt begins after respondeu elle. The prefatory Isso é inútil and the subsequent account of two altars are outside the Greek saying."
+            }
+          ],
+          "lineReviewFinding": "This historical version gives the two places in the burial anecdote instead of the Greek’s general wherever.",
+          "checks": [
+            "The excerpt begins after respondeu elle. The prefatory Isso é inútil and the subsequent account of two altars are outside the Greek saying.",
+            "Tanto dista d'aquí como de lá gives πανταχόθεν ὁμοία as an equal distance from the two places in the story. The newspaper calls Hades Inferno.",
+            "The reply follows the question about taking Anaxagoras’ body back to his homeland. The initial letter is capitalised for separate reading."
+          ]
         }
       ]
     },
@@ -63618,6 +64652,25 @@
             "The first reply concerns the death sentence and ends before the separate reply about the children.",
             "Nature is the subject of κατεψηφίσατο. The adverb πάλαι gives the prior date of its verdict.",
             "Yonge gives both them and me, leaving the judges implicit."
+          ]
+        },
+        {
+          "edition": "pt-marmota-fluminense-r-59-x-5",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/706906/per706906_1853_00344.pdf#page=6",
+          "translationSha256": "4764135e52a8d870176b94414e1af5705da818df728348000fe2e246f8be089c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "κἀκείνων",
+              "finding": "The speaker’s reply begins with A sentença and ends at Natureza. The explanation of the charge before the reply and the departure from Athens afterwards are outside it."
+            }
+          ],
+          "lineReviewFinding": "The newspaper makes the sentence of death and the identity of the judges explicit.",
+          "checks": [
+            "The speaker’s reply begins with A sentença and ends at Natureza. The explanation of the charge before the reply and the departure from Athens afterwards are outside it.",
+            "Ha muito renders πάλαι. Natureza delivers the verdict in the passive construction. The judges and the speaker correspond to κἀκείνων κἀμοῦ in reversed order.",
+            "The parallel contra mim and contra os meus juizes straddle a line break. The second contra resolves the OCR error conlra in the first. The spellings ha and juizes are retained."
           ]
         }
       ]
@@ -66297,6 +67350,25 @@
             "The emphasis of διʼ αὐτὸ δὲ τοῦτο survives in the very reason.",
             "The phrase I do no good echoes the objection without repeating the interlocutor’s words."
           ]
+        },
+        {
+          "edition": "pt-fon-fon-unsigned-10-x-14",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/259063/per259063_1918_00006.pdf#page=8",
+          "translationSha256": "9923da3107c6e68a6f88bfa972aad9b7c2aad017f4d2e7cef33e3d4be4d2d7ff",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "The anecdote begins Estando Solon a chorar a morte de seu filho. Only the second speaker’s reply after the two introductory lines is included."
+            }
+          ],
+          "lineReviewFinding": "The unnamed writer lets the questioner’s word lagrimas supply the implied subject in the answer.",
+          "checks": [
+            "The anecdote begins Estando Solon a chorar a morte de seu filho. Only the second speaker’s reply after the two introductory lines is included.",
+            "Por isso é que reproduces the emphasis of διʼ αὐτὸ τοῦτο. Choro is the reply in the first person. Não servem de nada makes the tears the grammatical subject of the last phrase.",
+            "The reply ends at nada in the newspaper. The observation about prudent victors immediately afterwards is separate."
+          ]
         }
       ]
     },
@@ -66828,6 +67900,25 @@
             "The initial report of Pittacus’s words is distinct from the fuller citation in Simonides.",
             "The predicate of difficulty governs being good, ἐσθλὸν ἔμμεναι.",
             "The past tense reflects Yonge’s indirect report."
+          ]
+        },
+        {
+          "edition": "es-patricio-de-azcarate-10-x-18",
+          "language": "es",
+          "source": "https://www.filosofia.org/cla/pla/img/azf02009.pdf#page=66",
+          "translationSha256": "ab286207f5c1301b860cca6bb426e35b65cd4701be33529d4bd50979dfc10522",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "The sentence in italics is expressly attributed to Pitaco. The earlier two maxims at Delphi are separate."
+            }
+          ],
+          "lineReviewFinding": "Plato preserves the same maxim of Pittacus as Diogenes Laertius 1.76.",
+          "checks": [
+            "The sentence in italics is expressly attributed to Pitaco. The earlier two maxims at Delphi are separate.",
+            "The infinitive ser corresponds to ἔμμεναι. Plato’s following discussion contrasts being good with becoming good.",
+            "Checked page 64 against the print. The initial letter is capitalised here as a standalone saying."
           ]
         }
       ]
@@ -68634,6 +69725,25 @@
             "The second person τυγχάνῃς addresses the questioner. The passive βλαβῆναι means to suffer harm.",
             "The two words on either side of the tag φάναι begin one continuous answer. The next sentence belongs to Plutarch’s speaker."
           ]
+        },
+        {
+          "edition": "fr-victor-betolaud-54-x-1",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Page:Plutarque_-_%C5%92uvres_compl%C3%A8tes_de_Plutarque_-_%C5%92uvres_morales_et_%C5%93uvres_diverses,_tome_3,_1870.djvu/271",
+          "translationSha256": "d3ab97cb4aba8fe9efa6ff10c81d1136f0196492fef79af90599f2d02fe53d9b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὅταν",
+              "finding": "Extracted the reply beginning at quand. The question and reporting clause are excluded."
+            }
+          ],
+          "lineReviewFinding": "Bétolaud expresses the willingness to suffer harm in the impersonal third person.",
+          "checks": [
+            "Extracted the reply beginning at quand. The question and reporting clause are excluded.",
+            "Le mieux disposé carries the superlative μάλιστα. Dommage renders the passive injury in βλαβῆναι.",
+            "Verified the wording on scan 271 of volume III, before the discussion turns back to Zopyrus."
+          ]
         }
       ]
     },
@@ -68805,6 +69915,63 @@
             "The contraction τἀσεβεῖ identifies the impious man. The person he challenges follows πρός.",
             "The quotation stops at εὐσεβῆ in both the Ross Greek and the Freese English. The analogy of two unequal opponents is separate."
           ]
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-21-x-3",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_I/Chapitre_15#175",
+          "translationSha256": "6b8669e0b9fa5cc7820aeca1a7617666d662b02ca4fbacdab3ccf30637bd6f57",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐκ",
+              "finding": "The saying ends before the comparison with the physically stronger challenger."
+            }
+          ],
+          "lineReviewFinding": "La partie inégale preserves the force of οὐκ ἴση.",
+          "checks": [
+            "The saying ends before the comparison with the physically stronger challenger.",
+            "The pious and the impious remain unequal parties to the challenge.",
+            "Compared the wording with Charles-Émile Ruelle on p. 175 of the cited edition."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-21-x-3",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n227/mode/1up",
+          "translationSha256": "67c7794ea874771e3c7dc3776c7d349b9eed171cccf895e7867809b822f0789d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐκ",
+              "finding": "The saying ends before the comparison with the physically stronger challenger."
+            }
+          ],
+          "lineReviewFinding": "Caro states the object of the challenge, the oath, explicitly.",
+          "checks": [
+            "The saying ends before the comparison with the physically stronger challenger.",
+            "The pious and the impious remain unequal parties to the challenge.",
+            "Compared the wording with Annibal Caro on p. 118 of the cited edition."
+          ]
+        },
+        {
+          "edition": "de-heinrich-knebel-21-x-3",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n82/mode/1up",
+          "translationSha256": "80f71433ff9864d01baa62b419b752b7b63a5eaf3df660f90ea048d13943fa1c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐκ",
+              "finding": "The saying ends before the comparison with the physically stronger challenger."
+            }
+          ],
+          "lineReviewFinding": "Knebel retains the indirect subjunctive and the spelling thun.",
+          "checks": [
+            "The saying ends before the comparison with the physically stronger challenger.",
+            "The pious and the impious remain unequal parties to the challenge.",
+            "Compared the wording with Heinrich Knebel on p. 67 of the cited edition."
+          ]
         }
       ]
     },
@@ -68842,6 +70009,44 @@
             "ὁμοίως applies to the judgments of impiety. γενέσθαι and ἀποθανεῖν are the two opposed claims about the gods.",
             "The conclusion rests on ἀμφοτέρως and ποτε. No particular time of nonexistence is specified.",
             "The wording after ἔλεγεν ὅτι follows the scope of Freese’s quotation, ending before Aristotle resumes the general argument."
+          ]
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-21-x-4",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_II/Chapitre_23#270",
+          "translationSha256": "a434ba4925a546aba1e8cd08aacfdfb961d98f41f82decb30bf357e7085d4883",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁμοίως",
+              "finding": "Both views are condemned equally, whether they posit a birth or a death of the gods."
+            }
+          ],
+          "lineReviewFinding": "Ruelle uses à un moment donné to express the temporal qualification.",
+          "checks": [
+            "Both views are condemned equally, whether they posit a birth or a death of the gods.",
+            "The conclusion retains the temporal ποτε and stops before Aristotle generalizes.",
+            "Compared the wording with Charles-Émile Ruelle on p. 270 of the cited edition."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-21-x-4",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n333/mode/1up",
+          "translationSha256": "c7ec163fa9381c96e4b92c4e0646844aa5da91f9ed478f16cc8ec987c070c6b2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁμοίως",
+              "finding": "Both views are condemned equally, whether they posit a birth or a death of the gods."
+            }
+          ],
+          "lineReviewFinding": "Removed only the parenthetical reporting clause disse Xenofane.",
+          "checks": [
+            "Both views are condemned equally, whether they posit a birth or a death of the gods.",
+            "The conclusion retains the temporal ποτε and stops before Aristotle generalizes.",
+            "Compared the wording with Annibal Caro on p. 224 of the cited edition."
           ]
         }
       ]
@@ -69907,6 +71112,25 @@
             "The reason for avoiding marriage and children is followed by reassurance that the news is false.",
             "Checked the wording in Les Vies des hommes illustres (1829), Solon through “de vous dire.”. Speaker tags have been kept outside the quotation."
           ]
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-11-x-9",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Las_vidas_paralelas_de_Plutarco_-_Tomo_I_(1879).pdf#page=181",
+          "translationSha256": "1ba19fb03f552a590372c1f0daa84ec669e46b60c9796fc532164417cd56a34e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ταῦτά",
+              "finding": "The quoted answer on p. 165 ends immediately before Dice Hermipo. The false report of a death is outside the quotation."
+            }
+          ],
+          "lineReviewFinding": "Thales addresses Solon throughout. His closing words retract the report.",
+          "checks": [
+            "The quoted answer on p. 165 ends immediately before Dice Hermipo. The false report of a death is outside the quotation.",
+            "Both γάμου and παιδοποιίας have their counterparts in casarme y tener hijos. Ranz renders the strength of Solon by his endurance.",
+            "Checked te conmueve, the second-person pronoun tí and the final reassurance against the printed page rather than the faulty online OCR."
+          ]
         }
       ]
     },
@@ -69963,6 +71187,44 @@
             "Anaxagoras’ address and comparison with the lamp fall after Pericles’ plea.",
             "The people who need the lamp are the ones who must supply the oil.",
             "Checked the wording in Vies des hommes illustres (1853), Périclès through “versent de l’huile.”. Speaker tags have been kept outside the quotation."
+          ]
+        },
+        {
+          "edition": "pt-marmota-fluminense-r-59-x-7",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/706906/per706906_1853_00344.pdf#page=6",
+          "translationSha256": "24bea6eae83d8ea058fb226df209137e44f1ac84b26724756be442ecf8ec1fee",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὦ",
+              "finding": "The lamp saying is the complete reply after lhe respondeu in the Anaxagoras column. The account of his last moments introduces the next saying."
+            }
+          ],
+          "lineReviewFinding": "A free historical rendering of the entire comparison. The article places the addressee outside the quoted words.",
+          "checks": [
+            "The lamp saying is the complete reply after lhe respondeu in the Anaxagoras column. The account of his last moments introduces the next saying.",
+            "The lamp and its oil correspond to λύχνου and ἔλαιον. Lançar-lhe describes pouring the oil into the lamp. The newspaper expands the need for a lamp into a wish to keep it lit.",
+            "The newspaper names Pericles immediately before the reply. Its direct speech omits the vocative and adds de quando em quando. Alampada is the printed historical form."
+          ]
+        },
+        {
+          "edition": "es-antonio-ranz-romanillos-59-x-7",
+          "language": "es",
+          "source": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Las_vidas_paralelas_de_Plutarco_-_Tomo_I_(1879).pdf#page=347",
+          "translationSha256": "73306fa0cc15967232e02df5ff550958e482a1aa6132a9bde163df292b3af9ba",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὦ",
+              "finding": "The direct address follows le replicó and ends before the narrative returns to the Spartans."
+            }
+          ],
+          "lineReviewFinding": "Anaxagoras’ entire rebuke occupies a single sentence on p. 331.",
+          "checks": [
+            "The direct address follows le replicó and ends before the narrative returns to the Spartans.",
+            "The lamp is the object of need and the recipient of the oil. Han menester corresponds to χρείαν ἔχοντες.",
+            "Read the page image to recover Pericles, han and aceite from corrupt transcription and joined menester across lines."
           ]
         }
       ]
@@ -70096,6 +71358,1583 @@
             "The single question precedes Alexander’s reply.",
             "The address to the son of Zeus refers to the thunder. Jupiter is the Latin name for Zeus.",
             "Checked the wording in Las vidas paralelas de Plutarco (1880), vol. IV, Alejandro through “algo de esto?”. Speaker tags have been kept outside the quotation."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "83-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/lycophron/?translation=en-ai-reader-83-x-3#83-X-3",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/aristotle-rhetoric-hgw-ca.grc.md?plain=1#L442-L444",
+      "originalSha256": "06065108156bd8c21277c36b4fcc460ca11b8f83bb45bd0df028e1af2e0dd329",
+      "finding": "The faces belong to the sky, the high peaks to the earth. The genitive joins the two images.",
+      "witnesses": [
+        {
+          "citation": "Aristotle, Rhetoric 3.3.1 (1405b)",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/aristotle-rhetoric-hgw-ca.grc.md?plain=1#L442-L444"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-john-henry-freese-83-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0086/tlg038/tlg0086.tlg038.perseus-eng2.xml#L1500",
+          "translationSha256": "eb3cd7913ff6a347eb7964e249650f8820c89e8565b2b688296f55f128b54f78",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "Aristotle assigns both phrases to Lycophron. The next examples belong to Gorgias."
+            }
+          ],
+          "lineReviewFinding": "The faces belong to the sky, the high peaks to the earth. The genitive joins the two images.",
+          "checks": [
+            "Aristotle assigns both phrases to Lycophron. The next examples belong to Gorgias.",
+            "The faces belong to the sky, the high peaks to the earth. The genitive joins the two images.",
+            "Freese’s “narrow-passaged” preserves the compound στενοπόρον. The second line retains δέ."
+          ]
+        },
+        {
+          "edition": "it-annibal-caro-83-x-3",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_lxN02rBqT9MC/page/n366/mode/1up",
+          "translationSha256": "a79e5de99b5e6c81b6136559e3cf88ea0d5e6c48aab376db9a20f247dc4fff8d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "Sky and high-crested earth form the first pair. The narrow shore follows."
+            }
+          ],
+          "lineReviewFinding": "The scan breaks fronte across the printed line. The first phrase is printed molti fronte.",
+          "checks": [
+            "Sky and high-crested earth form the first pair. The narrow shore follows.",
+            "Stopped before the separate compounds attributed to Gorgias.",
+            "Compared the wording with Annibal Caro on p. 257 of the cited edition."
+          ]
+        },
+        {
+          "edition": "de-heinrich-knebel-83-x-3",
+          "language": "de",
+          "source": "https://archive.org/details/rhetorikbersetz00arisgoog/page/n155/mode/1up",
+          "translationSha256": "a8d41a10cb7462860ee4fd7611861a214ee8c6db644a1c86e07a5bacd984773d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "Sky and high-crested earth form the first pair. The narrow shore follows."
+            }
+          ],
+          "lineReviewFinding": "Knebel’s many-faced sky has a thousand eyes. The two phrases preserve his case endings without Aristotle’s connecting prose.",
+          "checks": [
+            "Sky and high-crested earth form the first pair. The narrow shore follows.",
+            "Stopped before the separate compounds attributed to Gorgias.",
+            "Compared the wording with Heinrich Knebel on p. 142 of the cited edition."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "83-X-4",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/lycophron/?translation=en-ai-reader-83-x-4#83-X-4",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/aristotle-rhetoric-hgw-ca.grc.md?plain=1#L446-L448",
+      "originalSha256": "9d536a412b1b815807114890a5fa2925f431957561bdbecf20bed2a27d45fef8",
+      "finding": "πέλωρον describes prodigious size. σίνις is a destroyer or scourge.",
+      "witnesses": [
+        {
+          "citation": "Aristotle, Rhetoric 3.3.2 (1406a)",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/aristotle-rhetoric-hgw-ca.grc.md?plain=1#L446-L448"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-john-henry-freese-83-x-4",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0086/tlg038/tlg0086.tlg038.perseus-eng2.xml#L1501",
+          "translationSha256": "20b0a428c02bfd2ba56a172659e36bf907c42f265b85b666e3a75e4271aa79e5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πέλωρον",
+              "finding": "The first expression follows Xerxes’ name. The second follows Sciron’s."
+            }
+          ],
+          "lineReviewFinding": "πέλωρον describes prodigious size. σίνις is a destroyer or scourge.",
+          "checks": [
+            "The first expression follows Xerxes’ name. The second follows Sciron’s.",
+            "πέλωρον describes prodigious size. σίνις is a destroyer or scourge.",
+            "Freese translates both expressions as descriptions of men. The examples of Alcidamas begin after them."
+          ]
+        },
+        {
+          "edition": "it-alessandro-piccolomini-83-x-4",
+          "language": "it",
+          "source": "https://archive.org/details/bub_gb_eF3KEwfxebQC/page/n241/mode/1up",
+          "translationSha256": "3599392415342c45c6d612d77ecf9c40fa022785d8fa9b5385b221ed61075ed7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πέλωρον",
+              "finding": "The two descriptions correspond to πέλωρον ἄνδρα and σίνις ἀνήρ, with the noun before each epithet in Italian."
+            }
+          ],
+          "lineReviewFinding": "Piccolomini uses rare Italian forms to reproduce both unusual Greek epithets.",
+          "checks": [
+            "The two descriptions correspond to πέλωρον ἄνδρα and σίνις ἀνήρ, with the noun before each epithet in Italian.",
+            "The names Serse and Scirone belong to the carrier. Both explanatory parentheses and the following example from Alcidamas are excluded.",
+            "Verified the 1571 scan on p. 226 at high magnification. Piccolomini uses the shorter huom in the first description and huomo in the second. The long s is normalized."
+          ]
+        },
+        {
+          "edition": "fr-charles-emile-ruelle-83-x-4",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Rh%C3%A9torique_(trad._Ruelle)/Livre_III/Chapitre_3",
+          "translationSha256": "fefb37f334f3ade070a16c31b42a8d2d5996202125978bed6bbdd2e515a9a83d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πέλωρον",
+              "finding": "The first expression follows Xerxes’ name. The second follows Sciron’s."
+            }
+          ],
+          "lineReviewFinding": "The two compounds preserve the repeated ἀνήρ. The names are in the frame outside both quotations.",
+          "checks": [
+            "The first expression follows Xerxes’ name. The second follows Sciron’s.",
+            "πέλωρον describes prodigious size. σίνις is a destroyer or scourge.",
+            "The two compounds preserve the repeated ἀνήρ. The names are in the frame outside both quotations."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "55-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/damon-and-phintias/?translation=en-ai-reader-55-x-1#55-X-1",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L1010-L1012",
+      "originalSha256": "6b8329ae33dbcec7b248a3d5bf82424389bf18c6c44fef61d58155407c0fb5d0",
+      "finding": "The decision is Dionysius’. Phintias is asking for the time left in the day.",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 33.235",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L1010-L1012"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-thomas-taylor-55-x-1",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#c33",
+          "translationSha256": "03bd32b57fede7fa509b8f029f9a4293b296cf38ea03a19dcbf2a2060374bd4c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The request starts after the reporting verb and ends before the explanation of the shared household."
+            }
+          ],
+          "lineReviewFinding": "The decision is Dionysius’. Phintias is asking for the time left in the day.",
+          "checks": [
+            "The request starts after the reporting verb and ends before the explanation of the shared household.",
+            "The decision is Dionysius’. Phintias is asking for the time left in the day.",
+            "Taylor likewise distinguishes Phintias’ own affairs from Damon’s and includes both."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "55-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/damon-and-phintias/?translation=en-ai-reader-55-x-2#55-X-2",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L1014-L1016",
+      "originalSha256": "4aace9dae731f96b1210d59031dee53ae84e732d64816c3ea812cf83f08190dc",
+      "finding": "The two future infinitives convey Damon’s promise to stand surety and remain on the spot.",
+      "witnesses": [
+        {
+          "citation": "Iamblichus, Life of Pythagoras 33.236",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L1014-L1016"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-thomas-taylor-55-x-2",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/63300/pg63300-images.html#c33",
+          "translationSha256": "a3c0e9bd20dca531a5d21ff6f251d8444b423453ae4e3a852778e07e010edeba",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγυήσεσθαί",
+              "finding": "The pledge begins after φάσκειν. The reaction of Dionysius falls outside it."
+            }
+          ],
+          "lineReviewFinding": "The two future infinitives convey Damon’s promise to stand surety and remain on the spot.",
+          "checks": [
+            "The pledge begins after φάσκειν. The reaction of Dionysius falls outside it.",
+            "The two future infinitives convey Damon’s promise to stand surety and remain on the spot.",
+            "Taylor’s “till Phintias returned” preserves the limit of Damon’s undertaking."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "19-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/calliphon-and-democedes/?translation=en-ai-reader-19-x-1#19-X-1",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/herodotus-halicarnassus-histories-elu-aa.grc.md?plain=1#L2122-L2124",
+      "originalSha256": "68c87ef7177e947a240ac4b07a8e1739bb3f5fdf61d401c63000e7966923999f",
+      "finding": "ἀτρεκέως qualifies knowledge and φλαύρως limits the degree of skill he admits to.",
+      "witnesses": [
+        {
+          "citation": "Herodotus, Histories 3.130",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/herodotus-halicarnassus-histories-elu-aa.grc.md?plain=1#L2122-L2124"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-g-c-macaulay-19-x-1",
+          "language": "en",
+          "source": "https://www.gutenberg.org/files/2707/2707-h/2707-h.htm",
+          "translationSha256": "52d8bde23f43666a036b0bd480a6a995d2657302baefed8b4d49226b2d4f91a6",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτρεκέως",
+              "finding": "The two clauses follow φάς. The account of the treatment begins in the next sentence."
+            }
+          ],
+          "lineReviewFinding": "ἀτρεκέως qualifies knowledge and φλαύρως limits the degree of skill he admits to.",
+          "checks": [
+            "The two clauses follow φάς. The account of the treatment begins in the next sentence.",
+            "ἀτρεκέως qualifies knowledge and φλαύρως limits the degree of skill he admits to.",
+            "Macaulay also makes the association with a physician the source of the modest skill claimed."
+          ]
+        },
+        {
+          "edition": "fr-pierre-henri-larcher-19-x-1",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Histoire_(H%C3%A9rodote)/Trad._Larcher%2C_1850/Livre_III",
+          "translationSha256": "8e05c88c5baf11f3e299fcefbbed7f15f8465b3815aae6c96b356d3687a2a2ce",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτρεκέως",
+              "finding": "The two clauses follow φάς. The account of the treatment begins in the next sentence."
+            }
+          ],
+          "lineReviewFinding": "Larcher renders the two degrees of knowledge as connaissance profonde and légère teinture.",
+          "checks": [
+            "The two clauses follow φάς. The account of the treatment begins in the next sentence.",
+            "ἀτρεκέως qualifies knowledge and φλαύρως limits the degree of skill he admits to.",
+            "Larcher renders the two degrees of knowledge as connaissance profonde and légère teinture."
+          ]
+        },
+        {
+          "edition": "es-bartolome-pou-19-x-1",
+          "language": "es",
+          "source": "https://es.wikisource.org/wiki/Los_nueve_libros_de_la_historia/Libro_III",
+          "translationSha256": "e43f38d6b00736bf5281df6131bed98e9bf0b25bdbd1c97ff26a862b22e379e7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτρεκέως",
+              "finding": "The two clauses follow φάς. The account of the treatment begins in the next sentence."
+            }
+          ],
+          "lineReviewFinding": "Pou describes the contact with a doctor as practice. His adjective buen is an expansion.",
+          "checks": [
+            "The two clauses follow φάς. The account of the treatment begins in the next sentence.",
+            "ἀτρεκέως qualifies knowledge and φλαύρως limits the degree of skill he admits to.",
+            "Pou describes the contact with a doctor as practice. His adjective buen is an expansion."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "19-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/calliphon-and-democedes/?translation=en-ai-reader-19-x-2#19-X-2",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/herodotus-halicarnassus-histories-elu-aa.grc.md?plain=1#L2122-L2124",
+      "originalSha256": "fc23cc9b451cfb1cc51554ff64af340a94f0ef2e9673c9e08d06fb4813514076",
+      "finding": "διπλήσιον doubles the misery. The adverb ἐπίτηδες asks whether the king meant to do so.",
+      "witnesses": [
+        {
+          "citation": "Herodotus, Histories 3.130",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/herodotus-halicarnassus-histories-elu-aa.grc.md?plain=1#L2122-L2124"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-g-c-macaulay-19-x-2",
+          "language": "en",
+          "source": "https://www.gutenberg.org/files/2707/2707-h/2707-h.htm",
+          "translationSha256": "a10e989d775ea8f64d406fa9eae990829958610c7b950f93843d786d0de9cbd7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴ",
+              "finding": "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it."
+            }
+          ],
+          "lineReviewFinding": "διπλήσιον doubles the misery. The adverb ἐπίτηδες asks whether the king meant to do so.",
+          "checks": [
+            "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it.",
+            "διπλήσιον doubles the misery. The adverb ἐπίτηδες asks whether the king meant to do so.",
+            "Macaulay also makes the cure the reason for the gift and retains the play on doubling."
+          ]
+        },
+        {
+          "edition": "fr-pierre-henri-larcher-19-x-2",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Histoire_(H%C3%A9rodote)/Trad._Larcher%2C_1850/Livre_III",
+          "translationSha256": "0f4e4172c98ddb4074191355e4868dac87fb3621e894465fcab03de4d46f1e05",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴ",
+              "finding": "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it."
+            }
+          ],
+          "lineReviewFinding": "The indirect question keeps both the doubling and the ironic reward.",
+          "checks": [
+            "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it.",
+            "διπλήσιον doubles the misery. The adverb ἐπίτηδες asks whether the king meant to do so.",
+            "The indirect question keeps both the doubling and the ironic reward."
+          ]
+        },
+        {
+          "edition": "es-bartolome-pou-19-x-2",
+          "language": "es",
+          "source": "https://es.wikisource.org/wiki/Los_nueve_libros_de_la_historia/Libro_III",
+          "translationSha256": "2f8f14e5687d4cb0b681a46e4e1118ad08a197c74040ba976e5789a68aa7889a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴ",
+              "finding": "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it."
+            }
+          ],
+          "lineReviewFinding": "Pou spells out what the cure prevented and expands the joke with a fetter for each leg.",
+          "checks": [
+            "The question runs from εἴ to ἐποίησε. Darius’ reaction follows it.",
+            "διπλήσιον doubles the misery. The adverb ἐπίτηδες asks whether the king meant to do so.",
+            "Pou spells out what the cure prevented and expands the joke with a fetter for each leg."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "14-X-6",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pythagoras/?translation=en-ai-reader-14-x-6#14-X-6",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5546-L5547",
+      "originalSha256": "de0bf7b41d755165f22f2e147ff87153aa07916cf57719ff68f852c652611597",
+      "finding": "The competitors, traders and spectators form three groups. The last are called the best.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.8",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5546-L5547"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-14-x-6",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4187-L4190",
+          "translationSha256": "1f3ee18b8286baebd9ce0e0c20a618ac2935d6e6ee15582f7ac7658832c88b79",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside."
+            }
+          ],
+          "lineReviewFinding": "The competitors, traders and spectators form three groups. The last are called the best.",
+          "checks": [
+            "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside.",
+            "The competitors, traders and spectators form three groups. The last are called the best.",
+            "θηραταί governs fame and gain, then truth by ellipsis. Hicks likewise ends on truth."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-14-x-6",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_341",
+          "translationSha256": "fcfe6d931d25419d3c85b73427df87a9ae8193b4f268d302fb0a0fbe47762d29",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside."
+            }
+          ],
+          "lineReviewFinding": "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation.",
+          "checks": [
+            "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside.",
+            "The competitors, traders and spectators form three groups. The last are called the best.",
+            "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-14-x-6",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios2sub/page/98/mode/1up",
+          "translationSha256": "a9726eab178818a850c938941ca5b198bbcb965e45410e8edfcee52f6427ba3a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying.",
+          "checks": [
+            "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside.",
+            "The competitors, traders and spectators form three groups. The last are called the best.",
+            "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-14-x-6",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_VIII",
+          "translationSha256": "91beec335e3e0ee915d41e5e13f43eae9d60ea73b290ce50279cb3e7720ddbfd",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὡς",
+              "finding": "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside."
+            }
+          ],
+          "lineReviewFinding": "Zévort’s version keeps both sides of the comparison. The following report is excluded.",
+          "checks": [
+            "The simile begins with ὡς and ends with ἀληθείας. Only the parenthetic ἔφη is set aside.",
+            "The competitors, traders and spectators form three groups. The last are called the best.",
+            "Zévort’s version keeps both sides of the comparison. The following report is excluded."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "14-X-7",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pythagoras/?translation=en-ai-reader-14-x-7#14-X-7",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5549-L5550",
+      "originalSha256": "7e463c934626e97657d8ad78fdb9dec291d0c7bcc39a9e14b21d5b19888a9207",
+      "finding": "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.9",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5549-L5550"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-14-x-7",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4191-L4192",
+          "translationSha256": "745f87798984cff04e10c4e8f7ab15f7639c03c59610e194cf0c2be07ea94663",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "Only the injunction after λέγων belongs to this sentence."
+            }
+          ],
+          "lineReviewFinding": "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+          "checks": [
+            "Only the injunction after λέγων belongs to this sentence.",
+            "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+            "Drink precedes food both here and in Hicks. The next precept has its own introduction."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-14-x-7",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_342",
+          "translationSha256": "c30bf410c25d5c731ad8f2cf1a7eb0df4243562af01c18d74eea1b9530b6a6fc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "Only the injunction after λέγων belongs to this sentence."
+            }
+          ],
+          "lineReviewFinding": "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation.",
+          "checks": [
+            "Only the injunction after λέγων belongs to this sentence.",
+            "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+            "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-14-x-7",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios2sub/page/98/mode/1up",
+          "translationSha256": "2f7b3cd6c517ae4f6ad2370a65ca2056dd7d51c1ea75f8a4269af6acdfc25b59",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "Only the injunction after λέγων belongs to this sentence."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying.",
+          "checks": [
+            "Only the injunction after λέγων belongs to this sentence.",
+            "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+            "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying."
+          ]
+        },
+        {
+          "edition": "it-luigi-lechi-14-x-7",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Ottavo/Vita_di_Pitagora",
+          "translationSha256": "c9cfc29193a478149f6f035893141160775b580d1d5465e1b6a6dd0b07be6599",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "Only the injunction after λέγων belongs to this sentence."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the two parts of the Greek saying in the same order, ending before the next anecdote.",
+          "checks": [
+            "Only the injunction after λέγων belongs to this sentence.",
+            "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+            "Lechi keeps the two parts of the Greek saying in the same order, ending before the next anecdote."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-14-x-7",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401312/page/n187/mode/1up",
+          "translationSha256": "1a4df9d17563ba2b25cdb5f50b1072f42b4103a90b17be8786659ac9f3a1fb54",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μὴ",
+              "finding": "Only the injunction after λέγων belongs to this sentence."
+            }
+          ],
+          "lineReviewFinding": "Collated with the Madrid printing, including the closing phrase. Historical spelling retained.",
+          "checks": [
+            "Only the injunction after λέγων belongs to this sentence.",
+            "μηδένα applies the rule to everyone. συμμετρία is due measure.",
+            "Collated with the Madrid printing, including the closing phrase. Historical spelling retained."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "14-X-8",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pythagoras/?translation=en-ai-reader-14-x-8#14-X-8",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5549-L5550",
+      "originalSha256": "03c2903bb72a2128826b9f51ceaca5889f87cc747022020a70012349d4d1aaa4",
+      "finding": "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.9",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5549-L5550"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-14-x-8",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4191-L4192",
+          "translationSha256": "d18abd49385d036ab6ea60c255ee6b2adba88a136bb8b6636a3ad9c92973b3be",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀφροδίσια",
+              "finding": "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately."
+            }
+          ],
+          "lineReviewFinding": "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+          "checks": [
+            "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately.",
+            "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+            "Hicks keeps the winter and summer injunctions distinct from the final judgement on health."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-14-x-8",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios2sub/page/98/mode/1up",
+          "translationSha256": "e73c199d0cc14c52417f1c01764458a0b2a9297b8d9c99d094d9c52b800fbb6b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀφροδίσια",
+              "finding": "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying.",
+          "checks": [
+            "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately.",
+            "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+            "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-14-x-8",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_VIII",
+          "translationSha256": "93fb260a4e909fcfca68d47d7ef47f21bbf4ed73dd8eb722919cfeddbd98a451",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀφροδίσια",
+              "finding": "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately."
+            }
+          ],
+          "lineReviewFinding": "Zévort’s version keeps both sides of the comparison. The following report is excluded.",
+          "checks": [
+            "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately.",
+            "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+            "Zévort’s version keeps both sides of the comparison. The following report is excluded."
+          ]
+        },
+        {
+          "edition": "it-luigi-lechi-14-x-8",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Ottavo/Vita_di_Pitagora",
+          "translationSha256": "24e223e6eff902702aa4c6d0a9b5f946974f9512a45b71d478d6db9279bd5eee",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀφροδίσια",
+              "finding": "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the two parts of the Greek saying in the same order, ending before the next anecdote.",
+          "checks": [
+            "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately.",
+            "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+            "Lechi keeps the two parts of the Greek saying in the same order, ending before the next anecdote."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-14-x-8",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401312/page/n187/mode/1up",
+          "translationSha256": "cf3e6f39933f6954b37147f7b679272b70c46b708c86895573f0e65acef97209",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀφροδίσια",
+              "finding": "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately."
+            }
+          ],
+          "lineReviewFinding": "Collated with the Madrid printing, including the closing phrase. Historical spelling retained.",
+          "checks": [
+            "The quotation ends at ἀγαθά. Diogenes introduces the next answer separately.",
+            "κουφότερα and βαρέα express relative lightness and weight. πᾶσαν ὥρην includes all four seasons.",
+            "Collated with the Madrid printing, including the closing phrase. Historical spelling retained."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "29-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-x-3#29-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6178-L6179",
+      "originalSha256": "52003466e1acebff94221b07bc43e3557536672e3daaa72c5e617e02b7dcccb4",
+      "finding": "The emphatic pronoun addresses the tyrant, and the noun brands him a curse on the city.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.27",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6178-L6179"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-29-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4624-L4625",
+          "translationSha256": "1edfb9bb66f4945757e3e3e1b3a11785f110e72febb21b151e08749179000af5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "σὺ",
+              "finding": "The reply begins at σύ. The appeal to the bystanders that follows is a separate saying."
+            }
+          ],
+          "lineReviewFinding": "The emphatic pronoun addresses the tyrant, and the noun brands him a curse on the city.",
+          "checks": [
+            "The reply begins at σύ. The appeal to the bystanders that follows is a separate saying.",
+            "The emphatic pronoun addresses the tyrant, and the noun brands him a curse on the city.",
+            "Hicks supplies “Yes” from the question. The Greek goes straight to the accusation."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-29-x-3",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_387",
+          "translationSha256": "0a948ccbb1e11fb42fa8ff72595c986c0e62f9bd0f7076c8656a98520f95807b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "σὺ",
+              "finding": "The reply begins at σύ. The appeal to the bystanders that follows is a separate saying."
+            }
+          ],
+          "lineReviewFinding": "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation.",
+          "checks": [
+            "The reply begins at σύ. The appeal to the bystanders that follows is a separate saying.",
+            "The emphatic pronoun addresses the tyrant, and the noun brands him a curse on the city.",
+            "Yonge’s wording is taken from the reply itself, with the attribution outside the quotation."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "80-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/protagoras/?translation=en-ai-reader-80-x-1#80-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6401-L6410",
+      "originalSha256": "3cf83ca614860d67e53c6284b244d447f6246b571b9dfa751c072dacdb56766c",
+      "finding": "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.56",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6401-L6410"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-80-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L4801-L4809",
+          "translationSha256": "1a1b09586f1a5f359e9099c54711a747209431be0e4fc615b4a42e80996bb13f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The pupil’s objection precedes the quotation. The reply stops at the second σύ."
+            }
+          ],
+          "lineReviewFinding": "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+          "checks": [
+            "The pupil’s objection precedes the quotation. The reply stops at the second σύ.",
+            "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+            "The second Greek clause leaves payment understood. Like Hicks, the translation repeats the verb to make the dilemma clear."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-80-x-1",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios2sub/page/160/mode/1up",
+          "translationSha256": "21bf06498835e9de0eddc3a7f02a263d63472526a7ac0d8b2c0b76cddd1b2c3e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The pupil’s objection precedes the quotation. The reply stops at the second σύ."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying.",
+          "checks": [
+            "The pupil’s objection precedes the quotation. The reply stops at the second σύ.",
+            "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+            "Apelt’s German follows the same contrast. The excerpt stops at the end of the saying."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-80-x-1",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_IX",
+          "translationSha256": "31783383d857a78a15e69a393b9d799e18c59cd9604d8a29c435d8e22b0a65f2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The pupil’s objection precedes the quotation. The reply stops at the second σύ."
+            }
+          ],
+          "lineReviewFinding": "Zévort’s version keeps both sides of the comparison. The following report is excluded.",
+          "checks": [
+            "The pupil’s objection precedes the quotation. The reply stops at the second σύ.",
+            "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+            "Zévort’s version keeps both sides of the comparison. The following report is excluded."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-80-x-1",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401312/page/n269/mode/1up",
+          "translationSha256": "5a5ff7b4e5278de14dfb498a11496d779993eef78595e2fc8f3bb7aa3b5f2636",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The pupil’s objection precedes the quotation. The reply stops at the second σύ."
+            }
+          ],
+          "lineReviewFinding": "Collated with the Madrid printing, including the closing phrase. Historical spelling retained.",
+          "checks": [
+            "The pupil’s objection precedes the quotation. The reply stops at the second σύ.",
+            "The two conditions switch the winner from the teacher to the pupil. The fee goes to the teacher in either case.",
+            "Collated with the Madrid printing, including the closing phrase. Historical spelling retained."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "36-X-10",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-x-10#36-X-10",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L594-L596",
+      "originalSha256": "94fa9559d40eb84efabecce2e2701d0014637ad571508f265810b021aaac268f",
+      "finding": "ἐμμαπέως gives the speed of the action. κεύθει means he conceals the herb.",
+      "witnesses": [
+        {
+          "citation": "Athenaeus, The Learned Banqueters 2.77",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L594-L596"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-charles-duke-yonge-36-x-10",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-eng2.xml#L4806-L4808",
+          "translationSha256": "520144d23585a23d155b563e754644180b1f0ade8d239f9075579705d5b680ed",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐτὰρ",
+              "finding": "The single line ends before Athenaeus cites a different poet."
+            }
+          ],
+          "lineReviewFinding": "ἐμμαπέως gives the speed of the action. κεύθει means he conceals the herb.",
+          "checks": [
+            "The single line ends before Athenaeus cites a different poet.",
+            "ἐμμαπέως gives the speed of the action. κεύθει means he conceals the herb.",
+            "Yonge also has marjoram. His parenthetic Greek example belongs to the grammatical discussion."
+          ]
+        },
+        {
+          "edition": "fr-jean-baptiste-lefebvre-de-villebrune-36-x-10",
+          "language": "fr",
+          "source": "https://remacle.org/bloodwolf/erudits/athenee/livre2.htm",
+          "translationSha256": "ea76a209e942c5ecb4a8e6838a5cbe333a2bd42ecce57c22439ab7903611b557",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐτὰρ",
+              "finding": "The single line ends before Athenaeus cites a different poet."
+            }
+          ],
+          "lineReviewFinding": "Villebrune uses the passive and keeps the hand, the herb and the speed of the action.",
+          "checks": [
+            "The single line ends before Athenaeus cites a different poet.",
+            "ἐμμαπέως gives the speed of the action. κεύθει means he conceals the herb.",
+            "Villebrune uses the passive and keeps the hand, the herb and the speed of the action."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "36-X-16",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-x-16#36-X-16",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L4106-L4108",
+      "originalSha256": "e41967267f5167b801ff2be6c58607788e1f02d929ed2e8d8c413bb445e278c8",
+      "finding": "οὐκ negates the presence of wine. The second line specifies the vessel.",
+      "witnesses": [
+        {
+          "citation": "Athenaeus, The Learned Banqueters 11.99",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L4106-L4108"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-charles-duke-yonge-36-x-16",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-eng2.xml#L34459-L34462",
+          "translationSha256": "7791bf30071bf1f5c31c6d7f98e4caae780447ad7b3cd816de09733f7961aa77",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἶνος",
+              "finding": "The citation ends at σκύφει, before the word is repeated for grammatical analysis."
+            }
+          ],
+          "lineReviewFinding": "οὐκ negates the presence of wine. The second line specifies the vessel.",
+          "checks": [
+            "The citation ends at σκύφει, before the word is repeated for grammatical analysis.",
+            "οὐκ negates the presence of wine. The second line specifies the vessel.",
+            "Yonge has the same negative statement and then repeats the Greek, omitted here."
+          ]
+        },
+        {
+          "edition": "fr-jean-baptiste-lefebvre-de-villebrune-36-x-16",
+          "language": "fr",
+          "source": "https://remacle.org/bloodwolf/erudits/athenee/livre11.htm",
+          "translationSha256": "16b1b1a98ad96b0788752f633e9a7ebd4155e6b1eee93d551c0e4120479f9e29",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἶνος",
+              "finding": "The citation ends at σκύφει, before the word is repeated for grammatical analysis."
+            }
+          ],
+          "lineReviewFinding": "Villebrune’s parenthetic transliteration and the grammatical discussion are outside the quotation.",
+          "checks": [
+            "The citation ends at σκύφει, before the word is repeated for grammatical analysis.",
+            "οὐκ negates the presence of wine. The second line specifies the vessel.",
+            "Villebrune’s parenthetic transliteration and the grammatical discussion are outside the quotation."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "36-X-17",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-x-17#36-X-17",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L4130-L4132",
+      "originalSha256": "9dd94d2b8389d276bbddca734da0e0e98b5f3a4af2562736190e63748bdfd2d1",
+      "finding": "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
+      "witnesses": [
+        {
+          "citation": "Athenaeus, The Learned Banqueters 11.104",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L4130-L4132"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-charles-duke-yonge-36-x-17",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-eng2.xml#L34719-L34721",
+          "translationSha256": "4665650a7fd8488f0cfa9634aef4597cdaa6039b0293d86f7092c2f308da707a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴτ’",
+              "finding": "The two imperatives and the address belong to the first line. The two vessels follow in the second."
+            }
+          ],
+          "lineReviewFinding": "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
+          "checks": [
+            "The two imperatives and the address belong to the first line. The two vessels follow in the second.",
+            "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
+            "Yonge and Villebrune both transliterate the second term. Athenaeus’ own explanation is outside the lines."
+          ]
+        },
+        {
+          "edition": "fr-jean-baptiste-lefebvre-de-villebrune-36-x-17",
+          "language": "fr",
+          "source": "https://remacle.org/bloodwolf/erudits/athenee/livre11.htm",
+          "translationSha256": "1bf4dd04a3d8a22b402d48cb03ca6e381b9f3b68369971dc99b52606ca540c94",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴτ’",
+              "finding": "The two imperatives and the address belong to the first line. The two vessels follow in the second."
+            }
+          ],
+          "lineReviewFinding": "The two vessel names follow the address to the girls. The next sentence belongs to Athenaeus.",
+          "checks": [
+            "The two imperatives and the address belong to the first line. The two vessels follow in the second.",
+            "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
+            "The two vessel names follow the address to the girls. The next sentence belongs to Athenaeus."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-27",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-27#10-X-27",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612",
+      "originalSha256": "1700ff2863fcec2ead0d2ffec41e1daef8df552dc7faa173ed56abaa45555d9c",
+      "finding": "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.86",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L611-L612"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-10-x-27",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L492-L493",
+          "translationSha256": "b719596e56a7ccdcda03d329e2b733e7dde5c91e716447fb029862cd4afc95a2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "Hicks keeps that echo, putting the adjective at the end."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-10-x-27",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n77/mode/1up",
+          "translationSha256": "bbb314e03712f60c7669df93f5865aecf49075858df3a4af9b2f1c5ff20d5177",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report."
+          ]
+        },
+        {
+          "edition": "it-luigi-lechi-10-x-27",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Biante",
+          "translationSha256": "7d0521fb0990d97618dfc59c97b4542fedb3558c2f8fd937b84c64ca5d11b28e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the indirect construction and the contrast within the maxim.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "Lechi keeps the indirect construction and the contrast within the maxim."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-10-x-27",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I",
+          "translationSha256": "bfd44863b16f1b9c98fd18c26b6daa8b3aff88045af52091f69e8bf3a296a1e0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "The saying is isolated from Zévort’s introductory and following narrative.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "The saying is isolated from Zévort’s introductory and following narrative."
+          ]
+        },
+        {
+          "edition": "pt-revista-da-semana-unsigned-10-x-27",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/025909/per025909_1913_00672.pdf#page=11",
+          "translationSha256": "9fcea74063ebf9a95a98172a32e5fbca6847c5305ce903b850ff2790151d21c2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "The anonymous Portuguese version strengthens “unfortunate” to “most unfortunate”.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "The anonymous Portuguese version strengthens “unfortunate” to “most unfortunate”."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-10-x-27",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_40",
+          "translationSha256": "be3afcc889b6dfa9dd6197a3829a6ebe396620c3aa3159c4e939dbee24261c2b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "The attribution to Bias is separate from the indirect speech in Yonge.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "The attribution to Bias is separate from the indirect speech in Yonge."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-10-x-27",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/42/mode/1up",
+          "translationSha256": "88aa2104e61b7ab3442b6c496b83cffb26ec4c85c235aa23a6aee7ad4082f2a0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀτυχῆ",
+              "finding": "The saying follows ἔλεγε and ends before the separate remark about illness of the soul."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast in the same order.",
+          "checks": [
+            "The saying follows ἔλεγε and ends before the separate remark about illness of the soul.",
+            "ἀτυχῆ and ἀτυχίαν give the aphorism its echo. The negative applies to the capacity to bear misfortune.",
+            "Apelt’s German follows the same contrast in the same order."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-28",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-28#10-X-28",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658",
+      "originalSha256": "6cadc3a757b9516c9fe03b21f000c1941581f069effbde2739111436ceeb5d6e",
+      "finding": "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.91",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-10-x-28",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L511-L514",
+          "translationSha256": "1b0d75a17aa21559f513bdb3f8026fb3a1639576d864be9fc53f9e66bcd52fa8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "Hicks carries the idea of kindness into the second half of the saying."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-10-x-28",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n81/mode/1up",
+          "translationSha256": "3c1544d36e1b7e3d23603eacae46018d337a33c926a967fe33fbc4122c478822",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report."
+          ]
+        },
+        {
+          "edition": "it-luigi-lechi-10-x-28",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Cleobulo",
+          "translationSha256": "f009669e231dd6ab339820565f86bb7317bb980fa98f0f0c9c6c5694b0cef9c0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the indirect construction and the contrast within the maxim.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "Lechi keeps the indirect construction and the contrast within the maxim."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-10-x-28",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I",
+          "translationSha256": "e667083fedc11a46d4a5c2670483ac9461c1e6edf6611274cc03251aefe0059b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "The saying is isolated from Zévort’s introductory and following narrative.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "The saying is isolated from Zévort’s introductory and following narrative."
+          ]
+        },
+        {
+          "edition": "pt-revista-da-semana-unsigned-10-x-28",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/025909/per025909_1913_00672.pdf#page=11",
+          "translationSha256": "1b4b9535cb2be345f3f3651d1581fc4307dececc27b16963fe424e00c849d39f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "The anonymous Portuguese rendering uses two direct commands and plural friends and enemies.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "The anonymous Portuguese rendering uses two direct commands and plural friends and enemies."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-10-x-28",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_42",
+          "translationSha256": "2dd2b01d413a8a16e31e746648f39252417b7b57b77c73cfcc9f963bc01950bf",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸν",
+              "finding": "The two instructions end at ποιεῖν, before the observation about reproaches and plots."
+            }
+          ],
+          "lineReviewFinding": "The attribution to Cleobulus is separate from the indirect speech in Yonge.",
+          "checks": [
+            "The two instructions end at ποιεῖν, before the observation about reproaches and plots.",
+            "The first clause strengthens an existing friendship. In the second the enemy becomes a friend.",
+            "The attribution to Cleobulus is separate from the indirect speech in Yonge."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-29",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-29#10-X-29",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699",
+      "originalSha256": "29baa2309692dca4ca3b5d68679dd536f264c5a4cdf0872b1699eec97ea4e8e0",
+      "finding": "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.97",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-r-d-hicks-10-x-29",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L536-L544",
+          "translationSha256": "073bc5577108548aa7084aa0d1cc1f1f7223392df60b357d955958f086a63987",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "Hicks renders the goodwill of the people as loyalty. Both versions keep the metaphor of a bodyguard."
+          ]
+        },
+        {
+          "edition": "es-jose-ortiz-y-sanz-10-x-29",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n85/mode/1up",
+          "translationSha256": "70f7961d88165c5d07b7a97ec6b7346196b2eeca10176f7aeb3ba239fa702358",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "Ortiz y Sanz keeps the two parts of the maxim in the same order within the report."
+          ]
+        },
+        {
+          "edition": "it-luigi-lechi-10-x-29",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Periandro",
+          "translationSha256": "04892e23e6801b2c9ad41a8b76617bf6eab513a6eb2da58e9166b1ec986c6568",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the indirect construction and the contrast within the maxim.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "Lechi keeps the indirect construction and the contrast within the maxim."
+          ]
+        },
+        {
+          "edition": "fr-charles-zevort-10-x-29",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I",
+          "translationSha256": "527a5ef5dcfda1c2e2b36308db3d9852cc55248caf5b4788cf4b135ab51cad4d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "The saying is isolated from Zévort’s introductory and following narrative.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "The saying is isolated from Zévort’s introductory and following narrative."
+          ]
+        },
+        {
+          "edition": "pt-revista-da-semana-unsigned-10-x-29",
+          "language": "pt",
+          "source": "https://hemeroteca-pdf.bn.gov.br/025909/per025909_1913_00672.pdf#page=11",
+          "translationSha256": "ba723e2330d11ab356082dfead30bc9f5256e904774b3c3b4f1d4ccbee8fbf9c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "The unsigned version addresses the ruler directly. The reading “ferro” follows the parallel printing of 1877.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "The unsigned version addresses the ruler directly. The reading “ferro” follows the parallel printing of 1877."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-10-x-29",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_45",
+          "translationSha256": "c4fc7c18b088d47844220a2131e0df45a8a16c9597c7d711a7a57af73154bf39",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "The attribution to Periander is separate from the indirect speech in Yonge.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "The attribution to Periander is separate from the indirect speech in Yonge."
+          ]
+        },
+        {
+          "edition": "de-otto-apelt-10-x-29",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/47/mode/1up",
+          "translationSha256": "933dace26cf430af3a3b88a149d5d0840c4938dcf3b09df9e8165f56ef32a29a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τοὺς",
+              "finding": "The maxim follows εἶπε and stops at ὅπλοις."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s German follows the same contrast in the same order.",
+          "checks": [
+            "The maxim follows εἶπε and stops at ὅπλοις.",
+            "δορυφορεῖσθαι evokes the guard around a ruler. εὐνοίᾳ and ὅπλοις name the alternatives.",
+            "Apelt’s German follows the same contrast in the same order."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "11-X-13",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-x-13#11-X-13",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposiastic-problems-okg-bt.grc.md?plain=1#L1044-L1046",
+      "originalSha256": "9cf4b0d1216af5b8b3b9c04b3d4514d843afeadce0ef02cd8091b9e983285513",
+      "finding": "The translator uses the address to the mother only in the first answer.",
+      "witnesses": [
+        {
+          "citation": "Plutarch, Table Talk 3.6.3, 654B",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposiastic-problems-okg-bt.grc.md?plain=1#L1044-L1046"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "fr-victor-betolaud-11-x-13",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Page:Plutarque_-_%C5%92uvres_compl%C3%A8tes_de_Plutarque_-_%C5%92uvres_morales_et_%C5%93uvres_diverses,_tome_3,_1870.djvu/271",
+          "translationSha256": "340d854ac31aa00b17b2abdad3a92550338b1a2b5805560d1fec42375c54edb4",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὔπω",
+              "finding": "The two quoted replies are separated from the account of the mother’s persistence."
+            }
+          ],
+          "lineReviewFinding": "The translator uses the address to the mother only in the first answer.",
+          "checks": [
+            "The two quoted replies are separated from the account of the mother’s persistence.",
+            "Pas encore and plus keep οὔπω and οὐκέτι sharply distinct.",
+            "Both remarks occur together on scan 271 after the first exchange about harm."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "21-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-x-2#21-X-2",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-superstition-okg-dl.grc.md?plain=1#L194-L196",
+      "originalSha256": "d1ae71e1251ef2c2c0c0f2657b954d0b33c03a96b8b724c5ee756f8cb40c843f",
+      "finding": "Xenophanes addresses both injunctions to the same audience. Plutarch’s description of their festival precedes the quotation.",
+      "witnesses": [
+        {
+          "citation": "Plutarch, On Superstition 171E",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-superstition-okg-dl.grc.md?plain=1#L194-L196"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "fr-victor-betolaud-21-x-2",
+          "language": "fr",
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Plutarque_-_%C5%92uvres_compl%C3%A8tes_de_Plutarque_-_%C5%92uvres_morales_et_%C5%93uvres_diverses%2C_tome_1%2C_1870.djvu/page484-1280px-Plutarque_-_%C5%92uvres_compl%C3%A8tes_de_Plutarque_-_%C5%92uvres_morales_et_%C5%93uvres_diverses%2C_tome_1%2C_1870.djvu.jpg",
+          "translationSha256": "5659929055f4ae12f4dc820c2ca12a6f5ea41fbbf1fd56939545a1c48bc6cafe",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὗτοι",
+              "finding": "The printed quotation occurs at the end of chapter 13, immediately before the new paragraph numbered 14."
+            }
+          ],
+          "lineReviewFinding": "Xenophanes addresses both injunctions to the same audience. Plutarch’s description of their festival precedes the quotation.",
+          "checks": [
+            "The printed quotation occurs at the end of chapter 13, immediately before the new paragraph numbered 14.",
+            "The parallel conditional clauses retain θεοί and ἄνθρωποι, with grieving denied in the first case and sacrifice in the second.",
+            "Verified both clauses on the page image, p. 410, scan 484. Removed the reporting words leur dit-il and the typographic quotation marks."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "36-X-13",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-x-13#36-X-13",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L1426-L1428",
+      "originalSha256": "2a7f8594dc93cae03f44e97c30e75b5067940527991b0094c3911912742f0a6f",
+      "finding": "βαρύν describes the low pitch of the instrument. The participle τρέχοντι modifies the rhythm.",
+      "witnesses": [
+        {
+          "citation": "Athenaeus, The Learned Banqueters 4.84",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/athenaeus-naucratis-deipnosophists-rda-ab.grc.md?plain=1#L1426-L1428"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "fr-jean-baptiste-lefebvre-de-villebrune-36-x-13",
+          "language": "fr",
+          "source": "https://remacle.org/bloodwolf/erudits/athenee/livre4.htm",
+          "translationSha256": "595de91e40136375536a446f02424bce6595f4daafc69d288c880ea37ae55a90",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔκτυπον",
+              "finding": "Only the phrase immediately after the citation of the second Phoenix belongs to Ion."
+            }
+          ],
+          "lineReviewFinding": "Villebrune makes the instrument sound at a rapid rhythm and supplies a finite verb.",
+          "checks": [
+            "Only the phrase immediately after the citation of the second Phoenix belongs to Ion.",
+            "βαρύν describes the low pitch of the instrument. The participle τρέχοντι modifies the rhythm.",
+            "Villebrune makes the instrument sound at a rapid rhythm and supplies a finite verb."
           ]
         }
       ]
