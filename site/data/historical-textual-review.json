@@ -2,14 +2,14 @@
   "reviewedOn": "2026-12-15",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 1013,
-    "editionPlacements": 3166,
+    "passages": 1039,
+    "editionPlacements": 3290,
     "editionsByLanguage": {
-      "de": 788,
-      "en": 1395,
-      "es": 74,
-      "fr": 525,
-      "it": 381,
+      "de": 814,
+      "en": 1421,
+      "es": 96,
+      "fr": 549,
+      "it": 407,
       "pt": 3
     }
   },
@@ -41751,7 +41751,7 @@
       "passage": "70-B-6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/metrodorus-of-chios/#70-B-6",
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/453/mode/1up",
-      "originalSha256": "25dd831f334d8254507c0d1c42379e0c5cc1aedb981c7da2a3427bd14cf478af",
+      "originalSha256": "074ac5c20a5fda585317cfa2d28058b67e8cf335669b369503d047120539c21a",
       "finding": "The black bull is cut up and burned whole with its hide. The testimony comes from the Ionics and concerns the Smyrnaeans.",
       "witnesses": [
         {
@@ -41769,32 +41769,23 @@
           "edition": "en-d6a8fa9feafe3e7d",
           "language": "en",
           "source": "https://www.gutenberg.org/cache/epub/78851/pg78851-images.html",
-          "translationSha256": "dcde96ac25dbe1e098c665346292980634fc5250c1349d754215475bb8fbe262",
-          "lineReviewFinding": "The historic English follows the frame and the quoted custom in their transmitted order.",
+          "translationSha256": "4ff5928f28975839b90d3e8c9987b9f6face37e9936772b1953b5c219114dae4",
+          "lineReviewFinding": "The published English excerpt begins at the Smyrnaeans and ends with the burning of the bull. It uses past tense where the Greek reports the custom in the present.",
           "lineReview": [
             {
               "start": 0,
-              "incipit": "τὸ δὲ τεκμήριον ἐλαμβάνομεν ἐκ",
-              "finding": "The preserving speaker invokes Metrodorus’s Ionian history as evidence."
-            },
-            {
-              "start": 55,
-              "incipit": "ἱστορεῖ γὰρ ὅτι",
-              "finding": "A reporting clause introduces the recorded custom."
-            },
-            {
-              "start": 72,
               "incipit": "Σμυρναῖοι τὸ παλαιὸν Αἰολεῖς ὄντες",
               "finding": "The Smyrnaeans are identified as former Aeolians, and the divinity is named."
             },
             {
-              "start": 126,
+              "start": 53,
               "incipit": "ταῦρον μέλανα καὶ κατακόψαντες αὐτόδορον",
               "finding": "The account names a black bull and describes the hide and complete burning."
             }
           ]
         }
-      ]
+      ],
+      "contextOriginalSha256": "794eae2eb82fe782d7ee598e845b8c8224eafc590eda991c90468d3dc86093bc"
     },
     {
       "passage": "72-B-1",
@@ -63898,6 +63889,2856 @@
             "The comparison with ἄμεινον ἤ reaches back to εἰδέναι. Baccaris is an aromatic preparation in the context.",
             "Kaibel has the plural βακκάρεις, Gulick the singular. Both distinguish the adornment of the body at Sardis from custom in the Peloponnese.",
             "The quoted French in Remacle agrees with the parallel text in HODOI, Athenaeus 15.41."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-1",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-1#10-X-1",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L355-L364",
+      "originalSha256": "ee88757fd81a8e67ed6b08e48de5d18443d6e87201a0cbef92d43ba5a7560ae2",
+      "finding": "The optative γένοιτο introduces an imagined public taunt in the last line.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.47",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L355-L364"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-1",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L301-L311",
+          "translationSha256": "481dc23a5da3b7ea742b3ef2b6b3aa3dd0945273ff57c583eca427482fc0db74",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴην",
+              "finding": "The two island demonyms describe a change of citizenship."
+            }
+          ],
+          "lineReviewFinding": "First excerpt from Solon’s Salamis here. Hicks replaces the island names with a general description.",
+          "checks": [
+            "The two island demonyms describe a change of citizenship.",
+            "The optative γένοιτο introduces an imagined public taunt in the last line.",
+            "Σαλαμιναφετῶν compresses giving up Salamis into a name for the group. The word slave in Hicks is an expansion."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-1",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/22/mode/1up",
+          "translationSha256": "afeea7738f538d5ac3510337b50e0dff9f8ebbbee4b7cce83aa52fe04a117836",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴην",
+              "finding": "The four lines are printed on p. 22. The separate summons follows on the next page."
+            }
+          ],
+          "lineReviewFinding": "Apelt renders the references to Pholegandros and Sikinos collectively and turns the last line into a charge of flight.",
+          "checks": [
+            "The four lines are printed on p. 22. The separate summons follows on the next page.",
+            "Apelt groups the two island demonyms as kleine Kykladen and gives the taunt a singular subject.",
+            "Checked Heimatgefild and the last phrase aus Salamis floh in the scan."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-1",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#22",
+          "translationSha256": "a6f70b30c4ad450b4add74ce5884b574c6dfdfc3c6fae6c0a2e664762a18828b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴην",
+              "finding": "The first four lines end at the accusation of deserting Salamis. The later appeal to return is separate."
+            }
+          ],
+          "lineReviewFinding": "Zévort calls the imagined reproach insulting and keeps it as an internal quotation.",
+          "checks": [
+            "The first four lines end at the accusation of deserting Salamis. The later appeal to return is separate.",
+            "Both alternative birthplaces, the change of country and the charge against an Athenian are present.",
+            "The break after Sicine is a page break. The final line contains quoted words within the poem."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-1",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n52/mode/1up",
+          "translationSha256": "86c54d9023f7080973f46c9a5dc07c240d3e017c25530ce7d2065a7c8564942c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴην",
+              "finding": "The opening six lines end before Y despues and the next Salamis quotation."
+            }
+          ],
+          "lineReviewFinding": "Ortiz makes the implied reproach a pair of quoted lines after the colon.",
+          "checks": [
+            "The opening six lines end before Y despues and the next Salamis quotation.",
+            "The alternatives to Athens and the desire to change country lead to the reported reproach of abandoning Salamis.",
+            "The final two lines are in upright type. The scan confirms Siciníta and dexan."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-1",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "377d1b2a14de28af72e3a2059df9220608474de67b34180fb31bbc897e845cfd",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἴην",
+              "finding": "The opening five verse lines precede the separate quotation introduced by e dopo."
+            }
+          ],
+          "lineReviewFinding": "Lechi renders the abandonment of Salamis as flight from it.",
+          "checks": [
+            "The opening five verse lines precede the separate quotation introduced by e dopo.",
+            "The wish to exchange Athens for either island precedes the reproach that the Attic man abandoned Salamis.",
+            "The original scan confirms the five printed line endings sicinite, Atene, sorge, fuggia and Salamina."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-2",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-2#10-X-2",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L355-L364",
+      "originalSha256": "8eec7d5819648b27659468e34a12db36fd713e07478c813028006257725fa4d6",
+      "finding": "Both future participles give the purposes of going, to fight and to cast off shame.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.47",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L355-L364"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-2",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L301-L311",
+          "translationSha256": "9df952e1a1f4fc2eb4df8e125aeb68e3c512a7f3f571d6818ae65de32d794512",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴομεν",
+              "finding": "ἴομεν gives the summons in the first person plural."
+            }
+          ],
+          "lineReviewFinding": "Second excerpt from Salamis. Diogenes separates the quotations.",
+          "checks": [
+            "ἴομεν gives the summons in the first person plural.",
+            "Both future participles give the purposes of going, to fight and to cast off shame.",
+            "The adjective ἱμερτῆς carries the beloved island into line two. Fair fame is an addition in Hicks."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-2",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/23/mode/1up",
+          "translationSha256": "4b1be31affbd58d0c4c5424ebcd0a8227b5e63668d351b8c917ef6264319353d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴομεν",
+              "finding": "These are the two lines below Und weiter before the mention of the Chersonese."
+            }
+          ],
+          "lineReviewFinding": "Both lines of the separate call to fight are retained.",
+          "checks": [
+            "These are the two lines below Und weiter before the mention of the Chersonese.",
+            "The command names Salamis and the second line takes αἶσχος as a burden of guilt.",
+            "The top of p. 23 has lower-case nach following Auf! and the compressed form befrein."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-2",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#23",
+          "translationSha256": "2539652dd09353ace01eda62e3a0b9d725cf0d54cf01b922bbbb7fda1381b124",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴομεν",
+              "finding": "The two lines come after Et plus loin and before the narrative on the Chersonese."
+            }
+          ],
+          "lineReviewFinding": "Zévort renders fighting for the island as reconquering it.",
+          "checks": [
+            "The two lines come after Et plus loin and before the narrative on the Chersonese.",
+            "Allons captures the exhortation to fight for Salamis and secouer the removal of shame.",
+            "Removed the HTML indentation character before et at the second line break."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-2",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n52/mode/1up",
+          "translationSha256": "ed5662cfe65750a59946932d8a6852ef148de3cf678f3843a143c514018c1320",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴομεν",
+              "finding": "The second quotation starts at the bottom of page 27 and ends before the prose account of the Chersonese."
+            }
+          ],
+          "lineReviewFinding": "Ortiz renders ἱμερτῆς by the paired adjectives rica y preciosa.",
+          "checks": [
+            "The second quotation starts at the bottom of page 27 and ends before the prose account of the Chersonese.",
+            "The appeal to fight for Salamis includes the desired island and the need to wipe out disgrace.",
+            "Joined the first line to the two lines on page 28, retaining the spelling borron."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-2",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "86bad9d6695d30c178a859904b269d39e1eabee3280ffdc74168e2ee6a671ad1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἴομεν",
+              "finding": "The second quotation starts after e dopo and ends before the Chersonese narrative."
+            }
+          ],
+          "lineReviewFinding": "Lechi preserves the description of Salamis as a longed-for island.",
+          "checks": [
+            "The second quotation starts after e dopo and ends before the Chersonese narrative.",
+            "Andiam and si combatta give both the exhortation to go and the purpose of fighting for the island.",
+            "On page 26 Isola opens the second line, and the print gives si tolga."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-3",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-3#10-X-3",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L371-L374",
+      "originalSha256": "6b2876b274e4f52b149fba4fe4dfeb0b18fb5d6e8bf9ef4b08a75698234705dd",
+      "finding": "δείξει opens each verse. The audience is the citizens in the Greek, the world in Hicks.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.49",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L371-L374"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-3",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L317-L320",
+          "translationSha256": "28b3104c809ec8f2056aa0e064b17facdaba14bec00e6f891cda726daef3380d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δείξει",
+              "finding": "The speaker calls the madness his own, ἐμήν, with pointed irony."
+            }
+          ],
+          "lineReviewFinding": "An elegiac couplet attributed to Solon after his warning about Pisistratus.",
+          "checks": [
+            "The speaker calls the madness his own, ἐμήν, with pointed irony.",
+            "δείξει opens each verse. The audience is the citizens in the Greek, the world in Hicks.",
+            "The genitive absolute in the second verse makes truth the thing that comes into the open."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-3",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/24/mode/1up",
+          "translationSha256": "34ff20a707052abc34600bb9e027c4941ba4d33d4643ce06dec1d5f73a3151e1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δείξει",
+              "finding": "Only the reply following the charge of madness is included."
+            }
+          ],
+          "lineReviewFinding": "The printed inversion in Wahrheit is corrected.",
+          "checks": [
+            "Only the reply following the charge of madness is included.",
+            "Kurze Zeit renders βαιὸς χρόνος and mein Wahn retains the reference to the speaker.",
+            "The scan on p. 24 prints Warhheit. Corrected the transposed letters and rejoined Blick with the second verse."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-3",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#24",
+          "translationSha256": "fcc8a833b8088e086980adc1ce35e94469e48b5f77fd04a0997ed254190cf250",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δείξει",
+              "finding": "Only the reply to the charge of madness, before the next elegy."
+            }
+          ],
+          "lineReviewFinding": "Zévort repeats sauront, corresponding to the two uses of δείξει.",
+          "checks": [
+            "Only the reply to the charge of madness, before the next elegy.",
+            "The citizens, short interval, madness and public appearance of truth are in place.",
+            "Confirmed the HTML verse break after folie and the repeated sauront."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-3",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n54/mode/1up",
+          "translationSha256": "b8fc9eec20ed93a0e5fc4764b5e65716cda34598b235d3ce07acbca5ce1f9470",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δείξει",
+              "finding": "The two lines stand between the accusation of madness and the new heading for the elegy on tyranny."
+            }
+          ],
+          "lineReviewFinding": "Ortiz addresses the Athenians directly and condenses the repetition of δείξει.",
+          "checks": [
+            "The two lines stand between the accusation of madness and the new heading for the elegy on tyranny.",
+            "Breve tiempo matches βαιὸς χρόνος and demente the accusation of madness.",
+            "Confirmed the two italic lines ending in Atenienses and demente on the printed page."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-3",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "71ebc2d82059b3a0394deca9ed730f4541e87116eb22f16a7adf27e90fcb4da2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "δείξει",
+              "finding": "The three lines after the charge of madness end before the introduction to the next elegy."
+            }
+          ],
+          "lineReviewFinding": "Lechi gives truth an active role in revealing Solon’s supposed madness.",
+          "checks": [
+            "The three lines after the charge of madness end before the introduction to the next elegy.",
+            "Dimostrerà and dimostreralla reflect the repeated δείξει and the repeated object.",
+            "The page 27 scan confirms the three lines ending cittadini, vero and mezzo."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-4",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-4#10-X-4",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L376-L382",
+      "originalSha256": "229986c047c71a0394c794dfefac1d0a7a7c8d26895e90defbff4a045863d677",
+      "finding": "The city perishes through powerful men, while ἀϊδρίῃ explains the people’s fall into slavery.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.50",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L376-L382"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-4",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L321-L327",
+          "translationSha256": "6d078ba63c07f1d0451c1472b298f991385765ccb15ff1193a1e2b1a4d9a7ce0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐκ",
+              "finding": "The Greek moves from the cloud to the lightning, then from great men to the people."
+            }
+          ],
+          "lineReviewFinding": "Four verses quoted by Diogenes. Hicks reverses the order of the two weather images.",
+          "checks": [
+            "The Greek moves from the cloud to the lightning, then from great men to the people.",
+            "The city perishes through powerful men, while ἀϊδρίῃ explains the people’s fall into slavery.",
+            "μονάρχου governs δουλοσύνην across a verse boundary. The separate address to the homeland follows outside."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-4",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/24/mode/1up",
+          "translationSha256": "cff1cb5bc43f360d9291a375d77005e3fdb54b4af1c90898516e291d386d3f6a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐκ",
+              "finding": "The four verses between the prediction of tyranny and the account of its effect form the whole passage."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s last two lines render the political analogy freely.",
+          "checks": [
+            "The four verses between the prediction of tyranny and the account of its effect form the whole passage.",
+            "The snow, hail and lightning follow the Greek order. Apelt makes the cities plural and leaves the single ruler implicit.",
+            "Checked folget and the comma following Bürger against p. 24."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-4",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#24",
+          "translationSha256": "6147591ae436405c6166aafb1dcb44e69be92da1ef682be3f25bbeb9b2c599df",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐκ",
+              "finding": "All four lines precede the account of the armour laid down."
+            }
+          ],
+          "lineReviewFinding": "Zévort uses foudre for βροντή and makes the powerful man singular and the cities plural.",
+          "checks": [
+            "All four lines precede the account of the armour laid down.",
+            "The snow, hail and lightning precede the destruction of cities and enslavement to one master.",
+            "The three internal breaks in the linked edition follow grêle, enflammé and cités."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-4",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "23a86398908bbe078dc872ef53f312e14cf3b7447db538115dd6e9c413b0a6d1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐκ",
+              "finding": "All five Italian lines, ending before Solon lays down his arms."
+            }
+          ],
+          "lineReviewFinding": "Lechi renders the Greek city in the plural and expresses ignorance by stolta.",
+          "checks": [
+            "All five Italian lines, ending before Solon lays down his arms.",
+            "Snow and hail, lightning and thunder, the ruin of cities and enslavement to a single ruler retain their order.",
+            "The 1842 scan reads Gragnuola and potenti, correcting the transcription’s Grugnitola and polenti."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-5",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-5#10-X-5",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L388-L399",
+      "originalSha256": "463cc4438aef284a4f79b73fdb9bc9522bc3afe6ce89409b9fcea33d6de89c61",
+      "finding": "In the middle couplets ῥύσια is something given. A fox’s individual cunning contrasts with the crowd’s poor judgment.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.52",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L388-L399"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-5",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L330-L332",
+          "translationSha256": "65203146830836d8451f39865ee4116ca8279111c7382dff6df3a02ab6de99eb",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The opening forbids blaming the gods. αὐτοί returns the responsibility emphatically to the audience."
+            }
+          ],
+          "lineReviewFinding": "Eight elegiac verses quoted by Diogenes. The word for pledges follows the reading ῥύσια.",
+          "checks": [
+            "The opening forbids blaming the gods. αὐτοί returns the responsibility emphatically to the audience.",
+            "In the middle couplets ῥύσια is something given. A fox’s individual cunning contrasts with the crowd’s poor judgment.",
+            "The ending opposes attention to smooth speech and inattention to deeds. Hicks makes the unnamed recipients foes."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-5",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/25/mode/1up",
+          "translationSha256": "c4d71e42f98d67447019d591fdd54d5302559e49ee584faa657b4cb864851ab5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The eight lines begin at the top of p. 25 and end before So Solon and the letter."
+            }
+          ],
+          "lineReviewFinding": "All four couplets are present. Apelt uses Bürgen in his account of the pledges.",
+          "checks": [
+            "The eight lines begin at the top of p. 25 and end before So Solon and the letter.",
+            "The speaker shifts blame from gods to citizens, sets individual cunning against collective folly and opposes speech to deeds.",
+            "The scan distinguishes Euer in line two from Euere in line four. The fifth line ends in a comma."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-5",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#25",
+          "translationSha256": "3afd46179f228e5195879166bb8755b3d17cdb84a36053c157262ee441a04c7a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "Only the reproach addressed to the Athenians, before the letter of Peisistratus."
+            }
+          ],
+          "lineReviewFinding": "Zévort interprets ῥύσια as guards and makes the fox’s tracks a figure of individual cunning.",
+          "checks": [
+            "Only the reproach addressed to the Athenians, before the letter of Peisistratus.",
+            "The gods, grant of power, enslavement, individual foxlike cunning and the contrast of speech and deeds all appear.",
+            "The linked edition sets the entire passage in a single prose paragraph, without verse breaks."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-5",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "25cfe43d24ecc57914da5cf270379b2c4de30265c201f7d9cdb306b2189e456a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The nine verse lines extend from the warning against blaming the gods through the contrast with deeds, before Così Solone."
+            }
+          ],
+          "lineReviewFinding": "Lechi refers to the ruler in the singular and renders the granting of security as giving him power.",
+          "checks": [
+            "The nine verse lines extend from the warning against blaming the gods through the contrast with deeds, before Così Solone.",
+            "The gift of power, servitude, the fox’s tracks and collective folly all precede the contrast of words with deeds.",
+            "The original page 28 gives leggier and chè in the seventh line, correcting ìeggier and chi in the transcription."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-6",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-6#10-X-6",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L433-L446",
+      "originalSha256": "3abb4c0ec72df563f48cdfe9404101417e303858db7f99eb9992464edbe41377",
+      "finding": "The address Λιγυαστάδη belongs in the third line. Hicks paraphrases it without a name.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.61",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L433-L446"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-6",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L357-L365",
+          "translationSha256": "9386fb02a81a6f1dd8788a93568232e3a4d3b17b5a1da5b910805670f0b01e7c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The four lines begin with the reply, after the separate couplet by Mimnermus."
+            }
+          ],
+          "lineReviewFinding": "Diogenes quotes this elegy as Solon’s reply to a wish to die at sixty.",
+          "checks": [
+            "The four lines begin with the reply, after the separate couplet by Mimnermus.",
+            "The address Λιγυαστάδη belongs in the third line. Hicks paraphrases it without a name.",
+            "The final wish has eighty, ὀγδωκονταέτη, and retains the optative force of κίχοι."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-6",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/29/mode/1up",
+          "translationSha256": "44554903e82281d5152ba1b60f7a2ed6e8c0a899156052aaed05ea933f55d62f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "Only the four lines of the reply are included. The couplet above wishes for death at sixty."
+            }
+          ],
+          "lineReviewFinding": "Apelt gives a free verse rendering of death as a god’s arrow.",
+          "checks": [
+            "Only the four lines of the reply are included. The couplet above wishes for death at sixty.",
+            "The address Λιγυαστάδη becomes Meister des Sanges and the final wish names the eightieth year.",
+            "The scan confirms Vertraun and Pfeile. The footnote after Sanges and the letter spacing of achtzigsten are omitted."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-6",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#29",
+          "translationSha256": "6cbfd151c71029174dd4ed9be83f4625fe9a2c35692d8628778dc5bf6bd984d7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "Solon’s answer alone, excluding the sixty-year wish."
+            }
+          ],
+          "lineReviewFinding": "Zévort omits the vocative Ligyastades.",
+          "checks": [
+            "Solon’s answer alone, excluding the sixty-year wish.",
+            "The replacement number is eighty, not sixty.",
+            "Located the complete French wording from Si through ans on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-6",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n60/mode/1up",
+          "translationSha256": "0e7990f9ccfe5c63aff6d9970f20c26caa6c6b2494ecfcebfd990fb8e50d63bf",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "Starts with the reply, omitting the previous speaker’s wish."
+            }
+          ],
+          "lineReviewFinding": "Ortiz identifies Ligyastades by name as Mimnermus.",
+          "checks": [
+            "Starts with the reply, omitting the previous speaker’s wish.",
+            "Mimnermo identifies the addressee, and ochenta renders ὀγδωκονταέτη.",
+            "The final line in upright type still belongs to the answer on page 35."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-6",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "6637095373c846076443de85ce1194c4e8829f022030d931a1dff51e58f197ca",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀλλʼ",
+              "finding": "The five Italian verse lines after the rebuke belong to Solon alone."
+            }
+          ],
+          "lineReviewFinding": "Lechi uses con baldanza in place of the Greek vocative Ligyastades.",
+          "checks": [
+            "The five Italian verse lines after the rebuke belong to Solon alone.",
+            "The request to erase and rewrite ends with the change to eighty years.",
+            "The scan confirms fede in place of fide at the beginning of the reply."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-7",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-7#10-X-7",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L433-L446",
+      "originalSha256": "f7edc7993a50d4f7c18d53c63fab6e0d62e8fa34d6ee26d96cf6c1b59dbf94fe",
+      "finding": "The bright face contrasts with hidden hatred. διχόμυθος belongs to the tongue, μελανῆς to the mind.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.61",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L433-L446"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-7",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L357-L365",
+          "translationSha256": "252ac47ebe43abd2b8e34bbe4e3a91106e06e6b86eef2f112125fe433f3178d7",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πεφυλαγμένος",
+              "finding": "The warning starts with πεφυλαγμένος, after the attribution to the singer."
+            }
+          ],
+          "lineReviewFinding": "A song attributed to Solon.",
+          "checks": [
+            "The warning starts with πεφυλαγμένος, after the attribution to the singer.",
+            "The bright face contrasts with hidden hatred. διχόμυθος belongs to the tongue, μελανῆς to the mind.",
+            "Hicks also closes on the dark interior. The list of works lies outside the quotation."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-7",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/29/mode/1up",
+          "translationSha256": "150959e2fbc6c241eccd0701a5cd1f0efa5baaf825c7eb3b4626fb89d0891606",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πεφυλαγμένος",
+              "finding": "The poem begins below the reply to Mimnermus and ends before the catalogue of writings."
+            }
+          ],
+          "lineReviewFinding": "The final line combines both parts of the description of the voice.",
+          "checks": [
+            "The poem begins below the reply to Mimnermus and ends before the catalogue of writings.",
+            "The friendly look contrasts with hatred in the heart. Zweizüngig and finsterer Brust carry the last two images.",
+            "Checked the five printed lines on p. 29. Joined the last two and lowercased the conjunction at the join."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-7",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#29",
+          "translationSha256": "a9ba1588fa797fb3b71b1a86c1779fef6bdf3727ba8354c6393a909d8023e1b0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πεφυλαγμένος",
+              "finding": "The whole song before the works list."
+            }
+          ],
+          "lineReviewFinding": "Zévort pictures the hidden hostility as a sharp dart.",
+          "checks": [
+            "The whole song before the works list.",
+            "The open face masks the heart, and double speech closes the song.",
+            "Located the complete French wording from Observe through pensées on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-7",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n60/mode/1up",
+          "translationSha256": "60eca43a45c242e6dd245709f765f25807e48585797af435b609c8c68a5eff15",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πεφυλαγμένος",
+              "finding": "The five lines precede the catalogue of works."
+            }
+          ],
+          "lineReviewFinding": "Ortiz contrasts clear words with the dark mind that produces them.",
+          "checks": [
+            "The five lines precede the catalogue of works.",
+            "The friendly face, hidden falsehood and double tongue match the lyric.",
+            "The scan confirms Exâmina with circumflex and obscuro in the last line."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-7",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "de9f88883945a005a6c561669609afd02756c1ff4622ed7d774959d9717ff50f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "πεφυλαγμένος",
+              "finding": "The four lines come between the introduction to the songs and the list of works."
+            }
+          ],
+          "lineReviewFinding": "Lechi renders the dark mind as negra cura.",
+          "checks": [
+            "The four lines come between the introduction to the songs and the list of works.",
+            "The hidden hatred, cheerful face and double tongue all appear.",
+            "The original page and independent OCR give ti guarda in the first line."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-8",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-8#10-X-8",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L499-L501",
+      "originalSha256": "a01f898e6a29eec9435f66b1ff2a7246905aeed1d8c2353e1834cb848cbd6883",
+      "finding": "The repeated ἐν reverses the roles of the tests. Gold now tests the human mind.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.71",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L499-L501"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-8",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L406-L408",
+          "translationSha256": "15b57018f06b117df49713ab959b81c060188750caf8eded45dc9e4399026103",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "The verse first treats gold as the thing tested on stone."
+            }
+          ],
+          "lineReviewFinding": "A song attributed to Chilon.",
+          "checks": [
+            "The verse first treats gold as the thing tested on stone.",
+            "The repeated ἐν reverses the roles of the tests. Gold now tests the human mind.",
+            "Both ἀγαθῶν and κακῶν modify the men. The autobiographical anecdote falls outside the song."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-8",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/34/mode/1up",
+          "translationSha256": "9a23d78adf5edbc424cb5fcc9e83b46928779e1321212dba5d58afb56674f825",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "Only the song before the anecdote of Chilon in old age is included."
+            }
+          ],
+          "lineReviewFinding": "The two tests occupy two lines each.",
+          "checks": [
+            "Only the song before the anecdote of Chilon in old age is included.",
+            "The first test uses stones on gold. Gold becomes the test of people in the second half.",
+            "Checked Schleifsteinen and Sinnesart on p. 34. The prose printing is divided at the corresponding Greek clauses."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-8",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#33",
+          "translationSha256": "4e55f617230dbd5351e894139115627a59b0cbcc0df5e8eb5a94f5ff920371c1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "Only the gold song, before the recollection in old age."
+            }
+          ],
+          "lineReviewFinding": "Zévort gives the song as a single sentence.",
+          "checks": [
+            "Only the gold song, before the recollection in old age.",
+            "A stone tests gold, then gold tests people.",
+            "Located the complete French wording from La through méchants on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-8",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n67/mode/1up",
+          "translationSha256": "c01196ee80b710e2ca7b0f907ea52e5fb54e0c09011368c26059d42b57da0453",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "Only the touchstone song, before the narrative on old age."
+            }
+          ],
+          "lineReviewFinding": "The Spanish comparison measures purity in carats.",
+          "checks": [
+            "Only the touchstone song, before the narrative on old age.",
+            "First the stone tests gold, then gold tests the quality of the person.",
+            "Checked the circumflex in exâmina and the spelling quilates in the scan."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-8",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Chilone",
+          "translationSha256": "075d83a612f2d96286be46a58491e10f258660913ae321478d14081de8612ee0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐν",
+              "finding": "The three verse lines end before the anecdote of Chilon in old age."
+            }
+          ],
+          "lineReviewFinding": "The displayed text corrects the agreement of the opening article with coti.",
+          "checks": [
+            "The three verse lines end before the anecdote of Chilon in old age.",
+            "First stones test gold, then gold reveals whether people are good or bad.",
+            "The first line prints la before the feminine plural sassee coti. The article has been corrected to le."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-9",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-9#10-X-9",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L539-L548",
+      "originalSha256": "790ba8d2d7c955fcd51565c0db5d5bb3e2b37e450179cc25a98fd004044fc24e",
+      "finding": "πιστὸν οὐδέν denies that any of his speech can be trusted.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.78",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L539-L548"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-9",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L436-L442",
+          "translationSha256": "9e1f2fc447e98b267e228178095eb3667c1c4f51d3b6f8abbd0634ab444e93de",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔχοντα",
+              "finding": "The image is the archer walking towards a bad man, φῶτα κακόν."
+            }
+          ],
+          "lineReviewFinding": "A song attributed to Pittacus.",
+          "checks": [
+            "The image is the archer walking towards a bad man, φῶτα κακόν.",
+            "πιστὸν οὐδέν denies that any of his speech can be trusted.",
+            "The last phrase places divided intent in the heart. Hicks interprets it as deceit."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-9",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/38/mode/1up",
+          "translationSha256": "daad291e5113ccc036a22005bce8629dcfd63f5453995b5738d7677f3dd2367d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔχοντα",
+              "finding": "The five printed lines fall between the introduction to the song and the account of the elegies."
+            }
+          ],
+          "lineReviewFinding": "The final relative clause remains attached to Worte.",
+          "checks": [
+            "The five printed lines fall between the introduction to the song and the account of the elegies.",
+            "The opening image and the contrast of tongue and heart are retained. The German takes διχόθυμον to imply deceit.",
+            "Verified Wohlbewehrt and Verläßliches on p. 38. Joined the last two lines with the relative pronoun in lower case."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-9",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#37",
+          "translationSha256": "080a67d0d75ff148df8b630bd8be4ac7bcfe5d70e1e5b3cfc0e528648dd858e5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔχοντα",
+              "finding": "The entire lyric, before the number of elegiac lines."
+            }
+          ],
+          "lineReviewFinding": "Zévort gives arrows and quiver in the opening image.",
+          "checks": [
+            "The entire lyric, before the number of elegiac lines.",
+            "The pursuit of the wicked is followed by double speech and thought.",
+            "Located the complete French wording from Il through pensée on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-9",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n72/mode/1up",
+          "translationSha256": "f7f763781b6a6e94f16eb1bb45a6ab9b9b66e17d91c092e5d79c6a48ea954d70",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔχοντα",
+              "finding": "Four verse lines before the account of the elegies."
+            }
+          ],
+          "lineReviewFinding": "Ortiz condenses the particular equipment into bien armado.",
+          "checks": [
+            "Four verse lines before the account of the elegies.",
+            "The first couplet concerns confronting the wicked, the second dishonesty of tongue and heart.",
+            "The scan clearly shows quantas and the rhyme veces and dobleces."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-9",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Pittaco",
+          "translationSha256": "6a8d710f9cee93951dac019d890717a3892983d7fd37f176015e070f8cee4f51",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἔχοντα",
+              "finding": "The whole five-line song before the mention of the elegy."
+            }
+          ],
+          "lineReviewFinding": "Lechi keeps the bow and the quiver that holds the arrows.",
+          "checks": [
+            "The whole five-line song before the mention of the elegy.",
+            "The bow and quiver open the song, and the heart concealing a double thought closes it.",
+            "The type gives dèi for the verb in the first line. The line endings are faretra, uomo, mai, lingua and asconde."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-10",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-10#10-X-10",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L595-L609",
+      "originalSha256": "12bd492d61614dbb2cac9775545f8de306ead65e1e52c7c3ac73795e7bc99168",
+      "finding": "The conditional αἴ κε μένῃς concerns dwelling in the city. πλείσταν intensifies χάριν.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.85",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L595-L609"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-10",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L478-L491",
+          "translationSha256": "0b8445261e3f925b528877c237186c9201682f335d518064a796de2f07a4901e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀστοῖσιν",
+              "finding": "The song begins after the epitaphs, at ἀστοῖσιν. The uncertain place follows πόλει."
+            }
+          ],
+          "lineReviewFinding": "Diogenes gives this as a song of Bias. The gap follows the mark in the Greek and the ellipsis in Hicks.",
+          "checks": [
+            "The song begins after the epitaphs, at ἀστοῖσιν. The uncertain place follows πόλει.",
+            "The conditional αἴ κε μένῃς concerns dwelling in the city. πλείσταν intensifies χάριν.",
+            "The second half retains both the flash of ἐξέλαμψεν and the ruin it brings."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-10",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/42/mode/1up",
+          "translationSha256": "800b0095015718e24291be1f90048bc2f75cdb324888d113aae8916049091a26",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀστοῖσιν",
+              "finding": "The passage begins on p. 42 and ends at Schaden before the separate contrast with bodily strength."
+            }
+          ],
+          "lineReviewFinding": "Apelt has a continuous phrase about whichever city one inhabits.",
+          "checks": [
+            "The passage begins on p. 42 and ends at Schaden before the separate contrast with bodily strength.",
+            "The first half concerns gratitude. Apelt supplies continuous sense where the displayed Greek has an uncertain place after πόλει.",
+            "Confirmed the singular führt and the phrase schwerem Schaden on the scan. Divided the prose into four corresponding units."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-10",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#41",
+          "translationSha256": "528070c5fe34a3cd9fad5ea12b3dcfcc09e44fbe61c33df0aad80bd5d88451e9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀστοῖσιν",
+              "finding": "Bias’ song begins after the reference to Ionia and ends before the maxims on strength."
+            }
+          ],
+          "lineReviewFinding": "Zévort renders the song as two prose sentences.",
+          "checks": [
+            "Bias’ song begins after the reference to Ionia and ends before the maxims on strength.",
+            "Affability wins favour and arrogant conduct causes disaster. Souvent retains πολλάκι.",
+            "Checked the prose block on page 41 and removed the note marker after monde."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-10",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n76/mode/1up",
+          "translationSha256": "c3112dfe1ed00c064c0b7108c7b4d4be48993dfbf678236f8d28c473eee35b77",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀστοῖσιν",
+              "finding": "The five lines follow the mention of the poem on Ionia and precede the sayings on strength."
+            }
+          ],
+          "lineReviewFinding": "Ortiz strengthens πολλάκι from often to always.",
+          "checks": [
+            "The five lines follow the mention of the poem on Ionia and precede the sayings on strength.",
+            "The call to please fellow citizens is followed by the damage caused by arrogance.",
+            "The first two lines end in procura and conciudadanos. The scan confirms siempre in the last line."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-10",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Biante",
+          "translationSha256": "bbf631694ee5b55201d78bc9a445478f23fa9743de858ed6a677014c15d13e00",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀστοῖσιν",
+              "finding": "The four lines come after the two epitaphs and the notice on Ionia, before the sayings on strength."
+            }
+          ],
+          "lineReviewFinding": "Lechi retains the frequency of ruin caused by arrogance.",
+          "checks": [
+            "The four lines come after the two epitaphs and the notice on Ionia, before the sayings on strength.",
+            "Tutti retains the reference to all citizens, with spesso corresponding to πολλάκι in the caution against arrogance.",
+            "Page 48 reads della cittade, correcting the transcription’s detta cittade."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-11",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-11#10-X-11",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658",
+      "originalSha256": "f578f72d47af96083919cf74610698b79c61132f6849aa2053bcab09482591b3",
+      "finding": "The Greek and Hicks both read twice thirty for each son, divided into two colours.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.91",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-11",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L511-L514",
+          "translationSha256": "b7e91a14a9786cb7f35ab344facd5d8769cd599f9f86a25fdeb6c08f9b09ca1d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἷς",
+              "finding": "The masculine father and sons are followed by feminine participles for the daughters."
+            }
+          ],
+          "lineReviewFinding": "Diogenes introduces the riddle in 1.90, citing Pamphila’s Memoirs.",
+          "checks": [
+            "The masculine father and sons are followed by feminine participles for the daughters.",
+            "The Greek and Hicks both read twice thirty for each son, divided into two colours.",
+            "The last line retains both immortality and death. The prose solution is outside the riddle."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-11",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/44/mode/1up",
+          "translationSha256": "838779e1b723933de9e5543ebfbbb56999a0d6e6f27e3abbb80fa3d7fd6143a0",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἷς",
+              "finding": "The four lines start after the mention of Pamphila and end before the printed solution."
+            }
+          ],
+          "lineReviewFinding": "Apelt uses Kinder in the first line and leaves the solution outside the riddle.",
+          "checks": [
+            "The four lines start after the mention of Pamphila and end before the printed solution.",
+            "The sequence one, twelve and twice thirty precedes the contrasting colours and the paradox of immortality.",
+            "Verified the four verse lines on p. 44, including Aussehn and schaun. Normalized spacing in einer."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-11",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#44",
+          "translationSha256": "5ca73a38dbb7d863d1baa4c21747a0d4962fae861596e07cac97c0ab3c941311",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἷς",
+              "finding": "The riddle alone, before the answer."
+            }
+          ],
+          "lineReviewFinding": "Zévort renders the contrast of white and black as blond and dark.",
+          "checks": [
+            "The riddle alone, before the answer.",
+            "Twelve children each have sixty daughters and all the immortals perish.",
+            "Located the complete French wording from Un through tour on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-11",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Cleobulo",
+          "translationSha256": "9f7f800e301092d73561adfe0328c4c411408450493ca4c9f3b15d4287fe9a58",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἷς",
+              "finding": "Only the four verse lines before the solution."
+            }
+          ],
+          "lineReviewFinding": "Lechi preserves the count of twice thirty daughters.",
+          "checks": [
+            "Only the four verse lines before the solution.",
+            "Twelve sons, twice thirty daughters, white and black, immortality and death are all present.",
+            "The four verse endings in the transclusion are essi, diverso, quelle and muore."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-12",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-12#10-X-12",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658",
+      "originalSha256": "8c2a9864814dafc16e3d535c818d8c6ee912faeb4c307a389adc5fcc76406170",
+      "finding": "The first contrast sets an excess of words against καιρός, the opportune moment.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.91",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L650-L658"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-12",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L511-L514",
+          "translationSha256": "4439350413b3297bc05437e98dcac76140ef3883016457be324ef8e47a405cfd",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀμουσία",
+              "finding": "The introduction of the song separates it from the solution to the riddle."
+            }
+          ],
+          "lineReviewFinding": "A song attributed to Cleobulus.",
+          "checks": [
+            "The introduction of the song separates it from the solution to the riddle.",
+            "The first contrast sets an excess of words against καιρός, the opportune moment.",
+            "The last injunction has third-person γινέσθω where Hicks continues in the second person."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-12",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/44/mode/1up",
+          "translationSha256": "fff35a3a7a2e46586ed541ccc4f60b5de2f8e3a6145ae0fc9020b59e4cd98374",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀμουσία",
+              "finding": "The saying follows the solution of the riddle and ends before the advice on daughters."
+            }
+          ],
+          "lineReviewFinding": "Apelt’s last line takes the closing words as advice about giving thanks.",
+          "checks": [
+            "The saying follows the solution of the riddle and ends before the advice on daughters.",
+            "Apelt’s der rechte Zeitpunkt answers to καιρός. His final clause concerns gratitude, a different sense from the displayed ἄχαρις.",
+            "Checked the final sentence before note 51 on p. 44. Apelt’s paragraph is divided at the four Greek units."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-12",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#44",
+          "translationSha256": "97a3392519724373968c181679352530d19630d394372c06125e8409de93561b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀμουσία",
+              "finding": "The song after the solution to the riddle."
+            }
+          ],
+          "lineReviewFinding": "Zévort expresses καιρός as speaking at the right moment.",
+          "checks": [
+            "The song after the solution to the riddle.",
+            "Excess talk and timing precede the warning against vanity and ingratitude.",
+            "Located the complete French wording from L’ignorance through ingrat on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-12",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n80/mode/1up",
+          "translationSha256": "381b0aac1c3e9b6c57c2c09d7708be55fc700413a87a5c89e4ea5abd36a09708",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀμουσία",
+              "finding": "The song begins after the riddle and ends before advice on daughters."
+            }
+          ],
+          "lineReviewFinding": "Ortiz joins the right occasion with the exhortation to do something noble.",
+          "checks": [
+            "The song begins after the riddle and ends before advice on daughters.",
+            "Ignorance and talk open the song, and vanity and ingratitude close it in reverse order.",
+            "The first line appears beneath the riddle on page 55 and the following four lines on page 56."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-12",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Cleobulo",
+          "translationSha256": "b5c17ad59a23135ca45b19ff4b3c60296e1bfe2af61732b00fb1bce9deeb24dc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Ἀμουσία",
+              "finding": "Begins after the heading, ends before the separate advice on daughters."
+            }
+          ],
+          "lineReviewFinding": "Lechi gives the lyric in prose.",
+          "checks": [
+            "Begins after the heading, ends before the separate advice on daughters.",
+            "Ignorance and chattering lead to the right occasion and the warning against vanity and ingratitude.",
+            "The second injunction closes with pregevole. The original runs the maxims together with dashes."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-13",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-13#10-X-13",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L428-L431",
+      "originalSha256": "263e1e95f6122260b25156bd3774045f02b97d04a479d488ce72a94d9080f9e3",
+      "finding": "The contrast between τὰ ἥδιστα and τὰ ἄριστα concerns giving advice, with no recipient specified.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.60",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L428-L431"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-13",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L353-L356",
+          "translationSha256": "1b3dea3e03b392f195c23531111e9450bb6a243ed6e3d2b02d1e63aa0739ba19",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλοκἀγαθίαν",
+              "finding": "The series begins at καλοκἀγαθίαν and closes with the paired duties to gods and parents."
+            }
+          ],
+          "lineReviewFinding": "Diogenes cites Apollodorus for these precepts attributed to Solon.",
+          "checks": [
+            "The series begins at καλοκἀγαθίαν and closes with the paired duties to gods and parents.",
+            "The contrast between τὰ ἥδιστα and τὰ ἄριστα concerns giving advice, with no recipient specified.",
+            "The injunction against lying and the two stages of friendship both survive. The next lines belong to Mimnermus."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-13",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/28/mode/1up",
+          "translationSha256": "d7fa5d9019ad482c5fdeb259f41ecf474b6f6fe7e28aad29b6c777b5d27a1ecb",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλοκἀγαθίαν",
+              "finding": "Begins after Apollodorus and ends before the passage on Mimnermus."
+            }
+          ],
+          "lineReviewFinding": "Apelt preserves the full sequence from character to reverence for parents.",
+          "checks": [
+            "Begins after Apollodorus and ends before the passage on Mimnermus.",
+            "The comparison with the oath, the two stages of friendship and the closing pair of duties follow the Greek.",
+            "Checked ernste Ziele and Erst dann herrsche against the damaged OCR at the bottom of p. 28."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-13",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#28",
+          "translationSha256": "9c13720434888b0c05c463ca01cd8342c4b1bed71a256156c80c5f761e26ad60",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλοκἀγαθίαν",
+              "finding": "Begins after Apollodorus and ends before Mimnermus."
+            }
+          ],
+          "lineReviewFinding": "Zévort keeps all ten injunctions, including the prohibition on lying.",
+          "checks": [
+            "Begins after Apollodorus and ends before Mimnermus.",
+            "Probity precedes oaths, friends precede command, gods precede parents.",
+            "Located the complete French wording from Ayez through parents on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-13",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "271e2cfba0f87719514ef291e1de04705daf8b14bdf31d15b1da3dd92f1bee48",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλοκἀγαθίαν",
+              "finding": "The injunctions begin after Apollodorus and finish before the poem by Mimnermus."
+            }
+          ],
+          "lineReviewFinding": "Lechi interprets τὰ σπουδαῖα as noble things.",
+          "checks": [
+            "The injunctions begin after Apollodorus and finish before the poem by Mimnermus.",
+            "All ten precepts follow in order, including the prohibition on lying and the distinction between pleasing and good advice.",
+            "The page 32 scan reads preclare, divided across lines. The digital text misreads preclate."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-14",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-14#10-X-14",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L456-L464",
+      "originalSha256": "c8d36e4ed738ba8fce265c533ca9be6475c9e58fdfad87cb67460737d8204ab1",
+      "finding": "διʼ αὐτὸ τοῦτο stresses the very point his interlocutor makes.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.63",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L456-L464"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-14",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L373-L380",
+          "translationSha256": "aeabc64c746c865a7220ac73548425c3fe801f8eeb8d9cdadbc57169122cec19",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "The change to first person in ἀνύτω marks the end of Solon’s reply."
+            }
+          ],
+          "lineReviewFinding": "Diogenes cites Dioscurides for this reply to someone who told Solon that weeping for his son was useless.",
+          "checks": [
+            "The change to first person in ἀνύτω marks the end of Solon’s reply.",
+            "διʼ αὐτὸ τοῦτο stresses the very point his interlocutor makes.",
+            "The other speaker’s words and the note on Solon’s letters are both outside the response."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-14",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/30/mode/1up",
+          "translationSha256": "b1b8d6856d4fa3b2d0290dd8e8107ae013e7838d7d2b085c68db544a77cebd95",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "Only the first-person reply is extracted after the objection Damit erreichst du nichts."
+            }
+          ],
+          "lineReviewFinding": "The other speaker’s objection and the introduction to the letters are excluded.",
+          "checks": [
+            "Only the first-person reply is extracted after the objection Damit erreichst du nichts.",
+            "Eben deshalb conveys the emphasis of διʼ αὐτὸ δὲ τοῦτο. The reason is the speaker’s own inability to achieve anything.",
+            "Verified the comma before weil and the first person erreiche on p. 30."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-14",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#30",
+          "translationSha256": "0ddd656e916df0942e82e9bc6f6608606e43e959ec503ed737df14cbd3b8534c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "The reply starts after the other speaker’s objection that tears are useless."
+            }
+          ],
+          "lineReviewFinding": "Elles refers to the tears named by the previous speaker.",
+          "checks": [
+            "The reply starts after the other speaker’s objection that tears are useless.",
+            "Pour cela même preserves the emphatic reason for weeping, and inutiles supplies the futility.",
+            "The reporting words répondit-il interrupt the reply in print and are omitted here."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-14",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n62/mode/1up",
+          "translationSha256": "f6da0a80598cd141b7bc8cc432d4220b819dac3d73aae6d44b49c7cc49f8d264",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "Only the italic reply before note 13 and the heading for letters."
+            }
+          ],
+          "lineReviewFinding": "Ortiz retains the first person and the paradoxical reason for weeping.",
+          "checks": [
+            "Only the italic reply before note 13 and the heading for letters.",
+            "Por eso mismo gives the emphasis of διʼ αὐτὸ δὲ τοῦτο and de nada the pointlessness of weeping.",
+            "Checked the wording across two lines of page 37 and excluded the translator’s explanatory note."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-14",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Solone",
+          "translationSha256": "342fa3f5b12f0c68374a310c05b72b082f4f7e03cd27e8d1d92491b595b46318",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διʼ",
+              "finding": "Only the reply following rispondesse, excluding the previous speaker’s objection."
+            }
+          ],
+          "lineReviewFinding": "The Italian retains both the paradox and the speaker’s first person.",
+          "checks": [
+            "Only the reply following rispondesse, excluding the previous speaker’s objection.",
+            "Per ciò stesso emphasizes the reason and non mi giova the futility of weeping.",
+            "The printed reply spans two lines on page 34 just before the letters."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-15",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-15#10-X-15",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L493-L494",
+      "originalSha256": "a81f2b9ea15dad8965e8b1c48802fa91f9cd414918d1e858216b4215d381fa81",
+      "finding": "The editorial brackets apply only to the ability expressed by δύνασθαι.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.69",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L493-L494"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-15",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L402-L403",
+          "translationSha256": "2a4bede9af2390619909f792e6a893a140fbbbf32e77df948664d8dafb2e30d2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "The question τί δύσκολον stands outside the three coordinated replies."
+            }
+          ],
+          "lineReviewFinding": "Three answers attributed to Chilon. The Greek editor brackets δύνασθαι.",
+          "checks": [
+            "The question τί δύσκολον stands outside the three coordinated replies.",
+            "The editorial brackets apply only to the ability expressed by δύνασθαι.",
+            "The last phrase concerns suffering a wrong, not inflicting one. Hicks includes the bracketed verb."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-15",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/33/mode/1up",
+          "translationSha256": "68275114bf00e54c97b2be02e202d2a3b3a7192addfa2e98876663c586800663",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "Starts after Was ist schwer? and stops before the next list of rules."
+            }
+          ],
+          "lineReviewFinding": "Apelt includes the verb of ability in his final answer.",
+          "checks": [
+            "Starts after Was ist schwer? and stops before the next list of rules.",
+            "The three answers concern secrecy, leisure and endurance of wrong. Imstande sein corresponds to the bracketed δύνασθαι.",
+            "Checked the printed imstande sein and widerfahrenes at the bottom of p. 33."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-15",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#33",
+          "translationSha256": "6e699e7db5b9c7e2a63dd849bf251f77baad9d92668694f119ad5f396881f2e5",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "The reply about difficult things only."
+            }
+          ],
+          "lineReviewFinding": "Zévort takes σχολή broadly as time.",
+          "checks": [
+            "The reply about difficult things only.",
+            "Secrecy, use of time and enduring injustice remain in order.",
+            "Located the complete French wording from Taire through injustice on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-15",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n66/mode/1up",
+          "translationSha256": "85392c4ef22dc48ccd8e32f2aafac6be9c2b3d70c5b21b0e7422fc043f03ffd3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "The threefold reply ends before the introduction to the precepts."
+            }
+          ],
+          "lineReviewFinding": "Each of the three tasks is an infinitive in Spanish.",
+          "checks": [
+            "The threefold reply ends before the introduction to the precepts.",
+            "Ocio renders σχολή and sufrir injurias expresses enduring wrong.",
+            "The 1792 page splits guardar and injurias at line ends."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-15",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Chilone",
+          "translationSha256": "fff8ca430ea060fefe9c1b673b5cc344baef4dc25b11e42e1e39b8fe4b502d45",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τὸ",
+              "finding": "The reply on difficulties ends before the separate list of precepts."
+            }
+          ],
+          "lineReviewFinding": "Poter comportare spells out the ability to bear wrongs.",
+          "checks": [
+            "The reply on difficulties ends before the separate list of precepts.",
+            "Secrecy, leisure and endurance of wrongs are retained.",
+            "The three infinitives appear before the break to page 38."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-16",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-16#10-X-16",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L493-L497",
+      "originalSha256": "717629df007025f4236969269ff5d7d7d717051d3e3b2be1b47e17a8387ae4ed",
+      "finding": "ἅπαξ contrasts one pang with lifelong pain, and the next comparison sets respect above fear.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.69–70",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L493-L497"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-16",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L402-L405",
+          "translationSha256": "fc4ea0b9af1efe1df75aef6cedb062bf810b08713ca7d78d6914c372ee5b725e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γλώττης",
+              "finding": "Both sections are joined because the Greek and Hicks put the advice on neighbours on opposite sides of the break."
+            }
+          ],
+          "lineReviewFinding": "Precepts attributed to Chilon. Hicks gives the maxim on the dead in Latin.",
+          "checks": [
+            "Both sections are joined because the Greek and Hicks put the advice on neighbours on opposite sides of the break.",
+            "ἅπαξ contrasts one pang with lifelong pain, and the next comparison sets respect above fear.",
+            "The admonition about threats retains the ancient speaker’s judgment. The final pair concerns law and calm, before the song."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-16",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/33/mode/1up",
+          "translationSha256": "b66698c1b3a126d25be064fdb16fe8995c5e60074fa0e1d6b5d6d22fd1a25d6c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γλώττης",
+              "finding": "Begins with γλώττης κρατεῖν and ends with ἠρεμίᾳ χρῆσθαι before the song about gold."
+            }
+          ],
+          "lineReviewFinding": "Apelt renders μανικόν freely as stürmische Erregung.",
+          "checks": [
+            "Begins with γλώττης κρατεῖν and ends with ἠρεμίᾳ χρῆσθαι before the song about gold.",
+            "The counsel on friends, loss and gain, respect and fear, household, speech, anger and conduct all appear in sequence.",
+            "Joined nachzu- and sagen across the page turn. Verified Verwünsche, Beim Reden and Befleißige on p. 34."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-16",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#33",
+          "translationSha256": "35a877725f3a86a4dcebc4a2075459510f0dd4c27103d30a3e8b18762abbc87a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γλώττης",
+              "finding": "From restraint at a feast to quiet living."
+            }
+          ],
+          "lineReviewFinding": "Zévort takes εὐτελῆ as a suitable marriage, where the Greek recommends simplicity.",
+          "checks": [
+            "From restraint at a feast to quiet living.",
+            "The loss and unjust gain, tongue and mind, gesture and law pairs all occur.",
+            "Located the complete French wording from Retenez through paisible on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-16",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n66/mode/1up",
+          "translationSha256": "dc9aefa8ce71d2a9872b7474f7ebef43a2a9c8686722185523332e5676f3682f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γλώττης",
+              "finding": "From restraint of the tongue to the last injunction before the song."
+            }
+          ],
+          "lineReviewFinding": "Ortiz reads the closing ἠρεμία as solitude.",
+          "checks": [
+            "From restraint of the tongue to the last injunction before the song.",
+            "Sin pompa reflects εὐτελῆ. The contrast between a single loss and lasting shame precedes the advice to the powerful.",
+            "The clause beginning el poderoso sea humano continues on page 42 with para que los proximos."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-16",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Chilone",
+          "translationSha256": "2f64ed24d235aa25e044231f34b298c7b654f2cd9a0d277c5416fa6e95861ab1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "γλώττης",
+              "finding": "From the injunction on the tongue to the advice on repose."
+            }
+          ],
+          "lineReviewFinding": "Lechi uses riposo for ἠρεμία.",
+          "checks": [
+            "From the injunction on the tongue to the advice on repose.",
+            "Loss and lasting shame, governing one’s home, anger and divination all remain in sequence.",
+            "The printed page 38 has dimenare, matching the singular addressee, where the transcription reads dimenate."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-17",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-17#10-X-17",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L508-L520",
+      "originalSha256": "dfcc162bad522dd40a4e3933f4578c7e372a43333d774112610390381cdf6a2b",
+      "finding": "ἐγγύα concerns acting as guarantor. πάρα makes ruin close at hand.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.73",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L508-L520"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-17",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L413-L423",
+          "translationSha256": "4164877e13ca543fcb1f86afc0681b866fe8024a370de52a40565e5f621d07ff",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγύα,",
+              "finding": "The two clauses alone follow ἀπεφθέγξατο."
+            }
+          ],
+          "lineReviewFinding": "A Delphic maxim attributed here to Chilon.",
+          "checks": [
+            "The two clauses alone follow ἀπεφθέγξατο.",
+            "ἐγγύα concerns acting as guarantor. πάρα makes ruin close at hand.",
+            "The letter following the maxim is a separate text."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-17",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/35/mode/1up",
+          "translationSha256": "d6e42ddcd0187b43cf68d6ffe387ae9bf202edfe9d79b5bc194c04db8cd7f172",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγύα,",
+              "finding": "The maxim stands between the inscription and a letter."
+            }
+          ],
+          "lineReviewFinding": "The archaic verb form belongs to the printed German.",
+          "checks": [
+            "The maxim stands between the inscription and a letter.",
+            "Bürgschaft conveys standing surety. Apelt expresses the resulting calamity as Leid.",
+            "The p. 35 scan confirms bringet rather than bringt."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-17",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#35",
+          "translationSha256": "a0c757ed0dd0a7fd5c8bbe8c4604f55ff2b9afec6635c52fcb16be1c0ea06144",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγύα,",
+              "finding": "The maxim preceding the letter."
+            }
+          ],
+          "lineReviewFinding": "The French keeps the compact juxtaposition of guarantee and ruin.",
+          "checks": [
+            "The maxim preceding the letter.",
+            "Caution here means standing surety, with ruin at hand.",
+            "Located the complete French wording from Caution, through prochaine on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-17",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n68/mode/1up",
+          "translationSha256": "1195d5f6e55acdda2592daa363926588b17a6dcc1672faf006e44a8a3d11f9eb",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγύα,",
+              "finding": "Between the inscription and the letter."
+            }
+          ],
+          "lineReviewFinding": "Ortiz broadens standing surety to making a promise.",
+          "checks": [
+            "Between the inscription and the letter.",
+            "The pledge is a question and the impending harm an answer.",
+            "Page 43 prints only a closing question mark after Prometes."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-17",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Chilone",
+          "translationSha256": "a81bd72e0dc9f399cbb71c9f40aa14f5f35644d313225d853254c3ef878ae6a2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἐγγύα,",
+              "finding": "The motto precedes the letter to Periander."
+            }
+          ],
+          "lineReviewFinding": "The Italian preserves the immediate proximity of harm.",
+          "checks": [
+            "The motto precedes the letter to Periander.",
+            "Malleveria has the precise sense of giving surety.",
+            "The scan shows this phrase in small capitals at the top of page 40."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-18",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-18#10-X-18",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L532-L534",
+      "originalSha256": "f45c59ffda0adc95f21fd5458361a681c378483ea79e3c3303b8a40e530a83e5",
+      "finding": "ἔμμεναι is the infinitive of being, distinct from γενέσθαι in the next verse.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.76",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L532-L534"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-18",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L431-L433",
+          "translationSha256": "36b2efce3887e723723a794e56e98f9aec764d7b39be27d8e5ce9a6fce96452d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "The words follow εἶπέ τε, introducing Pittacus’ saying."
+            }
+          ],
+          "lineReviewFinding": "Diogenes gives Pittacus’ wording before Simonides’ variant.",
+          "checks": [
+            "The words follow εἶπέ τε, introducing Pittacus’ saying.",
+            "ἔμμεναι is the infinitive of being, distinct from γενέσθαι in the next verse.",
+            "The name and longer version in Simonides are outside the maxim."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-18",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/37/mode/1up",
+          "translationSha256": "589f62f95b49acd35e62163511f1bd542258df25634b82bc47e630613ed763cc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "This is the saying before the verse of Simonides."
+            }
+          ],
+          "lineReviewFinding": "This maxim concerns being good.",
+          "checks": [
+            "This is the saying before the verse of Simonides.",
+            "Zu sein corresponds to ἔμμεναι. The next quotation instead has γενέσθαι.",
+            "Checked the absence of a comma before tüchtig on p. 37. A period closes the isolated quotation."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-18",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#36",
+          "translationSha256": "969d097b59ee3f3bc21e53710c9d801a055a6d979df8d875c2ee88a06d9e6c9b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "Pittacus’ own saying before Simonides."
+            }
+          ],
+          "lineReviewFinding": "Zévort uses rester for being good.",
+          "checks": [
+            "Pittacus’ own saying before Simonides.",
+            "Difficile matches χαλεπόν and vertueux renders ἐσθλόν.",
+            "Located the complete French wording from Il through vertueux on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-18",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n70/mode/1up",
+          "translationSha256": "757c7a1365cef098c24a6b56aa1faabae9e72155a25d2783e6ae5b3ac4c65dd8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "The clause before the quotation from Simonides."
+            }
+          ],
+          "lineReviewFinding": "The reporting conjunction is omitted, with Ortiz’s past tense retained.",
+          "checks": [
+            "The clause before the quotation from Simonides.",
+            "Dificil ser bueno corresponds to χαλεπὸν ἐσθλὸν ἔμμεναι.",
+            "Page 45 gives the maxim in indirect speech with era."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-18",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Pittaco",
+          "translationSha256": "03c8d6bdc93c01334840c19458c4e6cf3080bb520461c754e5d0977f8e2a4fb6",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "χαλεπὸν",
+              "finding": "The saying before Simonides, without the introductory Ch’."
+            }
+          ],
+          "lineReviewFinding": "Lechi’s printed text uses prodi for ἐσθλόν.",
+          "checks": [
+            "The saying before Simonides, without the introductory Ch’.",
+            "Serbarsi prodi interprets ἐσθλὸν ἔμμεναι as remaining valiant.",
+            "The scan and independent OCR give prodi. The digital transcription reads probi."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-19",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-19#10-X-19",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L536-L537",
+      "originalSha256": "eaf6e27ad48c73f6d8b7f37a826a96d8dda06161728fb3292510e141a18cf6ef",
+      "finding": "ἀρχή denotes the exercise of power, rendered as office by Hicks.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.77",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L536-L537"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-19",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L434-L435",
+          "translationSha256": "cfde16da7947344348fcd05881e7ec6bfe1ef40869eceb5071739d920aa25b10",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρχὴ",
+              "finding": "The saying is introduced separately by καί."
+            }
+          ],
+          "lineReviewFinding": "A maxim attributed to Pittacus.",
+          "checks": [
+            "The saying is introduced separately by καί.",
+            "ἀρχή denotes the exercise of power, rendered as office by Hicks.",
+            "The accusative ἄνδρα is the person revealed. No answer from the following dialogue is included."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-19",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/37/mode/1up",
+          "translationSha256": "9b5fc21c37b34aa7bd83b1f31d169e3b4ab36e2eadfad2a78a0e09122a0f003b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρχὴ",
+              "finding": "Extracted between the maxim about necessity and the question about the best thing."
+            }
+          ],
+          "lineReviewFinding": "The two adjacent sayings remain separate.",
+          "checks": [
+            "Extracted between the maxim about necessity and the question about the best thing.",
+            "Apelt interprets ἀρχή as an office of rule and the man’s character as what it reveals.",
+            "Checked Herrscheramt and the dative Manne in the p. 37 scan."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-19",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#37",
+          "translationSha256": "f731340a5042197719c11ce8d558d0535e4e1fcaba17b7e023bd3d79853a153f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρχὴ",
+              "finding": "The second maxim only, after necessity."
+            }
+          ],
+          "lineReviewFinding": "The independent clause is capitalized after removal of the reporting frame.",
+          "checks": [
+            "The second maxim only, after necessity.",
+            "Command tests the man, translating δείκνυσιν by the idea of proof.",
+            "Located the complete French wording from Le through l’homme on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-19",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n71/mode/1up",
+          "translationSha256": "fc79898706f9fd97124720a2927d8f76746b133098da262c3f3ae40fafe172af",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρχὴ",
+              "finding": "Excludes the first sentence about necessity."
+            }
+          ],
+          "lineReviewFinding": "Ortiz matches the assertion that power reveals a person.",
+          "checks": [
+            "Excludes the first sentence about necessity.",
+            "Mando is the subject of manifiesta, as ἀρχή is of δείκνυσιν.",
+            "Page 46 prints quien without an accent."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-19",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Pittaco",
+          "translationSha256": "44a2694cd3d1a4e2ee83e65959c4e4a2300d37a97847765b15b2bb8e5ef9cb5c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ἀρχὴ",
+              "finding": "The second maxim after necessity, before the questions."
+            }
+          ],
+          "lineReviewFinding": "Lechi takes ἀρχή as rule.",
+          "checks": [
+            "The second maxim after necessity, before the questions.",
+            "Principato makes power the subject revealing a man.",
+            "The italic clause on page 42 was detached from introductory Che."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-20",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-20#10-X-20",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L539-L548",
+      "originalSha256": "c14ee7723bf4ccd48d9d3796d2e0e024adaa3481d4d7e66fa23f2290e9076af8",
+      "finding": "The appeal to Nemesis belongs to the warning against reproaching another for misfortune.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.78",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L539-L548"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-20",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L436-L442",
+          "translationSha256": "ba76fdee9a0533d56e2fb12173b60de95481b04b586b54561b2e8a057a0f0f9a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὃ",
+              "finding": "The first instruction is new. The preceding contrast of courage with prudence starts in section 77."
+            }
+          ],
+          "lineReviewFinding": "Precepts attributed to Pittacus.",
+          "checks": [
+            "The first instruction is new. The preceding contrast of courage with prudence starts in section 77.",
+            "The appeal to Nemesis belongs to the warning against reproaching another for misfortune.",
+            "All six qualities governed by ἔχειν remain in order. The song starts after ἐπιμέλειαν."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-20",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/38/mode/1up",
+          "translationSha256": "3fe01f04f8d00252e147df007fcb6559cfdcd7cf4046bc11481be18b9d0cb34c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὃ",
+              "finding": "Begins with plans for action and ends before the separate song."
+            }
+          ],
+          "lineReviewFinding": "Apelt paraphrases the warning about retribution and uses Hilfsbereitschaft for the final ἐπιμέλειαν.",
+          "checks": [
+            "Begins with plans for action and ends before the separate song.",
+            "The sentence about vengeance renders the appeal to νέμεσις. All six qualities at the end appear together.",
+            "The scan confirms im voraus, mißlingt’s and the last two words of the list on p. 38."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-20",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#37",
+          "translationSha256": "d4ed78205c41a4c289e7508fb8d20f0f814273eed2edfd13c4be6e42b2174aa6",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὃ",
+              "finding": "Excludes the preceding comparison of courage and foresight."
+            }
+          ],
+          "lineReviewFinding": "Zévort reads νέμεσις as the vengeance of the unfortunate.",
+          "checks": [
+            "Excludes the preceding comparison of courage and foresight.",
+            "Plans and failure, deposits, enemies and virtues continue through diligence.",
+            "Located the complete French wording from Ne through soigneux on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-20",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n71/mode/1up",
+          "translationSha256": "9caafc68db02d82919cb53fca137bed46720e8253ce2571429eba9693eb90a6f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὃ",
+              "finding": "Begins with plans, after the prudent and brave contrast. Ends before the song."
+            }
+          ],
+          "lineReviewFinding": "Ortiz renders ἐμπειρία as prudence and νέμεσις as justified complaint.",
+          "checks": [
+            "Begins with plans, after the prudent and brave contrast. Ends before the song.",
+            "The return of deposits, enemy and friend, and six final qualities occur in sequence.",
+            "The scan shows Exercita and the word destreza split across pages 46 and 47."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-20",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Pittaco",
+          "translationSha256": "2422c0feac4eedc822ec10730dc3dc2b36a230d276879a696001c8e218c624a4",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὃ",
+              "finding": "Opens after the prudent and brave comparison and stops before the poem."
+            }
+          ],
+          "lineReviewFinding": "Lechi interprets νέμεσις as divine anger.",
+          "checks": [
+            "Opens after the prudent and brave comparison and stops before the poem.",
+            "Plans, ridicule, misfortune, deposits, friend and enemy and six qualities all occur.",
+            "The page 43 scan confirms the final word accuratezza and the spelling imperciocchè."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-21",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-21#10-X-21",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L614-L620",
+      "originalSha256": "8ad0e6667f7627c9ddbbce60308c91d1427dd474a4a24da61b4d8edea4947036",
+      "finding": "The practical judgment of φρόνησιν precedes the final image of σοφία as provisions for a journey.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.87–88",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L614-L620"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-21",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L494-L498",
+          "translationSha256": "3aa3e8accf9d527683f9838de27ccf720aee2b0355a47d07bcbc35ec7e1ec471",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βραδέως",
+              "finding": "μὴ at the end of 87 negates ταχὺ λάλει across the section break."
+            }
+          ],
+          "lineReviewFinding": "Precepts attributed to Bias of Priene.",
+          "checks": [
+            "μὴ at the end of 87 negates ταχὺ λάλει across the section break.",
+            "The practical judgment of φρόνησιν precedes the final image of σοφία as provisions for a journey.",
+            "The passage stops at the comparison with possessions. Heraclitus’ words about Bias follow separately."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-21",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/42/mode/1up",
+          "translationSha256": "3391c68c4ffbad6eee45f15bc1d0c62b2031030cb208634d8a378c9f0c821da3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βραδέως",
+              "finding": "The counsel begins after the remarks on friendship and ends before the report about Hipponax."
+            }
+          ],
+          "lineReviewFinding": "The final comparison with other possessions completes the image of provisions for the road.",
+          "checks": [
+            "The counsel begins after the remarks on friendship and ends before the report about Hipponax.",
+            "The negative across §§87–88 governs speaking hastily. Einsicht corresponds to φρόνησις and Weisheit to σοφία.",
+            "The scan reads niemals at the bottom of p. 42 and seines Reichtums wegen at the top of p. 43."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-21",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#42",
+          "translationSha256": "6fc32aaa0c602a636be30e0501623e59c8cf7b8d3e7fa7691fdf8827cad6b0c9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βραδέως",
+              "finding": "From slow beginnings to wisdom as a provision for old age."
+            }
+          ],
+          "lineReviewFinding": "Zévort understands ὡς εἰσίν as affirming that the gods exist.",
+          "checks": [
+            "From slow beginnings to wisdom as a provision for old age.",
+            "Persuasion excludes force, and credit goes to the gods.",
+            "Located the complete French wording from Ne through biens on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-21",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n78/mode/1up",
+          "translationSha256": "bbd150f0df70d0bb3432f8aecca7f9bc03b4c71835c4fbe411a6dea9dcc33c5b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βραδέως",
+              "finding": "Begins at the first formal injunction and ends before Hipponax."
+            }
+          ],
+          "lineReviewFinding": "Ortiz takes ὡς εἰσίν as describing the gods as they are.",
+          "checks": [
+            "Begins at the first formal injunction and ends before Hipponax.",
+            "The initial slowness is followed by persistence, and wisdom lasts into old age.",
+            "Page 53 confirms executar and the unusual accent in nó coartando."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-21",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Biante",
+          "translationSha256": "8206b9c895a4f0a6f5bebe9c18e7a8e5bc4030baed8ea13f7a63eac0b9fc2257",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "βραδέως",
+              "finding": "From slow beginnings to wisdom as provision for old age."
+            }
+          ],
+          "lineReviewFinding": "Lechi understands ὡς εἰσίν as saying the gods exist.",
+          "checks": [
+            "From slow beginnings to wisdom as provision for old age.",
+            "A considered beginning is followed by constancy. Persuasion is opposed to violence, and good is attributed to the gods.",
+            "The page break to 49 precedes the advice, and the independent OCR confirms the closing viatico and beni."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-22",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-22#10-X-22",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L617-L620",
+      "originalSha256": "70cc92fe26ec1ae2c5752c42987b09666ce682a090c725b3e1fb792f370fec96",
+      "finding": "οἱ πλεῖστοι is a majority, not everyone.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.88",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L617-L620"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-22",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L496-L498",
+          "translationSha256": "9ea708e54149c1879a084d6aaa8175ef6cc69f01ff78c1941d1d3657a8b2170b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἱ",
+              "finding": "The formula ἀπεφθέγξατο separates this from the intervening praise of Bias."
+            }
+          ],
+          "lineReviewFinding": "Diogenes attributes this maxim to Bias.",
+          "checks": [
+            "The formula ἀπεφθέγξατο separates this from the intervening praise of Bias.",
+            "οἱ πλεῖστοι is a majority, not everyone.",
+            "κακοί supplies the whole predicate. The qualification about friendship in section 87 is absent here."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-22",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/43/mode/1up",
+          "translationSha256": "daee7cded4c059bf007a5222c13a2db1e0419f9b18c800e518b074a36a7ff28a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἱ",
+              "finding": "Only the final saying after the account of the precinct is included."
+            }
+          ],
+          "lineReviewFinding": "The earlier indirect parallel in §87 is outside this quotation.",
+          "checks": [
+            "Only the final saying after the account of the precinct is included.",
+            "Οἱ πλεῖστοι designates most people and κακοί is the predicate.",
+            "The p. 43 scan confirms lower-case meisten as printed before the chapter break."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-22",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#43",
+          "translationSha256": "38c971f18e6fb258bece678c02a88a2e31b4655824646e6f8323ac5565bb3a36",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἱ",
+              "finding": "The final motto after the shrine, excluding the earlier praise of Bias."
+            }
+          ],
+          "lineReviewFinding": "The short French sentence identifies most people as bad.",
+          "checks": [
+            "The final motto after the shrine, excluding the earlier praise of Bias.",
+            "La plupart retains the force of οἱ πλεῖστοι.",
+            "Located the complete French wording from La through méchants on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-22",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n78/mode/1up",
+          "translationSha256": "0d33318929f1a08ea8fc40b70efb99304f17d386202bcdf8fab00a340fd5617b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἱ",
+              "finding": "The closing aphorism just before the heading for Cleobulus."
+            }
+          ],
+          "lineReviewFinding": "Ortiz says that the wicked are many where the Greek says most people are bad.",
+          "checks": [
+            "The closing aphorism just before the heading for Cleobulus.",
+            "Malos carries κακοί, but muchos weakens the superlative πλεῖστοι.",
+            "The final italic line on page 53 ends with muchos."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-22",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Biante",
+          "translationSha256": "90a6e8ea18f42923bb8f2673081354e2c9f39fd21d426f1f07a78a8cbb609631",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οἱ",
+              "finding": "The final motto alone, excluding the tribute by Heraclitus."
+            }
+          ],
+          "lineReviewFinding": "Lechi preserves the superlative in the Greek.",
+          "checks": [
+            "The final motto alone, excluding the tribute by Heraclitus.",
+            "I più corresponds to οἱ πλεῖστοι.",
+            "The apostrophe used as an accent in the small capitals is normalized to più."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-23",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-23#10-X-23",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L663-L673",
+      "originalSha256": "ee2b06167a32b2d90ed812356febf24b00c585de00f2f8bea3729d852c6983dd",
+      "finding": "ἀπορήσας is a lack of resources, paired with prosperity.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.93",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L663-L673"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-23",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L517-L524",
+          "translationSha256": "cc8fda8f9c0fe2789999e76960944996a442c7e127a16f28a4c79f1fd094bf5b",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐτυχῶν",
+              "finding": "The injunctions begin with εὐτυχῶν after the distinct warning against mockery."
+            }
+          ],
+          "lineReviewFinding": "Advice attributed to Cleobulus.",
+          "checks": [
+            "The injunctions begin with εὐτυχῶν after the distinct warning against mockery.",
+            "ἀπορήσας is a lack of resources, paired with prosperity.",
+            "γενναίως indicates how to endure the changes. The obituary is excluded."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-23",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/45/mode/1up",
+          "translationSha256": "a67d277296465c2dbfe4139e0f1752cda3a0af65a64be5d186acde0048e15354",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐτυχῶν",
+              "finding": "The excerpt begins after the warning about mockery and ends before the obituary."
+            }
+          ],
+          "lineReviewFinding": "All three counsels about changing fortunes stand together.",
+          "checks": [
+            "The excerpt begins after the warning about mockery and ends before the obituary.",
+            "Prosperity and adversity are counterposed. Tapfer translates γενναίως in the third counsel.",
+            "The scan confirms Lächelt and the final words tapfer ertragen on p. 45."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-23",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#45",
+          "translationSha256": "f5e5b2bcfaf8644f21999d87e0d87697f6ca90b0f74af79b4a2de394462afae9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐτυχῶν",
+              "finding": "Only the two closing exhortations on fortune."
+            }
+          ],
+          "lineReviewFinding": "The last two maxims match the Greek through φέρειν.",
+          "checks": [
+            "Only the two closing exhortations on fortune.",
+            "Success and adversity are contrasted before courageous endurance.",
+            "Located the complete French wording from Ne through fortune on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-23",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n81/mode/1up",
+          "translationSha256": "e4e675aa76f529a2d5d883862e7268e3f3b4e2dd577652e973288cbdec718deb",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐτυχῶν",
+              "finding": "The final two sentences before the report of the sage’s death."
+            }
+          ],
+          "lineReviewFinding": "The two instructions survive intact across the page break.",
+          "checks": [
+            "The final two sentences before the report of the sage’s death.",
+            "Pride and despondency correspond to changing fortunes, and fortaleza conveys γενναίως.",
+            "En tus prosperidades no te ends page 56, and ensoberbezcas begins page 57."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-23",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Cleobulo",
+          "translationSha256": "44a0dfee24164467be3c8df896ff89d211de08d6922396ccd8d4740392249d9c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εὐτυχῶν",
+              "finding": "Only the last two pieces of advice on fortune, before the death notice."
+            }
+          ],
+          "lineReviewFinding": "The introductory prepositions are omitted to allow the infinitives to stand on their own.",
+          "checks": [
+            "Only the last two pieces of advice on fortune, before the death notice.",
+            "The contrast between prosperity and uncertainty leads to bearing change nobly.",
+            "The two infinitive clauses are the final ones on page 52 before the biographical section."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-24",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-24#10-X-24",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L663-L673",
+      "originalSha256": "e7ac5fa02c524adbfb6fd1e5e30c7fcd21c4a55a0e692c44fb5d62504f0af17a",
+      "finding": "μέτρον here means due measure, as in Hicks’s moderation.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.93",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L663-L673"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-24",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L517-L524",
+          "translationSha256": "365b8902aa99f9c2c8cd4fcbd36959fb3b6b98dc78450edb6ed0794ad6c2e1a4",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μέτρον",
+              "finding": "Diogenes introduces a separate saying after the epitaph."
+            }
+          ],
+          "lineReviewFinding": "A maxim attributed to Cleobulus.",
+          "checks": [
+            "Diogenes introduces a separate saying after the epitaph.",
+            "μέτρον here means due measure, as in Hicks’s moderation.",
+            "The superlative ἄριστον supplies the predicate before the letter to Solon."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-24",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/45/mode/1up",
+          "translationSha256": "c10abb0b07e45628aa16d97d03b9d2bb4765ea3cf357353cf8d67aae85787fb9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μέτρον",
+              "finding": "The maxim stands between the epitaph and the letter to Solon."
+            }
+          ],
+          "lineReviewFinding": "The line ends before mention of Solon.",
+          "checks": [
+            "The maxim stands between the epitaph and the letter to Solon.",
+            "Maß renders μέτρον. Das beste expresses the superlative ἄριστον.",
+            "Confirmed the historical lower-case beste in the p. 45 scan."
+          ]
+        },
+        {
+          "edition": "fr-zevort-10-x-24",
+          "language": "fr",
+          "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_I#45",
+          "translationSha256": "96c8809af3eb3ec182d30f6de64b6b7cbeefca6688701f0506471c550d4c7ff9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μέτρον",
+              "finding": "The motto after the epitaph."
+            }
+          ],
+          "lineReviewFinding": "Zévort presents measure as the good.",
+          "checks": [
+            "The motto after the epitaph.",
+            "Mesure gives μέτρον, and bien renders the Greek superlative freely.",
+            "Located the complete French wording from Le through mesure on the linked Zévort page."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-24",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n82/mode/1up",
+          "translationSha256": "0596ebc076283aad67ac416f044a7020719b7303db28178ddbc2e989649bd1f8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μέτρον",
+              "finding": "The motto between the epitaph and letter to Solon."
+            }
+          ],
+          "lineReviewFinding": "Ortiz adds en todas las cosas to make the scope explicit.",
+          "checks": [
+            "The motto between the epitaph and letter to Solon.",
+            "Medida and mejor reproduce μέτρον and ἄριστον.",
+            "On page 57 the line break divides todas."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-24",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Cleobulo",
+          "translationSha256": "d877021ad90fd9cabbb5f1bc981a53b655d1400d0b949a34dba4dd985268f2b1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "μέτρον",
+              "finding": "The motto before the letter to Solon."
+            }
+          ],
+          "lineReviewFinding": "The Italian puts the predicate first.",
+          "checks": [
+            "The motto before the letter to Solon.",
+            "Ottima retains the superlative force of ἄριστον.",
+            "The final word misura precedes the dash introducing the letter."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-25",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-25#10-X-25",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699",
+      "originalSha256": "568cb09955b00a0000b4c384c90313a34525c85dae7f5922069d1a1375b80d2c",
+      "finding": "The cognate κερδαντά and κερδαίνειν repeat the idea of gain. The interpretation of the former as lucrative trades follows Hicks.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.97",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L699"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-25",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L536-L544",
+          "translationSha256": "74e8d665618de0532c9218473bbfb1373f383482ced837caff5bbc9372a4c4a9",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Μηδὲν",
+              "finding": "The words start at Μηδὲν after the epitaph and attribution."
+            }
+          ],
+          "lineReviewFinding": "Attributed to Periander. The second clause is compressed and its interpretation uncertain.",
+          "checks": [
+            "The words start at Μηδὲν after the epitaph and attribution.",
+            "The cognate κερδαντά and κερδαίνειν repeat the idea of gain. The interpretation of the former as lucrative trades follows Hicks.",
+            "The reference to two thousand lines belongs to Diogenes’ catalogue of works."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-25",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/47/mode/1up",
+          "translationSha256": "8668474c1add8e1cd030fc40700fbe13eb1c476f8cf301b627715349011c6374",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Μηδὲν",
+              "finding": "The maxim begins below the second epigram and ends before the count of verses."
+            }
+          ],
+          "lineReviewFinding": "Apelt understands the second clause as advice to pursue what is worth gaining.",
+          "checks": [
+            "The maxim begins below the second epigram and ends before the count of verses.",
+            "Gewinnenswerte and gewinnen retain the repetition of κερδαντά and κερδαίνειν.",
+            "Checked the capitalized Gewinnenswerte and the printed break within gewinnen on p. 47."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-25",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n85/mode/1up",
+          "translationSha256": "0e1d4e4575c9385ad2700f7992a35f51a9ad283f4f4953876488cc0072494ccc",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Μηδὲν",
+              "finding": "The two sentences before the reference to two thousand verses."
+            }
+          ],
+          "lineReviewFinding": "Ortiz preserves the Greek wordplay on gain.",
+          "checks": [
+            "The two sentences before the reference to two thousand verses.",
+            "The negative opening is followed by a repeated root, lucrar and lucrables for κερδαντὰ κερδαίνειν.",
+            "The scan reads interes and lucrables at the top of page 60."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-25",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Periandro",
+          "translationSha256": "e3b5fb00efed08cf0ea9e84c4b37c3de7134bdb66c2bc083de1636f1e6e45e05",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "Μηδὲν",
+              "finding": "The first maxim lies between the epitaphs and the notice on two thousand verses."
+            }
+          ],
+          "lineReviewFinding": "Lechi maintains the Greek play on gain.",
+          "checks": [
+            "The first maxim lies between the epitaphs and the notice on two thousand verses.",
+            "The negative command is followed by profitto and profittevoli, repeating a root like κερδαντὰ κερδαίνειν.",
+            "The words appear before the page 55 break and the OCR confirms danari."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-26",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-26#10-X-26",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L704",
+      "originalSha256": "ff0c820535f939ccc7a855718cbce3f070d5251947f3085d381457816e36ad22",
+      "finding": "In section 98 the first reversal concerns the addressee and the second concerns the friends’ fortunes.",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.97–98",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L691-L704"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement outside the numbered B inventory."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-26",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L536-L548",
+          "translationSha256": "e38ef71945e4dd7a93963986bea012ac51a93a6133441be3a07df41e0d4f1ecf",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλὸν",
+              "finding": "The Greek contrasts democracy with tyranny and perishable pleasure with deathless honour."
+            }
+          ],
+          "lineReviewFinding": "Diogenes gives these sayings together. In 1.98 he records a tradition distinguishing two Perianders.",
+          "checks": [
+            "The Greek contrasts democracy with tyranny and perishable pleasure with deathless honour.",
+            "In section 98 the first reversal concerns the addressee and the second concerns the friends’ fortunes.",
+            "The last injunction extends to those on the point of wrongdoing. The biographical narrative begins at Οὗτος."
+          ]
+        },
+        {
+          "edition": "de-apelt-10-x-26",
+          "language": "de",
+          "source": "https://archive.org/details/apeltdiogeneslaertios1sub/page/48/mode/1up",
+          "translationSha256": "55869fb04922eb33a64182598d117fd74fb98950b6aef2de834248fcd8afe45e",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλὸν",
+              "finding": "The series begins with Ruhe and closes on Absicht dazu, before the account of the bodyguard."
+            }
+          ],
+          "lineReviewFinding": "Apelt qualifies gain as listiger and recasts the last distinction as one between acts and intentions.",
+          "checks": [
+            "The series begins with Ruhe and closes on Absicht dazu, before the account of the bodyguard.",
+            "The comparison of two constitutions, pleasure and honour, one’s own fortunes and those of friends precede promises, secrets and punishment.",
+            "Checked listiger Gewinn and ausplaudern in the scan on p. 48. The note number after Tyrannenherrschaft is omitted."
+          ]
+        },
+        {
+          "edition": "es-ortiz-10-x-26",
+          "language": "es",
+          "source": "https://archive.org/details/BRes1401311/page/n85/mode/1up",
+          "translationSha256": "8cfdfc687a3dcf6541347c72706325a736c50997f9a3acb7173d81ac1a94c6c3",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλὸν",
+              "finding": "Starts with quiet and stops at intended wrongdoing, before the history of the bodyguard."
+            }
+          ],
+          "lineReviewFinding": "Ortiz narrows κέρδος to usury and describes prospective offenders by their intent.",
+          "checks": [
+            "Starts with quiet and stops at intended wrongdoing, before the history of the bodyguard.",
+            "The paired contrasts of quiet and haste, democracy and tyranny, and pleasure and honours precede the injunctions on friendship.",
+            "Checked both the opening buena es la quietud and the final hyphenated delinquir on page 60."
+          ]
+        },
+        {
+          "edition": "it-lechi-10-x-26",
+          "language": "it",
+          "source": "https://it.wikisource.org/wiki/Vite_dei_filosofi/Libro_Primo/Vita_di_Periandro",
+          "translationSha256": "60e6fc618aeb28e13bf190fe888f9616d7809431e8094c225e3bbfcc83cd4715",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "καλὸν",
+              "finding": "From the value of quiet to punishing those about to do wrong."
+            }
+          ],
+          "lineReviewFinding": "Lechi translates κέρδος generally as gain and keeps both actual and intended wrongdoing.",
+          "checks": [
+            "From the value of quiet to punishing those about to do wrong.",
+            "The parallel contrasts, treatment of friends, promises and secrets lead into the final distinction between two kinds of wrongdoers.",
+            "The original page 55 and independent OCR give avventurati and Gastiga where the digital transcription reads avventurali and Castiga."
           ]
         }
       ]

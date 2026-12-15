@@ -958,15 +958,15 @@ dialog .chapter-language, dialog .chapter-language-note { padding-inline: 0; fon
 }
 .witness-evidence strong { color: var(--ink); }
 .witness-evidence a { text-underline-offset: .15em; }
-.chapter-appendices { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .65rem; }
-.chapter-appendices a {
+.chapter-appendices, .chapter-contributors { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .65rem; }
+.chapter-appendices a, .chapter-contributors a {
   color: var(--accent);
   font: .8rem/1.5 var(--sans);
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: .2em;
 }
-.chapter-appendices a:hover { text-decoration-color: currentColor; }
+.chapter-appendices a:hover, .chapter-contributors a:hover { text-decoration-color: currentColor; }
 .fragment[id*="-X-"] > .edition-scope-note {
   max-width: 75ch;
   margin: 0 0 .9rem;
