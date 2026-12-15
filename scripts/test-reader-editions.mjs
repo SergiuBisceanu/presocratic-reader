@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {
   findEdition, replacementForRetiredEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
-  chapterSections, chapterTranslationIndex, editionForLanguage, preferredEdition, passageReference, matchesReference, supplementQuery
+  chapterSections, chapterTranslationIndex, translationGroups, editionForLanguage, preferredEdition, passageReference, matchesReference, supplementQuery
 } from '../site/reader-edition.js';
 import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
 import {chunkTranslations} from '../site/meaning-core.js';
@@ -289,6 +289,52 @@ test('Chapter indexes link to the available language and the exact edition', () 
   const noEnglishAI = {...f, translations:[whole, make('ia','es',{translationKind:'ai'})]};
   assert.equal(editionForLanguage(noEnglishAI,'ai',whole),undefined);
   assert.doesNotMatch(chapterTranslationIndex([noEnglishAI]), /English · AI translation/);
+});
+
+test('Browsing by translator separates human English excerpts from complete AI readings', () => {
+  const part = {id:'part', language:'en', reading:{partialTranslation:true}};
+  const ai = {id:'ai', language:'en', reading:{translationKind:'ai'}};
+  const both = {chapter:1, translations:[part, ai]};
+  const aiOnly = {chapter:2, translations:[ai]};
+  assert.equal(editionForLanguage(both,'en'), ai);
+  assert.equal(editionForLanguage(both,'human',ai), part);
+  assert.equal(editionForLanguage(aiOnly,'human'), undefined);
+  const groups = translationGroups([both,aiOnly],'human');
+  assert.deepEqual([...groups.keys()], [1]);
+  assert.deepEqual(groups.get(1), {excerpts:1, entries:[{fragment:both,option:part}]});
+});
+
+test('The translation browser counts each passage and source witness once per scope', () => {
+  const passages = ['corpus','originals'].flatMap(name => {
+    const url = new URL('../site/data/' + name + '.json', import.meta.url);
+    return JSON.parse(readFileSync(url, 'utf8')).fragments.filter(f => !f.aliasOf);
+  });
+  const criteria = {
+    human: o => o.language === 'en' && o.reading.translationKind !== 'ai',
+    ai: o => o.language === 'en' && o.reading.translationKind === 'ai',
+    diels: o => o.language === 'de' && o.reading.fallbackTranslation?.translator === 'Hermann Diels'
+  };
+  for (const language of ['en','de','fr','it','pt','es']) criteria[language] = o => o.language === language;
+  for (const [scope, accepts] of Object.entries(criteria)) {
+    const groups = translationGroups(passages, scope);
+    const expected = new Set(passages.filter(f => f.translations.some(accepts)));
+    for (const [chapter, {entries, excerpts}] of groups) {
+      let partial = 0;
+      for (const {fragment,option} of entries) {
+        assert.ok(expected.delete(fragment), fragment.id + ' duplicated in ' + scope);
+        assert.equal(fragment.chapter, chapter);
+        assert.ok(fragment.translations.includes(option) && accepts(option));
+        if (scope === 'en') assert.equal(option, preferredEdition(fragment));
+        if (option.reading.partialTranslation || option.reading.fallbackTranslation?.partial) {
+          partial++;
+          assert.ok(fragment.translations.filter(accepts).every(o =>
+            o.reading.partialTranslation || o.reading.fallbackTranslation?.partial), fragment.id);
+        }
+      }
+      assert.equal(excerpts, partial);
+    }
+    assert.equal(expected.size, 0, 'Missing passages in ' + scope);
+  }
 });
 
 test('Chapter navigation follows the cards with quotations and sayings after both evidence groups', () => {

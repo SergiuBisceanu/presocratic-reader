@@ -176,16 +176,36 @@ function englishOrder(a, b) {
     || englishYear(b.reading) - englishYear(a.reading);
 }
 
+export function matchesEdition(option, code) {
+  if (!option) return false;
+  if (code === 'diels') return isDielsEdition(option);
+  if (code === 'ai') return isEnglishAI(option);
+  if (code === 'human') return option.language === 'en' && !isEnglishAI(option);
+  return option.language === code;
+}
+
+// Count passages once, even when several translators render the same text.
+export function translationGroups(passages, code) {
+  const chapters = new Map();
+  for (const fragment of passages) {
+    const option = editionForLanguage(fragment, code);
+    if (!option) continue;
+    if (!chapters.has(fragment.chapter)) chapters.set(fragment.chapter, {entries:[], excerpts:0});
+    const group = chapters.get(fragment.chapter);
+    group.entries.push({fragment, option});
+    if (isExcerpt(option)) group.excerpts++;
+  }
+  return chapters;
+}
+
 export function editionForLanguage(fragment, language, remembered) {
-  const options = fragment.translations.filter(option =>
-    language === 'diels' ? isDielsEdition(option) : language === 'ai' ? isEnglishAI(option) : option.language === language
-  );
+  const options = fragment.translations.filter(option => matchesEdition(option, language));
   if (remembered && options.includes(remembered)) return remembered;
   // A gloss can cover a single quoted word. Excerpts always yield to complete readings.
   const complete = options.filter(option => !isExcerpt(option));
   const candidates = complete.length ? complete : options;
   const published = candidates.filter(option => option.reading.translationKind !== 'ai');
-  if (language === 'en') {
+  if (language === 'en' || language === 'human') {
     // Stable ties retain the editor's ordering (e.g. Burnet and Leonard, 1908).
     published.sort(englishOrder);
   }
