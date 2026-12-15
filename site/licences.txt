@@ -9,6 +9,8 @@ Historical German translations by Hermann Diels (1903–1922), Victor Ryssel, Fr
 
 Gorgias B29 reproduces the English in Charis Messis and Ingela Nilsson, Scandinavian Journal of Byzantine and Modern Greek Studies 8 (2022), p. 23 n. 1. Copyright remains with the authors and SJBMGS. The opening attribution is omitted, the first letter capitalized and “ressembles” corrected to “resembles”. The journal permits copying and distribution under its open access policy at https://journals.lub.lu.se/sjbmgs/about
 
+The mathematical figures in art/figures are extracts from public-domain printed works. The reader lists the edition and page for each figure at attribution/#mathematical-figures and in data/figures.json. The captions are editorial.
+
 The Diels facsimiles reproduce pages of the public-domain editions of 1903–1922 digitized by the libraries identified in the linked Internet Archive scans. Each plate identifies its edition, volume where applicable, and printed page.
 
 Original-language passages follow identified historical editions, chiefly Diels 1903, 1906, 1912 and 1922, with other ancient authors’ editions identified per passage. Sources were checked under the ordinary life-plus-70 term and the separate historical-publication screen. Any separately stated digital transcription licence remains applicable.
