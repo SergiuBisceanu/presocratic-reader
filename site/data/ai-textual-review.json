@@ -2,15 +2,15 @@
   "reviewedOn": "2026-12-15",
   "scope": "AI translations in the DK collection, additional quotations and sayings, and the Diels selection. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation. For passages outside the historical review, parallelEditions records the sources and checksums of the accompanying historical texts.",
   "summary": {
-    "editionPlacements": 1100,
-    "distinctEditions": 1086,
+    "editionPlacements": 1108,
+    "distinctEditions": 1094,
     "distinctEditionsByLanguage": {
-      "en": 711,
+      "en": 719,
       "es": 160,
       "pt": 215
     },
     "placementsByLanguage": {
-      "en": 725,
+      "en": 733,
       "pt": 215,
       "es": 160
     },
@@ -1952,14 +1952,14 @@
           }
         ]
       },
-      "finding": "The opening names the four principles and distinguishes their three effects.",
+      "finding": "The final reference locates the explanation in the first book. The three effects of the mixture are clearer as parallel verbs.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "78e51f0fc5b92125f0be57002250dadf883498766d01f55e0dc3d1ac479b9bde",
-      "translationSha256": "6ef431b1b4dea7556a0f571175c30151168b992534107d505ba1475a45a6e7ae",
+      "translationSha256": "4cdb73f38162cde14cbfb06318aad83d72c5d2478e941105f80e15e902578595",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thales/?translation=en-ai-reader-11-b-3#11-B-3",
       "comparison": {
         "translator": "Hermann Diels",
@@ -1967,16 +1967,16 @@
         "url": "https://archive.org/details/diefragmentederv01dieluoft/page/11/mode/1up"
       },
       "checks": [
-        "The neuter τέτταρα has an understood noun. Diels supplies Prinzipien, which avoids calling all four elements in the very sentence that singles out water.",
-        "The qualifier ὡσανεί limits the claim that water is the sole element.",
-        "The three nouns σύγκρισις, πήγνυσις and σύστασις correspond to combination, solidification and structure. The backward reference stays in the first person plural."
+        "The opening τέτταρα refers to the four principles. Diels supplies Prinzipien and gives water the first place among them.",
+        "The qualification ὡσανεί goes with μόνον στοιχεῖον. The claim that water is the sole element remains qualified.",
+        "The three nouns following πρός give the sequence of combination, solidification and formation. The final λέλεκται refers back to the first book, as in Diels."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τὰ μὲν οὖν πολυθρύλητα τέτταρα,",
-          "finding": "The four combine with one another. Water is described as virtually the sole element, and the author explicitly refers back to the first book."
+          "finding": "The final reference locates the explanation in the first book. The three effects of the mixture are clearer as parallel verbs."
         }
       ],
       "parallelEditions": [
@@ -5769,7 +5769,7 @@
           }
         ]
       },
-      "finding": "The same verb now describes the movements of spider and soul. The close avoids three successive occurrences of “body”.",
+      "finding": "The Latin comparison covers injury to any part of the body, even when there is no wound. The final comparison now has its own sentence.",
       "changes": [
         "translation",
         "notes",
@@ -5779,7 +5779,7 @@
         "source comparison"
       ],
       "originalSha256": "468df9068485b8369eff0bb20fcaed1ee9372f9176c305a6fc7ea6d9ad488449",
-      "translationSha256": "a9f8539298daa1d36205994418d7c94a8198650fdc8114abcd07c79ebf69f803",
+      "translationSha256": "aba2feac9adc44ac5be32aced23da7b878e9b841a7f8e0193b8f0eec2056f01b",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-67a#22-B-67a",
       "comparison": {
         "translator": "Hermann Diels",
@@ -5788,18 +5788,18 @@
       },
       "qualification": "See finding.",
       "contextOriginalSha256": "57f67220ee1cd275cd0696271611ae21283df7637a6cba69934e1ed842051522",
-      "contextTranslationSha256": "2478abaa4dd21d255da762e14a3df0f73edd4eb0f3955fbdd1f4bcbf963bbf4a",
+      "contextTranslationSha256": "3f8448ed521ea8bd92fd1a20d3abcc325b79144f28ebcbd8852df1fefaf35170",
       "checks": [
-        "The restored ending of sicut opens a comparison answered by sic. The spider is at the centre of the web and the fly damages a thread.",
-        "The two verbs of haste have the same destination in each half, the point of damage. Diels also has the spider hasten to the broken thread.",
-        "The final cui refers to the body. The bond between soul and body retains both firmness and proportion, and the comparison keeps both occurrences of quasi."
+        "The opening sic〈ut〉 and the answering sic relate the spider to the soul. The restored part of the connective remains marked.",
+        "The Latin aliqua parte corporis laesa and Diels’s Verletzung irgend eines Körperteils both identify an injured part as the soul’s destination.",
+        "Both occurrences of quasi introduce comparisons. The closing firme et proportionaliter still describes how body and soul are joined. Only the longer reading includes the attribution."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "sic〈ut〉 aranea, stans in medio",
-          "finding": "The restored end of sicut introduces the comparison. Both halves say that the injured spot is immediately felt, and both comparisons remain qualified by quasi."
+          "finding": "The Latin comparison covers injury to any part of the body, even when there is no wound. The final comparison now has its own sentence."
         }
       ],
       "parallelEditions": [
@@ -6019,14 +6019,14 @@
           }
         ]
       },
-      "finding": "The reflexive description of growth now reads naturally in English.",
+      "finding": "The Greek makes the logos both agent and object of its growth. The reflexive is clearer when carried directly by the verb.",
       "changes": [
         "translation wording",
         "wording or typography",
         "source comparison"
       ],
       "originalSha256": "376518d906e9911997c4ef81ec5a25898edff37ca461822270e3947a8b94dffb",
-      "translationSha256": "5601c1dd6b7b16515feb567f0100b7b5d54cdc5e8bbd6d230bb853dc878b949c",
+      "translationSha256": "61c361e418e08f0e716bbc75cb16beb33ddfd611431e743e46e142a93467f61e",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-115#22-B-115",
       "comparison": {
         "translator": "Hermann Diels",
@@ -6035,16 +6035,16 @@
       },
       "qualification": "See finding.",
       "checks": [
-        "The possessive genitive ψυχῆς gives the logos to the soul.",
-        "The masculine reflexive ἑαυτόν identifies the logos as what increases. The phrase “of itself” attributes the growth to the logos itself.",
-        "Diels’s sich selbst mehrt keeps both roles together. The word logos is left open rather than narrowed to one of the senses in the German gloss."
+        "The opening ψυχῆς ἐστι expresses possession. The soul is the possessor and λόγος is the subject.",
+        "The masculine participle αὔξων points back to λόγος, and its object ἑαυτόν is reflexive. Diels likewise uses sich selbst mehrt.",
+        "Keeping logos leaves its range open. The explanatory senses supplied in the German gloss stay outside the line."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ψυχῆς ἐστι λόγος ἑαυτὸν αὔξων.",
-          "finding": "The participle is active and its object reflexive. The logos increases itself."
+          "finding": "The Greek makes the logos both agent and object of its growth. The reflexive is clearer when carried directly by the verb."
         }
       ],
       "parallelEditions": [
@@ -6228,13 +6228,13 @@
           }
         ]
       },
-      "finding": "The contrast now falls on the two ways seven appears. Neither the moon nor the Bears perform the counting.",
+      "finding": "The same seven is counted together and seen divided. The sentence now gives both parts of the contrast the same weight.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "a13edc01893dd5e35aa98521654f8f941db6f71da6523a5f25f4f3c1f190543f",
-      "translationSha256": "499a2ffe0803db9e0f91105ea4c2eb3419ce6b5913ee53c316ca8c13df994a57",
+      "translationSha256": "947c6c01fb2b1e7b726b0580d641ed1ce10e210dfeda973a460e551f4708df98",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-126a#22-B-126a",
       "comparison": {
         "translator": "Hermann Diels",
@@ -6243,16 +6243,16 @@
       },
       "qualification": "See finding.",
       "checks": [
-        "The reckoning concerns the seasons, and ἑβδομάς is the subject of both verbs.",
-        "The contrast between συμβάλλεται and διαιρεῖται concerns unity and division. Diels likewise has the number combined in the moon and separate in the Bears.",
-        "The dual σημείω refers to the two Bears, leaving the phrase about undying Memory attached to both constellations."
+        "κατὰ λόγον ὡρέων supplies the reckoning of the seasons. The number ἑβδομάς carries through both clauses.",
+        "The contrast between συμβάλλεται and διαιρεῖται corresponds to Diels’s zusammengerechnet and gesondert. The moon comes first and the Bears second.",
+        "The dual σημείω refers to both constellations. The genitive ἀθανάτου Μνήμης belongs to the two signs together."
       ],
-      "reviewedOn": "2026-12-12",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "κατὰ λόγον δὲ ὡρέων συμβάλλεται",
-          "finding": "The number seven is reckoned together by the moon and separately by the Bears. The dual at the end refers to both constellations."
+          "finding": "The same seven is counted together and seen divided. The sentence now gives both parts of the contrast the same weight."
         }
       ],
       "parallelEditions": [
@@ -6367,14 +6367,14 @@
           }
         ]
       },
-      "finding": "The images are the recipients of prayer throughout. The final negative survives, while the words for demanding and the following “as though” depend upon restoration.",
+      "finding": "The three parallel clauses concern the same statues and depend on a single act of prayer. The final negation survives outside the restoration.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "61fae865680a0d5fc2ecbdb4fc27abb5568f8f9348e16ed93ea18851457e7f59",
-      "translationSha256": "c4febe9f641ef22b37046857616ccd099a53371279e7225e0faae2b9315cfce1",
+      "translationSha256": "ecbcd3746a3d51009ba75ca915340c8c241a2296613700f1fcb011bf5ad23c49",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-128#22-B-128",
       "comparison": {
         "translator": "Hermann Diels",
@@ -6383,16 +6383,16 @@
       },
       "qualification": "See finding.",
       "checks": [
-        "The three dative participles agree with ἀγάλμασιν. Repeating the governing verb in the second sentence keeps the images as the recipients of prayer throughout.",
-        "The three ὥσπερ clauses present what the worshippers act as though the images could do. Diels likewise makes all three relative clauses describe the images.",
-        "The images are the recipients of prayer throughout. The final negative survives, while the words for demanding and the following “as though” depend upon restoration."
+        "The dative ἀγάλμασιν identifies the recipients of the prayer, followed by three dative participles. Diels also treats the images as the subject of all three actions.",
+        "Hearing, giving back and asking in return follow one another in that order. Each action is denied and then imagined by the worshippers.",
+        "The second reply ⟨ἀποδιδοῖεν⟩ is supplied. In the third pair the negative οὐκ and final ἀπαιτοῖεν survive on either side of the restoration."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "δαιμόνων ἀγάλμασιν εὔχονται οὐκ ἀκούουσιν,",
-          "finding": "The images are the recipients of prayer throughout. The final negative survives, while the words for demanding and the following “as though” depend upon restoration."
+          "finding": "The three parallel clauses concern the same statues and depend on a single act of prayer. The final negation survives outside the restoration."
         }
       ],
       "parallelEditions": [
@@ -7139,13 +7139,13 @@
           }
         ]
       },
-      "finding": "The listener can give thought to a matter while still searching for a wise solution.",
+      "finding": "The maxim recommends reflection at night. The direct invitation to seek wisdom keeps the matter open.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "744ffc06a38372b1d674991bc57e92c0f4f6aea0cf239f514df832ef68024dc5",
-      "translationSha256": "626611a6a34bc7cbea2135231ddf5a7d9fd0e9a4023143e9428a5c7829b3858a",
+      "translationSha256": "fc45a5c62794b7fe2daccb4dd54638278ff2275e1a616f245ac878e504c46276",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-27#23-B-27",
       "comparison": {
         "translator": "Hermann Diels",
@@ -7153,16 +7153,16 @@
         "url": "https://archive.org/details/diefragmentederv01dieluoft/page/94/mode/1up"
       },
       "checks": [
-        "The indefinite τί with σοφόν is the object of the search. The English leaves the object of that search unspecified beyond the qualification σοφόν.",
-        "The verbal adjective ἐνθυμητέον recommends reflection. The time phrase τᾶς νυκτός goes with that recommendation.",
-        "Diels also makes the search conditional and places the reflection at night. The separate maxim on discovery at night stays outside this line."
+        "The indefinite τί with σοφόν is what the hearer seeks. The conditional αἴ keeps the advice tied to that search.",
+        "The verbal adjective ἐνθυμητέον prescribes thought. The time expression τᾶς νυκτός places that reflection at night.",
+        "Diels’s Suchst du etwas Kluges leaves the subject of the inquiry unspecified. The separate maxim about discoveries at night is outside this quotation."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "αἴ τί κα ζατῆις σοφόν,",
-          "finding": "The indefinite object is something wise. The impersonal verbal adjective locates the necessary reflection at night."
+          "finding": "The maxim recommends reflection at night. The direct invitation to seek wisdom keeps the matter open."
         }
       ],
       "parallelEditions": [
@@ -7316,7 +7316,7 @@
           }
         ]
       },
-      "finding": "The question now asks directly who would choose to go unenvied.",
+      "finding": "The final pair of verbs illustrates a general rule. The contrast between pity and envy now comes through as clearly as in Diels.",
       "changes": [
         "translation",
         "notes",
@@ -7325,7 +7325,7 @@
         "wording or typography"
       ],
       "originalSha256": "6862a9f8d35259514cd12d75799715865b66c99ab01a8e57667305f46dcf180a",
-      "translationSha256": "d5cdbf480ba5f77abdfcf89ea196b820a2735d71773e174e7dedb76a3b85a5f6",
+      "translationSha256": "c9d9318ec81f04980a87c9844c2a0f039af24e00b3968f4974df9745663fb3b6",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-34#23-B-34",
       "comparison": {
         "translator": "Hermann Diels",
@@ -7333,16 +7333,16 @@
         "url": "https://archive.org/details/diefragmentederv01dieluoft/page/95/mode/1up"
       },
       "checks": [
-        "τίς … κα λώιη asks who would choose this state. φίλοι is the speaker’s address to his hearers.",
-        "μὴ φθονούμενος describes going unenvied. Diels turns the question around with Wer möchte nicht gern beneidet werden.",
-        "The repeated negative in the next line and the contrast of pity with envy in the last line remain in place."
+        "The initial τίς and φίλοι frame the saying as a question to friends. Both occurrences of μὴ φθονούμενος express the absence of envy.",
+        "The phrase παρ’ οὐδὲν gives the value placed on a man no one envies. The second line retains that blunt judgement.",
+        "The aorists ἠλέησε and ἐφθόνησε can describe typical responses. Diels also reads the example generally, with mancher and keiner."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τίς δὲ κα λώιη γενέσθαι",
-          "finding": "The question now asks directly who would choose to go unenvied."
+          "finding": "The final pair of verbs illustrates a general rule. The contrast between pity and envy now comes through as clearly as in Diels."
         }
       ],
       "parallelEditions": [
@@ -7499,14 +7499,14 @@
           }
         ]
       },
-      "finding": "The rebuke turns on a single, balanced contrast.",
+      "finding": "Two short sentences let the second half of the epigram contradict the first with the same force.",
       "changes": [
         "translation wording",
         "wording or typography",
         "source comparison"
       ],
       "originalSha256": "1cfb3bf1c025afb307a43b9f1c7605d66a2dd428a04763de16988e52f25b5cf5",
-      "translationSha256": "a07338c5348408eaaa51fb935479f671ce674a886263b15835ff13a6fa764f15",
+      "translationSha256": "98e5f66a80a13a0cf060be67e5ce71da82efeb2a188d3fd1c1cdbf3e854303f2",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-39#23-B-39",
       "comparison": {
         "translator": "Hermann Diels",
@@ -7514,16 +7514,16 @@
         "url": "https://archive.org/details/diefragmentederv01dieluoft/page/95/mode/1up"
       },
       "checks": [
-        "τῶι λόγωι and τῶι ἔργωι oppose word and deed. Diels gives Worten and Werken.",
-        "The single πάντα belongs to both halves. English can give it once with the shared verb.",
-        "εὖ and κακῶς give the verdicts in order. The speaker addresses one person throughout."
+        "The paired datives τῶι λόγωι and τῶι ἔργωι give the two standards, words and action, as in Diels’s Worten and Werken.",
+        "The second-person verb διέρχηι applies to both halves. Both sentences continue to address the same person.",
+        "πάντα has scope over the whole contrast. The second sentence recalls it with “all” and closes on κακῶς."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τῶι λόγωι μὲν εὖ διέρχηι",
-          "finding": "The rebuke turns on a single, balanced contrast."
+          "finding": "Two short sentences let the second half of the epigram contradict the first with the same force."
         }
       ],
       "parallelEditions": [
@@ -7864,14 +7864,14 @@
           }
         ]
       },
-      "finding": "The last line separates the supplied guardian from the separately supplied adverse judgment, with the surviving fine possessions between them.",
+      "finding": "The joke turns on fine possessions and a poor keeper. The last restoration supplies only the adjective.",
       "changes": [
         "translation wording",
         "wording or typography",
         "source comparison"
       ],
       "originalSha256": "8af9e923d20672ca46d45ef08aae9f329b6ba0fb3a7fa42b1a61504dcc057ddf",
-      "translationSha256": "754c71597d86f24964ddeae6cd82a85b3b7756821f4ce0984e8402e835eb6461",
+      "translationSha256": "27e6e2f1fa0d03c55b6d7f57293f442747a9873f9c8d28d33769c107cec27ead",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-45#23-B-45",
       "comparison": {
         "translator": "Hermann Diels",
@@ -7880,16 +7880,16 @@
       },
       "qualification": "See finding.",
       "checks": [
-        "The opening grants material security. Diels takes βίον ἔχων to mean having enough to live on.",
-        "The denial οὔτι applies to calling him happy. The speaker and the object pronoun are supplied together in the Greek.",
-        "In the last line the restoration φύλακα δὲ μ precedes most of μᾶλλον. The final adjective κακόν has a separate restoration after the surviving χρημάτων καλῶν."
+        "The first two lines grant the man enough to live on yet deny his soul anything fine or good. Diels preserves the same opposition.",
+        "The surviving οὔτι excludes calling him happy. The supplied first-person speaker and the object pronoun retain their brackets.",
+        "φύλακα and κακόν are restored separately, with the surviving χρημάτων καλῶν between them. Diels contrasts schöner Schätze with schlechten Hüter."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "〈ἥκιστά γ’ ὅσ〉τις δυστυχῶν βίον",
-          "finding": "In the third verse αὐτόν is one partly restored pronoun. In the fourth, both the guardian and the adverse judgment are supplied."
+          "finding": "The joke turns on fine possessions and a poor keeper. The last restoration supplies only the adjective."
         }
       ],
       "parallelEditions": [
@@ -18139,12 +18139,14 @@
           }
         ]
       },
-      "finding": "Retained the English after comparison with the original and Diels’s printed rendering.",
+      "finding": "Deep water illustrates both usefulness and danger. Teaching people to swim offers a way to avoid the harm.",
       "changes": [
-        "translation wording"
+        "translation wording",
+        "source comparison",
+        "wording or typography"
       ],
       "originalSha256": "df34711479ff03bfcf2f371b8437fb7ad0bb45035df302b2481249ece6da7203",
-      "translationSha256": "378ca4222fc1c0059269f6cb25f97f8e313c7b8bf864e747f95dd7bb077c736d",
+      "translationSha256": "8d932e711604c9397109372ee5e7d6de9e57d1d1ba678af4959713b64e4ca93c",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-172#68-B-172",
       "comparison": {
         "translator": "Hermann Diels",
@@ -18152,11 +18154,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/95/mode/1up"
       },
       "checks": [
-        "The same things can yield good or harm. The two optatives leave open the possibility of avoiding harm.",
-        "Deep water supplies the example of something useful that also poses a risk of drowning.",
-        "The remedy is to teach swimming. Diels’s Schwimmunterricht confirms the force of the final infinitive."
+        "The repeated ἀπό marks a single source of benefit and danger. The paired potential verbs allow for escaping the harm.",
+        "κίνδυνος γὰρ ἀποπνιγῆναι names the risk of drowning.",
+        "Diels’s Schwimmunterricht confirms that teaching people to swim, νήχεσθαι διδάσκειν, is the device someone discovered."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
@@ -18207,13 +18209,14 @@
           }
         ]
       },
-      "finding": "Retained the English after comparison with the original and Diels’s printed rendering.",
+      "finding": "The things being judged remain the same throughout. The final phrase gives them a further use as a defence.",
       "changes": [
         "translation wording",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "originalSha256": "873ef1b0b2a23c3a8596e01f37848ac816985b020a4252529910e8b3f6052e06",
-      "translationSha256": "63ca8fe739721d24206fbaf62d7e17f3aa041e6804a57f8e50dc5893cd0ea960",
+      "translationSha256": "908a06eece0d5926c36acf61a29f7f2da0492c7ae76e273f62896f90bb9d60f3",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-173#68-B-173",
       "comparison": {
         "translator": "Hermann Diels",
@@ -18221,11 +18224,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/95/mode/1up"
       },
       "checks": [
-        "Harm arises from good things when one does not know how to guide or bear them. The negative before the elided verb belongs with knowing.",
-        "The judgment concerns how such things should be classified, among goods rather than evils.",
-        "The final dative ἀλκῇ makes good things a means of defence against harm; Diels likewise gives zur Abwehr."
+        "The two infinitives ποδηγετεῖν and ὀχεῖν describe managing good things and bearing them well.",
+        "ἐν κακοῖσι and ἐν ἀγαθοῖσιν concern where those things belong, without introducing a second kind of good.",
+        "The closing ἀλκῇ is defensive, as Diels’s zur Abwehr confirms. εἴ τινι βουλομένῳ leaves the choice open."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
@@ -18547,13 +18550,13 @@
           }
         ]
       },
-      "finding": "Made the three parts of a boy’s education concrete and connected the last sentence directly to them.",
+      "finding": "The difficult opening concerns freedom from effort. The earlier wording suggested the boys themselves were deliberately shirking.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "2452430c741c0d2287cbd9bfe30c351e66859437c2f6d0e7cf74d03621f1e064",
-      "translationSha256": "ba91419748a32ea16616ba5df6a154c22d5a37bfa7c019d5f43b85bf6d6d65a1",
+      "translationSha256": "34177930c51f11bdf33369b43294e30eb9c5b16578ad31a4ed812255a3417272",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-179#68-B-179",
       "comparison": {
         "translator": "Hermann Diels",
@@ -18562,9 +18565,9 @@
       },
       "qualification": "The syntax and reading of the opening clause have been disputed.",
       "checks": [
-        "The opening is difficult. Diels likewise relates the failure to learn to a release from effort.",
-        "γράμματα, μουσική and ἀγωνίη remain three separate pursuits. Diels explicitly identifies reading in the first.",
-        "The second and third sentences refer to αἰδώς. The existing note explains the range from respect to responsiveness to shame."
+        "Diels uses dürfen to express what boys are allowed to do, consistent with the transmitted ἀνιέντες.",
+        "The series οὔτε … οὔτε … οὔτε names letters, music and athletics before the separate mention of shame.",
+        "The final αἰδώς recalls τὸ αἰδεῖσθαι, and ἐκ τούτων returns to those three activities."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
@@ -18739,14 +18742,14 @@
           }
         ]
       },
-      "finding": "Made the opening antithesis clearer and kept the disputed final clause tied to the shameful things of the preceding sentence.",
+      "finding": "The last sentence describes the pressure to act shamefully. Its subject is implicit in this difficult passage.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "3603f9cfb643b316473ce1babaa095fd0b4c69dbebc3bc69905263d42781049f",
-      "translationSha256": "cfc3234a9314d4d1a569f27bfb5335f5243562e2f47eb169d7749db8680c0d54",
+      "translationSha256": "6dcafb6156860accd984f941fb56fc4c3b7570616e7db381bea3198d04f7eba9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-182#68-B-182",
       "comparison": {
         "translator": "Hermann Diels",
@@ -18755,9 +18758,9 @@
       },
       "qualification": "The syntax of ἐξείργει in the final sentence is difficult.",
       "checks": [
-        "The first clause associates learning with labour. The second repeats the noun for toil under a negation.",
-        "αὐτόματα and καρποῦται supply the image of fruit produced spontaneously, also present in Diels.",
-        "The last clause retains the qualification “often” and the involuntary result. The accompanying note still identifies the uncertain subject."
+        "The contrast between τοῖς πόνοις and ἄνευ πόνων opposes hard work to its absence.",
+        "The expression αὐτόματα καρποῦται gives the image of fruit arising of itself. Diels also develops the image of fruit.",
+        "In the difficult last sentence Diels reads compulsion, zwingen. Both πολλάκις and οὐκ ἐθέλοντα qualify the effect on a person with a natural weakness."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
@@ -19422,14 +19425,14 @@
           }
         ]
       },
-      "finding": "Kept the image of shaping and supplied the implied noun in the second half of the maxim.",
+      "finding": "The paired gains shape their recipients. The Greek gives no indication that fools choose to let this happen.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "7b0ae8edf6e952af782062302915bb42dcd90861445b4ee7fc81a8d31d28d95b",
-      "translationSha256": "0af0ec158489af7746b35af12e91dbcda2c5711e9ad5638641fa8f2f0a5d4abe",
+      "translationSha256": "4575f2949226edc90273472fe019185319316b86ed1bcd8f372a2ffd4086ed9b",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-197#68-B-197",
       "comparison": {
         "translator": "Hermann Diels",
@@ -19437,16 +19440,16 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/102/mode/1up"
       },
       "checks": [
-        "The passive ῥυσμοῦνται presents the gains as a shaping force.",
-        "Diels links τῶν τοιῶνδε to knowledge of such gains. His added qualification about hoped-for gains has no separate Greek equivalent.",
-        "The final τῆς σοφίης supplies wisdom as the second source of gain, opposed to fortune."
+        "The passive form ῥυσμοῦνται gives the gains their shaping force.",
+        "Diels’s Kenner solcher Gewinne makes the second group knowledgeable about the rewards just mentioned.",
+        "The unexpressed noun following τοῖς in the last clause is κέρδεσιν again. The same turn of phrase distinguishes wisdom from fortune."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἀνοήμονες ῥυσμοῦνται τοῖς τῆς τύχης",
-          "finding": "τοῖς τῆς σοφίης elliptically supplies a second set of gains, those of wisdom."
+          "finding": "The paired gains shape their recipients. The Greek gives no indication that fools choose to let this happen."
         }
       ],
       "parallelEditions": [
@@ -20858,13 +20861,13 @@
           }
         ]
       },
-      "finding": "The appetites lead people to betray their health. The Greek does not require the betrayal to be a deliberate aim.",
+      "finding": "The people who ask for health are also the ones who betray it. Their appetites explain how.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "24dc54b3097e1a727d2c610f7bfcd35fd77f2e3762c674d2f1dad9993b3f3b26",
-      "translationSha256": "181c52ddabfa7f88a9bc0834788b72e0b4a51121b375db59fa82c441265abc09",
+      "translationSha256": "da242a5f119df349ab4b4b69b32d203d7040b31a0d76abcf98eb2627159d930c",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-234#edition-68-B-234-en-ai-reader-68-b-234",
       "comparison": {
         "translator": "Hermann Diels",
@@ -20872,9 +20875,9 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/107/mode/1up"
       },
       "checks": [
-        "People ask the gods for health. They are also the ones who possess the power over it.",
-        "ἀκρασίῃ explains why they act contrary to their own health. αὐτοί stresses their own part in the betrayal.",
-        "Diels renders the dative τῇσιν ἐπιθυμίῃσιν causally with infolge ihrer Gelüste."
+        "The opening contrasts παρὰ θεῶν with ἐν ἑαυτοῖς, the gods from whom people ask and the power they possess themselves.",
+        "The dative ἀκρασίῃ explains why they act against the health for which they pray.",
+        "The final αὐτοί stresses their own agency. Diels also keeps the people as the subject of werden and blames their appetites."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
@@ -20916,14 +20919,14 @@
           }
         ]
       },
-      "finding": "The personified urge to win remains the subject of both sentences.",
+      "finding": "The opponent in the second clause supplies the object of the rivalry in the first. The advantage overlooked belongs to the rivalrous person.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "00d937d98dc1ffed93822b3f9e1f67facafb51528a1481db54c4b7d51af07714",
-      "translationSha256": "08f9534f1d384d45199b10d7f04deb30c330120ac60a7307e290175714a77d33",
+      "translationSha256": "e78263178b0ced6d558ee0b82c66503807fa1ecec5f152c3b719dae20a73c630",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-237#68-B-237",
       "comparison": {
         "translator": "Hermann Diels",
@@ -20931,16 +20934,16 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/108/mode/1up"
       },
       "checks": [
-        "φιλονικίη is the competitive impulse. πᾶσα extends the judgment to every instance.",
-        "The feminine participle θεωρεῦσα keeps that impulse as the subject of the second clause. Diels likewise uses sieht sie.",
-        "The harm to an opponent contrasts with one’s own advantage, τὸ ἴδιον συμφέρον."
+        "φιλονικίη with πᾶσα characterises the impulse to prevail in every instance.",
+        "The feminine participle θεωρεῦσα continues the personification of the urge.",
+        "Diels’s Schaden des Feindes and eigenen Vorteil match the opposition between injury to another and benefit to oneself."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "φιλονικίη πᾶσα ἀνόητος· τὸ γὰρ",
-          "finding": "The personified urge to win remains the subject of both sentences."
+          "finding": "The opponent in the second clause supplies the object of the rivalry in the first. The advantage overlooked belongs to the rivalrous person."
         }
       ],
       "parallelEditions": [
@@ -21211,14 +21214,14 @@
           }
         ]
       },
-      "finding": "Made the comparison between two pairs of conditions easier to follow without losing the qualification about happiness.",
+      "finding": "The two preferences follow each other in the same order as the four terms in the Greek.",
       "changes": [
         "translation wording",
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "0b67a7e8ebebd3799b56d982aa25cb9adb9093cfa84d68642c85b322c18088cb",
-      "translationSha256": "ba2d70b0653de2f776d9d2b5a4f141d0a1b7320b4b9abe4f644b3734162d0f90",
+      "translationSha256": "e09432a5adbd0589bffbfd35d4bda54955f6fb7211adc5787c0bd010eb50cb79",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-251#68-B-251",
       "comparison": {
         "translator": "Hermann Diels",
@@ -21226,16 +21229,16 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/110/mode/1up"
       },
       "checks": [
-        "καλεομένης qualifies the alleged happiness under the rule of the powerful.",
-        "Diels gives Despoten for δυνάσται. The accompanying note retains the historical qualification on the political terms.",
-        "τοσοῦτον and ὁκόσον give the two preferences the same weight. Both freedom and slavery remain explicit."
+        "The qualification καλεομένης belongs to the happiness claimed under the rulers.",
+        "The comparison τοσοῦτον … ὁκόσον is one of degree, as Diels’s gerade so sehr confirms.",
+        "Poverty and freedom remain on the preferred side of their respective comparisons. δουλείης names slavery explicitly."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἡ ἐν δημοκρατίῃ πενίη τῆς",
-          "finding": "The second half measures the first preference, without introducing another political claim."
+          "finding": "The two preferences follow each other in the same order as the four terms in the Greek."
         }
       ],
       "parallelEditions": [
@@ -22038,13 +22041,13 @@
           }
         ]
       },
-      "finding": "Made the same comparison with separate ownership govern both expenses and gains.",
+      "finding": "The contrast between common and individual ownership now follows a direct instruction about dividing a parent’s property.",
       "changes": [
         "source comparison",
         "wording or typography"
       ],
       "originalSha256": "6b918951187076733efbecbba0d0897bd5b42079c0f7c9ea4185f15d4505dd54",
-      "translationSha256": "41a9747ef35a569d4cde1e197af1dab21d5f38c275e5b5f8318e248bb75a712b",
+      "translationSha256": "84df0621b827fcb9ebce88001041081a2e97043f964ee6b7145e907058d95cb1",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-279#68-B-279",
       "comparison": {
         "translator": "Hermann Diels",
@@ -22052,11 +22055,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/118/mode/1up"
       },
       "checks": [
-        "Sharing property out among the children is qualified by “as far as possible” and accompanied by continued supervision.",
-        "Thrift, eagerness to acquire and competition among the children are three distinct effects.",
-        "Under common ownership, expenses hurt less and gains please less. Diels likewise compares common and separate households."
+        "τῶν ἀνυστῶν qualifies the division by what is practicable. Diels’s sein Vermögen confirms whose property is in view.",
+        "The supervision accompanying the division is followed by thrift, eagerness to acquire and competition among the children.",
+        "The final οὐδ’ … ἀλλὰ πολλῷ ἧσσον extends the comparison from expenditure to the pleasure of a gain."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
@@ -22171,12 +22174,14 @@
           }
         ]
       },
-      "finding": "The bracketed μέν is a discarded connective. The question mark qualifies the obscure property clause.",
+      "finding": "The two parts of the analogy now share the image of an affliction. The puzzling final phrase remains marked as uncertain.",
       "changes": [
-        "translation wording"
+        "translation wording",
+        "source comparison",
+        "wording or typography"
       ],
       "originalSha256": "359aeea1364171d1601be124c65d065d2f90561cf0a30a08319fbdfa61f3d9ae",
-      "translationSha256": "6a63fb9aa58383a6c0c8521398725a8aea6ebfb504a1c435f7f736e6ba371e7e",
+      "translationSha256": "2beb7d741ed7ddecd48422d2bea7d7406f6a070182ad1a553060e3ce51b9b8c5",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-281#68-B-281",
       "comparison": {
         "translator": "Hermann Diels",
@@ -22185,16 +22190,16 @@
       },
       "qualification": "The application of the obscure second half to adjacent property is uncertain.",
       "checks": [
-        "ὥσπερ and οὕτως compare a destructive ulcer with a disorder of property.",
-        "Diels proposes adding neighbouring land; the selected Greek retains μή before προσαρμόσαν.",
-        "The bracketed μέν is a discarded connective. The question mark qualifies the obscure property clause."
+        "ὥσπερ … οὕτως sets up a single comparison between wounds and property.",
+        "The adjective κάκιστον qualifies νόσημα. Diels likewise treats φαγέδαινα as a destructive disease.",
+        "The edition retains μή before προσαρμόσαν and marks the ending doubtful. Diels’s interpretation involving the addition of neighbouring property stays in the note."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-15",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ὥσπερ ἐν [μὲν] τοῖς ἕλκεσι",
-          "finding": "The bracketed μέν is a discarded connective. The question mark qualifies the obscure property clause."
+          "finding": "The two parts of the analogy now share the image of an affliction. The puzzling final phrase remains marked as uncertain."
         }
       ],
       "parallelEditions": [
@@ -22762,7 +22767,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/133/mode/1up",
         "note": "Diels prints the source among the spurious works. No parallel German translation is supplied here."
       },
-      "finding": "The invitation, the effects of acquiring and losing wealth, and the contrast between healthy and merely pleasant food are clearer in both views.",
+      "finding": "Clarified the two parties in a friendly rivalry and the parallel roles of friends in joy and misfortune. Kept the abbreviated sayings separate.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -22770,15 +22775,15 @@
         "wording or typography"
       ],
       "originalSha256": "ef0bc4c1b1e53dda7b9973ebd1e7c760b11909f9e2019bdce7790e2015bbb621",
-      "translationSha256": "363810af7e8c31ae726102fea53ec2b5a0d8dc58dca10e67de5a8712cc4caabd",
+      "translationSha256": "77d3eade258300fee44eb1c39fe289c73a28a92f37cb98ac7c3eff7f1027bca9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-302#68-B-302",
       "qualification": "The collection is of uncertain authorship. Several individual maxims survive only in part.",
       "contextOriginalSha256": "54f6a3ecb7ce0227007c32ce8edad319ea6b554c007c43a4bb6d097f13ea3040",
-      "contextTranslationSha256": "f58c741f145a130fc7a4cb401410e0db6771da2246129766e0a77c02ce93f550",
+      "contextTranslationSha256": "2ea02de43a0103c0c7a658cf202b503ff6d7ca1e512018e538618bca24d68011",
       "checks": [
-        "The twenty-five sayings keep the same divisions and the two abbreviated passages keep their gaps. In 169 the friend comes by invitation to celebrations and uninvited in trouble.",
-        "In 184 the acquired wealth occasions cares and its loss occasions grief. In 191 the active and passive forms of ζηλόω distinguish the two people whose conduct is being compared.",
-        "In 196 both τάχος and ἔπειξις qualify eating. In 197 the two comparisons distinguish duration from quantity. Section numbers and the attribution in 710 remain confined to the full witness."
+        "The paired participles συναπολαύοντες and μεταλαμβάνοντες distinguish taking pleasure together from bearing a share of misfortune.",
+        "The rival who emulates someone gains a benefit. The participle ζηλούμενον designates the person emulated, whom this rivalry leaves unharmed.",
+        "The two comparisons distinguish the duration of a rubdown from the quantity of food. The twenty-five excerpts retain both gaps, and numbering remains in the full witness."
       ],
       "reviewedOn": "2026-12-15",
       "lineReview": [
@@ -23541,14 +23546,14 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/152/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 152. Diels prints this witness without a parallel German translation."
       },
-      "finding": "The two gods’ separate gifts lead into their common gift of air and the analogy with the human body.",
+      "finding": "Moved the qualification about how much the gods supply so it applies to their joint contribution. Restored the reference to the other parts of the human body.",
       "changes": [
         "translation wording",
         "wording or typography",
         "source comparison"
       ],
       "originalSha256": "4360e872d4c2e7e393fc34b4a06c85e682b1d06bc418a4247e7fb425c5d32acf",
-      "translationSha256": "28aba6baf0339ff9ee213169c160a9d7e3b4e02358b0eedd0d2cbcd812b7b923",
+      "translationSha256": "8f026b7280228a7e1d36462dbe641c0386cc1e7dbf2d60794e1e59244e837f0c",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/hecataeus-of-abdera/?translation=en-ai-reader-73-b-7#73-B-7",
       "comparison": {
         "translator": "Ferdinand Hoefer (1811–1878)",
@@ -23556,9 +23561,9 @@
         "url": "https://resources.warburg.sas.ac.uk/pdf/hkh176b3253210v1.pdf"
       },
       "checks": [
-        "τὸν μέν and τὴν δέ distribute fire and breath to the sun, moisture and dryness to the moon. κοινῇ marks air as a joint contribution.",
-        "πνεῦμα and ἀήρ remain distinct in both the list of five parts and their divine names. The human body supplies the comparison.",
-        "μεθερμηνευομένων concerns the names in translation. The fourteen paragraphs retain the same gaps and the alternative genealogies at the close."
+        "The opening places the people in Egypt in the distant past, before their names for the sun and moon are reported.",
+        "πλείστην qualifies what both gods contribute to ζωογονίαν. The contrast τὸν μὲν … τὴν δὲ then assigns the elements separately before κοινῇ brings the pair together again.",
+        "The list for the human body ends with τἆλλα μέρη. Breath and air remain distinct in both the list of five and the divine names."
       ],
       "sourceSectionNotes": [
         "11.1. Diodorus presents Egyptian belief about the primordial gods, identifying the sun as Osiris and the moon as Isis. The extract then omits material.",
@@ -23947,7 +23952,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/157/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, pp. 157–158. Diels prints the source without a parallel German translation."
       },
-      "finding": "In the eighth extract, the power to persuade depends on understanding what brings a benefit. The following sentence returns to that conviction.",
+      "finding": "Replaced a circular comparison with the reading that the philosopher can bring an audience to share his view. The alternative remains in the note. Both forms of argument require judging how much to say.",
       "changes": [
         "translation",
         "notes",
@@ -23956,15 +23961,15 @@
         "source comparison"
       ],
       "originalSha256": "4f34a74f0bfd0472b1cf94d0a036737bd955d1d84c52730ac8b0071c95c3473b",
-      "translationSha256": "778d594ba10215b456325cc7b9dd116c5a002108006b5a1ec144f9814212c181",
+      "translationSha256": "904dc519b47126505bd834c5595f6408fa07f5f7ecd3c1e901f5ea3fb0824e0e",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-2#75-B-2",
       "qualification": "Some papyrus clauses break off, and the change between quoted and reporting voices is not always recoverable.",
       "contextOriginalSha256": "04ff3d88d8abc8e8a3d4c3237ea2c795723238a5f0181a73c9a8941d9ff02cfa",
-      "contextTranslationSha256": "9ad33d60a0a54e689d58472c53445d38c827772c079b3406c3e7fa938f827182",
+      "contextTranslationSha256": "a1b337247e6c755ad0af990d5e252e76d7a4c3f42ae75751ae5e9d3ee6147202",
       "checks": [
-        "The sixth extract contrasts ἱστορία with εἴδησις τῶν πραγμάτων. Knowing the facts is the source of persuasive power.",
-        "In the eighth extract, the power to persuade depends on understanding what brings a benefit. The following sentence returns to that conviction.",
-        "The claim ends before the isolated phrase about a single gifted listener. The intervening criticism remains in the source view."
+        "In ὁμοίως αὑτῶι πείθοι ἂν ὁ φυσικός the reflexive can refer to the student of nature. This construal makes his own conviction the one shared by ὁποιονοῦν ἔθνος.",
+        "The repeated πείθω roots link conviction about what is advantageous to the failure of other means of persuasion. The supplied οὐδενί remains marked.",
+        "The closing comparison runs in both directions. The two uses of μέχρι ὅσου ask how far to go in explaining and in questioning. The last excerpt remains separate from the witness’s response."
       ],
       "sourceSectionNotes": [
         "1. The opening permits two readings of ἤ. It can introduce another choice or the less preferred alternative.",
@@ -24902,7 +24907,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/249/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 249. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "The comparison in §14 now gives both occurrences of τάξις their due. The image of engraving in §17 reads in a more natural order.",
+      "finding": "In §20 Helen’s action belongs equally to all four explanations. Placing it first in English keeps it from attaching to divine necessity alone.",
       "changes": [
         "translation",
         "notes",
@@ -24912,14 +24917,14 @@
         "source comparison"
       ],
       "originalSha256": "06453a7890ba7e63239fcae318831d21710bb96443484a780e7f72e7d8542e43",
-      "translationSha256": "5796ceae25b0551218d1648837e6168d64fc5b12a545e9fe434d2f8c86a94aa7",
+      "translationSha256": "44109a427e85c3fb1089662c37dc7454c2a85eab2e59bc2a49aaebe5d15def74",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?translation=en-ai-reader-82-b-11#82-B-11",
       "contextOriginalSha256": "3619643e6d1a8a68bba46430634e078e8acda087a636e49db03767bfbcb49648",
       "contextTranslationSha256": "16b9dbca7abea1de1fdca3784c259d0a9458a3b6f0ef599f515b33bbde3f82fc",
       "checks": [
-        "In §14 τὸν αὐτὸν λόγον pairs two relations. The power of speech acts on the soul’s order, and τάξις recurs on the side of the drugs.",
-        "The bodily term is φύσις, constitution. The next sentence separately explains how different drugs draw different humours from the body.",
-        "In §17 sight is the subject of ἐνέγραψεν, images are its object, and the mind receives the imprint. Both presentations retain the gaps in §§2, 12 and 13."
+        "The finite verb ἔπραξεν and its object ἃ ἔπραξε are common to all four participles.",
+        "The repeated εἴτε introduces love, speech, force and divine necessity in that order. Only the last names a divine compulsion.",
+        "πάντως διαφεύγει τὴν αἰτίαν states the common conclusion. The speaker’s change to the first person in §21 follows the entire argument."
       ],
       "sourceSectionNotes": [
         "§1. The five parallel ornaments run from city to speech. The opposed acts of praise and blame close the section.",
@@ -25064,7 +25069,7 @@
           "section": 20,
           "greekIncipit": "Πῶς οὖν χρὴ δίκαιον ἡγήσασθαι τὸν τῆς",
           "finding": "The four explanations return in reverse order. Divine necessity is the fourth alternative in this recapitulation. It does not govern the preceding three.",
-          "decision": "retained"
+          "decision": "revised"
         },
         {
           "section": 21,
@@ -25091,7 +25096,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/255/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 255. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "Palamedes identifies his free companions more directly, names those he has benefited and addresses the judges without a repeated lead-in.",
+      "finding": "In §34 Palamedes addresses the judges deciding his fate. The repeated warnings lead directly to their own responsibility for a man’s life.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -25099,15 +25104,15 @@
         "source comparison"
       ],
       "originalSha256": "1c20afd924b36bb944d3a355891b90ec6321d37357a66cd8ef2355958a61aa4b",
-      "translationSha256": "8f822277bde98095a24ae0c7db5b435874273c0f1bc8557652366afa7834445e",
+      "translationSha256": "43f2f04be709648530bd14af0fbc3c32938023d8fb049c41c86a3c89910c8c60",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?translation=en-ai-reader-82-b-11a#82-B-11a",
       "qualification": "No independent historical translation is bundled for comparison with the full defence.",
       "contextOriginalSha256": "e1ed706fed98fb0d9fc4ec190322c8c6dc228714605ec930ca6c903d68f156d6",
       "contextTranslationSha256": "d170b67f336b794942c474bdfde5ea6d8ff468e023fd71c74d4ff9eec02e0bbd",
       "checks": [
-        "In §11 ἐλευθέρων and δούλων distinguish free men from slaves. The question about shared knowledge still leads into the demand that a witness speak.",
-        "In §30 the three genitives after εὐεργέτης identify the beneficiaries in widening circles. The supplied καί remains bracketed before the future generations.",
-        "In §33 οὖσι and δοκοῦσιν pair actual standing with reputation. The three appeals ruled out are help from friends, pleas and pity. The same revisions appear in the extended text."
+        "The opening χρὴ μή and three occurrences of μηδέ frame four comparisons, each with a separate pair of terms.",
+        "The expression σοφώτερον κριτήν makes time itself the judge. The contrast between forethought and second thoughts follows the comparison with experience.",
+        "The plural ἄνδρες governs κρίνωσιν and the singular ἄνδρα is its object. The closing νῦν παρ᾿ ὑμῖν points to the men deciding the case at this moment."
       ],
       "sourceSectionNotes": [
         "§1. The bracketed defence and the break before dying justly remain visible. Nature has already pronounced the mortal sentence at birth.",
@@ -28110,7 +28115,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-44#87-B-44",
       "comparison": {
@@ -28120,14 +28126,14 @@
       },
       "qualification": "Square brackets mark restorations and [...] marks gaps. The sentence on persuading those who grant redress follows Diels’s conjecture. The two papyri are separate, and the place of the second in Antiphon’s work is uncertain.",
       "checks": [
-        "The 1915 edition continues after the list of the senses. Lines 84–123 compare what the laws discourage and encourage, then contrast life and death, constraint and freedom. Both comparisons of pain with pleasure are negative in the Greek.",
-        "The words on redress are damaged. The brackets mark Diels’s reconstruction in column vi, especially the need to persuade those who will exact redress. Column vii preserves only parts of the comparison between accuser, injured party and wrongdoer.",
-        "The second papyrus keeps Hunt’s uncertain restoration about the likelihood of harm to a truthful witness. The closing verb at line 74 is restored in part. It gives the positive counterpart to the preceding denial of wrong."
+        "πεῖ[σ]αι takes the people responsible for redress as its object. The injured man has to persuade them of the harm suffered.",
+        "The condition for winning the suit follows the reconstruction with δύνασθαι and δίκην [ἑλεῖ]ν. The brackets keep this damaged passage distinct from the ensuing denial.",
+        "At οὐκ ἀδι[κο]ῦντα ἑαυτὸν ἀ[δι]κεῖ the witness wrongs the man who has done him no wrong. The reversal of roles comes only in the next clause."
       ],
-      "finding": "The passage on law and nature continues through life and death, restraint and freedom, pain and pleasure. After a break, the speaker asks what protection law gives the injured person. A second papyrus takes up truthful testimony.",
-      "reviewedOn": "2026-12-12",
+      "finding": "The burden of persuasion falls on the injured party. The later passage turns on the repeated verb for wronging someone.",
+      "reviewedOn": "2026-12-15",
       "originalSha256": "429d1fe7f952e051d33760b856a5302c93c3ebfe9c08d144f550a482135315fe",
-      "translationSha256": "32c7dd06701d4ddd735436590c6b80d7b981f347c2fb13986bb9b41f4fc3c507",
+      "translationSha256": "94038c97324e3cfcc19e3d2a4ac4d022d5d274467fe1bc5eab95517068e77fe2",
       "lineReview": [
         {
           "start": 0,
@@ -34775,7 +34781,7 @@
           }
         ]
       },
-      "finding": "Made the argument about trust, work and tyranny easier to follow while retaining the distinction between abolishing the law and restoring it after its collapse.",
+      "finding": "Sections 7–9 turn from the benefits of good order to the effects of distrust. The repetition links neglected work, hoarded money and the absence of help in misfortune.",
       "changes": [
         "translation",
         "notes",
@@ -34785,15 +34791,15 @@
         "source comparison"
       ],
       "originalSha256": "3e0d8801a4f94d1761a91e7671d5137ff14a81d48ff3f0290ec204a7d2579282",
-      "translationSha256": "5a0de1e4ee3b49efa736c943fe36eac56e52c0bc4d1d0dd7635080aa5903e147",
+      "translationSha256": "98857c541e4c7b5236ae527ebe7196b8ac1760e2f55180740af711e16ac3f230",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anonymus-iamblichi/?translation=en-ai-reader-89-s-7#89-S-7",
       "contextOriginalSha256": "6e8cec86de3a44d59d89c2bf1ddfcc284c92e769a5f65521a8fa2851c1055c01",
       "contextTranslationSha256": "c837f24fb7a341d33a94fe7b7079dc0913fa9db8d6f85b99790b246d70d41de3",
       "qualification": "The source preserves the work without a certain author. The introductory parenthesis is distinguished from the numbered subdivisions.",
       "checks": [
-        "The opening still explains why even a little money suffices when trust keeps it circulating. The two parallel treatments of work, disputes and sleep remain in sequence.",
-        "Diels’s partial rendering confirms the well-founded hope of receiving goods in return. The sentence containing that comparison is unchanged.",
-        "The final sequence preserves the argument about rule by one man, the reference back to adamant in section 6 and the distinction between destruction and restoration."
+        "ἐπικουρήματα and παραψυχή name two benefits, support in life and relief in hardship. Diels’s German phrase on hopes of a return belongs earlier, in §5.",
+        "The reversal of πράγματα and ἔργα echoes §§3–4. In §8 hoarding opposes making money available to others, as in the opening explanation of circulation.",
+        "In §9 ἐπιβουλεύεται concerns good fortune. The second clause repeats ἀπιστία and ἀμειξία as the reasons bad fortune grows worse."
       ],
       "reviewedOn": "2026-12-15",
       "paragraphReview": [
@@ -34837,7 +34843,7 @@
           "section": 7,
           "greekIncipit": "καὶ ἄλλα δὲ πολλά ἐστιν ἐν τῆι",
           "finding": "The turn from good government to lawlessness closes the account of the relief offered by good order.",
-          "decision": "retained"
+          "decision": "revised"
         },
         {
           "section": 8,
@@ -34916,7 +34922,7 @@
           }
         ]
       },
-      "finding": "Corrected the scope of the supplement about the sick and kept the two questions about doing good parallel.",
+      "finding": "In §16 the English repeats the same action on both sides of the argument. Both instances of “these things” survive in the Greek.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -34924,7 +34930,7 @@
         "source comparison"
       ],
       "originalSha256": "0e772a6d13071fbb0d9c4e31a8b20de7cf8c26eab4816972c21087fd21dbc486",
-      "translationSha256": "46e278594f0dcf24213166aa030430d005eafa2140e082db1a549a8e226a5acc",
+      "translationSha256": "444730fbc70e78e73eb76e88c20da73101b06bced40c8701f4b9663404a857fc",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-1#90-S-1",
       "comparison": {
         "translator": "Gustav Teichmüller",
@@ -34935,9 +34941,9 @@
       "contextOriginalSha256": "0f429bb36c3510150cb02923db452c508a30c4b4ed4e06a0285da210a403dc66",
       "contextTranslationSha256": "4ddb4a862bb8163e75fc3bc57159ad0731244f895854feef06b807714e023097",
       "checks": [
-        "The question about relatives includes τι ἀγαθόν, as does the preceding question about parents. The supplied reply is still marked separately.",
-        "In §16 the first ταῦτα survives before the supplement 〈ποιὲν κακόν, καὶ πάλιν〉. Both occurrences of ταῦτα are now outside the brackets.",
-        "The final denial οὐ τωὐτόν remains explicit. Teichmüller takes ἑκάτερον as distinctness, while Diels gives a different reading of the final contrast in his note on p. 336."
+        "The opening list names eating, drinking and sex. The datives τοῖς ἀσθενεῦντι and αὐτοῖς refer to the same sick people.",
+        "The restored words 〈ποιὲν κακόν, καὶ πάλιν〉 supply the first “doing” as well as the adverse judgement and transition. English word order splits that restoration around the first surviving ταῦτα.",
+        "The second ταῦτα ποιὲν is transmitted, as is ἀγαθόν. The argument still depends on the conditional identity of good and bad. Diels’s separate gloss concerns the end of §17."
       ],
       "reviewedOn": "2026-12-15",
       "paragraphReview": [
@@ -35082,7 +35088,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/336/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 336. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "Kept the moral judgement on the act of bathing, clarified the Scythian example and removed a misleading suggestion of repeated worship.",
+      "finding": "The last verse in §19 makes a change of circumstance responsible for the change of judgement.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -35090,7 +35096,7 @@
         "source comparison"
       ],
       "originalSha256": "e7132dece152a775efbaf465c78b2d1319f615b7bc239b70ae39ea2fe120941d",
-      "translationSha256": "2587db6369ef64d18b331fed93fc6307723e7e975373d2a0fd4994ce35b87d16",
+      "translationSha256": "efbace4d8fe10bf6d84773df49603ca305a9e11e8d96448fccd491ac02c913bc",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-2#90-S-2",
       "comparison": {
         "translator": "Gustav Teichmüller",
@@ -35101,9 +35107,9 @@
       "contextOriginalSha256": "84dedc3e5b469854cd37480b45cffb7c5704b64d1f7ff793b6ee5eaaaf69ec6d",
       "contextTranslationSha256": "17d06c406b36c937c019a3cb40b3e802362b31b7074e151e675611e2bd617ac9",
       "checks": [
-        "The understood λοῦσθαι in §3 makes bathing the action judged καλόν for men just as for women.",
-        "In §13 the scalp and skull have separate uses. The supplied disjunction connects gold and silver, and σπένδηι describes pouring libations.",
-        "In §22 αὖ introduces the opposite judgement on the same act of worship. The conditional premise still governs both judgements."
+        "The quotation begins after the announcement παρεξοῦμαι δὲ καὶ ποίημά τι. The four lines of verse remain together.",
+        "The expression ταὔτ’ keeps the objects of the two judgements identical. Their descriptions are αἰσχρά and καλά.",
+        "The masculine singular διαλλάξας agrees with ὁ καιρός. The next paragraph separately contrasts the right and wrong moment."
       ],
       "reviewedOn": "2026-12-15",
       "paragraphReview": [
@@ -35582,7 +35588,7 @@
         "wording or typography",
         "source comparison"
       ],
-      "originalSha256": "ae0bd1cba0b1b9de0a869b2fc5c81c34fd4d7205c004532565972441ffedad76",
+      "originalSha256": "4ea7d5efca570efa246ad18f3bd74a73783f5103b23449dfecc461f09d5d9185",
       "translationSha256": "acc801e86dc6af3fc113ac79f3c8766b73d135a21ddc6c114d53c99a71dcc89c",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-5#90-S-5",
       "comparison": {
@@ -35698,7 +35704,7 @@
           "translator": "Gustav Teichmüller",
           "source": "https://archive.org/details/literarischefehd02teic/page/216/mode/1up",
           "extent": "complete",
-          "originalSha256": "ae0bd1cba0b1b9de0a869b2fc5c81c34fd4d7205c004532565972441ffedad76",
+          "originalSha256": "4ea7d5efca570efa246ad18f3bd74a73783f5103b23449dfecc461f09d5d9185",
           "translationSha256": "b8e6ac1ae932f219a7bd42b8a9c96c7fd8a153c88e4734107aa281a6a821c4ae"
         },
         {
@@ -36339,7 +36345,7 @@
           }
         ]
       },
-      "finding": "Corrected the scope of the supplement about the sick and kept the two questions about doing good parallel.",
+      "finding": "In §16 the English repeats the same action on both sides of the argument. Both instances of “these things” survive in the Greek.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -36347,7 +36353,7 @@
         "source comparison"
       ],
       "originalSha256": "0e772a6d13071fbb0d9c4e31a8b20de7cf8c26eab4816972c21087fd21dbc486",
-      "translationSha256": "46e278594f0dcf24213166aa030430d005eafa2140e082db1a549a8e226a5acc",
+      "translationSha256": "444730fbc70e78e73eb76e88c20da73101b06bced40c8701f4b9663404a857fc",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-1#edition-ogl-90-1-en-ai-reader-90-s-1",
       "comparison": {
         "translator": "Gustav Teichmüller",
@@ -36358,9 +36364,9 @@
       "contextOriginalSha256": "0f429bb36c3510150cb02923db452c508a30c4b4ed4e06a0285da210a403dc66",
       "contextTranslationSha256": "4ddb4a862bb8163e75fc3bc57159ad0731244f895854feef06b807714e023097",
       "checks": [
-        "The question about relatives includes τι ἀγαθόν, as does the preceding question about parents. The supplied reply is still marked separately.",
-        "In §16 the first ταῦτα survives before the supplement 〈ποιὲν κακόν, καὶ πάλιν〉. Both occurrences of ταῦτα are now outside the brackets.",
-        "The final denial οὐ τωὐτόν remains explicit. Teichmüller takes ἑκάτερον as distinctness, while Diels gives a different reading of the final contrast in his note on p. 336."
+        "The opening list names eating, drinking and sex. The datives τοῖς ἀσθενεῦντι and αὐτοῖς refer to the same sick people.",
+        "The restored words 〈ποιὲν κακόν, καὶ πάλιν〉 supply the first “doing” as well as the adverse judgement and transition. English word order splits that restoration around the first surviving ταῦτα.",
+        "The second ταῦτα ποιὲν is transmitted, as is ἀγαθόν. The argument still depends on the conditional identity of good and bad. Diels’s separate gloss concerns the end of §17."
       ],
       "reviewedOn": "2026-12-15",
       "paragraphReviewPassage": "90-S-1",
@@ -36402,7 +36408,7 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/336/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 336. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "Kept the moral judgement on the act of bathing, clarified the Scythian example and removed a misleading suggestion of repeated worship.",
+      "finding": "The last verse in §19 makes a change of circumstance responsible for the change of judgement.",
       "changes": [
         "quotation boundary",
         "translation wording",
@@ -36410,7 +36416,7 @@
         "source comparison"
       ],
       "originalSha256": "e7132dece152a775efbaf465c78b2d1319f615b7bc239b70ae39ea2fe120941d",
-      "translationSha256": "2587db6369ef64d18b331fed93fc6307723e7e975373d2a0fd4994ce35b87d16",
+      "translationSha256": "efbace4d8fe10bf6d84773df49603ca305a9e11e8d96448fccd491ac02c913bc",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-2#edition-ogl-90-2-en-ai-reader-90-s-2",
       "comparison": {
         "translator": "Gustav Teichmüller",
@@ -36421,9 +36427,9 @@
       "contextOriginalSha256": "84dedc3e5b469854cd37480b45cffb7c5704b64d1f7ff793b6ee5eaaaf69ec6d",
       "contextTranslationSha256": "17d06c406b36c937c019a3cb40b3e802362b31b7074e151e675611e2bd617ac9",
       "checks": [
-        "The understood λοῦσθαι in §3 makes bathing the action judged καλόν for men just as for women.",
-        "In §13 the scalp and skull have separate uses. The supplied disjunction connects gold and silver, and σπένδηι describes pouring libations.",
-        "In §22 αὖ introduces the opposite judgement on the same act of worship. The conditional premise still governs both judgements."
+        "The quotation begins after the announcement παρεξοῦμαι δὲ καὶ ποίημά τι. The four lines of verse remain together.",
+        "The expression ταὔτ’ keeps the objects of the two judgements identical. Their descriptions are αἰσχρά and καλά.",
+        "The masculine singular διαλλάξας agrees with ὁ καιρός. The next paragraph separately contrasts the right and wrong moment."
       ],
       "reviewedOn": "2026-12-15",
       "paragraphReviewPassage": "90-S-2",
@@ -36575,7 +36581,7 @@
         "wording or typography",
         "source comparison"
       ],
-      "originalSha256": "ae0bd1cba0b1b9de0a869b2fc5c81c34fd4d7205c004532565972441ffedad76",
+      "originalSha256": "4ea7d5efca570efa246ad18f3bd74a73783f5103b23449dfecc461f09d5d9185",
       "translationSha256": "acc801e86dc6af3fc113ac79f3c8766b73d135a21ddc6c114d53c99a71dcc89c",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/dissoi-logoi/?translation=en-ai-reader-90-s-5#edition-ogl-90-5-en-ai-reader-90-s-5",
       "comparison": {
@@ -36600,7 +36606,7 @@
           "translator": "Gustav Teichmüller",
           "source": "https://archive.org/details/literarischefehd02teic/page/216/mode/1up",
           "extent": "complete",
-          "originalSha256": "ae0bd1cba0b1b9de0a869b2fc5c81c34fd4d7205c004532565972441ffedad76",
+          "originalSha256": "4ea7d5efca570efa246ad18f3bd74a73783f5103b23449dfecc461f09d5d9185",
           "translationSha256": "b8e6ac1ae932f219a7bd42b8a9c96c7fd8a153c88e4734107aa281a6a821c4ae"
         },
         {
@@ -39644,14 +39650,14 @@
         "url": "https://www.gutenberg.org/cache/epub/78000/pg78000-images.html"
       },
       "checks": [
-        "ὑφαντικῇ and ἀκεστικῇ name two textile skills taught by the spider, weaving and repairing fabric.",
-        "The remaining teachers are the swallow in building and the two sweet-voiced birds in song. κατὰ μίμησιν applies to the whole list.",
-        "Diels’s Weben und Stopfen confirms the specific kind of mending in the first pair."
+        "The μαθητάς of the opening identifies us as the pupils, and Diels also supplies the animals as our teachers.",
+        "The spider teaches two arts, ὑφαντικῇ and ἀκεστικῇ. The swallow teaches building alone.",
+        "λιγυρῶν describes both birds in the final group. The phrase κατὰ μίμησιν describes how the lessons were learnt."
       ],
-      "finding": "Specified the spider’s second skill as darning.",
+      "finding": "The three lessons are phrased in parallel. Each art stands next to the animal that taught it.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "49d954c9305a526629878e3f5c8143f03d56b3902b9f99d19bea8cb2189e667e",
-      "translationSha256": "8219f881731e0b651615063628ec18f2aa6919c2bae42b731e7a297324921af1",
+      "translationSha256": "113b7a083234429eb74894c6577d6971bb8763e9d9b1bd732c4a721930baa6b9",
       "lineReview": [
         {
           "start": 0,
@@ -40588,14 +40594,14 @@
         "url": "https://www.gutenberg.org/cache/epub/71937/pg71937-images.html"
       },
       "checks": [
-        "The formula τάδε λέγει Δημόκριτος and the first-person account are separate extracts. The paragraph break preserves that boundary.",
-        "ἱστορέων refers to conducting inquiries. Diels speaks of far-reaching research and distinguishes the many lands and learned people encountered.",
-        "The closing σὺν τοῖς … πᾶσιν includes all the companions. The transmitted ὀγδώκοντα remains eighty despite doubts about the duration."
+        "The first-person superlatives concern travel, climates and lands, and learned men heard in person.",
+        "γραμμέων συνθέσιος μετὰ ἀποδείξεως explicitly joins the construction from lines with a proof. Diels also gives Zusammensetzung der Linien mit Beweis.",
+        "The Greek here has ὀγδώκοντα, eighty, where Diels’s German gives five. The historical reading does not control the number in the English translation."
       ],
-      "finding": "The travel and research are both explicit. The final sentence retains the full scope of all the companions.",
+      "finding": "The geometrical claim specifically mentions lines. The time abroad follows the number printed in the Greek.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "9182a34ce4bb41e9747e95b365e0c460995114521ae7a2ceb7c8157f71dfa49d",
-      "translationSha256": "51cfe334708d41110be692668909cfbe0c525d9bee19a086ffd6b67659d5a081",
+      "translationSha256": "ebd762d64c6d34c6517d9bc9d63cda7c20a06ac139a1be415d85723578854400",
       "lineReview": [
         {
           "start": 0,
@@ -42265,19 +42271,20 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-x-1#22-X-1",
       "qualification": "A commentary on Odyssey 20 names Heraclitus here. The subject of “appeared” is supplied. The three day-names may be read in more than one way.",
       "checks": [
-        "συνιόντων τῶν μηνῶν places the observation at the meeting of two months. The Greek does not name the subject of φαίνεται.",
-        "προτέρην, νουμην[ί]ην and δευτέρην are read as successive day-names. The final contrast refers to the number of days.",
-        "The words run from the name of Heraclitus in line 43 to πλεῦνας in line 47. Diodorus’s explanation is a separate text."
+        "The opening συνιόντων τῶν μηνῶν marks the junction of months. The unnamed subject of φαίνεται is supplied in brackets.",
+        "Reading προτέρην, νουμην[ί]ην and δευτέρην as three day names puts the eve before the first and second days of the month. That reading is possible but the construction remains disputed.",
+        "The comparative adjectives ἐλάσσονας and πλεῦνας agree with ἡμέρας. The quotation ends there, before the next commentator’s explanation."
       ],
-      "finding": "The words run from the name of Heraclitus in line 43 to πλεῦνας in line 47. Diodorus’s explanation is a separate text.",
+      "finding": "The contrast between fewer and more now applies directly to the days. The three calendar terms remain in the middle of the sentence.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "06bf5eb92388f386113594b22ccca2c6e20853c582205ee6ae57bdd9d3b033dd",
-      "translationSha256": "eebf0a9e22d0bfaa039d22fc8e84eef17795bddaac8121dabc1c8de200d21b5f",
+      "translationSha256": "47b89b9dc7894401ea4fe20401da518264ca9ae1c3b349de2aaf95b04b3568e8",
       "lineReview": [
         {
           "start": 0,
@@ -49594,14 +49601,14 @@
         "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L357-L365"
       },
       "checks": [
-        "The participle πεφυλαγμένος leads to ὅρα μή, a warning about the possibility that follows.",
-        "The face is bright while the hatred is hidden in the heart. Both images stand in the same contrast in Hicks.",
-        "διχόμυθος belongs to the tongue, μελανῆς to the mind. The fourth line preserves both images."
+        "The opening πεφυλαγμένος and ὅρα μή warn the listener to be on guard against anyone who fits the description.",
+        "The κρυπτὸν ἔχθος in the heart contrasts with the brightness of the face in the greeting. Both images occupy their own lines.",
+        "The compound διχόμυθος describes the tongue as speaking two ways. The darkness belongs to the mind, μελανῆς φρενός."
       ],
-      "finding": "The four lines move from the warning to the contrast between a bright face and a dark mind.",
+      "finding": "The warning is about duplicity. The final image now points to deceit rather than an innocent double meaning.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "f7edc7993a50d4f7c18d53c63fab6e0d62e8fa34d6ee26d96cf6c1b59dbf94fe",
-      "translationSha256": "69be593cc99af4ecbfa621561baa6bee705bae96da5cd16e9b670f2342812f1a",
+      "translationSha256": "82e187fcf399c4eab5ebc46b8b559cb9d9f02cfee2d3b22695ce996f6355e907",
       "lineReview": [
         {
           "start": 0,
@@ -49793,7 +49800,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-9#10-X-9",
       "qualification": "A song attributed to Pittacus.",
@@ -49803,14 +49811,14 @@
         "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L436-L442"
       },
       "checks": [
-        "The image is the archer walking towards a bad man, φῶτα κακόν.",
-        "πιστὸν οὐδέν denies that any of his speech can be trusted.",
-        "The last phrase places divided intent in the heart. Hicks interprets it as deceit."
+        "The opening two lines describe going to meet a wicked man. The warning about his speech follows in the second pair of lines.",
+        "The words πιστὸν οὐδέν rule out trusting anything that the tongue utters. The following participle describes why.",
+        "The compound διχόθυμον qualifies the thought held in the heart. Hicks likewise reads duplicity in the final line."
       ],
-      "finding": "πιστὸν οὐδέν denies that any of his speech can be trusted.",
+      "finding": "The divided intention behind the words is deceitful. The English idiom “of two minds” can instead suggest simple indecision.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "790ba8d2d7c955fcd51565c0db5d5bb3e2b37e450179cc25a98fd004044fc24e",
-      "translationSha256": "02bfc4676893a2274fbb5b76042e40727420e6aae6d930259b3290ea0946f99c",
+      "translationSha256": "4f5dfd3043918eb6c3698614560203476d8cc77955d15a54c25c2be6732e69a3",
       "lineReview": [
         {
           "start": 0,
@@ -50000,7 +50008,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-11#10-X-11",
       "qualification": "Diogenes introduces the riddle in 1.90, citing Pamphila’s Memoirs.",
@@ -50010,14 +50019,14 @@
         "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L511-L514"
       },
       "checks": [
-        "The masculine father and sons are followed by feminine participles for the daughters.",
-        "The Greek and Hicks both read twice thirty for each son, divided into two colours.",
-        "The last line retains both immortality and death. The prose solution is outside the riddle."
+        "The father and his twelve children are followed by two groups of thirty for each child. The feminine ἔχουσαι marks the daughters.",
+        "The third line contrasts λευκαί and μέλαιναι. The English gives the two colours in the same order as the Greek.",
+        "The last line still joins ἀθάνατοι to ἀποφθινύθουσιν. The explanation of the riddle follows the quotation."
       ],
-      "finding": "The Greek and Hicks both read twice thirty for each son, divided into two colours.",
+      "finding": "The third line names the two colours directly. The preceding line has already divided the daughters into two groups.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "f578f72d47af96083919cf74610698b79c61132f6849aa2053bcab09482591b3",
-      "translationSha256": "5dfce682dd75b2bbc0aac724ce1f9421695eccd951d1203bb1bc16974e4e2fba",
+      "translationSha256": "1705acab7681f625889c78e7cc79d89da759e98972c0eb0c5f19bc7716fbd95d",
       "lineReview": [
         {
           "start": 0,
@@ -51289,7 +51298,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-26#10-X-26",
       "qualification": "Diogenes gives these sayings together. In 1.98 he records a tradition distinguishing two Perianders.",
@@ -51299,19 +51309,19 @@
         "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L536-L548"
       },
       "checks": [
-        "The Greek contrasts democracy with tyranny and perishable pleasure with deathless honour.",
-        "In section 98 the first reversal concerns the addressee and the second concerns the friends’ fortunes.",
-        "The last injunction extends to those on the point of wrongdoing. The biographical narrative begins at Οὗτος."
+        "The three opening judgements precede the comparison of democracy and tyranny. The contrast φθαρταί and ἀθάνατοι concerns pleasures and honours respectively.",
+        "The singular εὐτυχῶν and δυστυχῶν concern the hearer. The plural εὐτυχοῦσι and ἀτυχοῦσιν describe friends, towards whom one must remain ὁ αὐτός.",
+        "The phrase ὃ ἂν ὁμολογήσῃς covers whatever one agrees to. The last two instructions still cover secrets and prospective offenders."
       ],
-      "finding": "In section 98 the first reversal concerns the addressee and the second concerns the friends’ fortunes.",
+      "finding": "The saying distinguishes one’s own changes of fortune from those of friends. Its next instruction covers agreements generally.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "ff0c820535f939ccc7a855718cbce3f070d5251947f3085d381457816e36ad22",
-      "translationSha256": "9d148861f4eac0c310dac6d8c40224727a0478c241df458108a597672c6a33fc",
+      "translationSha256": "fc524181b4a5eb4300021e35dde510fa239fcc8c5a150b33f79022a0905734a3",
       "lineReview": [
         {
           "start": 0,
           "incipit": "καλὸν ἡσυχία·",
-          "finding": "The Greek contrasts democracy with tyranny and perishable pleasure with deathless honour."
+          "finding": "The saying distinguishes one’s own changes of fortune from those of friends. Its next instruction covers agreements generally."
         }
       ]
     },
@@ -52904,24 +52914,25 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxarchus/?translation=en-ai-reader-72-x-6#72-X-6",
       "qualification": "The closing question of a speech Plutarch ascribes in substance to Anaxarchus after the death of Cleitus.",
       "checks": [
-        "Zeus is the subject of ἔχει. Both Dike and Themis sit beside him.",
-        "The order of the final adjectives reverses that of the divine names. ἵνα marks purpose.",
-        "Only the closing question is taken. Plutarch qualifies the reported speech with τοιούτοις τισὶ λόγοις."
+        "Δίκην and Θέμιν name the two seated beside Zeus. Both retain capitals as personifications.",
+        "The purpose clause with ἵνα qualifies the seating of these two figures.",
+        "θεμιτόν answers to Θέμις and δίκαιον to Δίκη. The words of the maxim ascribe both qualities to whatever the ruler does."
       ],
-      "finding": "Only the closing question is taken. Plutarch qualifies the reported speech with τοιούτοις τισὶ λόγοις.",
+      "finding": "Translating both divine names lets the paired adjectives at the end echo them in reverse order.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "c11a268437a7ada15067c28ee405a00a3ef93d959d679ad48f5fb466352d3e1e",
-      "translationSha256": "99cc51f50f611c63fe6de0124b73475262bb4d90e19601b9bed09fd44f217454",
+      "translationSha256": "b8f13a7726779f577d5630131fc787f07f3b0acd59c45e98d2dd6b226db6730c",
       "lineReview": [
         {
           "start": 0,
           "incipit": "οὐκ οἶσθ’",
-          "finding": "Zeus is the subject of ἔχει. Both Dike and Themis sit beside him."
+          "finding": "Translating both divine names lets the paired adjectives at the end echo them in reverse order."
         }
       ]
     },
@@ -54789,7 +54800,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-x-17#36-X-17",
       "qualification": "From Ion’s Omphale. The second kind of bowl has a raised centre.",
@@ -54799,14 +54811,14 @@
         "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-eng2.xml#L34719-L34721"
       },
       "checks": [
-        "The two imperatives and the address belong to the first line. The two vessels follow in the second.",
-        "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
-        "Yonge and Villebrune both transliterate the second term. Athenaeus’ own explanation is outside the lines."
+        "The two imperatives ἴτε and ἐκφορεῖτε address the girls directly. Both commands stay in the first line.",
+        "The second line distinguishes κύπελλα from μεσομφάλους. The latter is a second kind of vessel rather than a description of the first.",
+        "The compound μεσομφάλους describes the raised centre of each bowl. The explanation in Athenaeus remains outside the verse."
       ],
-      "finding": "The adjective μεσομφάλους supplies the second object, bowls with a raised centre.",
+      "finding": "The shape of the second vessel is easier to picture in plain English than through the technical term “boss”.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "9dd94d2b8389d276bbddca734da0e0e98b5f3a4af2562736190e63748bdfd2d1",
-      "translationSha256": "41b709afba7313dc61c752bf14687240c96469aa4c664c4d7a55c4c9d76666d1",
+      "translationSha256": "7562b97f1ebd94e48240b5b31f4cc591aced5a75edb1406caf84b6599405b22b",
       "lineReview": [
         {
           "start": 0,
@@ -55102,7 +55114,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "wording or typography"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/archytas/?translation=en-ai-reader-47-x-4#47-X-4",
       "qualification": "Cicero’s Laelius tentatively attributes this saying to Archytas, citing an oral tradition. It survives here in Latin indirect speech.",
@@ -55112,19 +55125,19 @@
         "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/Laelius_de_Amicitia/text*.html#88"
       },
       "checks": [
-        "The saying starts at si quis after Cicero’s attribution. Sic natura is the speaker’s comment, outside the quotation.",
-        "Naturam mundi and pulchritudinem siderum are distinct objects of perspexisset. Wonder itself gives no pleasure without a listener.",
-        "Quae resumes admirationem. The superlative iucundissima belongs to the contrary condition introduced by si aliquem, preserved by Falconer."
+        "The single verb perspexisset takes two objects, the nature of the universe and the beauty of the stars.",
+        "The adjective insuavem describes the wonder itself, admirationem, with fore giving the outcome of the ascent.",
+        "The superlative iucundissima depends on the condition of having someone cui narraret, someone to whom he could tell it."
       ],
-      "finding": "Naturam mundi and pulchritudinem siderum are distinct objects of perspexisset. Wonder itself gives no pleasure without a listener.",
+      "finding": "The same wonder gives no pleasure in solitude and the greatest delight if shared. The close no longer stacks two forms of “had”.",
       "reviewedOn": "2026-12-15",
       "originalSha256": "c8072a1f44f07a0fa4aa4a906701e05bba2d105aaa2e279d88ad38b98c2ac62e",
-      "translationSha256": "40cc7523146a1056f3db7a4377a231265386cec83e07aa6427e21f49aa9f7ffb",
+      "translationSha256": "d6e99ef477cc4b72e31952febfd913b4e70b26f0d9242123fd8c953fede1b7e4",
       "lineReview": [
         {
           "start": 0,
           "incipit": "si quis",
-          "finding": "The saying starts at si quis after Cicero’s attribution. Sic natura is the speaker’s comment, outside the quotation."
+          "finding": "The same wonder gives no pleasure in solitude and the greatest delight if shared. The close no longer stacks two forms of “had”."
         }
       ]
     },
@@ -55301,6 +55314,460 @@
           "start": 0,
           "incipit": "ἀγαθὸν οἱ",
           "finding": "Πόνοι and ἡδοναί are generic plurals with opposite predicates. The command about sacrifice begins a new precept."
+        }
+      ]
+    },
+    {
+      "passage": "23-B-4",
+      "edition": "en-ai-reader-23-b-4",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:4/",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius 3.16",
+          "url": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-23-b-4",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/120/mode/1up"
+          }
+        ]
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-4#edition-23-B-4-en-ai-reader-23-b-4",
+      "qualification": null,
+      "contextOriginalSha256": "08f61c1af2c8deb7925d81bd8583eb784635b0cb892ecd20b185766760416698",
+      "comparison": {
+        "translator": "Charles Duke Yonge",
+        "edition": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, translated C. D. Yonge (1853; G. Bell and Sons stereotype reprint, 1915).",
+        "url": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html"
+      },
+      "checks": [
+        "The address to Eumaeus leads to a claim about all living things. Diels likewise gives understanding to everything alive.",
+        "The hens illustrate that claim. Brooding gives the young life, in contrast to bearing live young.",
+        "μόνα and αὐταύτας refer back to Nature. Diels too says that she learned it herself."
+      ],
+      "finding": "The last two lines turn from the hen to Nature herself. The feminine reflexive makes Nature her own teacher.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "216d52ea4ed41c712c4f0f9e1016dd75502302f1a407db015dca424c8ac9634b",
+      "translationSha256": "07c14a6e3dfb5d3dd917225bda6a25ec0187ee2ec42f8bbf9520f3cdf007dcd8",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Εὔμαιε",
+          "finding": "The contrast between one kind and everything alive spans the opening two lines."
+        },
+        {
+          "start": 83,
+          "incipit": "καὶ γὰρ τὸ θῆλυ",
+          "finding": "Hens brood over eggs and give the young life."
+        },
+        {
+          "start": 210,
+          "incipit": "τὸ δὲ σοφὸν",
+          "finding": "The reflexive refers to Nature herself."
+        }
+      ]
+    },
+    {
+      "passage": "68-B-223",
+      "edition": "en-ai-reader-68-b-223",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#68B223",
+      "witnesses": [
+        {
+          "citation": "— — 65",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:223/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-223",
+            "url": "https://archive.org/details/diefragmentederv02dieluoft/page/105/mode/1up"
+          }
+        ]
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-223#edition-68-B-223-en-ai-reader-68-b-223",
+      "qualification": null,
+      "comparison": {
+        "translator": "Thomas Taylor",
+        "edition": "Iamblichus’ Life of Pythagoras, or Pythagoric Life (London: A. J. Valpy, 1818), appendix Pythagoric Ethical Sentences from Stobæus, p. 262.",
+        "url": "https://www.gutenberg.org/files/63300/63300-h/63300-h.htm"
+      },
+      "checks": [
+        "σκῆνος is the body, as in Diels’s Leib. πᾶσι extends the claim to everyone.",
+        "The second half repeats both kinds of hardship and adds καὶ βίον ἀλγύνει. Diels includes the resulting distress.",
+        "The subject changes in the last clause. κακοθιγίη locates the error in judgment, which misses its mark."
+      ],
+      "finding": "The second half includes the cost to one’s life as well as the effort of acquiring things.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "32a25f89a47d74acc69b04a6d566eb2b71d16e508517446d22d761a4f6ad7eba",
+      "translationSha256": "49cbdfa050fcff5d960db49ac41ad86404d5f5fd41be9c6aebb93aa3592b9c45",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὧν τὸ σκῆνος",
+          "finding": "The body’s needs are readily met."
+        },
+        {
+          "start": 74,
+          "incipit": "ὁκόσα δὲ μόχθου",
+          "finding": "The contrast explains the desire for what makes life painful."
+        }
+      ]
+    },
+    {
+      "passage": "68-B-276",
+      "edition": "en-ai-reader-68-b-276",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:276/",
+      "witnesses": [
+        {
+          "citation": "— — 31",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:276/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-68-b-276",
+            "url": "https://archive.org/details/diefragmenteder02diel/page/116/mode/1up"
+          }
+        ]
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-276#edition-68-B-276-en-ai-reader-68-b-276",
+      "qualification": null,
+      "comparison": {
+        "translator": "Thomas Stanley",
+        "edition": "The History of Philosophy, third edition (London, 1701), Part XI, Democritus, chapter X",
+        "url": "https://archive.org/details/b30450494/page/n511/mode/1up"
+      },
+      "checks": [
+        "οὐ δοκεῖ μοι makes this a personal judgment. Diels opens with Meines Bedünkens.",
+        "κινδύνους and λύπας distinguish risks and sorrows. The two adjectives for number and size both qualify the risks.",
+        "The final ταῦτα points back to the few good things. Diels also treats their extent and strength separately."
+      ],
+      "finding": "The speaker gives his own judgment. The second sentence separates dangers from sorrows and qualifies the blessings twice.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "f80ac93825dd233e6480dd51b5d4986a538a1de6c80ccc5f63f2ddb37cfc8dc2",
+      "translationSha256": "9eb4ee47fcdf05528832f986d132986621b55ce72caa50508ac9f294ae1209e0",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐ δοκεῖ μοι",
+          "finding": "The claim concerns having children."
+        },
+        {
+          "start": 36,
+          "incipit": "ἐνορῶ γὰρ",
+          "finding": "The explanation contrasts dangers and grief with slight and fragile benefits."
+        }
+      ]
+    },
+    {
+      "passage": "87-B-32",
+      "edition": "en-ai-reader-87-b-32",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:32/",
+      "witnesses": [
+        {
+          "citation": "AËT. III 16, 4",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:32/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/297/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 297. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/antiphon-the-sophist/?translation=en-ai-reader-87-b-32#edition-87-B-32-en-ai-reader-87-b-32",
+      "qualification": null,
+      "comparison": {
+        "translator": "E. H. Gifford",
+        "edition": "Eusebius, Preparation for the Gospel (1903), XV.59, quoting Aëtius III.16.4",
+        "url": "https://www.ccel.org/ccel/pearse/morefathers/files/eusebius_pe_15_book15.htm"
+      },
+      "checks": [
+        "Ἀντιφῶν introduces the reported view. The heading supplies the subject of ἱδρῶτα, which the English leaves implicit until the name appears in the second supplement.",
+        "The first supplement begins after τοῦ and ends before θερμοῦ. The heat survives in the text, while the original moisture and its evaporation are restored.",
+        "περιλειφθέν describes what remained. The restored name θάλασσα supplies the feminine subject of παραλυκίσασα. The closing comparison extends the effect of boiling down to all sweat."
+      ],
+      "finding": "The report in Aëtius describes the origin and salinity of the sea. Both of Diels’s supplements appear in angle brackets. Gifford translates a shorter text.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "5afc0a75ca3478680150dc473e1f860cc68c3cbe81c9d772802c63dde66d48d4",
+      "translationSha256": "5cbca9dab56924ed3e71abc4898fceec7303e80d2e6afa3f14bf39fcb80b90c3",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Ἀντιφῶν ἱδρῶτα τοῦ",
+          "finding": "The attribution and image of sweat survive. The recovery of the original moisture and evaporation depends on the first supplement."
+        },
+        {
+          "start": 64,
+          "incipit": "ἐξ οὗ τὸ περιλειφθὲν",
+          "finding": "The separation of the remaining moisture precedes the restored words naming the sea."
+        },
+        {
+          "start": 125,
+          "incipit": "τῶι καθεψηθῆναι παραλυκίσασα",
+          "finding": "Boiling down accounts for the saltiness. The comparison with sweat closes the report."
+        }
+      ]
+    },
+    {
+      "passage": "84-B-9",
+      "edition": "en-ai-reader-84-b-9",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:9/",
+      "witnesses": [
+        {
+          "citation": "[Plat.] Axiochos p. 366 B ff",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:9/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-84-b-9",
+            "url": "https://archive.org/details/diefragmentederv01dieluoft/page/94/mode/1up"
+          }
+        ]
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/prodicus/?translation=en-ai-reader-84-b-9#edition-84-B-9-en-ai-reader-84-b-9",
+      "qualification": null,
+      "comparison": {
+        "translator": "George Burges",
+        "edition": "The Works of Plato, a New and Literal Version, vol. VI (London: Henry G. Bohn, 1854), p. 44.",
+        "url": "https://archive.org/details/worksanewandlite06platuoft/page/44/mode/1up"
+      },
+      "checks": [
+        "The opening addresses Axiochus. ζητητικός describes a habit of inquiry, which the speaker contrasts with the knowledge his hearer attributes to him.",
+        "The three prices rise from διμοίρου, four obols or two thirds of a drachma, to two and four drachmas. Diels’s German covers the proverb about giving and receiving, not the surrounding dialogue.",
+        "The expression παρὰ ἀκαρῆ modifies διέγραψα and brings the speaker within a hair’s breadth of crossing life out. The present θανατᾶι follows ἐξ ἐκείνου."
+      ],
+      "finding": "The speaker distinguishes inquiry from knowledge, quotes the saying about payment and says he very nearly struck life out. The final longing for death persists into the present.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "f1f244a80e84f5ecaa4538be7b0c690aeeb700481975c4d709d9eaef959cecc5",
+      "translationSha256": "99064dcda3e9e0fcf92a5f0e5980e965c9fd49d7eb4e0d2f9e7a19f7d4ed1e7d",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Ἀξίοχε, σύ γε οὐκ",
+          "finding": "The speaker denies the claim that inquiry gives him knowledge."
+        },
+        {
+          "start": 209,
+          "incipit": "καὶ ταῦτα δέ, ἃ λέγω",
+          "finding": "Prodicus is the source of the teachings bought at three prices."
+        },
+        {
+          "start": 331,
+          "incipit": "προῖκα γὰρ ἁνὴρ οὗτος",
+          "finding": "The proverb quoted from Epicharmus ends with a possible return for a gift."
+        },
+        {
+          "start": 476,
+          "incipit": "πρώιην γοῦν παρὰ Καλλίαι",
+          "finding": "The display at the house of Callias explains the speaker’s continuing longing for death."
+        }
+      ]
+    },
+    {
+      "passage": "85-B-4",
+      "edition": "en-ai-reader-85-b-4",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/281/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Athenaeus X.416a–b, p. 655",
+          "url": "https://www.gutenberg.org/files/65023/65023-h/65023-h.htm"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/281/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 281. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/thrasymachus/?translation=en-ai-reader-85-b-4#edition-85-B-4-en-ai-reader-85-b-4",
+      "qualification": null,
+      "comparison": {
+        "translator": "C. D. Yonge",
+        "edition": "The Deipnosophists, or Banquet of the Learned, of Athenæus, volume 2 (London: Henry G. Bohn, 1854)",
+        "url": "https://www.gutenberg.org/files/65023/65023-h/65023-h.htm"
+      },
+      "checks": [
+        "Θρασύμαχος names the source and Τιμοκρέοντα the king’s guest. The phrase ἐν τινι τῶν προοιμίων refers to one of the preambles.",
+        "The first reply uses ἀναριθμήτους for the Persians. The following day’s contest has πολλούς, many men, taken καθ’ ἕνα, one at a time.",
+        "The gesture ἐχειρονόμησε follows the victories. τοσαύτας counts the blows he still has in reserve, conditional on another person coming forward."
+      ],
+      "finding": "The two questions belong to the king. Timocreon answers the second by explaining the blows he has just struck in the air.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "fa3412d6150c24ab5271b7d40e7467effb42f076406307f13ad433f3050f5818",
+      "translationSha256": "4a259ac9fbc543014c2903dc79840587fd85d0c4da28d43aac1df1e4418d528a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Θρασύμαχος δ’ ὁ Χαλκηδόνιος",
+          "finding": "The preamble relates Timocreon’s appetite as the king’s guest."
+        },
+        {
+          "start": 146,
+          "incipit": "πυθομένου δὲ τοῦ βασιλέως",
+          "finding": "The boast answers a question about the effects of eating so much."
+        },
+        {
+          "start": 234,
+          "incipit": "καὶ τῆι ὑστεραίαι πολλοὺς",
+          "finding": "The gesture and its explanation follow the bouts on the next day."
+        }
+      ]
+    },
+    {
+      "passage": "80-B-9",
+      "edition": "en-ai-reader-80-b-9",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/231/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Pseudo-Plutarch, Consolation to Apollonius 33, 118e–f; Loeb Moralia II, pp.195–197",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Consolatio_ad_Apollonium*.html"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/231/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 231. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/protagoras/?translation=en-ai-reader-80-b-9#edition-80-B-9-en-ai-reader-80-b-9",
+      "qualification": null,
+      "contextOriginalSha256": "583e1771f86c80c50c40a2d6751b2124dd764fb3f28c2cd2a6289a89f14c8a65",
+      "comparison": {
+        "translator": "Frank Cole Babbitt",
+        "edition": "Plutarch, Moralia, volume II, Loeb Classical Library (1928)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Consolatio_ad_Apollonium*.html"
+      },
+      "checks": [
+        "The genitive absolute describes the sons. The words ἐν ὀκτὼ δὲ ταῖς πάσηισιν ἡμέρηισιν give the total span of eight days.",
+        "The metaphor εὐδίης describes calm. The three benefits are happiness, freedom from pain and reputation among the many.",
+        "πᾶς … τις governs the final judgement and εἰδώς. The observer knows his own helplessness, in contrast with the composure he sees."
+      ],
+      "finding": "The Greek counts eight days in all. The person who watches the father endure his grief measures that courage against his own helplessness.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "efdf68fbb4e78656620bfaf2f2598c3fc76c73770f6a34b1c7ddadd142c02407",
+      "translationSha256": "3d30531f07908e8fea6ce45bab1b209e5494289dfda9b0274acada0b41010abd",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τῶν γὰρ υἱέων νεηνιῶν",
+          "finding": "The father endures the deaths of his sons within a total of eight days."
+        },
+        {
+          "start": 105,
+          "incipit": "εὐδίης γὰρ εἴχετο",
+          "finding": "Serenity brings three benefits, the last of them public esteem."
+        },
+        {
+          "start": 221,
+          "incipit": "πᾶς γάρ τίς μιν",
+          "finding": "The comparison is made from the perspective of each observer."
+        }
+      ]
+    },
+    {
+      "passage": "88-B-44",
+      "edition": "en-ai-reader-88-b-44",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:44/",
+      "witnesses": [
+        {
+          "citation": "AEL. V. H. X 13",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:44/"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/326/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 326. The source is printed in the appendix without a parallel German translation by Diels."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/?translation=en-ai-reader-88-b-44#edition-88-B-44-en-ai-reader-88-b-44",
+      "qualification": null,
+      "contextOriginalSha256": "d50e1533193bf3b8cae846c79ed6b80f060b10c212d98bf047cc60a1412b81f7",
+      "comparison": {
+        "translator": "Thomas Stanley",
+        "edition": "Aelian, Various History (1665), X.13",
+        "url": "https://topostext.org/work.php?work_id=220"
+      },
+      "checks": [
+        "The opening ἐκεῖνος is identified by the final Ἀρχίλοχος. The inserted φησίν and ἦ δ’ ὅς belong to the reporting voice.",
+        "τῆς δούλης identifies Enipo as enslaved. The places are Paros and Thasos, and ὁμοίως applies equally to abuse of friends and enemies.",
+        "λάγνος denotes lust. The superlative αἴσχιστον introduces the loss of the shield before the final pairing of κλέος with φήμην."
+      ],
+      "finding": "Archilochus supplies the evidence against himself. The two reporting clauses frame what the Greeks could have known, and his name appears in the final judgement.",
+      "reviewedOn": "2026-12-15",
+      "originalSha256": "cad67c9a4a2c6b095eaa70d2783bb0663dce22b7e462c7dbee1f1851b37bbae9",
+      "translationSha256": "a7aaea2443c194fad2b1425872b4d58ec1212539bda98e1a31782cb711c0e0ca",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ γὰρ μή, φησίν",
+          "finding": "The opening condition gives Archilochus himself as the source of the report."
+        },
+        {
+          "start": 309,
+          "incipit": "πρὸς δὲ τούτοις, ἦ",
+          "finding": "The second reported list culminates in throwing away the shield."
+        },
+        {
+          "start": 479,
+          "incipit": "οὐκ ἀγαθὸς ἄρα ἦν",
+          "finding": "The conclusion names Archilochus as a witness on his own behalf."
         }
       ]
     }

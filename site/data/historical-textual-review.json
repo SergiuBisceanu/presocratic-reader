@@ -3,10 +3,10 @@
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
     "passages": 1116,
-    "editionPlacements": 3645,
+    "editionPlacements": 3647,
     "editionsByLanguage": {
       "de": 862,
-      "en": 1568,
+      "en": 1570,
       "es": 150,
       "fr": 602,
       "it": 446,
@@ -1411,7 +1411,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/#7-B-12",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/205/mode/1up",
       "originalSha256": "09178f58ea6002c2fc84fefd5579dfb5770f5993e8aef716114dcc9b901680db",
-      "finding": "Diogenes Laertius records Pherecydes’ word for the table in the language of the gods. The historical translations differ in how they transliterate the term.",
+      "finding": "Diogenes Laertius records Pherecydes’ word for the table in the language of the gods. Yonge gives the name in Greek. Hicks adds an English gloss.",
       "witnesses": [
         {
           "citation": "DIOG. I 119",
@@ -1462,6 +1462,26 @@
           "language": "es",
           "source": "https://archive.org/details/BRes1401311/page/n99/mode/1up",
           "translationSha256": "1492a6ade8154f7064db49c2d9ea00fc98a1b5bb28a0332d202c6ed0673a6bed"
+        },
+        {
+          "edition": "en-r-d-hicks-7-b-12",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L636-L637",
+          "translationSha256": "ac4e4a0b6db77d7b8f096b5c49707385f9eb665d329bddae1d8827d323bf49f2",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "θυωρὸν",
+              "finding": "Diogenes gives a single term in the accusative, θυωρόν."
+            }
+          ],
+          "lineReviewFinding": "Hicks explains the word Pherecydes attributes to the gods. His definition follows the Greek term in the full report.",
+          "checks": [
+            "Diogenes gives a single term in the accusative, θυωρόν.",
+            "Hicks retains the name in the nominative and then explains it in English. The definition follows “or” in his text.",
+            "The table and the attribution belong to the full report. Apelt gives the name in transliteration. Diels prints the Greek without a parallel translation."
+          ],
+          "contextTranslationSha256": "7a771c163121934a4d4040ddb24de8768c220e63c455a5761008726a3698c036"
         }
       ],
       "contextOriginalSha256": "c3575c257bff50a5ddeddddda9f0e559558e56a9b0397f4e6c9a785bb08fe04d"
@@ -31846,7 +31866,8 @@
               "incipit": "τὰ μὲν γὰρ",
               "finding": "The things that limit, combine the two principles or are unlimited are considered in sequence."
             }
-          ]
+          ],
+          "extent": "excerpt"
         },
         {
           "edition": "de-hermann-diels-44-b-2",
@@ -32179,7 +32200,7 @@
       "passage": "44-B-9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/#44-B-9",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:9/",
-      "originalSha256": "3271434f5f0dabd15f35c6a636e0cc9e7634ba31a52b1ca5181bb67ca7ef151c",
+      "originalSha256": "8f6801bab48de0d7e507208282544c1e30cf5c88b3d0c0c1d6b8d54ae572f1e8",
       "finding": "The reporting writer postpones the explanation about arranging numbers in rows and squaring them, citing Philolaus on nature versus convention.",
       "witnesses": [
         {
@@ -32201,15 +32222,16 @@
           "edition": "en-ff27a3ad5c5a69de",
           "language": "en",
           "source": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=200",
-          "translationSha256": "5bc6ae0769bcf708a0c4fe81ac71db26ed5f245f49daa4ae1d0cfbe0959d535c",
+          "translationSha256": "4c4a9c7ae40f61b4d338f7835cbc1d8b2f62f726cd73ce54a45f11fae1b332be",
           "lineReview": [
             {
               "start": 0,
-              "incipit": "ἑτέρου γὰρ καιροῦ διερευνᾶν ἐπὶ",
-              "finding": "The discussion of squaring belongs to the reporter. The attributed distinction comes at the end, between nature and convention."
+              "incipit": "φύσει",
+              "finding": "The contrast in φύσει καὶ οὐ νόμωι is the only phrase Iamblichus attributes to Philolaus."
             }
           ],
-          "lineReviewFinding": "The discussion of squaring belongs to the reporter. The attributed distinction comes at the end, between nature and convention."
+          "lineReviewFinding": "The discussion of squaring belongs to the reporter. The attributed distinction comes at the end, between nature and convention.",
+          "contextTranslationSha256": "5bc6ae0769bcf708a0c4fe81ac71db26ed5f245f49daa4ae1d0cfbe0959d535c"
         },
         {
           "edition": "de-hermann-diels-44-b-9",
@@ -32221,9 +32243,18 @@
           "edition": "fr-6402fce006dcb",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n292/mode/1up",
-          "translationSha256": "0af65d5a7bf9f044aa6a4d29569646201f1723468389b6ff457695a00137bcae"
+          "translationSha256": "75265f4e63d7e9b7a9503bbf80df90dc3a17883e37dba2b09d43f01e6c26999a",
+          "contextTranslationSha256": "0af65d5a7bf9f044aa6a4d29569646201f1723468389b6ff457695a00137bcae",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "φύσει",
+              "finding": "The contrast in φύσει καὶ οὐ νόμωι is the only phrase Iamblichus attributes to Philolaus."
+            }
+          ]
         }
-      ]
+      ],
+      "contextOriginalSha256": "3271434f5f0dabd15f35c6a636e0cc9e7634ba31a52b1ca5181bb67ca7ef151c"
     },
     {
       "passage": "44-B-10",
@@ -40477,7 +40508,8 @@
               "finding": "The readily satisfied needs belong to the body; more arduous wants are assigned to a defect of judgment. The English follows that division."
             }
           ],
-          "lineReviewFinding": "The readily satisfied needs belong to the body; more arduous wants are assigned to a defect of judgment. The English follows that division."
+          "lineReviewFinding": "The readily satisfied needs belong to the body; more arduous wants are assigned to a defect of judgment. The English follows that division.",
+          "extent": "excerpt"
         },
         {
           "edition": "de-hermann-diels-68-b-223",
@@ -45162,7 +45194,8 @@
               "finding": "Gifford follows the shorter doxographical wording. The phrases about the first moisture evaporating and the naming of the sea are supplied in the bracketed Greek edition and absent from his English."
             }
           ],
-          "lineReviewFinding": "Gifford follows the shorter doxographical wording. The phrases about the first moisture evaporating and the naming of the sea are supplied in the bracketed Greek edition and absent from his English."
+          "lineReviewFinding": "Gifford follows the shorter doxographical wording. The phrases about the first moisture evaporating and the naming of the sea are supplied in the bracketed Greek edition and absent from his English.",
+          "extent": "excerpt"
         }
       ]
     },
@@ -54490,6 +54523,25 @@
           "language": "de",
           "source": "https://archive.org/details/diefragmenteder02diel/page/10/mode/1up",
           "translationSha256": "deb735572311e2f7b7d88f003dcc5df59b567d875ee99756bb8de1039b728687"
+        },
+        {
+          "edition": "en-maynard-shipley-67-b-2",
+          "language": "en",
+          "source": "https://www.gutenberg.org/files/76795/76795-h/76795-h.htm#Page_22",
+          "translationSha256": "6b1b638ecb5515b9e20e7cdd37991d5fa47a0368fa5408f5e8672525f66363c8",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "οὐδὲν",
+              "finding": "The negative οὐδὲν χρῆμα is answered by positive πάντα. Shipley retains both terms."
+            }
+          ],
+          "lineReviewFinding": "Shipley quotes the whole saying, including both cause and necessity, and identifies the Aëtius passage.",
+          "checks": [
+            "The negative οὐδὲν χρῆμα is answered by positive πάντα. Shipley retains both terms.",
+            "Shipley repeats “cause” for μάτην in the negative and ἐκ λόγου in the positive. Diels distinguishes Ursache and Grund.",
+            "The closing ὑπ’ ἀνάγκης gives necessity as a second condition. The quotation ends here in Shipley."
+          ]
         }
       ]
     },

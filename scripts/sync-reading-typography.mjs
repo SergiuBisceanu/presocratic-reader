@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync} from 'node:fs';
-import {intermediaryTranslation, readingForOption, translationReadingMarkup} from '../site/reader-edition.js';
+import {intermediaryTranslation, isScopeDetail, readingForOption, translationReadingMarkup} from '../site/reader-edition.js';
 import {readingQuotation} from '../site/reading-quotations.js';
 
 // Keep the checked-in, JavaScript-free edition in step with the interactive reader.
@@ -54,6 +54,21 @@ function syncBlock(unit, pattern, expected, label) {
 // Keep qualifications visible next to the selected translation even when
 // the same wording also occurs inside a collapsed source panel.
 function syncScopeNote(unit, note, label) {
+  // An older export could include both an introductory and a trailing copy.
+  let retained = false;
+  unit = unit.replace(/<p class="edition-scope-note"[^>]*>[\s\S]*?<\/p>/g, paragraph => {
+    if (note && !retained) {
+      retained = true;
+      return paragraph;
+    }
+    changed++;
+    return '';
+  });
+  unit = unit.replace(/<p><strong>Translation scope:<\/strong> ([^<]+)<\/p>/g, (paragraph, text) => {
+    if (isScopeDetail(text) && textEncoding(text) !== note) return paragraph;
+    changed++;
+    return '';
+  });
   if (!note) return unit;
   const expected = textEncoding(note.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'));
   const existing = /(<p class="edition-scope-note"[^>]*>)([\s\S]*?)(?=<\/p>)/;

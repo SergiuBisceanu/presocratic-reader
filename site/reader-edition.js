@@ -31,8 +31,12 @@ export function readingForOption(fragment, option) {
   const commonNotes = (fragment.notes || []).filter(note => !defaultNotes.includes(note));
   reading.notes = [...new Set([...commonNotes, ...(edition.notes || [])])];
   reading.witnessEnglish = edition.witnessEnglish || null;
-  reading.editionScopeNote = edition.editionScopeNote || null;
+  // Keep the location of shorter excerpts visible outside the source panel.
+  const extent = reading.translationScope || reading.fallbackTranslation?.scope;
+  reading.editionScopeNote = edition.editionScopeNote ||
+    (isExcerpt(option) && extent ? extent.replace(/^Partial\. /, '') : null);
   reading.translationForm = edition.translationForm || null;
+  reading.editionVariant = Boolean(edition.editionVariant);
   reading.translationReview = edition.translationReview || null;
   reading.translationKind = edition.translationKind || (option.language === 'en' ? 'published' : 'historical');
   reading.selectedTranslationId = option.id;
@@ -121,6 +125,15 @@ export function isDielsEdition(option) {
   return option.language === 'de' && option.reading.fallbackTranslation?.translator === 'Hermann Diels';
 }
 
+export function isExcerpt(option) {
+  return Boolean(option.reading.partialTranslation || option.reading.fallbackTranslation?.partial);
+}
+
+// Keep inventory labels out of the notes, but preserve edition-specific details.
+export function isScopeDetail(text) {
+  return Boolean(text) && !/^(?:primary-quotations?|full-primary-fragment|quoted passage|complete (?:core (?:fragment|quotation)|displayed ancient text|displayed extract|retained quotation|printed translation)|passage excerpted from the cited edition)\.?$/i.test(text);
+}
+
 export function isEnglishAI(option) {
   return option.language === 'en' && option.reading.translationKind === 'ai';
 }
@@ -133,15 +146,32 @@ function englishYear({translator, translationEdition = ''}) {
   return Number(translationEdition?.match(/\b(?:1[5-9]|20)\d{2}\b/)?.[0]) || 0;
 }
 
-// These printings follow a different text or sequence from the one on screen.
+// Some older readings are closer to the displayed text or clearer in English.
 // Keep them selectable, but prefer a closer human reading when one is available.
 const variantEnglish = new Set([
+  'en-hicks-1925-10-x-1', // Solon. Yonge keeps both island names.
+  'en-70804bcce15a1',     // Xenophanes B15. Horses appear only in the comparison.
+  'en-052a4373302a1',     // Xenophanes B37. Fairbanks preserves the address and epithet.
+  'en-dc05162c6ade0164',  // Heraclitus B27. Fairbanks avoids “there awaits … such things”.
+  'en-e7bf45b6f3ae0df9',  // Empedocles B2. Leonard reads ἰδίου, one's own life.
+  'en-566919daf970d',
+  'en-acef2db19f30da06',  // Empedocles B38. Here ἥλικα refers to equal age.
+  'en-19b38b7b0e558',
+  'en-a218674113a9dc92',  // Empedocles B48. Leonard and Diels both take the sun as setting.
+  'en-143519e6d96bf',
+  'en-91ba33a0909ba25c',  // Empedocles B61. Leonard renders σκιεροῖς as “shadowed”.
+  'en-e55a124916af7',
+  'en-bb1ae7ecd3fbc20d',  // Empedocles B68. Fairbanks renders πύον without adding blood.
+  'en-leonard-1908-31-b-68',
+  'en-e2bd9bea16cc7dc6',  // Empedocles B98. Both greater and lesser proportions occur.
   'en-94e82d6ecaf59',     // Xenophanes B1. Burnet omits the Centaurs in line 22.
   'en-6b3bf8564412f3df'  // Pythagorean table B5. Fairbanks reverses odd and even.
 ]);
 
 function englishOrder(a, b) {
-  return Number(a.reading.translationForm === 'lexical gloss') - Number(b.reading.translationForm === 'lexical gloss')
+  // A gloss supplies a sense where an editor has only repeated the Greek.
+  return Number(a.reading.translationForm === 'transcription') - Number(b.reading.translationForm === 'transcription')
+    || Number(a.reading.translationForm === 'lexical gloss') - Number(b.reading.translationForm === 'lexical gloss')
     || Number(variantEnglish.has(a.id)) - Number(variantEnglish.has(b.id))
     || englishYear(b.reading) - englishYear(a.reading);
 }
@@ -152,7 +182,7 @@ export function editionForLanguage(fragment, language, remembered) {
   );
   if (remembered && options.includes(remembered)) return remembered;
   // A gloss can cover a single quoted word. Excerpts always yield to complete readings.
-  const complete = options.filter(option => !option.reading.partialTranslation && !option.reading.fallbackTranslation?.partial);
+  const complete = options.filter(option => !isExcerpt(option));
   const candidates = complete.length ? complete : options;
   const published = candidates.filter(option => option.reading.translationKind !== 'ai');
   if (language === 'en') {
@@ -226,15 +256,21 @@ export function chapterTranslationIndex(fragments) {
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[ch]);
   return Object.entries(groups).map(([code, name]) => {
     const links = [];
+    let excerpts = 0;
     for (const fragment of fragments) {
       const edition = editionForLanguage(fragment, code);
       if (!edition) continue;
       const anchor = edition.id === fragment.defaultTranslationId ? fragment.id : 'edition-' + fragment.id + '-' + edition.id;
       const href = '?translation=' + encodeURIComponent(edition.id) + '#' + encodeURIComponent(anchor);
       const reference = passageReference(fragment);
-      links.push('<a data-close-dialog href="' + escape(href) + '" aria-label="' + escape(reference + ' · ' + name) + '">' + escape(fragment.number) + '</a>');
+      const excerpt = isExcerpt(edition);
+      if (excerpt) excerpts++;
+      const label = reference + ' · ' + name + (excerpt ? ' · excerpt' : '');
+      links.push('<a data-close-dialog href="' + escape(href) + '" aria-label="' + escape(label) + '">' +
+        escape(fragment.number) + (excerpt ? ' <small>excerpt</small>' : '') + '</a>');
     }
     if (!links.length) return '';
-    return '<details class="chapter-language-group"><summary><span>' + name + '</span><small>' + links.length + '</small></summary><div class="chapter-language-links">' + links.join(' ') + '</div></details>';
+    const count = excerpts ? (links.length - excerpts) + ' complete · ' + excerpts + (excerpts === 1 ? ' excerpt' : ' excerpts') : links.length;
+    return '<details class="chapter-language-group"><summary><span>' + name + '</span><small>' + count + '</small></summary><div class="chapter-language-links">' + links.join(' ') + '</div></details>';
   }).join('');
 }

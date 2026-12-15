@@ -23,7 +23,7 @@ const editionFields = new Set([
   'english','englishHtml','englishCredit','englishNotice','translator','translationEdition',
   'translationSourceUrl','translationLicense','translationLicenseUrl','translationNotes',
   'partialTranslation','fallbackTranslation','translationScope','translationSources','translationSourceUrls',
-  'editionScopeNote','translationForm','translationKind','translationReview','witnessEnglish','notes'
+  'editionScopeNote','editionVariant','translationForm','translationKind','translationReview','witnessEnglish','notes'
 ]);
 
 for (const file of ['corpus', 'originals']) {
@@ -38,6 +38,7 @@ for (const file of ['corpus', 'originals']) {
         const id = fragment.id + ' / ' + option.id;
         for (const key of sharedFields) assert.equal(reading[key], fragment[key], id + ' changed ' + key);
         assert.equal(reading.selectedTranslationId, option.id, id);
+        assert.equal(reading.editionVariant, Boolean(option.reading.editionVariant), id);
         if (option.language === 'en') {
           assert.equal(reading.english, option.reading.english, id);
           assert.equal(reading.englishHtml, option.reading.englishHtml, id);
@@ -102,7 +103,9 @@ test('Quoted words can be located in order in the full source', () => {
     for (const option of fragment.translations) {
       const reading = readingForOption(fragment, option);
       assert.equal(reading.witnessEnglish, option.reading.witnessEnglish || null, option.id);
-      assert.equal(reading.editionScopeNote, option.reading.editionScopeNote || null, option.id);
+      const {editionScopeNote, partialTranslation, translationScope, fallbackTranslation} = option.reading;
+      const scope = partialTranslation || fallbackTranslation?.partial ? translationScope || fallbackTranslation?.scope : null;
+      assert.equal(reading.editionScopeNote, editionScopeNote || scope?.replace(/^Partial\. /, '') || null, option.id);
     }
   }
 });
@@ -360,6 +363,18 @@ test('First reading prefers coverage, human authorship and then recency without 
 test('Every complete human English edition takes priority over AI on first visit', () => {
   const examples = new Map([
     ['1-B-17', 'Gilbert Murray'], // a later edition only translates part of the text
+    ['7-B-12', 'R. D. Hicks'], // Yonge repeats the Greek, Hicks adds the gloss
+    ['10-X-1', 'C. D. Yonge'],
+    ['21-B-15', 'Arthur Fairbanks'],
+    ['21-B-37', 'Arthur Fairbanks'],
+    ['22-B-27', 'Arthur Fairbanks'],
+    ['31-B-2', 'William Ellery Leonard'],
+    ['31-B-38', 'William Ellery Leonard'],
+    ['31-B-48', 'William Ellery Leonard'],
+    ['31-B-61', 'William Ellery Leonard'],
+    ['31-B-68', 'Arthur Fairbanks'],
+    ['31-B-98', 'William Ellery Leonard'],
+    ['67-B-2', 'Maynard Shipley'],
     ['21-B-1', 'Arthur Fairbanks'], // Burnet omits part of the list
     ['21-B-2', 'John Burnet'],
     ['58-B-5', 'Thomas Taylor'], // preserves the order of the opposing terms
@@ -404,9 +419,41 @@ test('Complete lexical translations belong to single words, excerpts stay second
     assert.equal(preferredEdition(f).reading.english, text, id);
     assert.ok(editionForLanguage(f,'ai').reading.english, id);
   }
-  for (const id of ['87-B-13','87-B-44','88-B-42']) {
+  for (const id of ['44-B-2','68-B-223','87-B-13','87-B-32','87-B-44','88-B-42']) {
     const f = byId.get(id);
     assert.ok(f.translations.some(o => o.language === 'en' && o.reading.partialTranslation), id);
     assert.equal(preferredEdition(f).reading.translationKind, 'ai', id);
+  }
+});
+
+test('Chapter links distinguish a single translated line from a full edition', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const selected = fragments.filter(f => ['90-S-5', '90-S-2'].includes(f.id));
+  const links = chapterTranslationIndex(selected);
+  assert.match(links, /Hermann Diels · German<\/span><small>[^<]*1 excerpt<\/small>/);
+  assert.match(links, /aria-label="[^"]*Hermann Diels · German · excerpt">[^<]*<small>excerpt<\/small>/);
+  const passage = selected.find(f => f.id === '90-S-5');
+  const short = readingForOption(passage, editionForLanguage(passage, 'diels'));
+  assert.match(short.editionScopeNote, /§15/);
+  const english = readingForOption(passage, preferredEdition(passage));
+  assert.doesNotMatch(english.editionScopeNote || '', /§15/);
+  assert.equal(english.greek, short.greek);
+  assert.doesNotMatch(short.greek, /ἐντί\.’/);
+});
+
+test('Philolaus B9 keeps the argument about squares in the source disclosure', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const f = fragments.find(item => item.id === '44-B-9');
+  assert.equal(f.greek, 'φύσει· καὶ οὐ νόμωι');
+  assert.match(f.witnessContext.greek, /τετραγωνισθέντος/);
+  for (const [language, phrase, context] of [
+    ['en', 'Naturally, and not by any law.', /square/],
+    ['fr', 'Naturellement et non par la loi.', /carré/],
+    ['de', 'Von Natur, nicht durch Satzung.']
+  ]) {
+    const reading = readingForOption(f, editionForLanguage(f, language));
+    assert.equal(reading.english || reading.fallbackTranslation.text, phrase);
+    if (context) assert.match(reading.witnessEnglish.text, context);
+    else assert.equal(reading.witnessEnglish, null);
   }
 });
