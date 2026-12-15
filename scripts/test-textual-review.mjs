@@ -725,12 +725,10 @@ test('Athenaeus keeps the introducing prose outside each quotation and preserves
     assert.match(section, /<p [^>]*lang="grc">[^<]+<\/p>\s*<blockquote/);
     const block = lang => unwrap(section.match(new RegExp('<blockquote [^>]*lang="' + lang + '">([^<]+)</blockquote>'))[1]);
     assert.equal(block('grc'), f.greek, f.id);
-    for (const lang of ['en', 'pt']) {
-      const {reading} = f.translations.find(o => o.language === lang && o.reading.translationKind === 'ai');
-      const lines = (reading.english || reading.fallbackTranslation.text).split('\n');
-      assert.equal(lines.length, f.greek.split('\n').length, f.id);
-      assert.ok(lines.every(line => line.trim()));
-    }
+    const {reading} = f.translations.find(o => o.language === 'en' && o.reading.translationKind === 'ai');
+    const lines = reading.english.split('\n');
+    assert.equal(lines.length, f.greek.split('\n').length, f.id);
+    assert.ok(lines.every(line => line.trim()));
     const yonge = f.translations.find(o => o.reading.translator === 'Charles Duke Yonge');
     if (yonge) {
       assert.equal(yonge.reading.translationSourceUrl, f.sourceUrl + '-yonge');

@@ -85,6 +85,13 @@ function syncCard(card, id) {
   assert.ok(!seen.has(id), 'Duplicate card ' + id);
   seen.add(id);
   const editions = new Map(fragment.translations.map(option => [option.id, option]));
+  // The static credit list is separate from the alternate reading panels.
+  const credits = Array.from(card.matchAll(/<li data-translation-option-id="([^"]+)" data-translation-language="([^"]+)"/g));
+  assert.equal(credits.length, editions.size, 'Wrong number of static credits in ' + id);
+  assert.equal(new Set(credits.map(match => match[1])).size, credits.length, 'Duplicate credit in ' + id);
+  for (const [, key, language] of credits) {
+    assert.equal(editions.get(key)?.language, language, 'Incorrect static credit for ' + id + ' / ' + key);
+  }
   const units = card.split(/(?=<details class="fragment-notes alternate-reading" data-static-option=")/);
   const result = units.map((unit, index) => {
     const selected = index ? unit.match(/^<details [^>]+data-static-option="([^"]+)"/)[1] : fragment.defaultTranslationId;

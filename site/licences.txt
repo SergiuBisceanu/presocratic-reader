@@ -19,7 +19,7 @@ Cardo (David J. Perry), EB Garamond, Inter and Noto Sans Syriac are used under S
 
 This file does not grant a separate public licence to the interface source code.
 
-Historical translations are included when their reuse terms permit it. Labelled AI translations into English, Spanish and Portuguese (2026) follow the source text paired with each passage. The notes identify the edition, any comparison translation and three translation checks. These new renderings are available under CC BY-SA 4.0 where applicable.
+Historical translations are included when their reuse terms permit it. AI translations are available only in English. These labelled readings (2026) follow the source text paired with each passage. The notes identify the edition, any comparison translation and three translation checks. These new renderings are available under CC BY-SA 4.0 where applicable.
 
 DESIGN REFERENCE
 The reading layout takes its design cues from John H. Boyer’s Plato Reader and Greek Drama Reader. The Presocratic Reader is an independent project by Sergiu Alexandru Bîsceanu.

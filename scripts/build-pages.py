@@ -228,7 +228,12 @@ def validate_reader_data(output, base_path='/'):
         options_by_id = {o['id']: o for o in passage['translations']}
         for option in passage['translations']:
             reading = option['reading']
-            if reading.get('translationKind') != 'ai':
+            fallback = reading.get('fallbackTranslation') or {}
+            ai = reading.get('translationKind') == 'ai'
+            credited = (fallback.get('translator') or reading.get('translator')) == 'AI translation'
+            if ai != credited or (ai and (option['language'] != 'en' or fallback)):
+                raise ValueError('AI translations must be labelled and English only for ' + passage['id'])
+            if not ai:
                 continue
             review = reading.get('translationReview', {})
             comparison = options_by_id.get(review.get('comparisonId'), {})
@@ -246,13 +251,7 @@ def validate_reader_data(output, base_path='/'):
                                   and review.get('url') == historical.get('sourceUrl')
                                   and review.get('language') == comparison.get('language'))
             checks = review.get('checks', [])
-            english = option['language'] == 'en'
-            translation = reading if english else (reading.get('fallbackTranslation') or {})
-            text = translation.get('english' if english else 'text')
-            cited = reading.get('translationSources') or []
-            documented = (bool(review.get('revision')) if english else
-                          any(source.get('url') and source.get('passage') for source in cited))
-            if (translation.get('translator') != 'AI translation' or not text or not documented
+            if (not reading.get('english') or not review.get('revision')
                     or not reading.get('sourceUrl')
                     or not source_matches
                     or len(checks) != 3 or not all(isinstance(note, str) and note.strip() for note in checks)

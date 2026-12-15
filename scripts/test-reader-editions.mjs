@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {
-  findEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
+  findEdition, replacementForRetiredEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
   chapterSections, chapterTranslationIndex, editionForLanguage, preferredEdition, passageReference, matchesReference, supplementQuery
 } from '../site/reader-edition.js';
 import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
@@ -122,10 +122,15 @@ test('Every revised AI reading and every printed Diels plate has a source', () =
           assert.equal(review.checks.length, 3, id);
           assert.equal(new Set(review.checks).size, 3, id);
           assert.ok(review.url && review.edition, id);
-          const translation = language === 'en' ? reading : reading.fallbackTranslation;
-          assert.equal(translation.translator, 'AI translation', id);
-          if (language === 'en') assert.ok(review.revision?.trim(), id);
-          else assert.ok(reading.translationSources.some(source => source.url && source.passage), id);
+          assert.equal(language, 'en', id);
+          assert.equal(reading.translator, 'AI translation', id);
+          assert.ok(review.revision?.trim(), id);
+        }
+        if (language !== 'en') {
+          const translation = reading.fallbackTranslation;
+          assert.ok(translation.translator?.trim(), id);
+          assert.doesNotMatch(translation.translator, /\bAI\b/i, id);
+          assert.notEqual(translation.edition, 'Presocratic Reader (2026)', id);
         }
         if (reading.fallbackTranslation?.translator === 'Hermann Diels') {
           assert.ok(reading.fallbackTranslation.text.trim() && reading.fallbackTranslation.sourceUrl, id);
@@ -455,5 +460,38 @@ test('Philolaus B9 keeps the argument about squares in the source disclosure', (
     assert.equal(reading.english || reading.fallbackTranslation.text, phrase);
     if (context) assert.match(reading.witnessEnglish.text, context);
     else assert.equal(reading.witnessEnglish, null);
+  }
+});
+
+test('Retired translation links keep their passage and prefer a human edition in the same language', () => {
+  const reading = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url))).fragments;
+  const sample = id => reading.find(f => f.id === id);
+  for (const [id, key, language] of [
+    ['31-B-109', 'es-08f5ce5cf1940', 'es'],
+    ['10-X-14', 'pt-ai-reader-10-x-14', 'pt'],
+    ['6-B-1', 'es-ai-reader-6-b-1', 'en']
+  ]) {
+    const f = sample(id);
+    assert.equal(findEdition(f.translations, key), undefined);
+    const replacement = replacementForRetiredEdition(f, key);
+    assert.equal(replacement, editionForLanguage(f, language));
+    assert.equal(replacement.language, language);
+    assert.equal(replacementForRetiredEdition(f, replacement.id), undefined);
+  }
+  for (const key of [null, 1, 'es-other', 'pt-ai-reader-10-x-14', 'en-ai-reader-6-b-1']) {
+    assert.equal(replacementForRetiredEdition(sample('6-B-1'), key), undefined);
+  }
+});
+
+test('The AI register and translation credits cover English only', () => {
+  const data = name => JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url)));
+  const review = data('ai-textual-review');
+  assert.deepEqual(review.summary.placementsByLanguage, {en:review.entries.length});
+  assert.deepEqual(review.summary.distinctEditionsByLanguage, {en:new Set(review.entries.map(row => row.edition)).size});
+  for (const row of review.entries) assert.equal(row.language, 'en', row.edition);
+  for (const row of data('attribution').translations) {
+    if (row.translator === 'AI translation' || row.sourceUrl?.endsWith('#ai-translations')) {
+      assert.equal(row.language, 'en', row.optionId);
+    }
   }
 });
