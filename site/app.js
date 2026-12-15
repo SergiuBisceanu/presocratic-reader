@@ -488,7 +488,7 @@ function renderReader(a,id){
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
-function readerContent(a,sections){const fs=state.currentFragments;return `<div class="reader-toolbar"><button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button><div class="view-switch" role="group" aria-label="Reading language"><button data-view="both" aria-pressed="${state.prefs.view==='both'}"  aria-label="Side by side"><span class="desktop-label">Side by side</span><span class="mobile-label">Both</span></button><button data-view="greek" aria-pressed="${state.prefs.view==='greek'}">Original</button><button data-view="english" aria-pressed="${state.prefs.view==='english'}" >Translation</button></div><div class="reading-options"><select id="fragment-jump" aria-label="Jump to fragment"><option value="">Jump to…</option>${fs.map(f=>`<option value="${esc(f.id)}">${esc(passageReference(f))}</option>`).join('')}</select><div class="font-buttons"><button data-action="smaller" aria-label="Decrease text size" title="Smaller type">A−</button><button data-action="larger" aria-label="Increase text size" title="Larger type">A+</button></div><button class="icon focus-toggle" data-action="focus" aria-label="Toggle focused reading" aria-pressed="${!!state.prefs.focus}" title="Focused reading">${icons.focus}</button><details class="reader-tools-menu"><summary aria-label="Reading tools" title="Reading tools">•••</summary><div class="reader-tools-panel">${chapterLanguageMenu(fs)}${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}<button data-action="coverage">Editions &amp; coverage</button><a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a><button data-action="dictionary">Greek dictionary</button><button data-action="print">Print / save PDF</button><button data-action="help">Reading guide</button><button data-action="reader-top">Back to the top</button></div></details></div></div><div class="column-heads"><span>${state.currentEdition==='original'?'Original text · Diels 1922':'Original text'}</span><span>Translation</span></div><div class="fragments">${chapterCards(sections)}</div>${readerEnd(a)}`}
+function readerContent(a,sections){const fs=state.currentFragments;return `<div class="reader-toolbar"><button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button><div class="view-switch" role="group" aria-label="Reading language"><button data-view="both" aria-pressed="${state.prefs.view==='both'}"  aria-label="Side by side"><span class="desktop-label">Side by side</span><span class="mobile-label">Both</span></button><button data-view="greek" aria-pressed="${state.prefs.view==='greek'}">Original</button><button data-view="english" aria-pressed="${state.prefs.view==='english'}" >Translation</button></div><div class="reading-options"><select id="fragment-jump" aria-label="Jump to fragment"><option value="">Jump to…</option>${fs.map(f=>`<option value="${esc(f.id)}">${esc(passageReference(f))}</option>`).join('')}</select><div class="font-buttons"><button data-action="smaller" aria-label="Decrease text size" title="Smaller type">A−</button><button data-action="larger" aria-label="Increase text size" title="Larger type">A+</button></div><button class="icon focus-toggle" data-action="focus" aria-label="Toggle focused reading" aria-pressed="${!!state.prefs.focus}" title="Focused reading">${icons.focus}</button><details class="reader-tools-menu"><summary aria-label="Reading tools" title="Reading tools">•••</summary><div class="reader-tools-panel">${chapterLanguageMenu(fs)}${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}<button data-action="coverage">Editions &amp; coverage</button>${chapterFigureControl(fs)}<a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a><button data-action="dictionary">Greek dictionary</button><button data-action="print">Print / save PDF</button><button data-action="help">Reading guide</button><button data-action="reader-top">Back to the top</button></div></details></div></div><div class="column-heads"><span>${state.currentEdition==='original'?'Original text · Diels 1922':'Original text'}</span><span>Translation</span></div><div class="fragments">${chapterCards(sections)}</div>${readerEnd(a)}`}
 function emptyAuthor(a){const audit=auditFor(a.dk),hasExpected=(audit?.expectedCount||0)>0;return `<section class="empty-state"><div class="eyebrow">DK ${a.dk} · ${hasExpected?'COVERAGE NOTE':'TESTIMONIA & TRADITION'}</div><h2>${hasExpected?'A text still to be checked':'No B fragments in this chapter'}</h2><p>${hasExpected?'This chapter has entries in the B inventory that still require a checked source text. The coverage audit lists them.':'Diels–Kranz records no B fragments in this chapter. The ancient testimonia belong to section A, which is not yet included in this reader.'}</p><a class="text-link" href="/coverage/">Read the coverage audit ↗</a><a class="text-link" href="${esc(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open the reference chapter ↗</a><div><a class="inline-cta" href="${routeFor(authorFor(22))}">Read Heraclitus <span>→</span></a></div></section>${readerEnd(a)}`}
 function readerEnd(a){const active=listedThinkers();let before=active.filter(x=>x.dk<a.dk).at(-1),after=active.find(x=>x.dk>a.dk);return `<nav class="reader-end" aria-label="Continue reading"><div>${before?`<small>PREVIOUS THINKER</small><a href="${routeFor(before)}">← ${esc(before.name)}</a>`:'<a href="/catalogue/">← The collection</a>'}</div><div class="next-author">${after?`<small>NEXT THINKER</small><a href="${routeFor(after)}">${esc(after.name)} →</a>`:'<small>THE COLLECTION</small><a href="/catalogue/">Back to the index →</a>'}</div></nav>`}
 function toggleContents(){const dialog=$('#contents-dialog');if(!dialog)return;if(dialog.open){dialog.close();return}dialog.showModal();$('.sidebar-search')?.focus();const selected=$('.sidebar-author.active');if(selected)$('.reader-sidebar').scrollTop=Math.max(0,selected.offsetTop-150)}
@@ -604,6 +604,26 @@ function openInfo(title,html){
  content.innerHTML=html;
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
+}
+function chapterFigureControl(fragments){
+ return fragments.some(f=>argumentFigures.has(f.id))
+  ? '<button data-action="chapter-figures">Figures</button>'
+  : '<a href="/attribution/#mathematical-figures">All figures</a>';
+}
+function showChapterFigures(){
+ const links=[];
+ for(const passage of state.currentFragments){
+  if(!argumentFigures.has(passage.id))continue;
+  const figure=document.getElementById(passage.id)?.querySelector('.argument-figure');
+  if(!figure)continue;
+  const title=figure.querySelector('strong').textContent;
+  const src=figure.querySelector('img').getAttribute('src');
+  links.push('<a class="figure-entry" data-close-dialog href="'+esc(fragmentLink(passage))+'">'+
+    '<img src="'+esc(src)+'" alt="" width="90" height="70">'+
+    '<span>'+esc(title)+'<small>'+esc(passageReference(passage))+'</small></span></a>');
+ }
+ openInfo(state.currentAuthor.name+' · Figures','<nav class="chapter-figures" aria-label="Illustrated passages">'+
+   links.join('')+'</nav><a class="all-figures" href="/attribution/#mathematical-figures">Browse all figures</a>');
 }
 function enlargeFigure(link){
  const figure=link.closest('figure');
@@ -1038,6 +1058,7 @@ document.addEventListener('click',async e=>{
   case 'about':about();break;
   case 'sources':sources();break;
   case 'coverage':coverage();break;
+  case 'chapter-figures':showChapterFigures();break;
   case 'help':help();break;
   case 'bookmarks':await openBookmarks();break;
   case 'theme':state.prefs.theme=document.documentElement.dataset.theme==='night'?'paper':'night';applyPreferences();savePrefs();break;

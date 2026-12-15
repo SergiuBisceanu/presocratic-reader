@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
+import {escapeArt} from '../site/frontispiece.js';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL('site/' + path, root), 'utf8');
@@ -26,8 +27,31 @@ test('Each figure is outside the quotation and belongs to the cited passage', ()
     for (const {file, url} of plates) {
       assert.ok(before.includes('src="/art/figures/' + file + '"'), passage);
       assert.ok(before.includes('href="/art/figures/' + file + '"'), passage);
-      assert.ok(before.includes('href="' + url + '"') && index.includes('href="' + url + '"'), passage);
+      assert.ok(before.includes('href="' + escapeArt(url) + '"') && index.includes('href="' + escapeArt(url) + '"'), passage);
     }
+  }
+});
+
+test('The subject index leads to every illustrated passage exactly once', () => {
+  const index = read('attribution/index.html').split('<!-- figure index -->')[1].split('<!-- end figure index -->')[0];
+  const rows = [...index.matchAll(/<li>(.*?)<\/li>/gs)].map(m => m[1]);
+  assert.equal(rows.length, figures.length);
+  for (const {passage, plates, title, topic} of figures) {
+    const [row, ...more] = rows.filter(r => r.includes('/#' + passage + '"'));
+    assert.ok(row && !more.length, passage);
+    assert.ok(index.includes('>' + escapeArt(topic) + '</h3>'), topic);
+    assert.ok(row.includes('>' + escapeArt(title) + '<small>'), passage);
+    assert.ok(row.includes('src="/art/figures/' + plates[0].file + '"'), passage);
+    for (const url of new Set(plates.map(p => p.url))) {
+      assert.equal(row.split('href="' + escapeArt(url) + '"').length, 2, passage);
+    }
+  }
+});
+
+test('A later illustration follows the notice about a disputed or indirect witness', () => {
+  for (const [slug, id] of [['heraclitus', '22-B-126a'], ['the-pythagorean-school', '58-B-1a']]) {
+    const card = read('read/' + slug + '/index.html').split(' id="' + id + '"')[1].split('</article>')[0];
+    assert.match(card, /class="witness-evidence"[\s\S]*class="argument-figure"[\s\S]*class="parallel-text"/);
   }
 });
 
