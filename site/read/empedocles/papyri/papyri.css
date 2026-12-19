@@ -1,8 +1,8 @@
 .papyrus-page main { max-width: 68rem; margin: auto; padding: clamp(2.4rem,5vw,4.5rem) clamp(1.15rem,4vw,3rem) 2rem; }
 .papyrus-heading { max-width: 47rem; }
 .papyrus-page h1 { font-size: clamp(2.65rem,6.6vw,4.7rem); line-height: 1.02; letter-spacing: -.042em; margin: .25em 0; }
-.papyrus-page h2 { font-size: clamp(2.1rem,4.7vw,3.2rem); margin: 0; line-height: 1.1; }
-.papyrus-page h3 { font: 600 1rem/1.5 var(--sans); margin: 0 0 .45rem; }
+.papyrus-page main h2 { font-size: clamp(2.1rem,4.7vw,3.2rem); margin: 0; line-height: 1.1; }
+.papyrus-page main h3 { font: 600 1rem/1.5 var(--sans); margin: 0 0 .45rem; }
 .papyrus-heading p, .papyrus-witness > p { max-width: 70ch; line-height: 1.5; margin-block: .5rem; }
 .papyrus-page main a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule); }
 .papyrus-page main a:hover { color: var(--accent); text-decoration-color: currentColor; }

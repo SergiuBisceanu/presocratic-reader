@@ -6,14 +6,61 @@ const cleanWord = text => text.normalize('NFC').trim();
 const escapeHtml = text => String(text??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = url => /^https:\/\//.test(url||'')?url:'#';
 const own=(object,key)=>Object.hasOwn(object,key)?object[key]:undefined;
+const scopes='.original-text,.witness-text,.poem-original,.papyrus-greek';
+const wordButtons='.greek-word,.latin-word';
+
+// A bracket inside δικα[ιοσ]ύνη marks a restoration, not a word break.
+// Retain the offsets of the printed form, including its editorial marks.
+export function readingWords(text, latin=false){
+ const matches=latin?text.matchAll(/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu):greekTokens(text);
+ const words=[];
+ for(const {0:part,index} of matches){
+  const prev=words.at(-1),end=index+part.length;
+  if(prev && /^[\[\]〈〉⟨⟩〈〉]$/u.test(text.slice(prev.end,index))){
+   prev.word+=part;prev.end=end;
+  }else words.push({word:part,index,end});
+ }
+ return words;
+}
+
+// Keep accents, breathings and iota subscripts. LSJ marks vowel length on
+// some headwords, but Logeion indexes them without the macron or breve.
+function logeionWord(text,latin) {
+ const word=text.trim().normalize('NFD').replace(/[\u0304\u0306]/g,'').normalize('NFC').replace(/[’᾽᾿ʼ]/g,"'");
+ if(latin)return /^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(word)?word:'';
+ return word && greekTokens(word)[0]?.[0]===word ? word : '';
+}
+
+export function logeionTools(form, headwords=[],latin=false) {
+ const word=logeionWord(form,latin);
+ if(!word)return '';
+ const words=[...new Set(headwords.map(headword=>logeionWord(headword,latin)).filter(Boolean))];
+ if(!words.length)words.push(word);
+ // These are ordinary links. No passage, query or referrer is sent while reading.
+ function link(term, morpho=false) {
+  const path=encodeURIComponent(term).replace(/'/g,'%27');
+  const url='https://logeion.uchicago.edu/'+(morpho?'morpho/':'')+path;
+  const label=escapeHtml(morpho?`Analyse ${term} in Morpho`:`Look up ${term} in Logeion`);
+  if(latin)return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens in a new tab)">${morpho?'Morpho · Grammar':'Logeion · Dictionaries'} ↗</a>`;
+  const name=morpho?'Morpho':words.length===1?'Logeion':'';
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens in a new tab)" title="${label}">${name?`<span class="logeion-label">${name}</span>`:''}<span lang="grc">${escapeHtml(term)}</span><span aria-hidden="true">↗</span></a>`;
+ }
+ return `<div class="logeion-tools" role="group" aria-label="University of Chicago dictionaries"><div>${words.length>1?'Logeion ':''}${words.map(term=>link(term)).join('')}</div>${link(word,true)}</div>`;
+}
+// A restored word may cross several bracket spans. Keep its transcription
+// visible and never join letters across a lacuna or an unreadable trace.
+export function papyrusForm(text) {
+ const form=text.replace(/[\[\]⸌⸍\u0323]/gu,'').replace(/[,.;·]$/u,'');
+ return form && greekTokens(form)[0]?.[0]===form ? form.normalize('NFC') : '';
+}
 export function definitionMarkup(entry){
  if(entry.entryKind==='source-fragment')return '<p>This source record is a fragment of another dictionary article, not a separate word definition. Follow the source link for context.</p>';
  const definitions=(entry.definitions||[]).filter(Boolean);
  return definitions.length?`<ul class="lsj-senses">${definitions.map(definition=>`<li>${escapeHtml(definition)}</li>`).join('')}</ul>`:'<p>This entry has no short definition. Follow the source link for the complete article.</p>';
 }
 export function setWordTabStop(word){
- const scope=word.closest('.original-text,.witness-text');if(!scope)return;
- for(const item of scope.querySelectorAll('.greek-word'))item.tabIndex=item===word?0:-1;
+ const scope=word.closest(scopes);if(!scope)return;
+ for(const item of scope.querySelectorAll(wordButtons))item.tabIndex=item===word?0:-1;
 }
 export function concordanceLink(headword,baseUrl=import.meta.url){
  const url=new URL('./concordance/',baseUrl);url.searchParams.set('mode','lemma');url.searchParams.set('q',headword);return url.href;
@@ -71,12 +118,11 @@ if(typeof document!=='undefined'){
   const content=document.getElementById('lsj-content'),title=document.getElementById('lsj-title'),input=document.getElementById('lsj-query');
   const readingRoots=[main,document.getElementById('info-content')].filter(Boolean);
   let dataset,pending,index,indexPending,activeRequest=0,origin,lastFull=false;
-  const scopes='.original-text,.witness-text';
   const wordNav=document.createElement('nav');
   wordNav.className='lsj-word-nav';wordNav.hidden=true;wordNav.setAttribute('aria-label','Words in this passage');
   wordNav.innerHTML='<button type="button" data-lsj-step="-1">← Previous word</button><span class="lsj-word-position"></span><button type="button" data-lsj-step="1">Next word →</button>';
   content.before(wordNav);
-  const passageWords=()=>origin?.matches('.greek-word')&&origin.isConnected?[...origin.closest(scopes).querySelectorAll('.greek-word')]:[];
+  const passageWords=()=>origin?.matches(wordButtons)&&origin.isConnected?[...origin.closest(scopes).querySelectorAll(wordButtons)]:[];
   const updateWordNav=()=>{
    const words=passageWords(),at=words.indexOf(origin);wordNav.hidden=at<0;
    if(at<0)return;
@@ -92,9 +138,14 @@ if(typeof document!=='undefined'){
    if(!dialog.open)dialog.showModal();
    dialog.scrollTop=0;
   };
+  const setLatin=latin=>{
+   dialog.classList.toggle('lsj-latin',latin);
+   dialog.querySelector('.lsj-kicker').textContent=latin?'LATIN · UNIVERSITY OF CHICAGO':'LIDDELL · SCOTT · JONES';
+  };
   const openDictionary=button=>{
+   setLatin(false);
    activeRequest++;origin=button;lastFull=false;title.textContent='Greek dictionary';title.lang='en';input.value='';
-   content.innerHTML='<p>Enter a headword, an inflected form or a few initial letters. Accents are optional.</p>';
+   content.innerHTML='<p>Enter a Greek word or its first letters. Accents are optional.</p><a class="lsj-source" href="https://logeion.uchicago.edu/" target="_blank" rel="noopener noreferrer">Browse Logeion ↗</a>';
    content.setAttribute('aria-busy','false');updateWordNav();openDialog();input.focus({preventScroll:true});
   };
   const load=()=>dataset?Promise.resolve(dataset):(pending??=fetch(new URL('./data/lsj.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Dictionary unavailable');return r.json()}).then(data=>{if(!data.entries||!data.forms||!data.foldedForms)throw new Error('Dictionary incomplete');dataset=data;return data}).catch(e=>{pending=null;throw e}));
@@ -113,17 +164,27 @@ if(typeof document!=='undefined'){
    if(!entries.size)throw new Error('Dictionary entry unavailable');
    return {word,match:found.match,entries:[...entries.values()]};
   };
-  const render=(result)=>{
-   const count=result.entries.length;
-   const note=result.match==='folded'?'Accents could not be matched exactly. Check the headword and sense against the passage.':count>1?'This form has more than one possible headword. Choose the sense that fits the passage.':'Selected LSJ senses. Their application depends on the passage.';
-   if(!count){const suggestions=result.suggestions||[];content.innerHTML='<p class="lsj-status" role="status">No LSJ match for this form.</p><p>Try the dictionary headword, or enter its first few letters. Names, damaged readings and some dialectal forms may not have a match.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');return;}
-   content.innerHTML=`<p class="lsj-match-note" role="status">${count>1?'Possible headwords. ':''}${note}</p>`+result.entries.map(entry=>{
+  const render=(result,uncertain)=>{
+   const headwords=result.entries.filter(e=>e.entryKind!=='source-fragment').map(e=>e.headword);
+   const tools=logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
+   if(!result.entries.length){
+    const suggestions=result.suggestions||[];
+    content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
+    return;
+   }
+   const note=result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?'Several headwords are possible.':'';
+   content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];
     return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(concordanceLink(entry.headword))}">Find in the fragments →</a></section>`;
    }).join('');
   };
-  const show=async(word,{full=false}={})=>{
-   const request=++activeRequest;lastFull=full;title.textContent=word;title.lang='grc';input.value=word;
+  const show=async(word,{full=false,latin=false}={})=>{
+   const request=++activeRequest;lastFull=full;title.textContent=word;title.lang=latin?'la':'grc';input.value=word;
+   setLatin(latin);
+   if(latin){
+    content.innerHTML=logeionTools(word,[],true);
+    content.setAttribute('aria-busy','false');updateWordNav();openDialog();return;
+   }
    content.innerHTML='<p class="lsj-status" role="status">Opening LSJ…</p>';content.setAttribute('aria-busy','true');
    updateWordNav();openDialog();
    try{
@@ -135,26 +196,61 @@ if(typeof document!=='undefined'){
       else if(!result.entries.length)result.suggestions=suggestHeadwords(dictionary,word);
      }catch(error){if(!result.entries.length)throw error;}
     }
-    if(request!==activeRequest||!dialog.open)return;render(result);
+    if(request!==activeRequest||!dialog.open)return;
+    const uncertain=!full && origin?.dataset.greekWord===word &&
+     (origin.querySelector('.papyrus-brackets') || /[\[\]〈〉⟨⟩〈〉⸌⸍\u0323]/u.test(origin.textContent));
+    render(result,uncertain);
    }
-   catch{if(request===activeRequest)content.innerHTML='<p class="lsj-status" role="status">The dictionary could not load. Check your connection and try again.</p><button class="lsj-retry" type="button">Try again</button>';}
+   catch{if(request===activeRequest)content.innerHTML=logeionTools(word)+'<p class="lsj-status" role="status">The local dictionary could not load.</p><button class="lsj-retry" type="button">Try again</button>';}
    finally{if(request===activeRequest)content.setAttribute('aria-busy','false');}
   };
+  function wordButton(word,first,latin=false){
+   const button=document.createElement('button');
+   button.type='button';button.className=latin?'latin-word':'greek-word';
+   button.dataset[latin?'latinWord':'greekWord']=word;
+   button.title=latin?'Look up in Logeion':'Look up in LSJ and Logeion';
+   button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','lsj-dialog');
+   button.tabIndex=first?0:-1;
+   return button;
+  }
+  function enhancePapyrus(line){
+   if(line.querySelector('.greek-word'))return;
+   const result=document.createDocumentFragment(),parts=document.createDocumentFragment();
+   let first=true;
+   function finishWord(){
+    if(!parts.firstChild)return;
+    const form=papyrusForm(parts.textContent);
+    if(!form){result.append(parts);return;}
+    const button=wordButton(form,first);first=false;
+    button.append(parts);result.append(button);
+   }
+   for(const node of line.childNodes){
+    for(const text of node.textContent.split(/(\s+)/u)){
+     if(!text)continue;
+     const space=/^\s/u.test(text);
+     if(space)finishWord();
+     const part=node.cloneNode(false);part.textContent=text;
+     (space?result:parts).append(part);
+    }
+   }
+   finishWord();line.replaceChildren(result);
+  }
   // Keep large chapters as ordinary text until a passage approaches the viewport.
   function enhance(scope){
+   if(scope.matches('.papyrus-greek')){enhancePapyrus(scope);return;}
    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('button,a,script,style,.source-label,sup'))nodes.push(walker.currentNode);
-   let hasTabStop=!!scope.querySelector('.greek-word[tabindex="0"]');
+   const latin=scope.lang==='la';
+   let hasTabStop=!!scope.querySelector(':is(.greek-word,.latin-word)[tabindex="0"]');
    for(const node of nodes){
-    const text=node.nodeValue,matches=greekTokens(text);if(!matches.length)continue;
+    const text=node.nodeValue,matches=readingWords(text,latin);if(!matches.length)continue;
     const fragment=document.createDocumentFragment();let cursor=0;
-    for(const match of matches){
-     const before=text.slice(cursor,match.index);
+    for(const {word,index,end} of matches){
+     const before=text.slice(cursor,index);
      const opening=before.match(/[([{«“‘⟨〈〈]+$/u)?.[0] || '';
-     const end=match.index+match[0].length;
      const closing=text.slice(end).match(/^[.,;:!?··…’)”»〉⟩〉\]\}]+/u)?.[0] || '';
      fragment.append(document.createTextNode(before.slice(0,before.length-opening.length)));
-     const button=document.createElement('button');button.type='button';button.className='greek-word';button.textContent=match[0];button.dataset.greekWord=match[0];button.title='Look up in LSJ';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','lsj-dialog');button.tabIndex=hasTabStop?-1:0;hasTabStop=true;
+     const button=wordButton(word,!hasTabStop,latin);button.textContent=text.slice(index,end);hasTabStop=true;
      if(opening || closing){
       const unit=document.createElement('span');
       unit.className='word-unit';
@@ -174,7 +270,7 @@ if(typeof document!=='undefined'){
    }
   },{rootMargin:'600px 0px'});
   function trackScopes(node,attached){
-   if(node.nodeType!==Node.ELEMENT_NODE||node.matches('.greek-word'))return;
+   if(node.nodeType!==Node.ELEMENT_NODE||node.matches(wordButtons))return;
    const items=node.matches(scopes)?[node]:node.querySelectorAll(scopes);
    for(const item of items)attached?nearby.observe(item):nearby.unobserve(item);
   }
@@ -186,6 +282,10 @@ if(typeof document!=='undefined'){
    }
   });
   for(const root of readingRoots){trackScopes(root,true);observer.observe(root,{childList:true,subtree:true});}
+  function selectWord(button){
+   origin=button;setWordTabStop(button);
+   show(button.dataset.latinWord||button.dataset.greekWord,{latin:!!button.dataset.latinWord});
+  }
   document.addEventListener('click',event=>{
    const opener=event.target.closest('[data-action="dictionary"]');
    if(opener){openDictionary(opener);return;}
@@ -193,19 +293,19 @@ if(typeof document!=='undefined'){
    if(step&&wordNav.contains(step)){
     const words=passageWords(),at=words.indexOf(origin),next=at>=0&&words[at+Number(step.dataset.lsjStep)];
     if(!next)return;
-    origin=next;setWordTabStop(origin);show(origin.dataset.greekWord);
+    selectWord(next);
     if(step.disabled)wordNav.querySelector('[data-lsj-step]:not(:disabled)')?.focus({preventScroll:true});
     return;
    }
-   const word=event.target.closest('.greek-word');
-   if(word){if(window.getSelection()?.toString().trim())return;origin=word;setWordTabStop(word);show(word.dataset.greekWord);}
+   const word=event.target.closest(wordButtons);
+   if(word){if(window.getSelection()?.toString().trim())return;selectWord(word);}
    const headword=event.target.closest('[data-lsj-lemma]');if(headword)show(headword.dataset.lsjLemma,{full:true});
    if(event.target.closest('.lsj-retry'))show(input.value,{full:lastFull});
   });
   document.addEventListener('keydown',event=>{
    if(event.altKey||event.ctrlKey||event.metaKey)return;
-   const word=event.target.closest('.greek-word');if(!word||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-   const words=[...word.closest(scopes).querySelectorAll('.greek-word')],i=words.indexOf(word);
+   const word=event.target.closest(wordButtons);if(!word||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+   const words=[...word.closest(scopes).querySelectorAll(wordButtons)],i=words.indexOf(word);
    const next=event.key==='Home'?0:event.key==='End'?words.length-1:Math.max(0,Math.min(words.length-1,i+(event.key==='ArrowRight'?1:-1)));
    event.preventDefault();setWordTabStop(words[next]);words[next].focus();
   });

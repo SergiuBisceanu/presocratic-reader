@@ -55,7 +55,6 @@
 .research-scope p{margin:4px 0 12px}
 .research-scope a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .research-shell [hidden]{display:none!important}
-.lsj-concordance{display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;margin-top:8px;font:13px/1.6 var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .reader-tools-panel a{display:flex;align-items:center;min-height:44px;padding:11px 12px;border-radius:3px;text-align:left;font:12px/1.5 var(--sans);color:var(--ink)}
 .reader-tools-panel a:hover{background:var(--hover);color:var(--accent)}
 
@@ -73,8 +72,8 @@
 #info-content .comparison-original p,#info-content .comparison-translation p{margin:0 0 .75em}
 #info-content .comparison-credit{font:12px/1.75 var(--sans);color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}
 .comparison-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
-.comparison-panel button:not(.greek-word){min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:3px;font:12px/1.5 var(--sans);color:var(--accent)}
-.comparison-panel button:not(.greek-word):hover{background:var(--hover)}
+.comparison-panel button:not(.greek-word,.latin-word){min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:3px;font:12px/1.5 var(--sans);color:var(--accent)}
+.comparison-panel button:not(.greek-word,.latin-word):hover{background:var(--hover)}
 .comparison-panel .verse{white-space:pre-line}
 
 @media(max-width:700px){
