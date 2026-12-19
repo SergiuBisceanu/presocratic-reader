@@ -371,10 +371,10 @@ dialog::backdrop{background:#11172280;backdrop-filter:blur(4px)}
 /* Word lookup keeps the running text intact and uses a separate reading panel. */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dictionary-tip{font:12px/1.5 var(--sans);color:var(--muted);margin:0 0 12px}
-.greek-word{display:inline;position:static;border:0;border-radius:2px;padding:0;margin:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(.greek-word,.latin-word){display:inline;position:static;border:0;border-radius:2px;padding:0;margin:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .word-unit{white-space:nowrap}
-.greek-word:hover{color:var(--ink);background:var(--hover);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:.18em}
-.greek-word:focus-visible{outline:2px solid var(--accent);outline-offset:3px;background:var(--hover)}
+:is(.greek-word,.latin-word):hover{color:var(--ink);background:var(--hover);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:.18em}
+:is(.greek-word,.latin-word):focus-visible{outline:2px solid var(--accent);outline-offset:3px;background:var(--hover)}
 .lsj-dialog{width:min(600px,calc(100vw - 36px));max-width:none;max-height:85dvh;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);overflow:auto}
 .lsj-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:23px 26px 12px;margin:0}
 .lsj-kicker{font:10px/1.5 var(--sans);letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
@@ -384,15 +384,29 @@ dialog::backdrop{background:#11172280;backdrop-filter:blur(4px)}
 .lsj-search input{min-width:0;flex:1;padding:8px 12px;font:21px/1.4 var(--greek);background:var(--surface);border-color:var(--rule)}
 .lsj-search button,.lsj-retry{font:12px/1.5 var(--sans);padding:9px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--hover);white-space:nowrap;min-height:40px}
 .lsj-content{padding:19px 26px 4px;font:500 20px/1.6 var(--serif);overflow-wrap:anywhere}
+.logeion-tools{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 24px;margin:0 0 16px;padding:4px 0;border-block:1px solid var(--rule);font:500 13px/1.5 var(--sans);color:var(--muted)}
+.logeion-tools>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;max-width:100%}
+.logeion-tools a{display:inline-flex;align-items:baseline;gap:4px;max-width:100%;min-width:44px;min-height:44px;padding-block:8px;color:var(--accent);text-underline-offset:4px}
+.logeion-label{margin-right:6px;color:var(--muted)}
+.logeion-tools a:is(:hover,:focus-visible) .logeion-label{color:inherit}
+.logeion-tools [lang=grc]{font:20px/1.4 var(--greek);overflow-wrap:anywhere}
+.logeion-tools a:hover [lang=grc]{text-decoration:underline}
+.logeion-tools a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lsj-content .logeion-tools{margin-top:-16px;border-top:0}
+.lsj-latin .lsj-credit,.lsj-latin .lsj-search{display:none}
+.lsj-latin .logeion-tools{border-bottom:0;margin-bottom:0}
+.lsj-latin .logeion-tools a:hover{text-decoration:underline}
+.lsj-status{margin:0 0 16px;font:14px/1.6 var(--sans)}
 .lsj-match-note{font:12px/1.65 var(--sans);color:var(--muted);margin:0 0 18px}
 .lsj-entry{padding:0 0 20px;margin:0 0 19px;border-bottom:1px solid var(--rule)}
 .lsj-entry:last-child{border:0;margin-bottom:0}.lsj-entry h3{font:400 25px/1.35 var(--greek);margin:0 0 10px}
 .lsj-senses{padding-left:22px;margin:0 0 13px}.lsj-senses li{padding-left:3px;margin-bottom:5px}
 .lsj-source,.lsj-credit a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.lsj-source{font:12px/1.5 var(--sans)}
+.lsj-source,.lsj-concordance{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:13px/1.5 var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.lsj-source{margin-right:18px}
 .lsj-credit{font:11px/1.6 var(--sans);color:var(--muted);margin:0;padding:15px 26px 18px;border-top:1px solid var(--rule)}
 @media(max-width:520px){.lsj-dialog{width:calc(100vw - 20px);max-height:87dvh}.lsj-heading{padding:20px 18px 12px}.lsj-search{padding:0 18px 16px}.lsj-content{padding:17px 18px 0;font-size:20px}.lsj-credit{padding:14px 18px 16px}.lsj-heading h2{font-size:29px}}
-@media print{.dictionary-tip{display:none}.greek-word{color:inherit!important;background:none!important;text-decoration:none!important}.lsj-dialog{display:none!important}}
+@media print{.dictionary-tip{display:none}:is(.greek-word,.latin-word){color:inherit!important;background:none!important;text-decoration:none!important}.lsj-dialog{display:none!important}}
 
 /* Supplemental headword search and the grammatical reading of a word form. */
 .lsj-analysis{font:12px/1.65 var(--sans);color:var(--muted);margin:10px 0 14px}

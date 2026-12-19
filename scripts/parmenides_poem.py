@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 
+from dictionary_dialog import dictionary_dialog
+
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 CHAPTER = '/read/parmenides/'
@@ -176,6 +178,7 @@ def render():
   <link rel="stylesheet" href="/style.css?v=ionic-roots">
   <link rel="stylesheet" href="{ROUTE}poem.css">
   <script src="/theme.js"></script>
+  <script type="module" src="/lsj.js"></script>
 </head>
 <body class="poem-page">
 <a class="skip" href="#main">Skip to poem</a>
@@ -217,6 +220,7 @@ def render():
 <p>Diels prints doubtful and spurious attributions after B19. A further quotation in Proclus overlaps verses attributed to both Parmenides and Empedocles. {link('https://doi.org/10.1515/apeiron-2016-0078', 'Kurfess’s proposed reading')} · {link('/coverage/#extent-28', 'Parmenides coverage')}</p>
 </aside>
 </main>
+{dictionary_dialog(SITE)}
 <footer class="site-footer"><nav aria-label="Reader resources"><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me">GitHub</a></span></footer>
 </body>
 </html>

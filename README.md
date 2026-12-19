@@ -6,6 +6,8 @@ Read the early Greek philosophers in Diels–Kranz order. Choose an edition besi
 
 Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. The ancient-source directory links each passage to the work that preserves it.
 
+Greek word lookups run locally. In the dictionary and the Greek concordance, choose a headword under **Logeion** to compare dictionaries or the selected form under **Morpho** to check its grammar. These links open the University of Chicago’s site in a new tab. Select a word in a Latin passage to send its printed form to either service.
+
 **X numbers** identify additional quotations and attributed sayings within a chapter. Try [Thales X1](https://sergiubisceanu.github.io/presocratic-reader/read/thales/#11-X-1) or [Heraclitus X1](https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-X-1). The source and context accompany each quotation. These numbers are local to the reader and excluded from DK counts.
 
 [Athenaeus](https://sergiubisceanu.github.io/presocratic-reader/sources/athenaeus/) preserves verses from Epicharmus, Ion of Chios and poems attributed to Hesiod. Read each passage with the Greek words that introduce it, or follow its link to compare translations.

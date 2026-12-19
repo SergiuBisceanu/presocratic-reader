@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 
+from dictionary_dialog import dictionary_dialog
+
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 ROUTE = '/read/empedocles/papyri/'
@@ -118,6 +120,7 @@ def render():
   <link rel="stylesheet" href="/style.css?v=ionic-roots">
   <link rel="stylesheet" href="{ROUTE}papyri.css">
   <script src="/theme.js"></script>
+  <script type="module" src="/lsj.js"></script>
 </head>
 <body class="papyrus-page">
 <a class="skip" href="#main">Skip to text</a>
@@ -144,6 +147,7 @@ def render():
 <div id="papyrus-text">{witnesses}</div>
 <nav class="return-nav" aria-label="Continue reading"><a href="/read/empedocles/">← Empedocles fragments</a><a href="/coverage/#extent-31">What survives</a></nav>
 </main>
+{dictionary_dialog(SITE)}
 <footer class="site-footer"><nav aria-label="Reader resources"><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me">GitHub</a></span></footer>
 </body>
 </html>

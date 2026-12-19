@@ -1,5 +1,5 @@
 import {createResearchIndex, searchResearch, suggestLemmas, repeatedPhrases} from './research-core.js';
-import {formatAnalysis} from './lsj.js';
+import {formatAnalysis, logeionTools, lookupWord} from './lsj.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grammarKeys = ['case','number','tense','mood','voice','gender'];
@@ -100,6 +100,12 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
   }
   function renderHits(found) {
     status.textContent=found.error||`${found.totalOccurrences.toLocaleString('en-GB')} occurrence${found.totalOccurrences===1?'':'s'} in ${found.totalPassages.toLocaleString('en-GB')} passage${found.totalPassages===1?'':'s'}.`;
+    if(!found.error && found.query && found.mode!=='phrase'){
+      const lemmas=found.mode==='surface'
+        ? lookupWord(index.dictionary,found.query).entries.map(entry=>entry.headword)
+        : found.queryCandidates.map(candidate=>candidate.lemma);
+      status.insertAdjacentHTML('afterend',logeionTools(found.query,lemmas));
+    }
     $('#research-author-counts').innerHTML=found.authors.length>1?'<details class="research-distribution"><summary>Occurrences by thinker ('+found.authors.length+')</summary><div>'+found.authors.map(a=>`<button type="button" data-research-chapter="${a.chapter}">${esc(a.author)} <span>${a.occurrences}</span></button>`).join('')+'</div></details>':'';
     const suggestions=found.queryCandidates.length>1?found.queryCandidates:!found.results.length&&found.mode==='lemma'?suggestLemmas(index,found.query):[];
     $('#research-suggestions').innerHTML=suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
@@ -117,6 +123,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
   }
   async function run({save=true,focus=false}={}) {
     const current=++request;
+    document.querySelector('#research-status + .logeion-tools')?.remove();
     modeControls();status.textContent=index?'Searching…':'Opening the concordance…';results.setAttribute('aria-busy','true');
     try {
       const collection=await loadCollection();
