@@ -167,12 +167,61 @@ test('Shared neuter endings alone do not decide case', () => {
   }
 });
 
+test('Each newly completed chapter has a passage note at every unmasked word', () => {
+  for (const [id,{words,uncertain}] of Object.entries(greekPassages())) {
+    if (!/^(10|31|58|68|73|75|82|84|85|87|88|89)-/.test(id)) continue;
+    for (const [index,form] of words.entries()) {
+      if (uncertain[index]) continue;
+      const fit=at(id,index);
+      assert.ok(fit?.reason?.trim(),id+' '+index+' '+form);
+      assert.equal(fit.hint,undefined);
+    }
+  }
+});
+
+test('Passage-specific dictionary senses also lead on study cards, without changing free lookup', () => {
+  for (const [id,i,preferred] of [['87-B-37',0,'n40558'],['87-B-43',0,'n91'],['68-B-235',12,'n85908']]) {
+    const fit=at(id,i);
+    const form=fit.words[i];
+    const available=lookupWord(dictionary,form)?.entries || [];
+    const original=available.slice();
+    assert.equal(fit.entryId,preferred);
+    const ranked=entriesFor(available,fit);
+    assert.equal(ranked[0].entryId,preferred);
+    assert.equal(ranked.length,new Set(ranked.map(e=>e.entryId)).size);
+    assert.deepEqual(available,original);
+    assert.deepEqual(entriesFor(available),original);
+    assert.deepEqual(entriesFor(ranked,fit),ranked);
+  }
+  const card=readingMarkup({form:'ἄβιος'},null,formatAnalysis,logeionUrl,[],at('87-B-43',0));
+  assert.match(card,/study-lemma.*wealthy.*without a living/s);
+});
+
+test('The Greek clause disambiguates homonyms, participles and interrogatives', () => {
+  assert.equal(at('68-B-215',9).headword,'συμφορά');
+  assert.equal(at('68-B-234',15).entryId,'n3414');
+  assert.equal(at('68-B-235',12).entryId,'n85908');
+  const victors=at('68-B-249',7);
+  assert.match(victors.parse,/participle.*dative.*plural/);
+  assert.match(contextMarkup(victors,true),/data-fit-peer="9".*ἡσσωμένοις/);
+  assert.equal(at('68-B-262',26).headword,'ἕ');
+  assert.match(at('68-B-262',26).parse,/dative/);
+  assert.equal(at('82-B-3',857).headword,'ἐάν');
+  assert.match(at('82-B-11a',646).parse,/interrogative/);
+  assert.match(at('87-B-44',64).parse,/accusative.*plural/);
+  assert.match(at('87-B-27',20).parse,/accusative.*singular/);
+});
+
 test('Syntax links, AI overrides and continuous poem positions', () => {
-  const automatic=at('82-B-11',937);
+  const result=at('82-B-11',937);
+  assert.match(contextMarkup(result,true),/AI note/);
+  assert.match(contextMarkup(result,true),/data-fit-peer="938"/);
+  assert.match(result.reason,/accusative θάρσος/);
+  assert.deepEqual(result.group,[937,938,939]);
+  // An older context file can still supply an automated link.
+  const automatic={...result,reason:undefined,group:undefined,hint:{peer:938,why:'Read with θάρσος.'}};
   assert.match(contextMarkup(automatic,true),/Automated suggestion/);
   assert.match(contextMarkup(automatic,true),/data-fit-peer="938"/);
-  assert.match(automatic.hint.why,/θάρσος.*accusative/);
-  assert.equal(automatic.group,undefined);
   const fit=at('22-B-5',8);
   assert.match(contextMarkup(fit,true),/AI note/);
   assert.match(contextMarkup(fit,true),/data-fit-peer="9"/);

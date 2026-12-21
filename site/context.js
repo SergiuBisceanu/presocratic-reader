@@ -52,15 +52,16 @@ export function contextFor(data, anchor, form, uncertain, dictionary) {
       before !== (words[index-1] || '') || after !== (words[index+1] || '')) return;
   const pick = passage.picks?.[index];
   if (!Array.isArray(pick)) return;
-  const [key,tag,note] = pick;
+  const [key,tag,note,supplementalId] = pick;
   const reason = typeof note==='string' ? note : undefined;
   const hint = typeof note?.why==='string' && Number.isInteger(note.peer) &&
     words[note.peer] && note.peer!==index ? note : undefined;
   const parse = data.tags[tag];
-  const entryId = Object.hasOwn(dictionary.entries,key) ? key : null;
-  const headword = entryId ? dictionary.entries[entryId]?.headword : key;
+  const localId = Object.hasOwn(dictionary.entries,key) ? key : null;
+  const headword = localId ? dictionary.entries[localId]?.headword : key;
   if (!parse || !headword || !/\p{Script=Greek}/u.test(headword)) return;
-  const supplement = reason && !entryId ? data.supplements?.[headword] : undefined;
+  const supplement = reason && !localId ? data.supplements?.[headword] : undefined;
+  const entryId = localId || (supplementalId && supplement?.some(e=>e.entryId===supplementalId) ? supplementalId : null);
   // A note may explain a whole construction. Keep the actual positions
   // so even identical forms lead to their own readings in this edition.
   let first = index, last = index;
@@ -76,9 +77,15 @@ export function contextFor(data, anchor, form, uncertain, dictionary) {
 // Keep the LSJ lookup for the printed spelling alongside a passage-specific
 // lemma. A different accent can lead to a completely unrelated article.
 export function entriesFor(entries, fit) {
-  if (!Array.isArray(fit?.supplement) || entries.some(e=>e.headword.normalize('NFC')===fit.headword)) return entries;
-  const extra=fit.supplement.filter(e=>e.headword.normalize('NFC')===fit.headword);
-  return [...extra,...entries];
+  if (!fit) return entries;
+  const extra = (fit.supplement || []).filter(e=>e.headword.normalize('NFC')===fit.headword &&
+    !entries.some(existing=>existing.entryId===e.entryId));
+  const combined = extra.length ? [...extra,...entries] : entries;
+  // Dictionary and study cards should lead with the same sense. Never
+  // change the order of the underlying free lookup or other occurrences.
+  const index = fit.entryId ? combined.findIndex(e=>e.entryId===fit.entryId) : -1;
+  if (index<=0) return combined;
+  return [combined[index],...combined.slice(0,index),...combined.slice(index+1)];
 }
 
 function peerButton(index, word) {
