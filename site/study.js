@@ -142,14 +142,25 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   };
   dialog.showModal();
   const content = dialog.querySelector('.study-content');
-  const run = () => startPractice(content, cards, () => { renderList(); content.querySelector('[data-practise]').focus(); });
+  const run = () => {
+    const ready=cards.filter(card=>card.ready);
+    startPractice(content,ready,()=>{
+      renderList();
+      content.querySelector('[data-practise]').focus();
+    },cards.length-ready.length);
+  };
   function renderList(failed = false) {
     content.scrollTop = 0;
     content.innerHTML = `<div class="study-intro">
       <span>${failed ? 'Dictionary unavailable' : cards.length + (cards.length === 1 ? ' word' : ' words') + ' · Grammar & senses'}</span>
       <button type="button" data-practise>${failed ? 'Try again' : 'Practice'}</button>
       </div>${grammarHelp(cards.flatMap(card => card.analyses))}<ol class="study-list"></ol>`;
-    content.querySelector('[data-practise]').onclick = failed ? () => analyse(false) : run;
+    const action=content.querySelector('[data-practise]');
+    action.onclick = failed ? () => analyse(practice) : run;
+    if (!failed && !cards.some(card=>card.ready)) {
+      action.hidden=true;
+      content.querySelector('.study-intro span').textContent='No local answers for these words. Try Morpho.';
+    }
     const list = content.querySelector('ol');
     const updateButtons = [];
     cards.forEach((card, i) => {
@@ -188,10 +199,13 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     cards = cards.map(card => {
       const analyses = [];
       const fit = contextFor(contexts,card.anchor,card.form,card.uncertain,data);
-      const answer = readingMarkup(card, data && lookupWord(data, card.form), formatAnalysis, logeionUrl, analyses,fit);
-      return {...card, answer, analyses};
+      const result=data && lookupWord(data, card.form);
+      const answer = readingMarkup(card,result,formatAnalysis,logeionUrl,analyses,fit);
+      const ready=!!analyses.length || !!result?.entries.some(entry=>
+        entry.entryKind!=='source-fragment' && sensesOf(entry).length);
+      return {...card, answer, analyses,ready};
     });
-    if (direct && data) run();
+    if (direct && cards.some(card=>card.ready)) run();
     else renderList(!data);
   }
   analyse(practice);

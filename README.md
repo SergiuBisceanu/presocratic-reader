@@ -8,7 +8,9 @@ Search six languages by wording, find an English paraphrase, compare editions or
 
 Greek word lookups run locally. In the dictionary and the Greek concordance, choose a headword under **Logeion** to compare dictionaries or the selected form under **Morpho** to check its grammar. These links open the University of Chicago’s site in a new tab. Select a word in a Latin passage to send its printed form to either service.
 
-Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists possible readings in passage order. **Practice** asks you to recall each form in context. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
+Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists readings in passage order. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
+
+Choose **Practice** from a selection or the saved list. Recall the headword and its role in the passage. Reveal the answer and grade yourself with **Again** (←) or **Got it** (→). A missed word comes back at the end of the queue. You can finish early or repeat just the words you missed. Words without a local answer stay in the list with a link to Morpho. A round lasts until you close it.
 
 **In context** gives an AI note tied to one occurrence. **Likely here** gives an automated reading, often with a clue from the syntax. Follow underlined Greek in the dictionary to inspect a related word, then use the back arrow to return. Other readings remain available. Uncertain letters and free searches receive no contextual preference.
 
@@ -31,11 +33,15 @@ The site serves a precomputed index. The offline build uses Python 3.12 with spa
 ```sh
 node scripts/greek-passages.mjs | python3 scripts/tag-greek.py /path/to/grecy /path/to/odycy > /tmp/reader-tags.json
 python3 scripts/check-greek.py /path/to/stanza-resources < /tmp/reader-tags.json > /tmp/reader-checked.json
-node scripts/build-context.mjs /tmp/reader-checked.json
+node scripts/greek-passages.mjs --compare | python3 scripts/tag-greek.py /path/to/grecy /path/to/odycy > /tmp/reader-second.json
+python3 scripts/check-greek.py /path/to/stanza-resources < /tmp/reader-second.json > /tmp/reader-compared.json
+node scripts/build-context.mjs /tmp/reader-checked.json /tmp/reader-compared.json
 node --test scripts/test-context.mjs
 ```
 
-The builder checks the three analyses against the local Morpheus forms. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake. The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
+The builder checks three analyses against local Morpheus forms. A [second pass](scripts/review-greek.mjs) tests the same models with selected elisions expanded before vowels, acute accents in place of graves and subscript iota on two forms of the article. The lookup and the text retain the printed form. Each pass uses the same word positions. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Unstable suggestions may lose the explanation or be withheld entirely. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake.
+
+The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
 
 ## Local preview
 

@@ -51,5 +51,31 @@ export function greekPassages() {
   }
   return passages;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  process.stdout.write(JSON.stringify(greekPassages()));
+// A second, offline pass tests how sensitive the parsers are to spelling.
+// Keep exactly one token per word. Never replace the text shown or looked up.
+export function comparisonTokens({tokens,positions,uncertain}) {
+  const expanded = {
+    'δ’':'δέ','γ’':'γε','ἀλλ’':'ἀλλά','οὐδ’':'οὐδέ','μηδ’':'μηδέ',
+    'ἀπ’':'ἀπό','ἀφ’':'ἀπό','κατ’':'κατά','καθ’':'κατά',
+    'ἐπ’':'ἐπί','ὑπ’':'ὑπό','ὑφ’':'ὑπό','μετ’':'μετά','παρ’':'παρά'
+  };
+  const copy=tokens.slice();
+  for (const [i,pos] of positions.entries()) {
+    if (uncertain[i]) continue;
+    const form=tokens[pos].replace(/[᾽᾿ʼ']/gu,'’');
+    const beforeVowel=/^[αεηιουω]/u.test((tokens[pos+1]||'').normalize('NFD').toLowerCase());
+    const canonical=beforeVowel && expanded[form] || form;
+    // Exclude ambiguous bare -αι and -οι.
+    const subscript=({'τῶι':'τῷ','τῆι':'τῇ'})[canonical] || canonical;
+    copy[pos]=subscript.normalize('NFD').replace(/\u0300/gu,'\u0301').normalize('NFC');
+  }
+  return copy;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const passages=greekPassages();
+  if (process.argv.includes('--compare')) {
+    for (const passage of Object.values(passages)) passage.tokens=comparisonTokens(passage);
+  }
+  process.stdout.write(JSON.stringify(passages));
+}

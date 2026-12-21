@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {consensus} from './context-consensus.mjs';
 import {contextualReadings} from './greek-syntax.mjs';
-import {greekPassages} from './greek-passages.mjs';
+import {comparisonTokens,greekPassages} from './greek-passages.mjs';
+import {reviewedReadings} from './review-greek.mjs';
 import {contextFor, contextMarkup, entriesFor, sensesOf} from '../site/context.js';
 import {readVocabulary, readingMarkup} from '../site/study.js';
 import {lookupWord, logeionUrl, formatAnalysis} from '../site/lsj.js';
@@ -104,6 +105,43 @@ test('A conflicting third reading rules out a specific analysis', () => {
   assert.equal(consensus('λογου',noun,noun,dictionary),undefined);
   const doric = ['τώς','ADV',{},4];
   assert.equal(consensus('τὼς',doric,doric,dictionary,'90-S-3'),undefined);
+});
+
+test('Comparison spelling preserves the printed form, positions, uncertainty and punctuation', () => {
+  const tokens=['δ’','ἐν','τῶι','δ’',',','ἄλλῳ','δ’','οὐ','τῆι','μὲν'];
+  const original=tokens.slice();
+  const comparison=comparisonTokens({tokens,positions:[0,1,2,3,5,6,7,8,9],uncertain:[false,false,false,false,false,true]});
+  assert.deepEqual(comparison,['δέ','ἐν','τῷ','δ’',',','ἄλλῳ','δ’','οὐ','τῇ','μέν']);
+  assert.deepEqual(tokens,original);
+});
+
+test('A conflicting case on the second pass blocks an ambiguous reading', () => {
+  const model=Case=>[['λόγος','NOUN',{Case,Gender:'Masc',Number:'Sing'},5,'ROOT',0],null];
+  const source={words:['λόγου','δέ'],positions:[0,1],tokens:['λόγου','δέ'],uncertain:[false,false]};
+  const a=Array(3).fill(model('Gen'));
+  const b=Array(3).fill(model('Acc'));
+  assert.equal(reviewedReadings('',source,a,a,dictionary)[0].reading,'masc gen sg');
+  assert.deepEqual(reviewedReadings('',source,a,b,dictionary),[null,null]);
+});
+
+test('Local syntax distinguishes lookalike endings, dialect and names', () => {
+  assert.match(at('4-B-3',1).parse,/indicative/);
+  assert.match(at('21-X-4',9).parse,/participle.*dative/);
+  for (const id of ['90-S-3','ogl-90-3']) {
+    assert.equal(data.passages[id].words[15],'ἦμεν');
+    assert.match(at(id,15).parse,/infinitive/);
+  }
+  assert.equal(at('82-B-11',72).headword,'Ἑλένη');
+  assert.notEqual(at('82-B-11',72).entryId,'n33587');
+  assert.equal(at('68-B-235',72).entryId,'n23631');
+  assert.match(at('68-B-235',72).reason,/genitive/);
+  assert.equal(at('21-B-2',7).headword,at('21-B-6',5).headword);
+  assert.match(at('21-B-2',7).parse,/optative/);
+  assert.match(at('21-B-6',5).parse,/indicative/);
+  const separation=at('59-B-4',90);
+  assert.equal(separation.headword,'ἀπόκρισις');
+  assert.equal(separation.supplement[0].entryId,'n12950');
+  assert.equal(separation.supplement[0].definitions[0],'separation');
 });
 
 test('Shared neuter endings alone do not decide case', () => {
