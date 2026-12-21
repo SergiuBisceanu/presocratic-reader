@@ -244,7 +244,6 @@ export function bindStudy(tools) {
     }
   }
   function setup() {
-    if (active || highlighted.length) stop();
     let tip = main.querySelector('.dictionary-tip');
     const poem = main.querySelector('.poem-controls,.text-view');
     if (!tip && poem) {
@@ -268,8 +267,40 @@ export function bindStudy(tools) {
   }
   syncSaved();
   setup();
-  // Chapter changes replace the contents of main. Ignore lazy word decoration.
-  new MutationObserver(setup).observe(main, {childList:true});
+  // Readers can select the printed Greek before the chapter download
+  // finishes. The interactive chapter replaces those buttons. A translation
+  // change can do the same for just one fragment. Restore by occurrence,
+  // never by matching a word elsewhere in the new text.
+  function restoreSelection() {
+    const previous=active ? [...chosen] : highlighted;
+    const next=[];
+    for (const button of previous) {
+      if (main.contains(button)) { next.push(button); continue; }
+      const anchor=positionOf(button);
+      if (!anchor || button.closest('.witness-text')) return stop();
+      const card=document.getElementById(anchor.id);
+      const scope=card && main.contains(card) && card.querySelector('.parallel-text > .original-text');
+      if (!scope) return stop();
+      if (!scope.querySelector(word)) tools.enhance(scope);
+      const replacement=scope.querySelectorAll(word)[anchor.index];
+      const at=replacement && positionOf(replacement);
+      if (!at || at.id!==anchor.id || at.count!==anchor.count ||
+          at.before!==anchor.before || at.after!==anchor.after ||
+          replacement.dataset.greekWord.normalize('NFC')!==button.dataset.greekWord.normalize('NFC') ||
+          uncertainForm(button)!==uncertainForm(replacement)) return stop();
+      next.push(replacement);
+    }
+    if (next.length>limit) return stop();
+    clearWords();
+    begin(main.querySelector('[data-study-toggle]') || next[0]);
+    for (const button of next) pick(button);
+  }
+  new MutationObserver(changes=>{
+    const replaced=changes.some(change=>change.target===main);
+    if (replaced) setup();
+    if (!active && !highlighted.length) return;
+    if (replaced || [...chosen,...highlighted].some(button=>!main.contains(button))) restoreSelection();
+  }).observe(main, {childList:true,subtree:true});
   window.addEventListener('pageshow',syncSaved);
   window.addEventListener('storage',event => { if (!event.key || event.key === key) syncSaved(); });
 
