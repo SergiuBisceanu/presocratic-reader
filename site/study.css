@@ -1,0 +1,85 @@
+/* Reading remains ordinary selectable text until the reader chooses a form. */
+@media screen {
+  main button.greek-word { -webkit-user-select: text; user-select: text; scroll-margin-block: 190px 92px; }
+  main .dictionary-tip { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; }
+  .poem-page .dictionary-tip, .papyrus-page .dictionary-tip { margin: 14px 0; }
+  .view-english [data-study-toggle], .view-english .dictionary-tip > span,
+  .poem-page main:not(:has(#show-originals:checked)) .dictionary-tip,
+  .papyrus-page main:has(#view-en:checked) .dictionary-tip { display: none; }
+  .dictionary-tip button, .collection-links button[data-vocabulary] {
+    min-height: 38px; padding: 0; color: var(--accent); font: 500 12px/1.5 var(--sans);
+  }
+  .dictionary-tip button[data-study-toggle] {
+    display: inline-flex; gap: 8px; align-items: center;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 6px 12px;
+  }
+  .reader-body.view-english .dictionary-tip [data-study-toggle] { display: none; }
+  .dictionary-tip button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+  .dictionary-tip button:hover, .collection-links [data-vocabulary]:hover { text-decoration: underline; text-underline-offset: .24em; }
+  .dictionary-tip button[aria-pressed=true] { border-color: var(--accent); background: var(--hover); }
+  .selecting-greek main .greek-word[aria-pressed=true] { color: var(--accent-ink); background: var(--accent); box-shadow: 0 0 0 .04em var(--accent); }
+  .selecting-greek main .greek-word { cursor: cell; }
+  body.has-study-tray .reading-position { display: none; }
+  .study-tray:not([hidden]) {
+    position: fixed; z-index: 48; left: 50%; transform: translateX(-50%); bottom: max(12px,env(safe-area-inset-bottom));
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 6px; box-shadow: 0 7px 30px #12182226; width: max-content; max-width: calc(100vw - 14px);
+    font: 13px/1.5 var(--sans);
+  }
+  .study-tray span { padding: 0 10px; text-align: center; font-variant-numeric: tabular-nums; }
+  .study-tray button, .study-intro button { font: 500 13px/1.4 var(--sans); min-height: 42px; padding: 7px 14px; border-radius: 6px; }
+  .study-tray [data-analyse], .study-intro button { color: var(--accent-ink); background: var(--accent); }
+  .study-tray [data-quiz] { color: var(--accent); border: 1px solid var(--rule); }
+  .study-tray [data-stop], .study-header button { color: var(--muted); font: 22px/1 var(--sans); padding: 0; min-height: 42px; min-width: 42px; }
+  .study-tray button:hover, .study-dialog button:hover, .study-dialog a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .lsj-word-nav .study-dictionary { grid-column: 1/-1; display: flex; gap: 10px; justify-content: center; }
+  .lsj-word-nav .study-dictionary button { border: 0; color: var(--accent); background: transparent; padding: 3px 6px; min-height: 34px; }
+  dialog.study-dialog { width: min(94vw,660px); max-height: min(88dvh,880px); border-radius: 10px; overflow: hidden; }
+  dialog.study-dialog[open] { display: flex; flex-direction: column; }
+  .study-header, .study-intro, .study-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .study-header { padding: 11px 14px 11px 24px; border-bottom: 1px solid var(--rule); }
+  .study-header h2 { margin: 0; font: 500 28px/1.12 var(--serif); letter-spacing: -.025em; }
+  .study-content { overflow-y: auto; overscroll-behavior: contain; scroll-padding: 70px 0; }
+  .study-content > p { padding: 10px 24px; font: 14px/1.5 var(--sans); }
+  .study-intro { position: sticky; top: 0; background: var(--surface); z-index: 1; padding: 9px 24px; color: var(--muted); font: 13px/1.45 var(--sans); border-bottom: 1px solid var(--rule); }
+  .study-list { margin: 0; padding: 0; list-style: none; }
+  .study-list > li { padding: 14px 24px 20px; overflow-wrap: anywhere; }
+  .study-list > li + li { border-top: 1px solid var(--rule); }
+  .study-row h3 { margin: 0; font: 400 28px/1.45 var(--greek); }
+  .study-row button, .study-dialog .to-morpho { padding: 0; min-height: 38px; color: var(--accent); font: 500 13px/1.45 var(--sans); white-space: nowrap; }
+  .study-context { margin: 7px 0 11px; color: var(--muted); font: 18px/1.6 var(--greek); }
+  .study-context b { color: var(--ink); }
+  .study-source { color: var(--accent); display: inline-block; font: 12px/1.5 var(--sans); padding: 5px 0; }
+  .study-answer, .practice-answer { display: flow-root; font: 18px/1.5 var(--serif); }
+  .study-dialog .to-morpho { float: right; display: flex; align-items: center; margin-left: 10px; }
+  .study-dialog .study-lemma { padding: 4px 0; }
+  .study-dialog .study-lemma a { display: inline-block; font: 12px var(--sans); color: var(--accent); margin-right: 7px; }
+  .study-lemma [lang=grc] { font: 20px/1.4 var(--greek); }
+  .study-answer ul, .practice-answer ul, .study-dialog .study-note { font: 13px/1.55 var(--sans); color: var(--muted); margin: 2px 0 7px; }
+  .study-answer ul, .practice-answer ul { list-style: none; padding: 0 0 0 10px; border-left: 2px solid var(--rule); }
+  .study-answer li + li, .practice-answer li + li { margin-top: 4px; }
+}
+@media screen and (max-width: 520px) {
+  main .dictionary-tip { margin-top: -6px; font-size: 11px; }
+  .dictionary-tip span { flex: 1; min-width: 130px; }
+  .study-tray:not([hidden]) { gap: 4px; font-size: 12px; }
+  .study-tray span { padding: 0 5px; }
+  .study-tray button:not([data-stop]) { padding-inline: 9px; }
+  .study-header, .study-intro, .study-list > li { padding-inline: 15px; }
+  dialog.study-dialog { max-height: calc(100dvh - 24px); }
+  .study-header h2 { font-size: 24px; }
+}
+@media print { .study-tray, [data-vocabulary], [data-study-toggle] { display: none !important; } }
+
+.grammar-help { clear: both; color: var(--ink); font: 13px/1.6 var(--sans); }
+.study-content > .grammar-help { border-bottom: 1px solid var(--rule); padding: 0 24px; }
+.grammar-help summary { color: var(--accent); padding: 11px 0; cursor: pointer; }
+.grammar-help summary:hover, .grammar-help a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.grammar-help p { margin: 0; color: var(--muted); font: inherit; }
+.grammar-help dl { margin: 12px 0 18px; }
+.grammar-help dl > div + div { margin-top: 9px; }
+.grammar-help :is(dt,dd) { display: inline; margin: 0; }
+.grammar-help dt { font-weight: 600; padding-right: 4px; }
+.grammar-help a { color: var(--accent); }
+@media (max-width: 520px) { .study-content > .grammar-help { padding: 0 15px; } }

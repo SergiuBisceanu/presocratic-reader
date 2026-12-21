@@ -48,7 +48,8 @@ for (const art of artworks) {
   for (const prop of ['image', 'thumbnail', 'homeImage']) assert.ok(art[prop].startsWith('/art/') && existsSync(file(art[prop].slice(1))), art[prop]);
   for (const prop of ['sourceUrl', 'imageSourceUrl', 'licenseUrl']) assert.equal(new URL(art[prop]).protocol, 'https:', art.id + ' ' + prop);
 }
-const fallback = chapters.get('empedocles');
+// The static frontispiece and the template together follow the catalogue.
+const fallback = artworks[0];
 const gallery = frontispiece(fallback) + '\n<template id="frontispiece-options">\n' +
   artworks.filter(art => art !== fallback).map(frontispiece).join('\n') + '\n</template>';
 sync('index.html', html => replaceSection(html, 'frontispiece gallery', gallery));

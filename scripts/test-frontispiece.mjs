@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {nextArtwork} from '../site/frontispiece.js';
@@ -26,6 +26,12 @@ test('Every starting portrait leads through all the others before it repeats', (
 
 test('The homepage, reader chapters and credits match the artwork catalogue', () => {
   execFileSync(process.execPath, ['scripts/sync-artwork.mjs'], {cwd: fileURLToPath(root)});
+  const home = readFileSync(new URL('site/index.html',root),'utf8');
+  const rotations = [...home.matchAll(/class="frontispiece" data-artwork="([^"]+)"/g)];
+  assert.deepEqual(rotations.map(match => match[1]),ids);
+  const {entries} = JSON.parse(readFileSync(new URL('site/data/catalogue.json', root)));
+  const chapters = entries.filter(entry => existsSync(new URL('site/read/' + entry.slug + '/index.html',root)));
+  assert.deepEqual(artworks.map(art => art.slug),chapters.map(entry => entry.slug));
   for (const art of artworks) {
     const page = readFileSync(new URL('site/read/' + art.slug + '/index.html', root), 'utf8');
     assert.ok(page.includes('data-artwork="' + art.id + '"'), art.slug);
