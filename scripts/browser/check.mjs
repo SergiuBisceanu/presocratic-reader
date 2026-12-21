@@ -330,6 +330,17 @@ async function journeys() {
   await p.locator('.study-source').click();
   await p.locator('[id="22-B-1"].target').waitFor();
 
+  await jump(p,'22-B-5');
+  await p.locator('[id="22-B-5"] .original-text [data-greek-word="αἵματι"]').click();
+  await reading.locator('.fit-group [data-fit-peer="4"]').press('Enter');
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await reading.locator('.fit-group strong').textContent(),'μιαινόμενοι');
+  assert.equal(await p.locator('.word-excerpt mark').textContent(),'μιαινόμενοι');
+  await p.locator('[data-fit-back]').click();
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await p.locator('.word-excerpt mark').textContent(),'αἵματι');
+  await p.keyboard.press('Escape');
+
   await p.goto(base+'sources/');
   await p.locator('#source-filter').fill('Heraclitus, B50');
   await p.locator('#source-status').filter({hasText:/1 linked passage$/}).waitFor();

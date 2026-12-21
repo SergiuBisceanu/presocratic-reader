@@ -41,7 +41,7 @@ node --test scripts/test-context.mjs
 
 The builder checks three analyses against local Morpheus forms. A [second pass](scripts/review-greek.mjs) tests the same models with selected elisions expanded before vowels, acute accents in place of graves and subscript iota on two forms of the article. The lookup and the text retain the printed form. Each pass uses the same word positions. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Unstable suggestions may lose the explanation or be withheld entirely. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake.
 
-The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
+The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate. When one explanation covers a construction, give its consecutive words the same explanation and their own individual parses. The dictionary links these words under **Read together** for groups of two to six. Keep separate explanations across gaps and sentence boundaries. Check spelling, local syntax and the parallel translations before choosing a reading. Record material alternatives in the note when the evidence is inconclusive.
 
 ## Local preview
 

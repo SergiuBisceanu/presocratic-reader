@@ -33,6 +33,13 @@ test('Every reading is attached to the exact Greek edition and token sequence', 
       const fit = at(id,i);
       assert.ok(fit, id+' '+i);
       assert.equal(typeof fit.parse,'string');
+      if (fit.group) {
+        assert.ok(fit.group.includes(i),id+' '+i);
+        for (const j of fit.group) {
+          assert.ok(!source[id].uncertain[j],id+' '+j);
+          assert.equal(picks[j][2],fit.reason);
+        }
+      }
       if (fit.hint) {
         const {why,peer}=fit.hint;
         const label=id+' '+i;
@@ -161,13 +168,41 @@ test('Shared neuter endings alone do not decide case', () => {
 });
 
 test('Syntax links, AI overrides and continuous poem positions', () => {
+  const automatic=at('82-B-11',937);
+  assert.match(contextMarkup(automatic,true),/Automated suggestion/);
+  assert.match(contextMarkup(automatic,true),/data-fit-peer="938"/);
+  assert.match(automatic.hint.why,/θάρσος.*accusative/);
+  assert.equal(automatic.group,undefined);
   const fit=at('22-B-5',8);
-  assert.match(contextMarkup(fit,true),/Automated suggestion/);
+  assert.match(contextMarkup(fit,true),/AI note/);
   assert.match(contextMarkup(fit,true),/data-fit-peer="9"/);
-  assert.match(fit.hint.why,/πηλὸν.*accusative/);
+  assert.match(fit.reason,/accusative πηλὸν.*dative πηλῶι/);
   assert.match(at('23-B-41',6).reason,/subject of the infinitives/);
   assert.equal(at('28-B-8',432).entryId,'n75512');
   assert.equal(at('28-B-8',432).reason,at('poem-b8-50',33).reason);
+});
+
+test('Shared constructions link only their own positions in the dictionary', () => {
+  const fit=at('22-B-5',3);
+  assert.deepEqual(fit.group,[3,4]);
+  assert.deepEqual(at('22-B-5',4).group,fit.group);
+  const html=contextMarkup(fit,true);
+  assert.match(html,/Read together.*<strong lang="grc">αἵματι<\/strong>.*data-fit-peer="4".*μιαινόμενοι/);
+  assert.doesNotMatch(html,/data-fit-peer="3"/);
+  assert.doesNotMatch(contextMarkup(fit),/fit-group|data-fit-peer/);
+});
+
+test('Sentence structure distinguishes identical and closely related forms', () => {
+  assert.match(at('22-B-128',4).parse,/participle.*neuter.*dative.*plural/);
+  assert.match(at('14-X-2',30).parse,/genitive/);
+  assert.match(at('72-X-2',0).parse,/imperative/);
+  assert.match(at('72-X-2',7).parse,/indicative/);
+  assert.equal(at('80-B-3',4).entryId,'n24293');
+  assert.equal(at('30-B-7',235).headword,'πλέως');
+  for (const id of ['90-S-4','ogl-90-4']) {
+    assert.match(at(id,104).parse,/nominative.*singular/);
+    assert.match(at(id,260).parse,/accusative.*interrogative/);
+  }
 });
 
 test('A passage-specific headword preserves the printed form and the free lookup', () => {

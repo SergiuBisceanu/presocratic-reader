@@ -61,7 +61,16 @@ export function contextFor(data, anchor, form, uncertain, dictionary) {
   const headword = entryId ? dictionary.entries[entryId]?.headword : key;
   if (!parse || !headword || !/\p{Script=Greek}/u.test(headword)) return;
   const supplement = reason && !entryId ? data.supplements?.[headword] : undefined;
-  return {entryId,headword,parse,reason,hint,index,words,supplement};
+  // A note may explain a whole construction. Keep the actual positions
+  // so even identical forms lead to their own readings in this edition.
+  let first = index, last = index;
+  if (reason) {
+    while (first > 0 && passage.picks[first - 1]?.[2] === reason) first--;
+    while (last + 1 < words.length && passage.picks[last + 1]?.[2] === reason) last++;
+  }
+  const group = first < last && last-first < 6
+    ? words.slice(first,last+1).map((_,i)=>first+i) : undefined;
+  return {entryId,headword,parse,reason,hint,index,words,supplement,group};
 }
 
 // Keep the LSJ lookup for the printed spelling alongside a passage-specific
@@ -70,6 +79,18 @@ export function entriesFor(entries, fit) {
   if (!Array.isArray(fit?.supplement) || entries.some(e=>e.headword.normalize('NFC')===fit.headword)) return entries;
   const extra=fit.supplement.filter(e=>e.headword.normalize('NFC')===fit.headword);
   return [...extra,...entries];
+}
+
+function peerButton(index, word) {
+  const label = `Look up ${esc(word)} in this passage`;
+  return `<button type="button" class="fit-peer" data-fit-peer="${index}" title="${label}" aria-label="${label}"><span lang="grc">${esc(word)}</span></button>`;
+}
+
+function sharedPhrase({group,words,index}) {
+  if (!group) return '';
+  const phrase = group.map(i => i === index
+    ? `<strong lang="grc">${esc(words[i])}</strong>` : peerButton(i, words[i]));
+  return `<div class="fit-group"><span>Read together</span> ${phrase.join(' ')}</div>`;
 }
 
 // Link only an exact, identifiable neighbour. A headword, a spelling from
@@ -89,7 +110,7 @@ function explanation(fit, interactive) {
       if (near.includes(form) && near.indexOf(form)===near.lastIndexOf(form)) peer=start+near.indexOf(form);
     }
     if (interactive && words?.[peer]===form && peer!==index) {
-      return `<button type="button" class="fit-peer" data-fit-peer="${peer}" title="Look up ${esc(part)} in this passage" aria-label="Look up ${esc(part)} in this passage"><span lang="grc">${esc(part)}</span></button>`;
+      return peerButton(peer,part);
     }
     return `<span lang="grc">${esc(part)}</span>`;
   }).join('')+'</p>';
@@ -102,6 +123,7 @@ export function contextMarkup(fit, interactive=false) {
     <div class="fit-label"><strong>${reason ? 'In context' : 'Likely here'}</strong>
       <span>${reason ? 'AI note' : 'Automated suggestion'}</span></div>
     <div class="fit-reading"><b lang="grc">${esc(headword)}</b> <span>${esc(parse)}</span></div>
+    ${interactive ? sharedPhrase(fit) : ''}
     ${explanation(fit,interactive)}
   </div>`;
 }
