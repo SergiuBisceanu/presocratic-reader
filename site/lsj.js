@@ -372,7 +372,7 @@ if(typeof document!=='undefined'){
    origin=button;setWordTabStop(button);
    show(button.dataset.latinWord||button.dataset.greekWord,{latin:!!button.dataset.latinWord});
   }
-  const study=bindStudy({main,dialog,scopes,load,lookupWord,formatAnalysis,logeionUrl,setWordTabStop});
+  const study=bindStudy({main,dialog,scopes,load,lookupWord,formatAnalysis,logeionUrl,setWordTabStop,enhance});
   document.addEventListener('click',event=>{
    const opener=event.target.closest('[data-action="dictionary"]');
    if(opener){openDictionary(opener);return;}

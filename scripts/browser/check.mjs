@@ -354,10 +354,23 @@ async function journeys() {
 async function practiceRecovery() {
   const ctx=await session(true,320);
   const p=await ctx.newPage();
+  // Select a word in the static chapter while its interactive edition
+  // is still in flight. Exercise the transition before opening Practice.
+  let release;
+  const pending=new Promise(resolve=>{ release=resolve; });
+  await p.route('**/data/chapters/hesiod.json',async route=>{
+    await pending;
+    await route.fallback();
+  });
   await p.route('**/data/lsj.json',route=>route.abort(),{times:1});
   await p.goto(base+'read/hesiod/');
   await p.locator('.dictionary-tip [data-study-toggle]').click();
-  await p.locator('[id="4-B-1"] .original-text .greek-word').first().click();
+  const first=p.locator('[id="4-B-1"] .original-text .greek-word').first();
+  await first.click();
+  assert.equal(await first.getAttribute('aria-pressed'),'true');
+  release();
+  await p.locator('#fragment-jump').waitFor({state:'attached'});
+  assert.equal(await first.getAttribute('aria-pressed'),'true','Word selection lost when the chapter loaded');
   await p.locator('[data-quiz]').click();
   assert.equal(await p.locator('[data-practise]').innerText(),'Try again');
   await p.locator('[data-practise]').click();
