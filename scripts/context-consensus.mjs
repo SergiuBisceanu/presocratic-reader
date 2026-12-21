@@ -61,9 +61,9 @@ export function consensus(form, a, b, dictionary, id = '', check = null) {
   if (!a || !b || !a[0] || lemma(a[0]) !== lemma(b[0])) return;
   if (check && lemma(check[0]) !== lemma(a[0])) return;
   if (lemma(a[0]) === 'μή') return;
-  // Doric τὼς can stand for τούς, and -οντι for a finite plural.
-  if (/^(?:ogl-)?(?:44|47|90)-/.test(id) &&
-      (lemma(a[0]) === 'τώς' || (/οντι$/u.test(form) && a[2].VerbForm === 'Part'))) return;
+  // Doric τὼς can stand for τούς, -οντι for a finite plural and
+  // ἦμεν for the infinitive εἶναι. See also conditional αἰ.
+  if (doricAmbiguity(id,form,a)) return;
   const forms = dictionary.forms[form];
   if (!forms) return;
   const matches = new Map();
@@ -97,4 +97,10 @@ export function consensus(form, a, b, dictionary, id = '', check = null) {
   // The models predict grammar, not which homonymous LSJ article was meant.
   return {reading:certain, full:reading, low, syncretic,
     headword:dictionary.entries[entryId].headword, entryId:ids.size === 1 ? entryId : null};
+}
+
+export function doricAmbiguity(id,form,prediction) {
+  return /^(?:ogl-)?(?:23|44|47|90)-/.test(id) &&
+    (['τὼς','τώς','ἦμεν','αἱ','αἰ'].includes(form) ||
+     (/οντι$/u.test(form) && prediction[2].VerbForm==='Part'));
 }

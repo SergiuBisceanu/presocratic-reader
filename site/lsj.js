@@ -230,14 +230,17 @@ if(typeof document!=='undefined'){
    const supplemented=entries.length>result.entries.length;
    result={...result,entries};
    const headwords=result.entries.filter(e=>e.entryKind!=='source-fragment').map(e=>e.headword);
-   const tools=contextMarkup(fit,true)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
+   // A proper name and a common noun may share a spelling. A match for
+   // the printed form alone need not define the lemma in the passage.
+   const unmatched=fit?.reason && !headwords.some(h=>h.normalize('NFC')===fit.headword.normalize('NFC'));
+   const tools=contextMarkup(fit,true)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,unmatched?[fit.headword]:headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
    if(!result.entries.length){
     const suggestions=result.suggestions||[];
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
     return;
    }
    if(fit?.entryId)result.entries.sort((a,b)=>Number(b.entryId===fit.entryId)-Number(a.entryId===fit.entryId));
-   const note=supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
+   const note=unmatched?'These LSJ entries are for other headwords.':supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
     (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];

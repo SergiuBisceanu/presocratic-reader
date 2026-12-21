@@ -1,12 +1,15 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {formatAnalysis} from '../site/lsj.js';
-import {contextualReadings} from './greek-syntax.mjs';
-import {greekPassages} from './greek-passages.mjs';
+import {reviewedReadings} from './review-greek.mjs';
+import {comparisonTokens,greekPassages} from './greek-passages.mjs';
 
 const read = file=>JSON.parse(readFileSync(file,'utf8'));
 const dict = read(new URL('../site/data/lsj.json',import.meta.url));
 const {passages: predictions,models} = read(process.argv[2]);
+assert.ok(process.argv[3],'Supply the comparison run after the original analyses');
+const comparison = read(process.argv[3]);
+assert.deepEqual(comparison.models,models);
 const notes = read(new URL('./greek-notes.json',import.meta.url));
 const tags = [], passages = {}, source = greekPassages();
 // A headword identified in a passage note can be absent from the form
@@ -32,7 +35,12 @@ for (const [id,{words,tokens}] of Object.entries(source)) {
   const predictionsHere = predictions[id].predictions;
   assert.equal(predictionsHere.length,3);
   assert.ok(predictionsHere.every(sequence=>sequence.length===words.length));
-  const picks = contextualReadings(id,source[id],predictionsHere,dict).map(match=>{
+  const check=comparison.passages[id];
+  assert.deepEqual(check.tokens,comparisonTokens(source[id]),id);
+  assert.deepEqual(check.positions,source[id].positions,id);
+  assert.equal(check.predictions.length,3);
+  assert.ok(check.predictions.every(sequence=>sequence.length===words.length));
+  const picks = reviewedReadings(id,source[id],predictionsHere,check.predictions,dict).map(match=>{
     if (!match) return null;
     const parse = match.parse || formatAnalysis(match.reading);
     if (!parse) return null;

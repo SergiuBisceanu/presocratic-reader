@@ -296,11 +296,37 @@ async function journeys() {
   assert.match(await p.locator('.practice-answer .word-fit').innerText(),/genitive/);
   await p.locator('[data-practice=again]').click();
   assert.equal(await p.locator('.practice-prompt mark').innerText(),'λόγου');
+  await p.locator('[data-practice=reveal]').press('Enter');
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await p.locator('.practice-prompt mark').innerText(),'τοῦ');
+  assert.match(await p.locator('.practice-source').innerText(),/Try 2/);
+  await p.locator('[data-practice=reveal]').click();
+  await p.locator('[data-practice=known]').click();
+  assert.equal(await p.locator('#practice-summary').innerText(),'2 words reviewed');
+  assert.equal(await p.locator('.practice progress').evaluate(el=>el.value),2);
+  await p.locator('[data-practice=review]').click();
+  assert.equal(await p.locator('.practice-prompt mark').innerText(),'τοῦ');
+  await p.locator('[data-practice=reveal]').click();
+  await p.keyboard.press('ArrowLeft');
+  await p.locator('[data-practice=finish]').click();
+  assert.equal(await p.locator('#practice-summary').innerText(),'Round ended');
+  await p.locator('[data-practice=review]').click();
+  assert.match(await p.locator('.practice-source').innerText(),/Try 2/);
+  await p.locator('[data-practice=reveal]').click();
+  await p.locator('[data-practice=known]').click();
+  assert.equal(await p.locator('#practice-summary').innerText(),'One word reviewed');
+  assert.equal(await p.locator('[data-practice=review]').count(),0);
+  await p.locator('[data-practice=repeat]').click();
+  await p.locator('[data-practice=back]').click();
+  await p.locator('.study-list .word-fit').first().waitFor();
   await p.keyboard.press('Escape');
   await p.locator('[data-stop]').click();
   await p.goto(base);
   await p.locator('[data-vocabulary]').click();
   await p.locator('.study-dialog .word-fit').filter({hasText:'λόγος'}).waitFor();
+  await p.locator('[data-practise]').click();
+  assert.equal(await p.locator('.practice-prompt mark').innerText(),'λόγου');
+  await p.locator('[data-practice=back]').click();
   await p.locator('.study-source').click();
   await p.locator('[id="22-B-1"].target').waitFor();
 
@@ -325,8 +351,27 @@ async function journeys() {
   console.log('Resume, bookmarks, editions, sources, keyboard, word lookup and search recovery passed');
 }
 
+async function practiceRecovery() {
+  const ctx=await session(true,320);
+  const p=await ctx.newPage();
+  await p.route('**/data/lsj.json',route=>route.abort(),{times:1});
+  await p.goto(base+'read/hesiod/');
+  await p.locator('.dictionary-tip [data-study-toggle]').click();
+  await p.locator('[id="4-B-1"] .original-text .greek-word').first().click();
+  await p.locator('[data-quiz]').click();
+  assert.equal(await p.locator('[data-practise]').innerText(),'Try again');
+  await p.locator('[data-practise]').click();
+  assert.equal(await p.locator('.practice-prompt mark').innerText(),'τὰς');
+  await p.locator('[data-practice=reveal]').click();
+  await p.locator('.practice-answer .word-fit').waitFor();
+  await accessibility(p,'Practice');
+  assert.ok(await p.locator('.study-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await ctx.close();
+}
+
 try {
   await journeys();
+  await practiceRecovery();
   await collection();
   await artworkAndPrint();
   assert.deepEqual(failures,[]);
