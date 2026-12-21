@@ -1,6 +1,6 @@
 import {startPractice} from './practice.js';
 import {grammarHelp} from './grammar.js';
-import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, sensesOf} from './context.js';
+import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, entriesFor, sensesOf} from './context.js';
 
 const key = 'presocratic.vocabulary';
 const word = '.greek-word[data-greek-word]';
@@ -101,7 +101,7 @@ function vocabulary() {
 
 export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses = [], fit) {
   const {form,uncertain} = card;
-  const entries = result?.entries.filter(entry => entry.entryKind !== 'source-fragment') || [];
+  const entries = entriesFor(result?.entries.filter(entry => entry.entryKind !== 'source-fragment') || [],fit);
   const note = uncertain ? '<p class="study-note">Includes supplied or uncertain letters.</p>' : '';
   const approx = entries.length && result.match === 'folded' ? '<p class="study-note">Approximate accent match.</p>' : '';
   const morpho = logeionUrl(form, true);

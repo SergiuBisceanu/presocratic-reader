@@ -52,22 +52,57 @@ export function contextFor(data, anchor, form, uncertain, dictionary) {
       before !== (words[index-1] || '') || after !== (words[index+1] || '')) return;
   const pick = passage.picks?.[index];
   if (!Array.isArray(pick)) return;
-  const [key,tag,reason] = pick;
+  const [key,tag,note] = pick;
+  const reason = typeof note==='string' ? note : undefined;
+  const hint = typeof note?.why==='string' && Number.isInteger(note.peer) &&
+    words[note.peer] && note.peer!==index ? note : undefined;
   const parse = data.tags[tag];
   const entryId = Object.hasOwn(dictionary.entries,key) ? key : null;
   const headword = entryId ? dictionary.entries[entryId]?.headword : key;
   if (!parse || !headword || !/\p{Script=Greek}/u.test(headword)) return;
-  return {entryId,headword,parse,reason};
+  const supplement = reason && !entryId ? data.supplements?.[headword] : undefined;
+  return {entryId,headword,parse,reason,hint,index,words,supplement};
 }
 
-export function contextMarkup(fit) {
+// Keep the LSJ lookup for the printed spelling alongside a passage-specific
+// lemma. A different accent can lead to a completely unrelated article.
+export function entriesFor(entries, fit) {
+  if (!Array.isArray(fit?.supplement) || entries.some(e=>e.headword.normalize('NFC')===fit.headword)) return entries;
+  const extra=fit.supplement.filter(e=>e.headword.normalize('NFC')===fit.headword);
+  return [...extra,...entries];
+}
+
+// Link only an exact, identifiable neighbour. A headword, a spelling from
+// another edition or an example in a note need not occur in the passage.
+function explanation(fit, interactive) {
+  const {words,index,hint,reason}=fit;
+  const text=reason || hint?.why;
+  if (!text) return '';
+  const parts=text.split(/(\p{Script=Greek}[\p{Script=Greek}\p{M}]*[’'᾽᾿ʼ]?)/gu);
+  return '<p>'+parts.map((part,n)=>{
+    if (n%2===0) return esc(part);
+    const form=part.normalize('NFC');
+    let peer = hint?.peer;
+    if (interactive && reason && words && words[index]!==form) {
+      const start=Math.max(0,index-12);
+      const near=words.slice(start,index+13);
+      if (near.includes(form) && near.indexOf(form)===near.lastIndexOf(form)) peer=start+near.indexOf(form);
+    }
+    if (interactive && words?.[peer]===form && peer!==index) {
+      return `<button type="button" class="fit-peer" data-fit-peer="${peer}" title="Look up ${esc(part)} in this passage" aria-label="Look up ${esc(part)} in this passage"><span lang="grc">${esc(part)}</span></button>`;
+    }
+    return `<span lang="grc">${esc(part)}</span>`;
+  }).join('')+'</p>';
+}
+
+export function contextMarkup(fit, interactive=false) {
   if (!fit) return '';
   const {headword,parse,reason} = fit;
   return `<div class="word-fit">
     <div class="fit-label"><strong>${reason ? 'In context' : 'Likely here'}</strong>
       <span>${reason ? 'AI note' : 'Automated suggestion'}</span></div>
     <div class="fit-reading"><b lang="grc">${esc(headword)}</b> <span>${esc(parse)}</span></div>
-    ${reason ? `<p>${esc(reason)}</p>` : ''}
+    ${explanation(fit,interactive)}
   </div>`;
 }
 

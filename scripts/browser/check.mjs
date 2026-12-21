@@ -154,6 +154,15 @@ async function artworkAndPrint() {
   await page.goto(base);
   await page.locator('.gallery-index').waitFor();
   assert.equal(await page.locator('.in-motion').count(),0,'Respect reduced motion');
+  const ornaments=page.locator('.firmament :is(.meander,.waves)');
+  const playing=()=>ornaments.evaluateAll(list=>list.map(el=>getComputedStyle(el).animationPlayState));
+  assert.deepEqual(await playing(),['paused','paused']);
+  await page.locator('.motion-control').click();
+  assert.deepEqual(await playing(),['running','running']);
+  await page.waitForFunction(()=>document.querySelector('.firmament .meander').getCTM().b>0 &&
+    document.querySelector('.firmament .waves').getCTM().b<0);
+  await page.locator('.motion-control').click();
+  assert.deepEqual(await playing(),['paused','paused']);
   const portrait=()=>page.locator('.frontispiece').getAttribute('data-artwork');
   const first=await portrait();
   await page.locator('[data-art-step="1"]').click();
@@ -246,6 +255,15 @@ async function journeys() {
   assert.match(await reading.innerText(),/λόγος.*genitive/s);
   assert.match(await reading.innerText(),/τοῦδ/);
   assert.equal(await p.locator('.word-excerpt mark').innerText(),'λόγου');
+  const article=reading.locator('[data-fit-peer="0"]').first();
+  await article.press('Enter');
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await p.locator('.word-excerpt mark').innerText(),'τοῦ');
+  assert.ok(await p.locator('[data-fit-back]').evaluate(el=>document.activeElement===el));
+  await p.keyboard.press('Enter');
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await p.locator('.word-excerpt mark').innerText(),'λόγου');
+  assert.equal(await p.locator('[data-fit-back]').count(),0);
   await p.locator('[data-lsj-step="1"]').click();
   await p.locator('#lsj-content[aria-busy=false]').waitFor();
   assert.equal(await p.locator('.word-excerpt mark').innerText(),'τοῦδ’');

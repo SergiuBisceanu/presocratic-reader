@@ -623,7 +623,10 @@ ul.thinker-list{display:block;list-style:none;margin:0;padding:0;border-top:1px 
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+ *,*::before,*::after{transition-duration:0s!important}
+ /* The gallery starts paused under reduced motion. Its own Play button
+    can start or resume it without enabling motion elsewhere. */
+ *:not(.firmament, .firmament *),*:not(.firmament)::before,*::after{animation-duration:0s!important}
 }
 .fragment-details{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 20px;margin-top:10px}
 .fragment-details>details{margin:0;max-width:100%;min-width:0}

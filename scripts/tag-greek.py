@@ -2,7 +2,7 @@
 
 Use Python 3.12 and spaCy 3.8.21. Give the paths to the two spaCy data
 directories in the order below. Use node scripts/greek-passages.mjs on stdin,
-and pass the resulting JSON to scripts/build-context.mjs. Only the standard
+and pass the resulting JSON to scripts/check-greek.py. Only the standard
 spaCy components operate on the reader's pretokenized Greek. No model-specific
 code, custom tokenizer, remote service or frequency-based lookup is needed.
 """
@@ -25,7 +25,8 @@ def tag(nlp, tokens):
     # Compare top two scores within each model. These are not probabilities.
     top = np.partition(scores, -2, axis=1)
     return [[unicodedata.normalize('NFC', t.lemma_), t.pos_, t.morph.to_dict(),
-             round(float(top[t.i, -1] - top[t.i, -2]), 2)] for t in doc]
+             round(float(top[t.i, -1] - top[t.i, -2]), 2),
+             t.dep_, t.head.i - t.i] for t in doc]
 
 
 def sentences(tokens):
@@ -46,7 +47,7 @@ if __name__ == '__main__':
     for directory, (name, version, _) in zip(sys.argv[1:], models):
         nlp = spacy.load(directory, config={'nlp': {
             'after_creation': None, 'tokenizer': {'@tokenizers': 'spacy.Tokenizer.v1'}}},
-            exclude=['tokenizer', 'lookup_lemmatizer', 'frequency_lemmatizer', 'senter', 'parser'])
+            exclude=['tokenizer', 'lookup_lemmatizer', 'frequency_lemmatizer', 'senter'])
         if nlp.meta['version'] != version:
             sys.exit('Expected ' + name + ' ' + version)
         for passage in passages.values():

@@ -10,7 +10,7 @@ Greek word lookups run locally. In the dictionary and the Greek concordance, cho
 
 Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists possible readings in passage order. **Practice** asks you to recall each form in context. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
 
-**In context** gives an AI note tied to a specific occurrence. **Likely here** is an automated grammatical suggestion. Both leave the other dictionary readings available. Words with uncertain letters and free dictionary searches receive no contextual preference.
+**In context** gives an AI note tied to one occurrence. **Likely here** gives an automated reading, often with a clue from the syntax. Follow underlined Greek in the dictionary to inspect a related word, then use the back arrow to return. Other readings remain available. Uncertain letters and free searches receive no contextual preference.
 
 The homepage cycles through 53 historical artworks across visits. Choose **View artwork** for the complete image and credits. The arrows browse the collection. Background motion follows the device’s reduced-motion setting and can be paused separately.
 
@@ -26,15 +26,16 @@ The homepage cycles through 53 historical artworks across visits. Choose **View 
 
 ## Greek study data
 
-The site serves a precomputed index. To update it after changing a Greek text, use Python 3.12 with spaCy 3.8.21 and the pinned model data directories listed in [the tagger](scripts/tag-greek.py). The [greCy](https://huggingface.co/latincy/grc_dep_web_sm) and [OdyCy](https://huggingface.co/chcaa/grc_odycy_joint_sm) models run offline. Agreement can still reflect shared training biases.
+The site serves a precomputed index. The offline build uses Python 3.12 with spaCy 3.8.21, the [greCy](https://huggingface.co/latincy/grc_dep_web_sm) and [OdyCy](https://huggingface.co/chcaa/grc_odycy_joint_sm) revisions in [the tagger](scripts/tag-greek.py), and [Stanford Stanza](https://huggingface.co/stanfordnlp/stanza-grc) 1.15.1 with torch 2.9.1 and Ancient Greek resources 1.15.0 (default_fast). Rebuild after changing a Greek text.
 
 ```sh
 node scripts/greek-passages.mjs | python3 scripts/tag-greek.py /path/to/grecy /path/to/odycy > /tmp/reader-tags.json
-node scripts/build-context.mjs /tmp/reader-tags.json
+python3 scripts/check-greek.py /path/to/stanza-resources < /tmp/reader-tags.json > /tmp/reader-checked.json
+node scripts/build-context.mjs /tmp/reader-checked.json
 node --test scripts/test-context.mjs
 ```
 
-The builder checks both predictions against Morpheus. It withholds ambiguous headwords, uncertain case and dialect readings where the morphology is unreliable. The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
+The builder checks the three analyses against the local Morpheus forms. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake. The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
 
 ## Local preview
 

@@ -1,7 +1,7 @@
 // Historical LSJ excerpts and build-time morphological analyses, served locally.
 import {bindStudy} from './study.js';
 import {grammarHelp} from './grammar.js';
-import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, sensesOf} from './context.js';
+import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, entriesFor, sensesOf} from './context.js';
 // Dataset provenance and licences are recorded in data/lsj.json and the credits.
 export const greekTokens = text => [...text.matchAll(/(?=\p{L})\p{Script=Greek}(?:(?=\p{L})\p{Script=Greek}|\p{M})*(?:[’'᾽᾿ʼ])?/gu)];
 export const foldGreek = text => text.replace(/[’᾽᾿ʼ]/g,"'").normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/ς/g,'σ').normalize('NFC').trim();
@@ -169,6 +169,7 @@ if(typeof document!=='undefined'){
   const content=document.getElementById('lsj-content'),title=document.getElementById('lsj-title'),input=document.getElementById('lsj-query');
   const readingRoots=[main,document.getElementById('info-content')].filter(Boolean);
   let dataset,pending,index,indexPending,activeRequest=0,origin,lastFull=false;
+  const trail=[];
   const wordNav=document.createElement('nav');
   wordNav.className='lsj-word-nav';wordNav.hidden=true;wordNav.setAttribute('aria-label','Words in this passage');
   wordNav.innerHTML='<button type="button" data-lsj-step="-1">← Previous word</button><span class="lsj-word-position"></span><button type="button" data-lsj-step="1">Next word →</button>';
@@ -177,6 +178,13 @@ if(typeof document!=='undefined'){
   const updateWordNav=()=>{
    const words=passageWords(),at=words.indexOf(origin);
    study.dictionaryActions(wordNav, lastFull ? null : origin);
+   if(trail.length && !lastFull){
+    const back=document.createElement('button');
+    back.type='button';back.dataset.fitBack='';
+    back.textContent='← '+trail.at(-1).textContent;
+    back.setAttribute('aria-label','Back to '+trail.at(-1).textContent);
+    wordNav.querySelector('.study-dictionary')?.prepend(back);
+   }
    wordNav.hidden=at<0 || lastFull;
    if(at<0)return;
    wordNav.querySelector('.lsj-word-position').textContent=`Word ${at+1} of ${words.length}`;
@@ -218,15 +226,18 @@ if(typeof document!=='undefined'){
    return {word,match:found.match,entries:[...entries.values()]};
   };
   const render=(result,uncertain,fit)=>{
+   const entries=entriesFor(result.entries,fit);
+   const supplemented=entries.length>result.entries.length;
+   result={...result,entries};
    const headwords=result.entries.filter(e=>e.entryKind!=='source-fragment').map(e=>e.headword);
-   const tools=contextMarkup(fit)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
+   const tools=contextMarkup(fit,true)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
    if(!result.entries.length){
     const suggestions=result.suggestions||[];
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
     return;
    }
    if(fit?.entryId)result.entries.sort((a,b)=>Number(b.entryId===fit.entryId)-Number(a.entryId===fit.entryId));
-   const note=result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
+   const note=supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
     (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];
@@ -234,6 +245,7 @@ if(typeof document!=='undefined'){
    }).join('');
   };
   const show=async(word,{full=false,latin=false}={})=>{
+   if(full || !dialog.open)trail.length=0;
    const request=++activeRequest;lastFull=full;title.textContent=word;title.lang=latin?'la':'grc';input.value=word;
    setLatin(latin);
    if(latin){
@@ -361,10 +373,25 @@ if(typeof document!=='undefined'){
   document.addEventListener('click',event=>{
    const opener=event.target.closest('[data-action="dictionary"]');
    if(opener){openDictionary(opener);return;}
+   const peer=event.target.closest('[data-fit-peer]');
+   const back=event.target.closest('[data-fit-back]');
+   if((peer&&content.contains(peer)) || (back&&wordNav.contains(back))){
+    const words=passageWords().filter(word=>word.dataset.greekWord);
+    const next=back?trail.pop():words[Number(peer.dataset.fitPeer)];
+    if(!next || !words.includes(next) || (peer && next.dataset.greekWord.normalize('NFC')!==peer.textContent.normalize('NFC')))return;
+    if(peer){
+     if(next===trail.at(-1))trail.pop();
+     else trail.push(origin);
+    }
+    selectWord(next);
+    (wordNav.querySelector('[data-fit-back]') || dialog.querySelector('.lsj-heading button')).focus({preventScroll:true});
+    return;
+   }
    const step=event.target.closest('[data-lsj-step]');
    if(step&&wordNav.contains(step)){
     const words=passageWords(),at=words.indexOf(origin),next=at>=0&&words[at+Number(step.dataset.lsjStep)];
     if(!next)return;
+    trail.length=0;
     selectWord(next);
     if(step.disabled)wordNav.querySelector('[data-lsj-step]:not(:disabled)')?.focus({preventScroll:true});
     return;

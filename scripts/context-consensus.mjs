@@ -1,7 +1,7 @@
-// Compare the two contextual taggers to each attested Morpheus analysis.
+// Compare the three contextual taggers to each attested Morpheus analysis.
 // Do not use LSJ ordering, popularity, translations or an accent-folded
 // match as evidence for one reading. The stem codes are not grammar.
-const features = {
+export const features = {
   Case: {nom:'Nom',gen:'Gen',dat:'Dat',acc:'Acc',voc:'Voc'},
   Gender: {masc:'Masc',fem:'Fem',neut:'Neut'},
   Number: {sg:'Sing',pl:'Plur',dual:'Dual'},
@@ -19,7 +19,7 @@ const classes = {
 };
 const byTag = new Map(Object.entries(features).flatMap(([feature,values]) =>
   Object.keys(values).map(tag=>[tag,feature])));
-const lemma = value => value.normalize('NFD').replace(/[\u0304\u0306]/g,'').normalize('NFC');
+export const lemma = value => value.normalize('NFD').replace(/[\u0304\u0306]/g,'').normalize('NFC');
 
 function compatible(code, pos, attrs) {
   const values = {...attrs};
@@ -35,6 +35,10 @@ function compatible(code, pos, attrs) {
       if (!tags.every(tag=>byTag.get(tag) === slot)) return;
       slots.add(slot);
       if (slot === 'Gender' && /\bpron[12]\b/.test(code)) continue;
+      if (slot === 'Person' && /\bpron[12]\b/.test(code) && pos === 'PRON' && !values.Person) {
+        parts.push(token);
+        continue;
+      }
       if (!values[slot]) return;
       const compatible = tags.filter(tag=>features[slot][tag].split(',').some(v=>values[slot].split(',').includes(v)));
       if (compatible.length !== 1) return;
@@ -53,8 +57,9 @@ function compatible(code, pos, attrs) {
   return parts.join(' ');
 }
 
-export function consensus(form, a, b, dictionary, prior = '', id = '') {
+export function consensus(form, a, b, dictionary, id = '', check = null) {
   if (!a || !b || !a[0] || lemma(a[0]) !== lemma(b[0])) return;
+  if (check && lemma(check[0]) !== lemma(a[0])) return;
   if (lemma(a[0]) === 'μή') return;
   // Doric τὼς can stand for τούς, and -οντι for a finite plural.
   if (/^(?:ogl-)?(?:44|47|90)-/.test(id) &&
@@ -68,6 +73,7 @@ export function consensus(form, a, b, dictionary, prior = '', id = '') {
     for (const code of analyses) {
       const reading = compatible(code,a[1],a[2]);
       if (!reading || compatible(code,b[1],b[2]) !== reading) continue;
+      if (check && compatible(code,check[1],check[2]) !== reading) continue;
       const ids = matches.get(reading) || new Set();
       matches.set(reading,ids.add(entryId));
     }
@@ -75,18 +81,20 @@ export function consensus(form, a, b, dictionary, prior = '', id = '') {
   if (matches.size !== 1) return;
   // A low model score margin can reflect unresolved number, case or mood.
   const ambiguous = forms.length > 1 || forms.some(f => f.analyses.length !== 1 || f.analyses[0].includes('/'));
-  if (ambiguous && Math.min(a[3],b[3]) < 1) return;
+  const low = ambiguous && !(Math.min(a[3],b[3]) >= 1);
+  if (low && !check) return;
   const [[reading,ids]] = matches;
   const sameLemma = forms.filter(f=>ids.has(f.entryId)).flatMap(f=>f.analyses);
   const tags = new Set(sameLemma.join(' ').split(/[ /]/));
-  // Both treebanks often favour masculine or object case when the form
-  // itself is ambiguous. Withhold these unless the preposition fixes case.
-  if (tags.has('nom') && tags.has('acc') && /\b(nom|acc)\b/.test(reading) &&
-      !(reading.includes('acc') && ['εἰς','ἐς','κατά','κατὰ','διά','διὰ','πρός','πρὸς'].includes(prior))) return;
+  // Even three models can favour the wrong case. Require a second
+  // syntactic link before resolving a nominative/accusative ambiguity.
+  const syncretic = tags.has('nom') && tags.has('acc') && /\b(nom|acc)\b/.test(reading);
+  if (!check && syncretic) return;
   const genders = ['masc','fem','neut'].filter(g=>tags.has(g));
   const certain = genders.length > 1 ? reading.split(' ').filter(t=>!genders.includes(t)).join(' ') : reading;
   if (!certain) return;
   const [entryId] = ids;
   // The models predict grammar, not which homonymous LSJ article was meant.
-  return {reading:certain, headword:dictionary.entries[entryId].headword, entryId:ids.size === 1 ? entryId : null};
+  return {reading:certain, full:reading, low, syncretic,
+    headword:dictionary.entries[entryId].headword, entryId:ids.size === 1 ? entryId : null};
 }

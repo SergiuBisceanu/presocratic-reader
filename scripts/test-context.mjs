@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {consensus} from './context-consensus.mjs';
+import {contextualReadings} from './greek-syntax.mjs';
 import {greekPassages} from './greek-passages.mjs';
-import {contextFor, contextMarkup, sensesOf} from '../site/context.js';
+import {contextFor, contextMarkup, entriesFor, sensesOf} from '../site/context.js';
 import {readVocabulary, readingMarkup} from '../site/study.js';
 import {lookupWord, logeionUrl, formatAnalysis} from '../site/lsj.js';
 
@@ -21,6 +22,7 @@ function at(id,index) {
 
 test('Every reading is attached to the exact Greek edition and token sequence', () => {
   const source = greekPassages();
+  assert.equal(data.models.length,3);
   let explained = 0;
   for (const [id,{words,picks}] of Object.entries(data.passages)) {
     assert.deepEqual(words,source[id].words,id);
@@ -30,6 +32,15 @@ test('Every reading is attached to the exact Greek edition and token sequence', 
       const fit = at(id,i);
       assert.ok(fit, id+' '+i);
       assert.equal(typeof fit.parse,'string');
+      if (fit.hint) {
+        const {why,peer}=fit.hint;
+        const label=id+' '+i;
+        assert.ok(words[peer] && peer!==i,label);
+        assert.ok(why.includes(words[peer]),label);
+        assert.doesNotMatch(why,/\b(?:undefined|null|false)\b|\s\s/,label);
+        assert.ok(!source[id].uncertain.slice(Math.min(i,peer),Math.max(i,peer)+1).some(Boolean),label);
+        assert.equal(fit.reason,undefined);
+      }
       if (fit.reason) explained++;
       else {
         const forms = dictionary.forms[words[i]];
@@ -58,6 +69,8 @@ test('The genitive noun is explained without losing the two verbal readings', ()
   assert.deepEqual(analyses,[fit.parse]);
   assert.match(html,/AI note/);
   assert.match(html,/τοῦδ/);
+  assert.match(contextMarkup(fit,true),/data-fit-peer="0"/);
+  assert.doesNotMatch(html,/data-fit-peer/);
   assert.match(html,/<details[^>]*>.*λογόω.*imperative.*imperfect/s);
   assert.deepEqual(sensesOf({definitions:['y','another','other']}),['another','other']);
   assert.match(contextMarkup({...fit,reason:undefined}),/Automated suggestion/);
@@ -77,7 +90,7 @@ test('Separate Parmenides texts, editorial warnings and stale positions', () => 
   assert.equal(at('22-B-16',1).headword,'μή');
 });
 
-test('Two models must support the same exact analysis, with a margin on ambiguous forms', () => {
+test('A conflicting third reading rules out a specific analysis', () => {
   const noun = ['λόγος','NOUN',{Case:'Gen',Gender:'Masc',Number:'Sing'},5];
   const agree = (a,b) => consensus('λόγου',a,b,dictionary);
   assert.equal(agree(noun,noun).reading,'masc gen sg');
@@ -85,9 +98,47 @@ test('Two models must support the same exact analysis, with a margin on ambiguou
   assert.equal(agree(noun,[noun[0],noun[1],{...noun[2],Case:'Acc'},5]),undefined);
   assert.equal(agree(noun,[...noun.slice(0,3),0.1]),undefined);
   assert.equal(agree(noun,null),undefined);
+  assert.equal(consensus('λόγου',noun,noun,dictionary,'',noun).reading,'masc gen sg');
+  assert.equal(consensus('λόγου',noun,noun,dictionary,'',['λογόω',...noun.slice(1)]),undefined);
+  assert.equal(consensus('λόγου',noun,noun,dictionary,'',[noun[0],noun[1],{...noun[2],Case:'Acc'},5]),undefined);
   assert.equal(consensus('λογου',noun,noun,dictionary),undefined);
   const doric = ['τώς','ADV',{},4];
-  assert.equal(consensus('τὼς',doric,doric,dictionary,'','90-S-3'),undefined);
+  assert.equal(consensus('τὼς',doric,doric,dictionary,'90-S-3'),undefined);
+});
+
+test('Shared neuter endings alone do not decide case', () => {
+  const words=['τὸ','χωρίον'];
+  const analysis=Case=>[
+    ['ὁ','DET',{Case,Gender:'Neut',Number:'Sing'},5,'det',1],
+    ['χωρίον','NOUN',{Case,Gender:'Neut',Number:'Sing'},5,'ROOT',0]
+  ];
+  const source={words,tokens:words,positions:[0,1]};
+  const models=[analysis('Acc'),analysis('Nom'),analysis('Acc')];
+  const readings=contextualReadings('',source,models,dictionary);
+  assert.deepEqual(readings.map(r=>r.hint.peer),[1,0]);
+  for (const r of readings) assert.match(r.reading,/nom\/acc/);
+  for (const uncertain of [[true,false],[false,true]]) {
+    assert.deepEqual(contextualReadings('',{...source,uncertain},models,dictionary),[null,null]);
+  }
+});
+
+test('Syntax links, AI overrides and continuous poem positions', () => {
+  const fit=at('22-B-5',8);
+  assert.match(contextMarkup(fit,true),/Automated suggestion/);
+  assert.match(contextMarkup(fit,true),/data-fit-peer="9"/);
+  assert.match(fit.hint.why,/πηλὸν.*accusative/);
+  assert.match(at('23-B-41',6).reason,/subject of the infinitives/);
+  assert.equal(at('28-B-8',432).entryId,'n75512');
+  assert.equal(at('28-B-8',432).reason,at('poem-b8-50',33).reason);
+});
+
+test('A passage-specific headword preserves the printed form and the free lookup', () => {
+  const fit=at('21-B-34',32);
+  const {entries}=lookupWord(dictionary,'δοκὸς');
+  assert.equal(fit.headword,'δόκος');
+  assert.deepEqual(entriesFor(entries,fit).map(e=>e.headword),['δόκος','δοκός']);
+  assert.deepEqual(entriesFor(entries).map(e=>e.headword),['δοκός']);
+  assert.equal(at('21-B-24',0).entryId,'n75858');
 });
 
 test('Vocabulary preserves distinct occurrences and can still read older cards', () => {

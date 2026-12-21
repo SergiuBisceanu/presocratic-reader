@@ -1,30 +1,30 @@
-/* Keep the orbits behind the frontispiece. Only the two SVG groups and the
+/* Keep the Greek key and waves behind the frontispiece. Only the two SVG groups and the
    translucent wash move. No per-frame script, timers or automated image changes. */
 .home-page #main { overflow: clip; }
 .home-front { isolation: isolate; }
 .home-gallery { min-width: 0; position: relative; }
 .firmament {
-  position: absolute; left: 50%; top: 38%; width: 194%; aspect-ratio: 1;
+  position: absolute; left: 50%; top: 34%; width: 166%; aspect-ratio: 1;
   transform: translate(-50%,-50%); pointer-events: none; user-select: none;
-  z-index: -1; color: var(--accent); mask-image: linear-gradient(#000 55%, transparent 77%), linear-gradient(to right, transparent 12%, #000 24% 93%, transparent); mask-composite: intersect;
+  z-index: -1; color: var(--accent); mask-image: linear-gradient(#000 55%, transparent 74%), linear-gradient(to right, transparent 4%, #000 22% 93%, transparent); mask-composite: intersect;
 }
-.firmament svg { width: 100%; height: 100%; opacity: .25; }
+.firmament svg { width: 100%; height: 100%; opacity: .2; }
 .firmament::before {
   content: ""; position: absolute; inset: -8%; opacity: .28;
   background: radial-gradient(closest-side at 68% 39%, #94b9de 12%, transparent 100%),
               radial-gradient(closest-side at 35% 63%, #c99f67 6%, transparent 99%);
 }
-.firmament .ecliptic { color: #96632e; transform: rotate(-32deg); }
-.firmament .meridian { transform: rotate(12deg); }
-[data-theme=night] .firmament .ecliptic { color: #ffc97f; }
+.firmament .waves { color: #ad6631; }
+.firmament :is(.meander,.waves) { transform-box: view-box; transform-origin: center; }
+[data-theme=night] .firmament .waves { color: #ffc97f; }
 [data-theme=night] .firmament::before { opacity: .16; }
-.firmament .meridian { animation: celestial-turn 94s linear infinite; }
-.firmament .ecliptic { animation: celestial-turn 64s linear infinite reverse; }
-.firmament::before { animation: sky-wash 14s ease-in-out infinite alternate; }
-.home-gallery:not(.in-motion) :is(.meridian,.ecliptic), .home-gallery:not(.in-motion) .firmament::before,
-body:has(dialog[open]) .firmament :is(.meridian,.ecliptic), body:has(dialog[open]) .firmament::before { animation-play-state: paused; }
-@keyframes celestial-turn { to { rotate: 360deg; } }
-@keyframes sky-wash { from { transform: translate(-6%,-5%); } to { transform: translate(6%,4%) scale(1.13); } }
+.firmament .meander { animation: pottery-turn 148s linear infinite; }
+.firmament .waves { animation: pottery-turn 102s linear infinite reverse; }
+.firmament::before { animation: glaze-wash 14s ease-in-out infinite alternate; }
+.home-gallery:not(.in-motion) :is(.meander,.waves), .home-gallery:not(.in-motion) .firmament::before,
+body:has(dialog[open]) .firmament :is(.meander,.waves), body:has(dialog[open]) .firmament::before { animation-play-state: paused; }
+@keyframes pottery-turn { to { rotate: 360deg; } }
+@keyframes glaze-wash { from { transform: translate(-6%,-5%); } to { transform: translate(6%,4%) scale(1.13); } }
 
 .home .epigraph { margin: 23px 0 0; }
 .epigraph blockquote { margin: 0; color: var(--ink); font: italic 400 clamp(18px,1.7vw,23px)/1.35 var(--serif); text-wrap: balance; }
@@ -101,7 +101,13 @@ dialog.art-view { width: min(94vw,1160px); max-width: 96vw; max-height: 94dvh; b
   .home-gallery .frontispiece figcaption a { font-size: 19px; }
   .gallery-controls { padding: 0; margin-top: 5px; border: 0; }
   .gallery-controls .motion-control { position: static; order: 2; margin-left: auto; }
-  .firmament { width: min(115%,440px); left: min(17%,95px); mask-image: radial-gradient(ellipse 52% 30%, #000 45%, transparent); }
+  .firmament {
+    width: min(77%,335px); left: min(22%,95px); top: 33%;
+    mask-image: radial-gradient(ellipse 62% 40%,#000 60%,transparent),
+                linear-gradient(to right,#000 63%,transparent 86%),
+                linear-gradient(transparent 8%,#000 28% 71%,transparent 86%);
+    mask-composite: intersect;
+  }
   .gallery-controls [data-expand-art] { padding-inline: 0; }
 }
 @media screen and (max-width: 370px) {
