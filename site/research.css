@@ -30,7 +30,7 @@
 .research-examples button:hover,.research-suggestions button:hover,.research-author-counts button:hover{border-color:var(--accent);color:var(--accent)}
 .research-author-counts button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--hover)}
 .research-status{min-height:24px;margin:23px 0 15px;font:13px/1.7 var(--sans);color:var(--muted);overflow-wrap:anywhere}
-.research-results{min-width:0}
+.research-results{min-width:0;scroll-margin-top:calc(var(--header) + 10px)}
 .research-hit{padding:22px 0;border-top:1px solid var(--rule);min-width:0;scroll-margin-top:20px}
 .research-hit>header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:13px;font:12px/1.6 var(--sans);color:var(--muted)}
 .research-ref{font:600 13px/1.6 var(--sans);color:var(--accent);text-underline-offset:3px}

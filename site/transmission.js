@@ -1,4 +1,4 @@
-import {matchesReference, passageReference, supplementQuery} from './reader-edition.js';
+import {matchesReference, passageReference, parseReference} from './reader-edition.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=value=>/^https?:\/\//.test(value||'')?value:'#';
@@ -70,24 +70,25 @@ function witnessLocations(entry, passage, source) {
 }
 
 export function sourceGroups(data, authors, {query = '', chapter = '', source = ''} = {}) {
- const dk = query.trim().match(/^(?:dk\s*)?(\d+)\s*[-.]?\s*([bs])\s*[-.]?\s*(\d+[a-z]?)$/i);
- const exactId = dk && norm([Number(dk[1]), dk[2], dk[3].replace(/^0+(?=\d)/, '')].join('-'));
- const extra = supplementQuery(query.trim());
- const words = exactId || extra ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
+ const ref = parseReference(query, authors.values());
+ const words = ref ? [] : norm(query.trim()).split(/\s+/).filter(Boolean);
  const groups = [];
  for (const s of data.sources || []) {
   if (source && s.id !== source) continue;
   const preferred = new Map();
   for (const p of s.passages || []) {
    const e = data.entries[p.id], author = authors.get(Number(p.chapter));
-   if (!e || !author || (exactId && norm(p.id) !== exactId) || (chapter && Number(p.chapter) !== Number(chapter))) continue;
-   if (extra && !matchesReference(p, extra)) continue;
+   if (!e || !author || (chapter && Number(p.chapter) !== Number(chapter))) continue;
+   if (ref && !matchesReference(p, ref)) continue;
    const locations = witnessLocations(e, p, s.id);
    const fields = norm([s.name, author.name, reference(p, e), p.id, ...locations].join(' '));
    if (words.some(word => !fields.includes(word))) continue;
    const rank = (p.translationId === e.defaultTranslationId ? 2 : 0) + (p.scope === 'selected-reading' ? 1 : 0);
-   const previous = preferred.get(p.id);
-   if (!previous || rank > previous.rank) preferred.set(p.id, {...p, locations, rank});
+   // A single passage can have two DK numbers. Match either citation, but
+   // count it once and link to the same reader card from both searches.
+   const id=e.aliasOf||p.id;
+   const previous = preferred.get(id);
+   if (!previous || rank > previous.rank) preferred.set(id, {...p, id, locations, rank});
   }
   const passages = [...preferred.values()].sort((a, b) => Number(a.chapter) - Number(b.chapter) || a.id.localeCompare(b.id, 'en', {numeric:true, sensitivity:'base'}));
   if (passages.length) groups.push({...s, passages});

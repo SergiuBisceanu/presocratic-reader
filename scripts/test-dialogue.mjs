@@ -56,6 +56,7 @@ test('Edition verse divisions and unrelated sigla survive dialogue presentation'
 test('Author initials and editorial section numbers are resolved only in their historical edition', () => {
   const expected = new Map([
     ['it-3a3a3ef9948a5', 'Eraclito'], ['it-8c7b635656097', 'Eraclito'],
+    ['it-21cc967bba8b7', 'Eraclito'], ['it-0fec2787db84f', 'Eraclito'],
     ['it-a50f39f72df1f', 'la presunzione è un regresso del progresso.'],
     ['de-hermann-diels-59-b-22', 'Anaxagoras'], ['de-hermann-diels-68-b-5', 'Demokrit'],
     ['de-7c8b55637e8a5872', 'Demokrit'], ['de-cfec23df9f834c98', 'Demokrit'],
@@ -74,13 +75,13 @@ test('Author initials and editorial section numbers are resolved only in their h
         assert.doesNotMatch(shown, /[\[(]\d+[\])]/);
       } else {
         assert.ok(shown.includes(expected.get(id)), id);
-        assert.doesNotMatch(shown, /\b[DAE]\.\s/);
+        assert.doesNotMatch(shown, /\b[DAE]\.(?=\s|,|$)/);
         assert.match(editionMarkup(fragment.id, language, html, id), /<span title="/);
       }
       checked.add(id);
     }
   }
-  assert.equal(checked.size, 11);
+  assert.equal(checked.size, 13);
   assert.equal(editionText('23-B-2', 'en', 'B. Certainly not.', 'en-f892364522e83c3f', false), '— Certainly not.');
 });
 

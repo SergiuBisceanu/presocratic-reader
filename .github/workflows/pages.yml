@@ -36,13 +36,19 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Test editions, source links and discovery tools
         run: node --test scripts/test-*.mjs
-      - name: Check static translation typography
-        run: node scripts/sync-reading-typography.mjs
+      - name: Check static translations, indexes and source directory
+        run: |
+          node scripts/sync-reading-typography.mjs
+          node scripts/sync-translation-index.mjs --check
       - name: Build and validate the publication
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 scripts/build-pages.py
+      - name: Check the published pages and reading controls in Chrome
+        run: |
+          npm ci --prefix scripts/browser --ignore-scripts --no-audit --no-fund
+          CHROME_PATH="$(command -v google-chrome)" node scripts/browser/check.mjs _site
       - name: Upload the publication
         uses: actions/upload-pages-artifact@v4
         with:

@@ -5829,8 +5829,8 @@
       "passage": "22-B-59",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-59",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:59/",
-      "originalSha256": "08f1bb88bfb02832031cc0f9334e62f93a8254baf6e46941dd73c7370220c246",
-      "finding": "The straight and crooked path belongs to the fuller. Comb, screw and woolcarders represent rival readings; an Italian parenthesis explains the mechanism.",
+      "originalSha256": "e0873252dce1d9c90e5dc6aeaa46a45e561a9ebf861175abc6fe5084f225c30f",
+      "finding": "The straight and crooked path belongs to the fuller. Comb, screw and woolcarders represent rival readings. The source view preserves the explanation of the screw in Greek and in Bodrero’s Italian.",
       "witnesses": [
         {
           "citation": "Hippolytus, Refutation of All Heresies 9.10.4.",
@@ -5903,9 +5903,11 @@
           "edition": "it-48a8ccab8287d",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/132/mode/1up",
-          "translationSha256": "05e27d8877ae627796a5ed79208bbd238f80cf5b6aa322c0c47c8590aa6299ca"
+          "translationSha256": "bfc6bb81831546ed326b18e4067c89caae615d31aae6fd32a75704d285e00575",
+          "contextTranslationSha256": "05e27d8877ae627796a5ed79208bbd238f80cf5b6aa322c0c47c8590aa6299ca"
         }
-      ]
+      ],
+      "contextOriginalSha256": "133030ff2fb3f40d4a0ba657e60837bca192f5e3747909d268d548cf95a0e799"
     },
     {
       "passage": "22-B-60",
@@ -15320,7 +15322,7 @@
       "passage": "30-B-10",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/#30-B-10",
       "sourceEdition": "https://forage.com/presocratics/fragments/#30B10",
-      "originalSha256": "52385c5581a031f9f333e8cc9f2e55e10cfbe5558b86798a3307883e3657d4c6",
+      "originalSha256": "582d03bd3bf81a2da37009eb7a41fb91ec2ef068a6456cbabc96ed552bef82b9",
       "finding": "Division entails motion and motion precludes being. The transmitter’s internal φησί is not a separate statement by Melissus.",
       "witnesses": [
         {
@@ -15346,11 +15348,12 @@
           "lineReview": [
             {
               "start": 0,
-              "incipit": "εἰ γὰρ διήιρηται, φησί, τὸ",
+              "incipit": "εἰ γὰρ διήιρηται τὸ ἐόν,",
               "finding": "The short argument proceeds from division to motion and then to the denial of being."
             }
           ],
-          "lineReviewFinding": "The short argument proceeds from division to motion and then to the denial of being."
+          "lineReviewFinding": "The short argument proceeds from division to motion and then to the denial of being.",
+          "contextTranslationSha256": "ba37e6608a0f4b68994508041b1f1a96925379cd57d4e3a380a5d2b28b0dcad7"
         },
         {
           "edition": "de-hermann-diels-30-b-10",
@@ -15364,7 +15367,8 @@
           "source": "https://fr.wikisource.org/wiki/Pour_l%E2%80%99histoire_de_la_science_hell%C3%A8ne/11#273",
           "translationSha256": "575161a3f9752d3e838f36b906e0680d9f73df856e0b882b6ba91685fb6a3bc5"
         }
-      ]
+      ],
+      "contextOriginalSha256": "52385c5581a031f9f333e8cc9f2e55e10cfbe5558b86798a3307883e3657d4c6"
     },
     {
       "passage": "31-B-1",
