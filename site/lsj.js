@@ -1,4 +1,5 @@
 // Historical LSJ excerpts and build-time morphological analyses, served locally.
+import {bindStudy} from './study.js';
 // Dataset provenance and licences are recorded in data/lsj.json and the credits.
 export const greekTokens = text => [...text.matchAll(/(?=\p{L})\p{Script=Greek}(?:(?=\p{L})\p{Script=Greek}|\p{M})*(?:[’'᾽᾿ʼ])?/gu)];
 export const foldGreek = text => text.replace(/[’᾽᾿ʼ]/g,"'").normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/ς/g,'σ').normalize('NFC').trim();
@@ -54,6 +55,13 @@ function logeionWord(text,latin) {
  return word && greekTokens(word)[0]?.[0]===word ? word : '';
 }
 
+export function logeionUrl(form, morpho = false, latin = false) {
+ const word=logeionWord(form,latin);
+ if(!word)return '';
+ const path=encodeURIComponent(word).replace(/'/g,'%27');
+ return 'https://logeion.uchicago.edu/'+(morpho?'morpho/':'')+path;
+}
+
 export function logeionTools(form, headwords=[],latin=false) {
  const word=logeionWord(form,latin);
  if(!word)return '';
@@ -61,8 +69,7 @@ export function logeionTools(form, headwords=[],latin=false) {
  if(!words.length)words.push(word);
  // These are ordinary links. No passage, query or referrer is sent while reading.
  function link(term, morpho=false) {
-  const path=encodeURIComponent(term).replace(/'/g,'%27');
-  const url='https://logeion.uchicago.edu/'+(morpho?'morpho/':'')+path;
+  const url=logeionUrl(term,morpho,latin);
   const label=escapeHtml(morpho?`Analyse ${term} in Morpho`:`Look up ${term} in Logeion`);
   if(latin)return `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (opens in a new tab)">${morpho?'Morpho · Grammar':'Logeion · Dictionaries'} ↗</a>`;
   const name=morpho?'Morpho':words.length===1?'Logeion':'';
@@ -167,6 +174,7 @@ if(typeof document!=='undefined'){
   const passageWords=()=>origin?.matches(wordButtons)&&origin.isConnected?[...origin.closest(scopes).querySelectorAll(wordButtons)]:[];
   const updateWordNav=()=>{
    const words=passageWords(),at=words.indexOf(origin);
+   study.dictionaryActions(wordNav, origin);
    wordNav.hidden=at<0 || (lastFull && origin.dataset.greekWord!==title.textContent);
    if(at<0)return;
    wordNav.querySelector('.lsj-word-position').textContent=`Word ${at+1} of ${words.length}`;
@@ -333,6 +341,7 @@ if(typeof document!=='undefined'){
    origin=button;setWordTabStop(button);
    show(button.dataset.latinWord||button.dataset.greekWord,{latin:!!button.dataset.latinWord});
   }
+  const study=bindStudy({main,dialog,scopes,load,lookupWord,formatAnalysis,logeionUrl,setWordTabStop});
   document.addEventListener('click',event=>{
    const opener=event.target.closest('[data-action="dictionary"]');
    if(opener){openDictionary(opener);return;}
@@ -345,7 +354,7 @@ if(typeof document!=='undefined'){
     return;
    }
    const word=event.target.closest(wordButtons);
-   if(word){if(window.getSelection()?.toString().trim())return;selectWord(word);}
+   if(word){if(window.getSelection()?.toString().trim()||study.pick(word))return;selectWord(word);}
    const headword=event.target.closest('[data-lsj-lemma]');if(headword)show(headword.dataset.lsjLemma,{full:true});
    if(event.target.closest('.lsj-retry'))show(input.value,{full:lastFull});
   });
@@ -359,7 +368,7 @@ if(typeof document!=='undefined'){
   document.getElementById('lsj-form').addEventListener('submit',event=>{event.preventDefault();const value=dictionaryQuery(input.value);if(value)show(value,{full:true})});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open){event.preventDefault();event.stopImmediatePropagation();dialog.close()}},true);
   dialog.addEventListener('cancel',event=>{event.preventDefault();dialog.close()});
-  dialog.addEventListener('close',()=>{activeRequest++;requestAnimationFrame(()=>{if(origin?.isConnected&&(!document.querySelector('dialog[open]')||origin.closest('dialog[open]')))origin.focus({preventScroll:true})});});
+  dialog.addEventListener('close',()=>{activeRequest++;requestAnimationFrame(()=>{if(origin?.isConnected&&!(document.body.classList.contains('selecting-greek')&&document.activeElement?.matches(wordButtons))&&(!document.querySelector('dialog[open]')||origin.closest('dialog[open]')))origin.focus({preventScroll:true})});});
   dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()});
  }
 }

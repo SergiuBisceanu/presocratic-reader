@@ -151,6 +151,20 @@ async function collection(){
 async function artworkAndPrint() {
   const ctx=await session(true,1100);
   const page=await ctx.newPage();
+  await page.goto(base);
+  await page.locator('.gallery-index').waitFor();
+  assert.equal(await page.locator('.in-motion').count(),0,'Respect reduced motion');
+  const portrait=()=>page.locator('.frontispiece').getAttribute('data-artwork');
+  const first=await portrait();
+  await page.locator('[data-art-step="1"]').click();
+  assert.notEqual(await portrait(),first);
+  await page.locator('[data-expand-art]').click();
+  await page.locator('.art-stage img').evaluate(img=>img.decode());
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await portrait(),first);
+  const subject=await page.locator('.frontispiece-art').getAttribute('href');
+  assert.equal(await page.locator('.art-links a').first().getAttribute('href'),new URL(subject,base).href);
+  await page.keyboard.press('Escape');
   await page.goto(base+'read/hippo/');
   await page.locator('#fragment-jump').waitFor();
   const notes=page.locator('.fragment-notes');
@@ -230,6 +244,31 @@ async function journeys() {
     ['/λόγος','/λογόω','/morpho/λόγου']);
   await p.keyboard.press('Escape');
   await p.waitForFunction(()=>document.activeElement?.dataset.greekWord==='λόγου');
+
+  // Select in reverse order. The analysis must follow the text, preserve
+  // alternative readings and return to the same selection after practice.
+  await p.locator('.dictionary-tip [data-study-toggle]').click();
+  await logos.click();
+  await p.locator('[id="22-B-1"] .original-text .greek-word').first().click();
+  await p.locator('[data-analyse]').click();
+  await p.locator('.study-list').waitFor();
+  assert.deepEqual(await p.locator('.study-list .to-morpho').evaluateAll(list=>list.map(a=>decodeURIComponent(new URL(a.href).pathname))),
+    ['/morpho/τοῦ','/morpho/λόγου']);
+  await p.locator('.grammar-help summary').click();
+  await p.locator('.grammar-help a').filter({hasText:'Genitive'}).waitFor();
+  await accessibility(p,'Word study');
+  await p.locator('.grammar-help summary').click();
+  await p.locator('[data-save="1"]').click();
+  await p.locator('[data-practise]').click();
+  await p.locator('[data-practice=reveal]').click();
+  await p.locator('[data-practice=again]').click();
+  assert.equal(await p.locator('.practice-prompt mark').innerText(),'λόγου');
+  await p.keyboard.press('Escape');
+  await p.locator('[data-stop]').click();
+  await p.goto(base);
+  await p.locator('[data-vocabulary]').click();
+  await p.locator('.study-source').click();
+  await p.locator('[id="22-B-1"].target').waitFor();
 
   await p.goto(base+'sources/');
   await p.locator('#source-filter').fill('Heraclitus, B50');

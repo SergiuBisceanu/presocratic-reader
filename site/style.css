@@ -1,3 +1,7 @@
+@import url('./gallery.css');
+@import url('./study.css');
+@import url('./practice.css');
+
 @font-face {
   font-family: Inter;
   src: url('/fonts/Inter.woff2') format('woff2'), url('/fonts/Inter.ttf') format('truetype');
@@ -1117,3 +1121,4 @@ dialog .chapter-language, dialog .chapter-language-note { padding-inline: 0; fon
  .search-dialog .search-suggestions + .search-suggestions { padding-top:0; }
  .search-suggestions button { padding:8px 11px; }
 }
+p[data-group] a[rel=external] { text-decoration: underline; text-underline-offset: .18em; }

@@ -8,6 +8,10 @@ Search six languages by wording, find an English paraphrase, compare editions or
 
 Greek word lookups run locally. In the dictionary and the Greek concordance, choose a headword under **Logeion** to compare dictionaries or the selected form under **Morpho** to check its grammar. These links open the University of Chicago’s site in a new tab. Select a word in a Latin passage to send its printed form to either service.
 
+Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists possible readings in passage order. **Practice** asks you to recall each form in context. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
+
+The homepage cycles through 53 historical artworks across visits. Choose **View artwork** for the complete image and credits. The arrows browse the collection. Background motion follows the device’s reduced-motion setting and can be paused separately.
+
 **X numbers** identify additional quotations and attributed sayings within a chapter. Try [Thales X1](https://sergiubisceanu.github.io/presocratic-reader/read/thales/#11-X-1) or [Heraclitus X1](https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-X-1). The source and context accompany each quotation. These numbers are local to the reader and excluded from DK counts.
 
 [Athenaeus](https://sergiubisceanu.github.io/presocratic-reader/sources/athenaeus/) preserves verses from Epicharmus, Ion of Chios and poems attributed to Hesiod. Read each passage with the Greek words that introduce it, or follow its link to compare translations.

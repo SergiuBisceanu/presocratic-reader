@@ -1,0 +1,113 @@
+/* Keep the orbits behind the frontispiece. Only the two SVG groups and the
+   translucent wash move. No per-frame script, timers or automated image changes. */
+.home-page #main { overflow: clip; }
+.home-front { isolation: isolate; }
+.home-gallery { min-width: 0; position: relative; }
+.firmament {
+  position: absolute; left: 50%; top: 38%; width: 194%; aspect-ratio: 1;
+  transform: translate(-50%,-50%); pointer-events: none; user-select: none;
+  z-index: -1; color: var(--accent); mask-image: linear-gradient(#000 55%, transparent 77%), linear-gradient(to right, transparent 12%, #000 24% 93%, transparent); mask-composite: intersect;
+}
+.firmament svg { width: 100%; height: 100%; opacity: .25; }
+.firmament::before {
+  content: ""; position: absolute; inset: -8%; opacity: .28;
+  background: radial-gradient(closest-side at 68% 39%, #94b9de 12%, transparent 100%),
+              radial-gradient(closest-side at 35% 63%, #c99f67 6%, transparent 99%);
+}
+.firmament .ecliptic { color: #96632e; transform: rotate(-32deg); }
+.firmament .meridian { transform: rotate(12deg); }
+[data-theme=night] .firmament .ecliptic { color: #ffc97f; }
+[data-theme=night] .firmament::before { opacity: .16; }
+.firmament .meridian { animation: celestial-turn 94s linear infinite; }
+.firmament .ecliptic { animation: celestial-turn 64s linear infinite reverse; }
+.firmament::before { animation: sky-wash 14s ease-in-out infinite alternate; }
+.home-gallery:not(.in-motion) :is(.meridian,.ecliptic), .home-gallery:not(.in-motion) .firmament::before,
+body:has(dialog[open]) .firmament :is(.meridian,.ecliptic), body:has(dialog[open]) .firmament::before { animation-play-state: paused; }
+@keyframes celestial-turn { to { rotate: 360deg; } }
+@keyframes sky-wash { from { transform: translate(-6%,-5%); } to { transform: translate(6%,4%) scale(1.13); } }
+
+.home .epigraph { margin: 23px 0 0; }
+.epigraph blockquote { margin: 0; color: var(--ink); font: italic 400 clamp(18px,1.7vw,23px)/1.35 var(--serif); text-wrap: balance; }
+.epigraph figcaption { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 12px/1.5 var(--sans); color: var(--muted); }
+.epigraph figcaption::before { content: ''; width: 28px; height: 1px; background: #ad8b59; }
+.epigraph a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+.home-gallery .frontispiece-art, .reader-page .author-art > a {
+  box-shadow: inset 0 0 0 1px #fff3, 0 1px 3px #151c2714, 0 13px 36px -14px #151c2745;
+  border-radius: 4px;
+}
+.home-gallery .frontispiece-art { padding: clamp(7px, .92vw, 13px); background: var(--surface); }
+.home-gallery .frontispiece-art img { outline: 1px solid #67513147; outline-offset: 3px; }
+.home-gallery .frontispiece figcaption { margin-top: 12px; color: var(--ink); }
+.home-gallery .frontispiece figcaption a { font: 500 21px/1.15 var(--serif); color: var(--ink); }
+.home-gallery .frontispiece figcaption a span { font: 14px var(--sans); color: var(--accent); }
+.home-gallery .frontispiece a:hover { color: var(--accent); }
+.gallery-controls:not([hidden]), .art-bar { display: flex; align-items: center; }
+.gallery-controls { margin-top: 9px; gap: 2px; padding-top: 5px; border-top: 1px solid var(--rule); font: 12px/1.4 var(--sans); }
+.gallery-controls button, .art-bar button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 5px;
+  min-height: 40px; min-width: 40px; padding: 0; color: var(--ink);
+}
+.gallery-controls button:hover, .art-bar button:hover { color: var(--accent); background: var(--surface); }
+.gallery-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.gallery-controls .motion-control { position: absolute; right: 0; bottom: calc(100% + 6px); border-radius: 50%; background: color-mix(in srgb,var(--surface) 63%,transparent); }
+.gallery-controls .motion-control svg { stroke-width: 2; }
+.gallery-controls [data-expand-art] { margin-right: auto; padding: 0 6px; }
+.gallery-index, .art-bar span { font-variant-numeric: tabular-nums; }
+html:has(:is(.art-view,.study-dialog)[open]) { overflow: hidden; }
+dialog.art-view { width: min(94vw,1160px); max-width: 96vw; max-height: 94dvh; border-radius: 10px; overflow: hidden; }
+.art-view[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+.art-bar { padding: 5px 10px; border-bottom: 1px solid var(--rule); gap: 7px; }
+.art-bar button { font: 20px/1 var(--sans); }
+.art-bar span { min-width: 0; overflow-wrap: anywhere; font: 500 13px/1.4 var(--sans); }
+.art-bar button:last-child { margin-left: auto; font-size: 24px; }
+.art-content {
+  display: grid; grid-template-columns: minmax(0,1fr) clamp(285px,30%,358px);
+  overflow: auto; overscroll-behavior: contain;
+}
+.art-stage { display: grid; place-items: center; background: #101319; color: #eee; padding: 15px; }
+.art-stage img { display: block; width: 100%; height: 73dvh; object-fit: contain; }
+.art-label { padding: clamp(20px,3vw,34px); align-self: center; font: 19px/1.48 var(--serif); overflow-wrap: anywhere; }
+.art-label h2 { font: 500 30px/1.1 var(--serif); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.art-label p { margin: 18px 0; }
+.art-label h2 + p, .art-place { color: var(--muted); font: 13px/1.55 var(--sans); }
+.art-label h2 + p { margin-top: 9px; }
+.art-links { display: flex; flex-wrap: wrap; gap: 0 15px; border-top: 1px solid var(--rule); padding-top: 9px; }
+.art-links a { color: var(--accent); font: 500 13px/1.5 var(--sans); padding: 10px 0; }
+.art-links a:first-child { width: 100%; font-size: 15px; }
+.art-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media screen and (min-width: 701px) {
+  .home-page .home .home-front { grid-template-columns: minmax(0,1.42fr) minmax(270px,1fr); gap: clamp(32px,6vw,88px); padding: 34px 0 42px; }
+  .home-gallery .frontispiece figcaption { display: grid; gap: 3px; justify-content: start; }
+  .reader-page:not(.focus-mode) .reader-intro.with-art { grid-template-columns: minmax(0,1fr) clamp(144px,14vw,184px); }
+  .reader-page .reader-intro .author-art > a { max-height: 164px; }
+  .reader-page .reader-intro .author-art figcaption { margin-top: 9px; }
+}
+@media screen and (max-width: 800px) {
+  .art-content { display: block; }
+  .art-stage img { height: min(52dvh,106vw); }
+  .art-label h2 { font-size: 26px; }
+}
+@media screen and (min-width: 701px) and (max-width: 990px) {
+  .home-gallery .frontispiece figcaption { min-height: 62px; align-content: start; }
+}
+@media screen and (max-width: 700px) {
+  .home .epigraph { margin-top: 15px; }
+  .epigraph figcaption { margin-top: 3px; }
+  .home-gallery { margin-top: 6px; }
+  .home-gallery .frontispiece { gap: 16px; }
+  .home-gallery .frontispiece-art { width: min(44%,190px); }
+  .home-gallery .frontispiece figcaption { min-width: 0; margin-top: 0; gap: 5px; }
+  .home-gallery .frontispiece figcaption a { font-size: 19px; }
+  .gallery-controls { padding: 0; margin-top: 5px; border: 0; }
+  .gallery-controls .motion-control { position: static; order: 2; margin-left: auto; }
+  .firmament { width: min(115%,440px); left: min(17%,95px); mask-image: radial-gradient(ellipse 52% 30%, #000 45%, transparent); }
+  .gallery-controls [data-expand-art] { padding-inline: 0; }
+}
+@media screen and (max-width: 370px) {
+  .home-page .home .home-action { padding-inline: 8px; }
+  .home-page .home .home-action strong { font-size: 12px; }
+  .home-page .home .collection-links { gap: 0 11px; }
+  .home-page .home .collection-links a { font-size: 11px; }
+}
+@media print { .gallery-controls, .firmament { display: none !important; } }
