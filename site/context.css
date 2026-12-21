@@ -20,6 +20,9 @@
     cursor: pointer; font: inherit; overflow-wrap: anywhere;
   }
   .word-fit .fit-peer:hover { text-decoration-thickness: 2px; }
+  .fit-group { margin-top: 6px; font: 19px/1.6 var(--greek); text-wrap: pretty; }
+  .fit-group > span { margin-right: .55em; font: 12px/1.5 var(--sans); color: var(--muted); }
+  .fit-group .fit-peer { padding-inline: 2px; max-width: 100%; }
   .lsj-dialog .lsj-word-nav .study-dictionary { flex-wrap: wrap; gap: 1px 9px; }
   .lsj-dialog .lsj-word-nav [data-fit-back] { font: 16px/1.4 var(--greek); overflow-wrap: anywhere; max-width: 100%; }
   .study-dialog .word-fit { margin-block: 4px; }
@@ -50,6 +53,7 @@
 @media screen and (max-width: 520px) {
   .word-fit { padding: 11px 12px; }
   .fit-reading { gap: 2px 9px; }
+  .fit-group > span { display: block; }
   .lsj-dialog .lsj-word-nav { padding-inline: 14px; }
   .lsj-dialog .lsj-heading { padding-block: 10px 6px; }
   .word-fit p { font-size: 18px; }
