@@ -43,6 +43,7 @@ const democritus = ['D.', 'Demokrit'];
 const heraclitus = ['E.', 'Eraclito'];
 const authorInitials = new Map([
   ['it-3a3a3ef9948a5', heraclitus], ['it-8c7b635656097', heraclitus],
+  ['it-21cc967bba8b7', heraclitus], ['it-0fec2787db84f', heraclitus],
   ['de-hermann-diels-59-b-22', ['A.', 'Anaxagoras']],
   ['de-hermann-diels-68-b-5', democritus], ['de-7c8b55637e8a5872', democritus],
   ['de-cfec23df9f834c98', democritus], ['de-c0d5c57c866f0348', democritus]

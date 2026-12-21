@@ -1,6 +1,7 @@
 import {usableMeaningQuery} from './meaning-core.js';
-import {capitalizeTranslationOpening, passageReference} from './reader-edition.js';
+import {capitalizeTranslationOpening} from './reader-edition.js';
 import {editionText} from './dialogue.js';
+import {readingWords} from './lsj.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -14,6 +15,19 @@ export function meaningLink(hit,base=import.meta.url){
  const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',base);if(hit.translationId)url.searchParams.set('translation',hit.translationId);
  url.searchParams.set('show','translation');url.hash=hit.id;return url.href;
 }
+// An English-only model cannot resolve a pasted Greek line. Offer the
+// matching local search without loading the model or navigating on submit.
+export function greekSearchLink(query,base=import.meta.url){
+ const text=query.trim();
+ if(!/(?=\p{L})\p{Script=Greek}/u.test(text)||/[^\p{Script=Greek}\p{M}\s\p{P}]/u.test(text))return '';
+ const words=readingWords(text),url=new URL('./concordance/',base);
+ if(words.length && words.length<=12 && text.length<=120 && !/…|\.{2}|\[\s*[·.]*\s*\]|[.;!?··](?=.*\p{Script=Greek})/u.test(text)){
+  url.searchParams.set('q',words.map(item=>item.word).join(' '));
+  if(words.length>1)url.searchParams.set('mode','phrase');
+ }
+ return url.href;
+}
+
 export function meaningResults(result){
  if(result.status==='zero'||!result.matches?.length)return '<p class="meaning-empty">Try a shorter phrase or <button type="button" class="text-link" data-action="search">search by wording</button>.</p>';
  return result.matches.map(hit=>{
@@ -56,7 +70,14 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
  function search(){
   if(!supported){showUnsupported();return;}
   const query=input.value.trim();requestId++;remember(null);
-  if(!usableMeaningQuery(query)){status.textContent='Enter a distinctive word or phrase.';results.innerHTML='';progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';input.focus();return;}
+  const greek=greekSearchLink(query);
+  if(greek||!usableMeaningQuery(query)){
+   status.textContent=greek?'Paraphrase search uses English.':'Enter a distinctive English word or phrase.';
+   results.innerHTML=greek?'<a class="text-link" href="'+esc(greek)+'">Search the Greek concordance →</a>':'';
+   progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';
+   if(greek)results.querySelector('a').focus();else input.focus();
+   return;
+  }
   currentQuery=query;results.innerHTML='';results.setAttribute('aria-busy','true');progress.hidden=false;status.textContent='Preparing search…';form.querySelector('button[type=submit]').textContent='Searching…';
   try{getWorker().postMessage({type:'search',requestId,query});}catch{worker?.terminate();worker=null;showError();}
  }

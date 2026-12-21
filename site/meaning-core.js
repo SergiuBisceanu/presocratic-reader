@@ -1,4 +1,4 @@
-import {passageReference} from './reader-edition.js';
+import {isDictionaryGloss, isExcerpt, passageReference} from './reader-edition.js';
 
 // Semantic retrieval only: every returned word comes from the indexed reading.
 export const MEANING_DIMENSIONS = 384;
@@ -10,7 +10,16 @@ const words = text => clean(text).split(' ').filter(word=>word.length>2&&!stop.h
 
 export function usableMeaningQuery(query) {
   const normalized = clean(query);
-  return normalized.length >= 4 && normalized.length <= 600 && words(query).length > 0;
+  return normalized.length >= 4 && normalized.length <= 600 && words(query).some(word=>/\p{Script=Latin}/u.test(word));
+}
+
+// Keep the same scope distinctions as the edition menu, even if a short
+// excerpt happens to be the closest wording to the reader's paraphrase.
+export function meaningCredit(option) {
+  const reading=option.reading;
+  const scope=isDictionaryGloss(reading) ? (isExcerpt(option)?'Word only':'Lexical gloss')
+    : reading.translationForm==='transcription' ? 'Greek term' : isExcerpt(option) ? 'Excerpt' : '';
+  return [reading.translator||reading.englishCredit, scope, reading.translationEdition].filter(Boolean).join(' · ');
 }
 
 export function chunkTranslations(fragments, authors=[], {maxWords=90, overlap=25}={}) {
@@ -26,7 +35,7 @@ export function chunkTranslations(fragments, authors=[], {maxWords=90, overlap=2
         const key=fragment.id+'|'+option.id+'|'+start+'|'+end;
         if(seen.has(key))return;
         seen.add(key);
-        const chunk={id:fragment.id,chapter:Number(fragment.chapter),author:author?.name||fragment.author||'',slug:author?.slug||'',reference:passageReference(fragment),translationId:option.id,text:text.slice(start,end),start,end,sourceTextLength:text.length,credit:[option.reading.translator||option.reading.englishCredit,option.reading.translationEdition].filter(Boolean).join(' · ')};
+        const chunk={id:fragment.id,chapter:Number(fragment.chapter),author:author?.name||fragment.author||'',slug:author?.slug||'',reference:passageReference(fragment),translationId:option.id,text:text.slice(start,end),start,end,sourceTextLength:text.length,credit:meaningCredit(option)};
         // A short sentence may begin in the middle of a verse quotation. Keep
         // its exact embedding but return enough original surrounding words.
         if(chunk.text.split(/\s+/u).length<30&&chunk.text.length<text.trim().length){

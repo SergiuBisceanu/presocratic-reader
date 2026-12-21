@@ -1,0 +1,262 @@
+// Exercise the actual Pages export under its configured subpath. Playwright
+// serves bytes from disk, including worker modules. No traffic leaves the test.
+import assert from 'node:assert/strict';
+import {readdirSync, readFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
+import {createRequire} from 'node:module';
+import {chromium} from 'playwright-core';
+import {preferredEdition, readingForOption, translationReadingText} from '../../site/reader-edition.js';
+
+const root = resolve(process.argv[2] || '_site');
+const read = file => readFileSync(join(root,file),'utf8');
+const data = file => JSON.parse(read('data/'+file+'.json'));
+const base = read('index.html').match(/<link rel="canonical" href="([^"]+)"/)[1];
+const files = new Set(readdirSync(root,{recursive:true}));
+const pages = [...files].filter(f=>f.endsWith('index.html')).map(f=>f.slice(0,-10));
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const failures = [];
+const browser = await chromium.launch(process.env.CHROME_PATH
+  ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
+
+async function session(javaScriptEnabled, width) {
+  const ctx=await browser.newContext({javaScriptEnabled,viewport:{width,height:800},
+    colorScheme:javaScriptEnabled?'dark':'light',reducedMotion:'reduce',serviceWorkers:'block'});
+  ctx.setDefaultTimeout(20000);
+  ctx.on('page',page=>page.on('pageerror',err=>failures.push(page.url()+' '+err.message)));
+  await ctx.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    const location=url.origin+url.pathname;
+    const file=decodeURIComponent(location.slice(base.length))+(location.endsWith('/')?'index.html':'');
+    if (!location.startsWith(base) || !files.has(file)) {
+      failures.push('Unexpected request '+location);
+      return route.abort();
+    }
+    return route.fulfill({path:join(root,file)});
+  });
+  return ctx;
+}
+
+async function accessibility(page,path) {
+  await page.addScriptTag({path:axe});
+  const issues=await page.evaluate(async()=>{
+    const rules=['aria-valid-attr','aria-valid-attr-value','aria-allowed-attr','aria-hidden-focus',
+      'aria-prohibited-attr','button-name','link-name','label','select-name','input-button-name',
+      'html-has-lang','html-lang-valid','valid-lang','image-alt','document-title','heading-order',
+      'landmark-one-main','page-has-heading-one','nested-interactive','duplicate-id-aria'];
+    const result=await axe.run(document,{runOnly:{type:'rule',values:rules},resultTypes:['violations']});
+    return result.violations.map(v=>v.id+' '+v.nodes[0].target.join(' '));
+  });
+  assert.deepEqual(issues,[],path+' accessibility');
+}
+
+// Read what the browser parsed, including the no-script version. A chapter can
+// have both a reading collection and an independently browsable 1922 edition.
+async function surface(page,path,interactive,anchor='') {
+  await page.goto(base+path+anchor);
+  if (interactive && /^read\/[^/]+\/$/.test(path)) await page.locator('#fragment-jump').waitFor();
+  const result=await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const main=document.querySelector('main');
+    const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+    return {heading:main?.querySelector('h1')?.textContent.trim(),width:document.documentElement.scrollWidth,
+      duplicates:ids.length-new Set(ids).size,
+      cards:[...document.querySelectorAll('article.fragment')].map(el=>{
+        const column=el.querySelector('.parallel-text > .original-text');
+        return [el.id,el.dataset.translation||el.dataset.defaultTranslationId,column?.textContent];
+      })};
+  });
+  const label=path+(interactive?' interactive':' static');
+  assert.ok(result.heading,label+' heading');
+  assert.equal(result.duplicates,0,label+' duplicate IDs');
+  assert.ok(result.width<=page.viewportSize().width+2,label+' width '+result.width);
+  if (interactive && !anchor) await accessibility(page,path);
+  return new Map(result.cards.map(([id,edition,text])=>[id,{edition,text}]));
+}
+
+async function checkEditions(page,rows,staticCards,liveCards) {
+  const checks=rows.map(f=>{
+    const stat=staticCards.get(f.id),live=liveCards.get(f.id);
+    const first=preferredEdition(f);
+    assert.ok(stat && live,f.id+' missing card');
+    assert.equal(stat.edition,first.id,f.id+' static default');
+    assert.equal(live.edition,first.id,f.id+' interactive default');
+    const norm=s=>s.replace(/\s/gu,'').normalize('NFC');
+    assert.equal(norm(live.text),norm(stat.text),f.id+' original differs on load');
+    return {id:f.id,links:f.crossReferences||[],options:f.translations.map(o=>{
+      const r=readingForOption(f,o);
+      return {id:o.id,text:translationReadingText(r),note:r.editionScopeNote};
+    })};
+  });
+  const issues=await page.evaluate(items=>{
+    const errors=[];
+    const norm=s=>s.replace(/\s/gu,'').normalize('NFC');
+    for (const {id,links,options} of items) {
+      const card=()=>document.getElementById(id);
+      const original=()=>card().querySelector('.parallel-text > .original-text');
+      const reference=original(),before=reference.innerHTML;
+      for(const o of options) {
+        const select=card().querySelector('[data-translation-select]');
+        if (select && select.value!==o.id) {
+          select.value=o.id;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        const check=(valid,message)=>{if(!valid)errors.push([id,o.id,message])};
+        check(card().dataset.translation===o.id,'wrong edition');
+        check(original()===reference && reference.innerHTML===before,'original changed');
+        const translation=card().querySelector('.parallel-text > .translation-text').cloneNode(true);
+        check(translation.querySelector('.source-label')?.textContent.trim(),'missing credit');
+        if(o.note)check(card().querySelector('.edition-scope-note')?.textContent===o.note,'lost scope');
+        translation.querySelectorAll('.source-label,.edition-scope-note').forEach(el=>el.remove());
+        check(norm(translation.textContent)===norm(o.text),'translation differs');
+        for(const target of links)check(card().querySelector('.fragment-notes a[href$="#'+target+'"]'),'lost link to '+target);
+      }
+    }
+    return errors;
+  },checks);
+  assert.deepEqual(issues.slice(0,8),[]);
+  return checks.reduce((sum,c)=>sum+c.options.length,0);
+}
+
+async function collection(){
+  const plain=await session(false,375),enhanced=await session(true,320);
+  const todo=[...pages];
+  async function worker(){
+    let editions=0,cards=0;
+    const a=await plain.newPage(),b=await enhanced.newPage();
+    while(todo.length){
+      const path=todo.shift();
+      const [staticCards,main]=await Promise.all([surface(a,path,false),surface(b,path,true)]);
+      if(!/^read\/[^/]+\/$/.test(path))continue;
+      const {fragments,originals}=data('chapters/'+path.split('/')[1]);
+      const rows=fragments.length?fragments:originals;
+      editions+=await checkEditions(b,rows,staticCards,main);
+      if(fragments.length && originals.length){
+        const witnesses=await surface(b,path,true,'#'+originals[0].id);
+        editions+=await checkEditions(b,originals,staticCards,witnesses);
+      }
+      cards+=fragments.length+originals.length;
+    }
+    return {cards,editions};
+  }
+  const results=await Promise.all([worker(),worker()]);
+  const cards=results.reduce((n,r)=>n+r.cards,0);
+  const editions=results.reduce((n,r)=>n+r.editions,0);
+  await Promise.all([plain.close(),enhanced.close()]);
+  const entries=[...data('corpus').fragments.filter(f=>!f.aliasOf),...data('originals').fragments];
+  assert.equal(cards,entries.length);
+  assert.equal(editions,entries.reduce((n,f)=>n+f.translations.length,0));
+  console.log(pages.length+' pages with and without JavaScript, '+cards+' cards, '+editions+' editions');
+}
+
+async function artworkAndPrint() {
+  const ctx=await session(true,1100);
+  const page=await ctx.newPage();
+  await page.goto(base+'read/hippo/');
+  await page.locator('#fragment-jump').waitFor();
+  const notes=page.locator('.fragment-notes');
+  await notes.first().locator('summary').first().click();
+  const open=()=>notes.evaluateAll(rows=>rows.map(row=>row.open));
+  const before=await open();
+  assert.ok(before.includes(true) && before.includes(false));
+  const pdf=await page.pdf({format:'A4'});
+  assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+  assert.deepEqual(await open(),before,'Printing changed which source notes were open');
+  const images=[...files].filter(path=>/^art\/.*\.(?:webp|jpe?g|png|svg)$/i.test(path));
+  const bad=await page.evaluate(async urls=>{
+    const failed=[];
+    async function decode(){
+      while(urls.length){
+        const img=new Image();
+        img.src=urls.shift();
+        try{await img.decode()}catch{failed.push(img.src)}
+      }
+    }
+    await Promise.all([decode(),decode(),decode(),decode()]);
+    return failed;
+  },images.map(path=>base+path));
+  assert.deepEqual(bad,[]);
+  console.log(images.length+' images decoded and print state restored');
+  await ctx.close();
+}
+// A single request for the entire corpus would mask missing cross-chapter
+// citations. Check the per-chapter payload before opening global search.
+async function journeys() {
+  const ctx=await session(true,390);
+  const a=await ctx.newPage(), b=await ctx.newPage();
+  const open=async(page,slug)=>{
+    await page.goto(base+'read/'+slug+'/');
+    await page.locator('#fragment-jump').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+  };
+  await Promise.all([open(a,'epicharmus'),open(b,'heraclitus')]);
+  const jump=async(page,id)=>{
+    await page.locator('#fragment-jump').selectOption(id);
+    await page.locator('.fragment.target[id="'+id+'"]').waitFor();
+  };
+  await jump(a,'23-B-12');
+  await jump(b,'22-B-50');
+  await jump(a,'23-B-17');
+  const positions=await a.evaluate(()=>JSON.parse(localStorage.getItem('presocratic.positions')));
+  assert.equal(positions.heraclitus.id,'22-B-50');
+  assert.equal(positions.epicharmus.id,'23-B-17');
+  await a.close();
+
+  const card=b.locator('[id="22-B-50"]');
+  const select=card.locator('[data-translation-select]');
+  const diels='de-hermann-diels-22-b-50';
+  await select.selectOption(diels);
+  await card.locator('[data-action="save"]').click();
+  await card.locator('[aria-pressed=true][data-action="save"]').waitFor();
+  await b.close();
+  const p=await ctx.newPage();
+  await p.goto(base);
+  await p.locator('.masthead [data-action=bookmarks]').click();
+  await p.locator('.bookmark-item a').click();
+  const target=p.locator('[id="22-B-50"]');
+  await target.locator('[data-translation-select]').waitFor();
+  assert.equal(await target.locator('[data-translation-select]').inputValue(),diels);
+  await target.locator('details.transmission > summary').click();
+  await target.locator('.transmission-witnesses').waitFor();
+  await target.locator('[data-action=compare]').click();
+  assert.equal(await p.locator('[data-comparison-side]').count(),2);
+  await p.keyboard.press('Escape');
+
+  await jump(p,'22-B-1');
+  const logos=p.locator('[id="22-B-1"] .original-text [data-greek-word="λόγου"]').first();
+  await logos.click();
+  const links=p.locator('#lsj-dialog .logeion-tools a');
+  await links.first().waitFor();
+  assert.deepEqual(await links.evaluateAll(list=>list.map(a=>decodeURIComponent(new URL(a.href).pathname))),
+    ['/λόγος','/λογόω','/morpho/λόγου']);
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>document.activeElement?.dataset.greekWord==='λόγου');
+
+  await p.goto(base+'sources/');
+  await p.locator('#source-filter').fill('Heraclitus, B50');
+  await p.locator('#source-status').filter({hasText:/1 linked passage$/}).waitFor();
+  await p.locator('#source-directory a[href*="22-B-50"]').first().waitFor();
+  await p.goto(base+'find/');
+  await p.locator('#meaning-query').fill('δικα[ιοσ]ύνη');
+  await p.locator('#meaning-form button[type=submit]').click();
+  await p.locator('#meaning-results a').click();
+  await p.locator('.research-hit mark').filter({hasText:'δικα[ιοσ]ύνη'}).first().waitFor();
+
+  // A transient failure must leave the page, the query and the retry usable.
+  await p.route('**/data/corpus.json',route=>route.abort(),{times:1});
+  await p.keyboard.press('Control+k');
+  await p.locator('#global-search').fill('Heraclitus fr. 50');
+  await p.locator('[data-action=retry-search]').click();
+  await p.locator('#search-results [data-fragment-id="22-B-50"]').waitFor();
+  assert.equal(await p.locator('#global-search').inputValue(),'Heraclitus fr. 50');
+  await ctx.close();
+  console.log('Resume, bookmarks, editions, sources, keyboard, word lookup and search recovery passed');
+}
+
+try {
+  await journeys();
+  await collection();
+  await artworkAndPrint();
+  assert.deepEqual(failures,[]);
+} finally {
+  await browser.close();
+}

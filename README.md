@@ -27,3 +27,17 @@ To check a release, build into a new or empty directory. The build verifies inte
 ```sh
 python3 scripts/build-pages.py --base-url https://sergiubisceanu.github.io/presocratic-reader/ --output _site
 ```
+
+## Release checks
+
+The Pages workflow checks each page with JavaScript on and off before upload. It compares default editions, switches every translation, checks the original and its credits, and exercises bookmarks, search, source links and keyboard navigation. To repeat these checks locally with Node.js 22 or later, npm and Chrome, run the following against a fresh build.
+
+```sh
+node --test scripts/test-*.mjs
+node scripts/sync-reading-typography.mjs
+node scripts/sync-translation-index.mjs --check
+npm ci --prefix scripts/browser --ignore-scripts --no-audit --no-fund
+node scripts/browser/check.mjs _site
+```
+
+Set `CHROME_PATH` to use a specific Chrome or Chromium executable. The tests serve the export from disk and block outgoing requests. External editions and disputed readings still require editorial review.

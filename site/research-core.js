@@ -1,4 +1,5 @@
 import {findEdition, passageReference} from './reader-edition.js';
+import {dictionaryQuery, readingWords} from './lsj.js';
 
 // Search the default originals in the included reading collection.
 // Morpheus/LSJ mappings supply candidates, never contextual disambiguation.
@@ -8,9 +9,22 @@ const own = (object, key) => object && Object.hasOwn(object, key) ? object[key] 
 const unique = values => [...new Set(values)];
 export const foldGreek = text => String(text ?? '').replace(/[’᾽᾿ʼ]/g, "'").normalize('NFD').toLowerCase().replace(/\p{M}/gu, '').replace(/ς/g, 'σ').normalize('NFC').trim();
 const exactGreek = text => String(text ?? '').replace(/[’᾽᾿ʼ]/g, "'").normalize('NFC').toLowerCase().replace(/ς/g, 'σ').trim();
-const tokenPattern = /(?=\p{L})\p{Script=Greek}(?:(?=\p{L})\p{Script=Greek}|\p{M})*(?:[’'᾽᾿ʼ])?/gu;
 export function tokenizeGreek(text) {
-  return [...String(text ?? '').matchAll(tokenPattern)].map(match => ({form:match[0], start:match.index, end:match.index + match[0].length, folded:foldGreek(match[0])}));
+  // Use the reader's restored words and keep offsets in the printed Greek.
+  return readingWords(String(text ?? '')).map(({word,index,end}) => ({form:word, start:index, end, folded:foldGreek(word)}));
+}
+
+function betweenWords(text,tokens) {
+  let rest='',offset=0;
+  for(const token of tokens){rest+=text.slice(offset,token.start);offset=token.end;}
+  return rest+text.slice(offset);
+}
+
+function sequenceError(text,tokens) {
+  if(!text)return '';
+  if(!tokens.length || /[\p{L}\p{N}]/u.test(betweenWords(text,tokens)))return 'Enter Greek words only.';
+  if(tokens.some((token,i)=>i && !contiguous(text,tokens[i-1],token)))return 'Enter a sequence without gaps or sentence breaks.';
+  return '';
 }
 
 export const grammarOptions = Object.freeze({
@@ -57,7 +71,7 @@ function passageCompare(a, b) {
 }
 function contiguous(text, left, right) {
   // Do not invent a phrase across Latin editorial matter or a sentence boundary.
-  return !/[\p{L}\p{N}.;!?··…\[\]]/u.test(text.slice(left.end, right.start));
+  return !/[\p{L}\p{N}.;!?··…]|\[\s*\]/u.test(text.slice(left.end, right.start));
 }
 
 export function createResearchIndex(fragments, dictionary, authors = []) {
@@ -91,13 +105,22 @@ export function createResearchIndex(fragments, dictionary, authors = []) {
   return {passages, lemmas, dictionary, formCache, stats:{passages:passages.length, greekPassages:passages.filter(passage => passage.tokens.length).length, tokenCount, matchedTokenCount, ambiguousTokenCount, fallbackTokenCount}, phraseCache:new Map()};
 }
 
+// LSJ can divide a spelling between several articles. Morpheus gives all of
+// them the same forms. Offer one spelling without claiming to select a sense.
+function headwordChoices(lemmas) {
+  const choices=new Map();
+  for(const {entryId,lemma,passageIds,occurrences} of lemmas){
+    if(!choices.has(lemma))choices.set(lemma,{entryId,lemma,passages:passageIds.size,occurrences});
+  }
+  return [...choices.values()];
+}
+
 export function suggestLemmas(index, query, limit = 12) {
   const folded = foldGreek(query);
   if (!folded || !tokenizeGreek(query).length) return [];
-  return [...index.lemmas.values()].filter(lemma => foldGreek(lemma.lemma).startsWith(folded))
-    .sort((a,b) => Number(foldGreek(b.lemma) === folded) - Number(foldGreek(a.lemma) === folded) || b.passageIds.size - a.passageIds.size || a.lemma.localeCompare(b.lemma, 'el'))
-    .slice(0, Math.max(0, Math.min(50, Number(limit) || 12)))
-    .map(lemma => ({entryId:lemma.entryId, lemma:lemma.lemma, passages:lemma.passageIds.size, occurrences:lemma.occurrences}));
+  return headwordChoices([...index.lemmas.values()].filter(lemma => foldGreek(lemma.lemma).startsWith(folded)))
+    .sort((a,b) => Number(foldGreek(b.lemma) === folded) - Number(foldGreek(a.lemma) === folded) || b.passages - a.passages || a.lemma.localeCompare(b.lemma, 'el'))
+    .slice(0, Math.max(0, Math.min(50, Number(limit) || 12)));
 }
 
 export function resolveLemmas(index, query, lemmaId = '') {
@@ -108,7 +131,8 @@ export function resolveLemmas(index, query, lemmaId = '') {
   if (!found.length) found = dictionaryCandidates(index.dictionary, query).candidates.map(candidate => index.lemmas.get(candidate.entryId)).filter(Boolean);
   // A chosen candidate may narrow the entered word, never replace it with an
   // unrelated headword supplied through a stale form or a shared URL.
-  if (lemmaId && found.some(lemma => lemma.entryId === lemmaId)) return found.filter(lemma => lemma.entryId === lemmaId);
+  const selected=lemmaId && found.find(lemma=>lemma.entryId===lemmaId);
+  if (selected) return found.filter(lemma => lemma.lemma===selected.lemma);
   return found;
 }
 
@@ -121,7 +145,7 @@ function summarizeAuthors(results) {
   return [...groups.values()].sort((a,b) => a.chapter - b.chapter);
 }
 function tokenMatch(token, candidates = token.candidates) {
-  return {start:token.start, end:token.end, form:token.form, lemmas:candidates.map(candidate => candidate.lemma), entryIds:candidates.map(candidate => candidate.entryId), analyses:unique(candidates.flatMap(candidate => candidate.analyses)), match:token.match, ambiguous:token.ambiguous};
+  return {start:token.start, end:token.end, form:token.form, lemmas:unique(candidates.map(candidate => candidate.lemma)), entryIds:candidates.map(candidate => candidate.entryId), analyses:unique(candidates.flatMap(candidate => candidate.analyses)), match:token.match, ambiguous:token.ambiguous};
 }
 
 export function searchResearch(index, options = {}) {
@@ -129,14 +153,15 @@ export function searchResearch(index, options = {}) {
   const query = String(options.query || '').trim().slice(0, 200), queryTokens = tokenizeGreek(query), filters = validGrammar(options.grammar);
   const grammarOnly = !query && mode !== 'phrase' && filters.length > 0;
   const chapter = Number(options.chapter) || null, includeAmbiguous = options.includeAmbiguous !== false;
-  const lemmas = mode === 'lemma' ? resolveLemmas(index, query, options.lemmaId) : [], lemmaIds = new Set(lemmas.map(lemma => lemma.entryId));
-  const queryCandidates = lemmas.map(lemma => ({entryId:lemma.entryId, lemma:lemma.lemma, passages:lemma.passageIds.size, occurrences:lemma.occurrences}));
+  const lemmas = mode === 'lemma' && queryTokens.length===1 ? resolveLemmas(index, queryTokens[0].form, options.lemmaId) : [], lemmaIds = new Set(lemmas.map(lemma => lemma.entryId));
+  const queryCandidates = headwordChoices(lemmas);
   const results = [];
   let error = '';
   if (!queryTokens.length) error = query ? 'Enter a Greek word or phrase.' : '';
-  else if (mode !== 'phrase' && (queryTokens.length !== 1 || query.replace(queryTokens[0].form, '').trim())) error = 'Use phrase search for more than one Greek word.';
+  else if (mode !== 'phrase' && queryTokens.length !== 1) error = 'Use phrase search for more than one Greek word.';
   else if (mode === 'phrase' && queryTokens.length > 12) error = 'Search up to twelve Greek words at a time.';
-  else if (mode === 'phrase' && /[\p{L}\p{N}]/u.test(queryTokens.reduce((remaining, token) => remaining.replace(token.form, ''), query))) error = 'Enter Greek words only.';
+  else if (mode === 'phrase') error=sequenceError(query,queryTokens);
+  else if (dictionaryQuery(query)!==queryTokens[0].form) error='Enter a Greek word without extra characters.';
   if (!error && (queryTokens.length || grammarOnly)) for (const passage of index.passages) {
     if (chapter && passage.chapter !== chapter) continue;
     const matches = [], tokens = passage.tokens;
@@ -192,7 +217,7 @@ export function repeatedPhrases(index, options = {}) {
   const minPassages = Math.max(2, Math.floor(Number(options.minPassages) || 2));
   const enteredQuery = String(options.query || '').trim().slice(0, 200), queryTokens = tokenizeGreek(enteredQuery);
   const query = queryTokens.map(token => token.folded).join(' ');
-  const error = enteredQuery && (!queryTokens.length || /[\p{L}\p{N}]/u.test(queryTokens.reduce((remaining, token) => remaining.replace(token.form, ''), enteredQuery))) ? 'Enter Greek words only.' : '';
+  const error = sequenceError(enteredQuery,queryTokens);
   const chapter = Number(options.chapter) || null;
   const filtered = (error ? [] : phraseGroups(index,minWords,maxWords)).filter(group => group.passageIds.size >= minPassages && (options.crossAuthors === false || group.authors.size > 1) && (!chapter || group.authors.has(chapter)) && (!query || (' ' + group.key + ' ').includes(' ' + query + ' ')))
     .sort((a,b) => b.authors.size - a.authors.size || b.passageIds.size - a.passageIds.size || b.words - a.words || a.key.localeCompare(b.key, 'el'));

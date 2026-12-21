@@ -42,9 +42,9 @@
   <header class="research-heading">
     <h1>Greek concordance</h1>
   </header>
-  <form id="research-form" class="research-form">
+  <form id="research-form" class="research-form" autocomplete="off">
     <div class="research-query-row">
-      <label for="research-query">Greek word or phrase<input id="research-query" type="search" lang="grc" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="λόγος" aria-describedby="research-query-note"></label>
+      <label for="research-query">Greek word or phrase<input id="research-query" type="search" lang="grc" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="λόγος" aria-describedby="research-query-note" aria-controls="research-results"></label>
       <button type="submit">Find passages</button>
     </div>
     <p id="research-query-note" class="research-query-note">Includes inflected forms. Accents are optional. Leave blank to filter by grammar.</p>
@@ -55,20 +55,20 @@
     <details class="research-grammar" id="research-grammar"><summary>Grammatical filters</summary><div class="research-grammar-fields">
       <label>Case<select id="research-case"><option value="">Any case</option><option value="nom">Nominative</option><option value="gen">Genitive</option><option value="dat">Dative</option><option value="acc">Accusative</option><option value="voc">Vocative</option></select></label>
       <label>Number<select id="research-number"><option value="">Any number</option><option value="sg">Singular</option><option value="dual">Dual</option><option value="pl">Plural</option></select></label>
-      <label>Tense<select id="research-tense"><option value="">Any tense</option><option value="pres">Present</option><option value="imperf">Imperfect</option><option value="fut">Future</option><option value="aor">Aorist</option><option value="perf">Perfect</option><option value="plup">Pluperfect</option></select></label>
+      <label>Tense<select id="research-tense"><option value="">Any tense</option><option value="pres">Present</option><option value="imperf">Imperfect</option><option value="fut">Future</option><option value="aor">Aorist</option><option value="perf">Perfect</option><option value="plup">Pluperfect</option><option value="futperf">Future perfect</option></select></label>
       <label>Mood / form<select id="research-mood"><option value="">Any mood or form</option><option value="ind">Indicative</option><option value="subj">Subjunctive</option><option value="opt">Optative</option><option value="imperat">Imperative</option><option value="inf">Infinitive</option><option value="part">Participle</option></select></label>
       <label>Voice<select id="research-voice"><option value="">Any voice</option><option value="act">Active</option><option value="mid">Middle</option><option value="pass">Passive</option><option value="mp">Middle/passive</option></select></label>
       <label>Gender<select id="research-gender"><option value="">Any gender</option><option value="masc">Masculine</option><option value="fem">Feminine</option><option value="neut">Neuter</option></select></label>
     </div></details>
-    <div class="research-options"><label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include forms with multiple possible headwords</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
+    <div class="research-options"><label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include forms with multiple possible dictionary entries</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
   </form>
   <div class="research-examples" role="group" aria-label="Example searches"><span>Try</span><button lang="grc" data-research-example="λόγος">λόγος</button><button lang="grc" data-research-example="φύσις">φύσις</button><button lang="grc" data-research-example="νοῦς">νοῦς</button><button lang="grc" data-research-example="ψυχή">ψυχή</button><button data-research-repeated>Recurring phrases</button></div>
   <p id="research-status" class="research-status" role="status" aria-live="polite">Opening the concordance…</p>
   <div id="research-suggestions" class="research-suggestions"></div>
   <div id="research-author-counts" class="research-author-counts" role="group" aria-label="Results by thinker"></div>
-  <div id="research-results" class="research-results" tabindex="-1"></div>
+  <div id="research-results" class="research-results" role="region" aria-label="Concordance results" tabindex="-1"></div>
   <nav id="research-pagination" class="research-pagination" aria-label="Concordance result pages" hidden></nav>
-  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the original at each DK reference. Headword and grammar searches use dictionary analyses. Written-form and phrase searches also include unrecognised words.</p><p>Phrases ignore case and accents and stop at sentence breaks or omissions. Recurring-phrase counts cover the whole collection, even when filtered by thinker.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
+  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the Greek in the reading collection. Supplied letters count as part of a word. Headword and grammar searches use dictionary analyses. Written-form and phrase searches also include unrecognised words.</p><p>Phrases ignore case and accents and stop at sentence breaks or omissions. Recurring-phrase counts cover the whole collection, even when filtered by thinker.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
 </div>
 <noscript><style>.research-form,.research-options,.research-examples,#research-status{display:none}</style><p class="research-shell">The concordance requires JavaScript. <a href="/catalogue/">Browse the reading texts</a>.</p></noscript>
 </main>

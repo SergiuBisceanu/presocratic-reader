@@ -1,17 +1,37 @@
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync} from 'node:fs';
+import {sourceDirectoryMarkup, sourceGroups} from '../site/transmission.js';
 import {chapterTranslationIndex, editionForLanguage, isDictionaryGloss, isEnglishAI, isExcerpt, preferredEdition} from '../site/reader-edition.js';
 
 const site = new URL('../site/', import.meta.url);
 const data = name => JSON.parse(readFileSync(new URL('data/' + name + '.json', site), 'utf8'));
-const reading = data('corpus').fragments.filter(f => !f.aliasOf);
+const fragments = data('corpus').fragments;
+const reading = fragments.filter(f => !f.aliasOf);
 const additional = data('originals').fragments;
+const authors = new Map(data('catalogue').entries.map(a=>[a.dk,a]));
+const register = data('transmission');
+for (const f of fragments) {
+  assert.equal(register.entries[f.id].aliasOf, f.aliasOf, 'Source alias mismatch for '+f.id);
+}
+const groups = sourceGroups(register, authors);
+const sourceCount = new Set(groups.flatMap(g=>g.passages.map(p=>p.id))).size;
+const directory = new URL('sources/index.html', site);
+const original = readFileSync(directory, 'utf8');
+const markup = sourceDirectoryMarkup(groups, register, authors, false, 'https://publication.invalid/transmission.js')
+  .replaceAll('https://publication.invalid/', '/');
+const updated = original
+  .replace(/(<p id="source-status"[^>]*>).*?(<\/p>)/, (_, a, b) =>
+    a+groups.length+' sources · '+sourceCount.toLocaleString('en-GB')+' linked passages'+b)
+  .replace(/(<div id="source-directory"[^>]*>).*?(<\/div>)/s, (_, a, b) => a+markup+b);
+assert.ok(updated.includes(markup), 'Missing source directory');
+if (process.argv.includes('--check')) assert.ok(updated === original, 'Stale source directory');
+else if (updated !== original) writeFileSync(directory, updated);
 const existing = /<!-- chapter-translations -->[\s\S]*?<!-- end chapter-translations -->/g;
 function index(rows) {
   const body = '<details class="chapter-translation-index"><summary>Translations</summary>' + chapterTranslationIndex(rows) + '</details>';
   return '<!-- chapter-translations -->' + body + '<!-- end chapter-translations -->';
 }
-for (const author of data('catalogue').entries) {
+for (const author of authors.values()) {
   const main = reading.filter(f => f.chapter === author.dk);
   const sources = additional.filter(f => f.chapter === author.dk);
   if (!main.length && !sources.length) continue;

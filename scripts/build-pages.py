@@ -442,15 +442,17 @@ def validate_output(output, origin, base_path):
 
 
 def write_chapter_files(output, base_path):
-    """Give each reader page just its own editions and the counts for chapter navigation."""
+    """Include the citations needed to link out of a chapter without loading the corpus."""
     data = output / 'data'
     chapters = {}
+    citations = {}
     for source, field in [('corpus', 'fragments'), ('originals', 'originals')]:
         for passage in json.loads((data / (source + '.json')).read_bytes())['fragments']:
             if passage.get('aliasOf'):
                 continue
             chapter = chapters.setdefault(passage['chapter'], {'fragments': [], 'originals': []})
             chapter[field].append(passage)
+            citations[passage['id']] = {k: passage[k] for k in ('id', 'chapter', 'dk', 'displayReference') if k in passage}
     sizes = {key: len(rows['fragments']) or len(rows['originals']) for key, rows in chapters.items()}
     (data / 'chapters').mkdir()
     catalogue = json.loads((data / 'catalogue.json').read_bytes())['entries']
@@ -460,7 +462,14 @@ def write_chapter_files(output, base_path):
             continue
         slug = thinker['slug']
         filename = 'data/chapters/' + slug + '.json'
-        payload = dict(chapter, chapter=thinker['dk'], sizes=sizes)
+        related = {}
+        for passage in chapter['fragments'] + chapter['originals']:
+            for target in passage.get('crossReferences', []):
+                if target not in citations:
+                    raise ValueError(f"{passage['id']} links to missing passage {target}")
+                if citations[target]['chapter'] != thinker['dk']:
+                    related[target] = citations[target]
+        payload = dict(chapter, chapter=thinker['dk'], sizes=sizes, related=related)
         (output / filename).write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')))
         page = output / 'read' / slug / 'index.html'
         markup = page.read_text()

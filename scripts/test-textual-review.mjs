@@ -813,3 +813,22 @@ test('Static credits open the named edition even after a change of default', () 
   }
   assert.equal(links.size, 0);
 });
+
+test('Reporting asides and the explanation of the screw stay in the source view', () => {
+  const sources = data('corpus').fragments;
+  for (const id of ['22-B-59', '30-B-10']) {
+    const f = sources.find(item => item.id === id);
+    assert.ok(f.witnessContext.greek.includes(', φησί, '));
+    assert.equal(f.witnessContext.parts.join(' '), f.greek);
+    assert.ok(!f.greek.includes('φησί'));
+    for (const {reading} of f.translations) assert.ok(!reading.greek.includes('φησί'));
+  }
+  const fuller = sources.find(item => item.id === '22-B-59');
+  assert.match(fuller.witnessContext.greek, /καλουμένου κοχλίου/u);
+  assert.doesNotMatch(fuller.greek, /κοχλίου/u);
+  const italian = fuller.translations.find(o => o.language === 'it').reading;
+  assert.match(italian.witnessEnglish.text, /il rivolgersi/u);
+  assert.doesNotMatch(italian.fallbackTranslation.text, /il rivolgersi/u);
+  assert.ok(fuller.translations.find(o => o.reading.translator === 'Arthur Fairbanks').reading.greek.startsWith('γναφέων '));
+  assert.equal(data('coverage').summary.alignedExcerptEntries, sources.filter(f => f.witnessContext).length);
+});

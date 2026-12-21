@@ -269,6 +269,55 @@ export function supplementQuery(value) {
   return {chapter:parts[1] ? Number(parts[1]) : null, section:'X', number:String(Number(parts[2]))};
 }
 
+// Both search surfaces accept a printed DK citation or a thinker's name.
+// Bare numbers are also common in book and line references. Treat those
+// as wording searches unless the reader supplies a name or the DK prefix.
+export function parseReference(query, authors=[], greekName=()=>null) {
+  const fold = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+    .replace(/ς/g,'σ').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
+  let value = fold(query);
+  let explicit = /^dk\s*/.test(value);
+  if (explicit) value = value.replace(/^dk\s*/,'');
+  if (/^\p{L}/u.test(value)) {
+    let author, prefix='';
+    for (const a of authors) {
+      for (const name of [a.name,...(a.aliases||[]),greekName(a)].filter(Boolean)) {
+        const key=fold(name);
+        if (key.length>prefix.length && value.startsWith(key) && /^[\s,:·]/.test(value.slice(key.length))) {
+          author=a;
+          prefix=key;
+        }
+      }
+    }
+    if (author) {
+      let tail=value.slice(prefix.length).replace(/^[\s,:·]+/,'');
+      if (/^dk\s*/.test(tail)) { explicit=true; tail=tail.replace(/^dk\s*/,''); }
+      tail=tail.replace(/^(?:frag(?:ment)?s?|fr)\.?\s*/,'');
+      const chapter=tail.match(/^(\d+)[\s.·-]*(?=(?:[abcβsx§]|section)[\s.-]*\d)/);
+      if (chapter && Number(chapter[1])!==author.dk) return null;
+      if (chapter) tail=tail.slice(chapter[0].length);
+      if (!tail) return null;
+      if (/^\d/.test(tail)) tail=(author.dk>=89?'s ':'b ')+tail;
+      value=author.dk+' '+tail;
+    }
+  }
+  if (!explicit) {
+    const extra=supplementQuery(value);
+    if (extra) return extra;
+  }
+  const match=value.match(/^(\d+)[\s.·-]*([abcβ])[\s.·-]*(\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?)?$/);
+  if (match && +match[1]>=1 && +match[1]<=90) {
+    return {chapter:+match[1],section:match[2]==='β'?'B':match[2].toUpperCase(),
+      number:match[3]?.replace(/\s/g,'').replace(/\b0+(?=\d)/g,'')||null};
+  }
+  const section=value.match(/^(89|90)[\s·.,-]*(?:§|section|s)[\s-]*(\d+)$/);
+  if (section) return {chapter:+section[1],section:'S',number:String(+section[2])};
+  if (explicit && /^\d+$/.test(value) && +value>=1 && +value<=90) {
+    return {chapter:+value,section:+value>=89?'S':'B',number:null};
+  }
+  return null;
+}
+
 export function matchesReference(base, ref) {
   if (!ref || base.originalEdition) return false;
   if (ref.speaker && base.speaker !== ref.speaker) return false;

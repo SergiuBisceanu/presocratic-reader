@@ -9,18 +9,41 @@ const own=(object,key)=>Object.hasOwn(object,key)?object[key]:undefined;
 const scopes='.original-text,.witness-text,.poem-original,.papyrus-greek';
 const wordButtons='.greek-word,.latin-word';
 
-// A bracket inside δικα[ιοσ]ύνη marks a restoration, not a word break.
+// In δικα[ιοσ]ύνη and γίνοντ(αι) a bracket falls within one word.
 // Retain the offsets of the printed form, including its editorial marks.
 export function readingWords(text, latin=false){
  const matches=latin?text.matchAll(/\p{Script=Latin}[\p{Script=Latin}\p{M}]*/gu):greekTokens(text);
  const words=[];
  for(const {0:part,index} of matches){
   const prev=words.at(-1),end=index+part.length;
-  if(prev && /^[\[\]〈〉⟨⟩〈〉]$/u.test(text.slice(prev.end,index))){
+  if(prev && /^[\[\]〈〉⟨⟩〈〉()]$/u.test(text.slice(prev.end,index))){
    prev.word+=part;prev.end=end;
   }else words.push({word:part,index,end});
  }
- return words;
+ return words.filter(item=>{
+  const {index,end}=item;
+  // Avoid looking up broken traces such as [...]η as standalone words.
+  if(text[index-1]===']' && /\[[.·…]+\]$/u.test(text.slice(0,index)))return false;
+  if(text[end]==='[' && /^\[[.·…]+\]/u.test(text.slice(end)))return false;
+  // Preserve the elision in [ἀλλ]’ and the closing mark in γίνοντ(αι).
+  if(/[\]〉⟩〉)]/u.test(text[end])){
+   if(!latin && /[’'᾽᾿ʼ]/u.test(text[end+1])){
+    item.word+=text[end+1];item.end+=2;
+   }else if(/[\[〈⟨〈(]/u.test(text.slice(index,end)))item.end++;
+  }
+  if(/[\[〈⟨〈(]/u.test(text[index-1]) && /[\]〉⟩〉)]/u.test(text.slice(index,item.end)))item.index--;
+  return true;
+ });
+}
+
+// Allow a single word to be pasted directly from the text. Leave phrases
+// intact because LSJ also contains headwords such as οὐ γάρ.
+export function dictionaryQuery(value){
+ const text=value.trim(),words=readingWords(text);
+ if(words.length!==1)return text;
+ const {word,index,end}=words[0];
+ if(/^[([{«“‘⟨〈〈]*$/u.test(text.slice(0,index)) && /^[.,;:!?··”»〉⟩〉)\]}]*$/u.test(text.slice(end)))return word;
+ return text;
 }
 
 // Keep accents, breathings and iota subscripts. LSJ marks vowel length on
@@ -85,8 +108,15 @@ export function suggestHeadwords(index,word,limit=8){
  return result;
 }
 const grammar={pres:'present',imperf:'imperfect',fut:'future',aor:'aorist',perf:'perfect',plup:'pluperfect',futperf:'future perfect',ind:'indicative',subj:'subjunctive',opt:'optative',imperat:'imperative',inf:'infinitive',part:'participle',act:'active',mid:'middle',pass:'passive',mp:'middle/passive','1st':'first person','2nd':'second person','3rd':'third person',sg:'singular',dual:'dual',pl:'plural',nom:'nominative',gen:'genitive',dat:'dative',acc:'accusative',voc:'vocative',masc:'masculine',fem:'feminine',neut:'neuter',comp:'comparative',superl:'superlative',attic:'Attic',ionic:'Ionic',doric:'Doric',aeolic:'Aeolic',epic:'epic',homeric:'Homeric',poetic:'poetic',contr:'contracted',unaugmented:'unaugmented',nu_movable:'movable nu'};
+// Keep grammatical labels for indeclinable words such as γάρ and καὶ.
+// The parser also supplies internal stem classes, which we intentionally omit.
+Object.assign(grammar,{
+ adverb:'adverb',adverbial:'adverbial',prep:'preposition',conj:'conjunction',
+ particle:'particle',article:'article',relative:'relative',interrog:'interrogative',
+ numeral:'numeral',exclam:'exclamation',enclitic:'enclitic',proclitic:'proclitic',indecl:'indeclinable'
+});
 export function formatAnalysis(value){
- return [...new Set(value.split(/\s+/).map(token=>token.split('/').every(part=>grammar[part])?token.split('/').map(part=>grammar[part]).join('/'):'').filter(Boolean))].join(' · ');
+ return [...new Set(value.split(/\s+/).map(token=>token.split('/').every(part=>own(grammar,part))?token.split('/').map(part=>grammar[part]).join('/'):'').filter(Boolean))].join(' · ');
 }
 
 export function lookupWord(data,word){
@@ -112,6 +142,18 @@ export function lookupWord(data,word){
  return {word:exact,match,entries:[...unique.values()]};
 }
 
+// A headword can also be an inflected form of another lemma (e.g. ὥρα).
+// Keep the full dictionary order while retaining form-specific analyses.
+export function combineLookups(surface,headwords){
+ if(headwords.match==='headword' && surface.match!=='exact')return headwords;
+ const entries=new Map(headwords.entries.map(entry=>[entry.entryId,entry]));
+ for(const entry of surface.entries){
+  const headword=entries.get(entry.entryId);
+  entries.set(entry.entryId,headword?{...headword,analyses:entry.analyses}:entry);
+ }
+ return {...headwords,entries:[...entries.values()]};
+}
+
 if(typeof document!=='undefined'){
  const main=document.getElementById('main'),dialog=document.getElementById('lsj-dialog');
  if(main&&dialog){
@@ -124,7 +166,8 @@ if(typeof document!=='undefined'){
   content.before(wordNav);
   const passageWords=()=>origin?.matches(wordButtons)&&origin.isConnected?[...origin.closest(scopes).querySelectorAll(wordButtons)]:[];
   const updateWordNav=()=>{
-   const words=passageWords(),at=words.indexOf(origin);wordNav.hidden=at<0;
+   const words=passageWords(),at=words.indexOf(origin);
+   wordNav.hidden=at<0 || (lastFull && origin.dataset.greekWord!==title.textContent);
    if(at<0)return;
    wordNav.querySelector('.lsj-word-position').textContent=`Word ${at+1} of ${words.length}`;
    for(const button of wordNav.querySelectorAll('[data-lsj-step]')){
@@ -189,16 +232,18 @@ if(typeof document!=='undefined'){
    updateWordNav();openDialog();
    try{
     const data=await load();let result=lookupWord(data,word);
-    if(full||!result.entries.length){
+    // An approximate hit can point to an unrelated word. The full index
+    // distinguishes e.g. ποῦ (where?) from που (somewhere).
+    if(full||result.match!=='exact'){
      try{
       const dictionary=await loadIndex(),found=findHeadwords(dictionary,word);
-      if(found.records.length&&(found.match==='headword'||!result.entries.length||result.match!=='exact'))result=await readHeadwords(dictionary,found,word);
+      if(found.records.length&&(found.match==='headword'||!result.entries.length||result.match!=='exact'))result=combineLookups(result,await readHeadwords(dictionary,found,word));
       else if(!result.entries.length)result.suggestions=suggestHeadwords(dictionary,word);
      }catch(error){if(!result.entries.length)throw error;}
     }
     if(request!==activeRequest||!dialog.open)return;
-    const uncertain=!full && origin?.dataset.greekWord===word &&
-     (origin.querySelector('.papyrus-brackets') || /[\[\]〈〉⟨⟩〈〉⸌⸍\u0323]/u.test(origin.textContent));
+    const uncertain=origin?.dataset.greekWord===word &&
+     (origin.querySelector('.papyrus-brackets') || origin.hasAttribute('data-editorial') || /[⸌⸍\u0323]/u.test(origin.textContent));
     render(result,uncertain);
    }
    catch{if(request===activeRequest)content.innerHTML=logeionTools(word)+'<p class="lsj-status" role="status">The local dictionary could not load.</p><button class="lsj-retry" type="button">Try again</button>';}
@@ -240,9 +285,10 @@ if(typeof document!=='undefined'){
    if(scope.matches('.papyrus-greek')){enhancePapyrus(scope);return;}
    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('button,a,script,style,.source-label,sup'))nodes.push(walker.currentNode);
-   const latin=scope.lang==='la';
    let hasTabStop=!!scope.querySelector(':is(.greek-word,.latin-word)[tabindex="0"]');
    for(const node of nodes){
+    // Philolaus 44 B6 contains Greek and Latin paragraphs in one passage.
+    const latin=node.parentElement.closest('[lang]')?.lang==='la';
     const text=node.nodeValue,matches=readingWords(text,latin);if(!matches.length)continue;
     const fragment=document.createDocumentFragment();let cursor=0;
     for(const {word,index,end} of matches){
@@ -251,6 +297,7 @@ if(typeof document!=='undefined'){
      const closing=text.slice(end).match(/^[.,;:!?··…’)”»〉⟩〉\]\}]+/u)?.[0] || '';
      fragment.append(document.createTextNode(before.slice(0,before.length-opening.length)));
      const button=wordButton(word,!hasTabStop,latin);button.textContent=text.slice(index,end);hasTabStop=true;
+     if(/[\[\]〈〉⟨⟩〈〉]/u.test(opening+button.textContent+closing) || /[()]/u.test(button.textContent))button.dataset.editorial='';
      if(opening || closing){
       const unit=document.createElement('span');
       unit.className='word-unit';
@@ -309,7 +356,7 @@ if(typeof document!=='undefined'){
    const next=event.key==='Home'?0:event.key==='End'?words.length-1:Math.max(0,Math.min(words.length-1,i+(event.key==='ArrowRight'?1:-1)));
    event.preventDefault();setWordTabStop(words[next]);words[next].focus();
   });
-  document.getElementById('lsj-form').addEventListener('submit',event=>{event.preventDefault();const value=input.value.trim();if(value)show(value,{full:true})});
+  document.getElementById('lsj-form').addEventListener('submit',event=>{event.preventDefault();const value=dictionaryQuery(input.value);if(value)show(value,{full:true})});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open){event.preventDefault();event.stopImmediatePropagation();dialog.close()}},true);
   dialog.addEventListener('cancel',event=>{event.preventDefault();dialog.close()});
   dialog.addEventListener('close',()=>{activeRequest++;requestAnimationFrame(()=>{if(origin?.isConnected&&(!document.querySelector('dialog[open]')||origin.closest('dialog[open]')))origin.focus({preventScroll:true})});});
