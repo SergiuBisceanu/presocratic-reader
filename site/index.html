@@ -52,17 +52,22 @@
   </div>
   <div class="home-gallery">
     <div class="firmament" aria-hidden="true">
-      <svg viewBox="-400 -400 800 800" fill="none" stroke="currentColor">
-        <g class="meridian">
-          <circle r="292"/><circle r="299" stroke-dasharray="1 9.437" stroke-width="5"/>
-          <circle r="335"/><circle r="246"/>
-          <path d="M-356 0H356M0-356V356" stroke-dasharray="2 6" />
-          <g fill="currentColor"><circle cx="292" r="4"/><circle cy="-335" r="3"/><circle cx="-246" r="3"/></g>
+      <svg viewBox="-400 -400 800 800" fill="none" stroke="currentColor" focusable="false">
+        <defs>
+          <!-- One turn of a continuous key, drawn on concentric radii. -->
+          <path id="key-turn" d="M0.000 -277.000 L36.156 -274.630 L39.027 -296.442 L26.060 -297.862 L25.101 -286.904 L12.562 -287.726 L13.522 -309.705 L53.831 -305.290 L48.101 -272.792" stroke-width="5" stroke-linecap="square"/>
+          <g id="key-quarter"><use href="#key-turn" transform="rotate(0)"/><use href="#key-turn" transform="rotate(40)"/><use href="#key-turn" transform="rotate(80)"/><use href="#key-turn" transform="rotate(120)"/><use href="#key-turn" transform="rotate(160)"/><use href="#key-turn" transform="rotate(200)"/><use href="#key-turn" transform="rotate(240)"/><use href="#key-turn" transform="rotate(280)"/><use href="#key-turn" transform="rotate(320)"/></g>
+          <path id="wave-crest" d="M0 -337 C19 -337 18 -360 35 -356 C48 -353 45 -338 36 -339 C29 -340 30 -350 36 -347 C35 -354 21 -355 23 -341 C25 -328 39 -328 58.519 -331.880" stroke-width="2.6" stroke-linecap="round"/>
+          <g id="wave-quarter"><use href="#wave-crest" transform="rotate(0)"/><use href="#wave-crest" transform="rotate(40)"/><use href="#wave-crest" transform="rotate(80)"/><use href="#wave-crest" transform="rotate(120)"/><use href="#wave-crest" transform="rotate(160)"/><use href="#wave-crest" transform="rotate(200)"/><use href="#wave-crest" transform="rotate(240)"/><use href="#wave-crest" transform="rotate(280)"/><use href="#wave-crest" transform="rotate(320)"/></g>
+        </defs>
+        <g class="meander">
+          <circle r="267" stroke-width="1.5"/><circle r="320" stroke-width="1.5"/>
+          <use href="#key-quarter" transform="rotate(0)"/><use href="#key-quarter" transform="rotate(90)"/><use href="#key-quarter" transform="rotate(180)"/><use href="#key-quarter" transform="rotate(270)"/>
+          <circle r="254" stroke-width="4" stroke-dasharray=".1 10.5395" stroke-linecap="round"/>
         </g>
-        <g class="ecliptic">
-          <ellipse rx="376" ry="207"/><ellipse rx="376" ry="194"/>
-          <path d="M-299-25l7 25-7 25-7-25zM-322 0h46" transform="translate(-77)" fill="currentColor"/>
-          <circle cx="376" r="5" fill="currentColor"/>
+        <g class="waves">
+          <circle r="328"/><circle r="365"/><circle r="369" stroke-width="2"/>
+          <use href="#wave-quarter" transform="rotate(0)"/><use href="#wave-quarter" transform="rotate(90)"/><use href="#wave-quarter" transform="rotate(180)"/><use href="#wave-quarter" transform="rotate(270)"/>
         </g>
       </svg>
     </div>

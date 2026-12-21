@@ -13,17 +13,28 @@ export function greekPassages() {
       ? [...text.matchAll(/\S+/gu)].map(({0:token,index}) => ({word:papyrusForm(token), index, end:index+token.length})).filter(t=>t.word)
       : readingWords(text);
     if (!words.length) return;
-    const tokens = [], positions = [];
+    const tokens = [], positions = [], uncertain = [];
+    let supplied = 0;
+    const scan = text => {
+      for (const ch of text) {
+        if ('[⟨〈〈'.includes(ch)) supplied++;
+        if (']⟩〉〉'.includes(ch)) supplied = Math.max(0,supplied-1);
+      }
+    };
     let last = 0;
     for (const {word,index,end} of words) {
       const gap = text.slice(last,index);
+      scan(gap);
+      const printed = text.slice(index,end);
+      uncertain.push(supplied>0 || /[\[\]〈〉⟨⟩〈〉⸌⸍()\u0323]/u.test(printed));
+      scan(printed);
       if (/[.;··!?…]/u.test(gap)) tokens.push('.');
       else if (gap.includes(',')) tokens.push(',');
       positions.push(tokens.length);
       tokens.push(word.normalize('NFC'));
       last = end;
     }
-    passages[id] = {tokens, positions, words:positions.map(i=>tokens[i])};
+    passages[id] = {tokens, positions, uncertain, words:positions.map(i=>tokens[i])};
   }
   for (const {id,greek,aliasOf} of [...data('corpus').fragments,...data('originals').fragments]) {
     if (!aliasOf && greek) add(id,greek);
