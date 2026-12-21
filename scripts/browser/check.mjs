@@ -242,6 +242,18 @@ async function journeys() {
   await links.first().waitFor();
   assert.deepEqual(await links.evaluateAll(list=>list.map(a=>decodeURIComponent(new URL(a.href).pathname))),
     ['/λόγος','/λογόω','/morpho/λόγου']);
+  const reading=p.locator('#lsj-dialog .word-fit');
+  assert.match(await reading.innerText(),/λόγος.*genitive/s);
+  assert.match(await reading.innerText(),/τοῦδ/);
+  assert.equal(await p.locator('.word-excerpt mark').innerText(),'λόγου');
+  await p.locator('[data-lsj-step="1"]').click();
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await p.locator('.word-excerpt mark').innerText(),'τοῦδ’');
+  await p.locator('[data-lsj-step="-1"]').click();
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  await p.locator('#lsj-query').press('Enter');
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.equal(await reading.count(),0,'Free dictionary search has no passage context');
   await p.keyboard.press('Escape');
   await p.waitForFunction(()=>document.activeElement?.dataset.greekWord==='λόγου');
 
@@ -252,6 +264,8 @@ async function journeys() {
   await p.locator('[id="22-B-1"] .original-text .greek-word').first().click();
   await p.locator('[data-analyse]').click();
   await p.locator('.study-list').waitFor();
+  assert.equal(await p.locator('.study-list .word-fit').count(),2);
+  assert.match(await p.locator('.study-list .other-readings').last().textContent(),/λογόω/);
   assert.deepEqual(await p.locator('.study-list .to-morpho').evaluateAll(list=>list.map(a=>decodeURIComponent(new URL(a.href).pathname))),
     ['/morpho/τοῦ','/morpho/λόγου']);
   await p.locator('.grammar-help summary').click();
@@ -261,12 +275,14 @@ async function journeys() {
   await p.locator('[data-save="1"]').click();
   await p.locator('[data-practise]').click();
   await p.locator('[data-practice=reveal]').click();
+  assert.match(await p.locator('.practice-answer .word-fit').innerText(),/genitive/);
   await p.locator('[data-practice=again]').click();
   assert.equal(await p.locator('.practice-prompt mark').innerText(),'λόγου');
   await p.keyboard.press('Escape');
   await p.locator('[data-stop]').click();
   await p.goto(base);
   await p.locator('[data-vocabulary]').click();
+  await p.locator('.study-dialog .word-fit').filter({hasText:'λόγος'}).waitFor();
   await p.locator('.study-source').click();
   await p.locator('[id="22-B-1"].target').waitFor();
 

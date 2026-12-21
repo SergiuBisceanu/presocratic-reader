@@ -10,6 +10,8 @@ Greek word lookups run locally. In the dictionary and the Greek concordance, cho
 
 Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists possible readings in passage order. **Practice** asks you to recall each form in context. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
 
+**In context** gives an AI note tied to a specific occurrence. **Likely here** is an automated grammatical suggestion. Both leave the other dictionary readings available. Words with uncertain letters and free dictionary searches receive no contextual preference.
+
 The homepage cycles through 53 historical artworks across visits. Choose **View artwork** for the complete image and credits. The arrows browse the collection. Background motion follows the device’s reduced-motion setting and can be paused separately.
 
 **X numbers** identify additional quotations and attributed sayings within a chapter. Try [Thales X1](https://sergiubisceanu.github.io/presocratic-reader/read/thales/#11-X-1) or [Heraclitus X1](https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-X-1). The source and context accompany each quotation. These numbers are local to the reader and excluded from DK counts.
@@ -21,6 +23,18 @@ The homepage cycles through 53 historical artworks across visits. Choose **View 
 [Parmenides’ surviving poem](https://sergiubisceanu.github.io/presocratic-reader/read/parmenides/poem/) gathers the twenty DK texts in English and Hermann Diels’s German, with the Greek and Latin witnesses alongside. The [Empedocles papyri](https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/papyri/) present the surviving Strasbourg and Cairo columns with line-aligned English, marked gaps and links to the witnesses. The chapter appendices identify isolated words, separately quoted expressions and disputed attributions. Each note links to the witness or printed edition. The [coverage inventory](https://sergiubisceanu.github.io/presocratic-reader/coverage/#extent) explains the limits of DK and links to later papyrus discoveries. It also records work titles, bibliographic notices and testimony that supplies no identifiable passage. The reader keeps attested quotations, individual words, and passages transmitted indirectly. Every included DK reference has English. Published translations can be compared side by side. AI translations are available only in English. Each has three passage-specific checks and links to its sources. German, French, Italian, Spanish and Portuguese editions are human translations. Where a quotation can be isolated, the original and translation open on the quoted words. **Full source context** restores the preserving author’s account. **Hermann Diels · German** selects his available translations, including excerpts from his other publications. **Diels in print** explains the edition evidence for entries without his German.
 
 [Read the site](https://sergiubisceanu.github.io/presocratic-reader/) · [Texts and licences](site/attribution/index.html) · [Third-party notices](site/licences.txt)
+
+## Greek study data
+
+The site serves a precomputed index. To update it after changing a Greek text, use Python 3.12 with spaCy 3.8.21 and the pinned model data directories listed in [the tagger](scripts/tag-greek.py). The [greCy](https://huggingface.co/latincy/grc_dep_web_sm) and [OdyCy](https://huggingface.co/chcaa/grc_odycy_joint_sm) models run offline. Agreement can still reflect shared training biases.
+
+```sh
+node scripts/greek-passages.mjs | python3 scripts/tag-greek.py /path/to/grecy /path/to/odycy > /tmp/reader-tags.json
+node scripts/build-context.mjs /tmp/reader-tags.json
+node --test scripts/test-context.mjs
+```
+
+The builder checks both predictions against Morpheus. It withholds ambiguous headwords, uncertain case and dialect readings where the morphology is unreliable. The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate.
 
 ## Local preview
 

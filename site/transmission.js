@@ -9,7 +9,9 @@ function reference(passage, entry) {
  if (passage.id.includes('-X-')) return passageReference({id:passage.id, displayReference:value});
  return /^\d+\s/.test(value) ? 'DK ' + value : value || passage.id;
 }
-const norm = value => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+// Treat separators in pasted citations alike, preserving decimal locators.
+const norm = value => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+ .replace(/[’‘]/g, "'").replace(/[,;:·…]|\.{3}/g, ' ');
 const link = (url, label) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 
 export function ancientSourceLink(id, base = import.meta.url) {
@@ -126,7 +128,12 @@ if(typeof document!=='undefined'){
   const params=new URLSearchParams(location.search),source=params.get('source')||'';
   let chapter=params.get('chapter')||'',filtersEdited=false,authors,timer,initializing=false;
   input.value=(params.get('q')||'').slice(0,100);
+  const reset=document.createElement('button');
+  reset.type='button';reset.className='search-reset';reset.textContent='Reset';
+  reset.hidden=!input.value&&!chapter;
+  document.querySelector('.discovery-heading').append(reset);
   function render(save=true){
+   reset.hidden=!input.value&&!select.value;
    const groups=sourceGroups(data,authors,{query:input.value,chapter:select.value,source}),count=new Set(groups.flatMap(s=>s.passages.map(p=>p.id))).size;
    status.textContent=`${groups.length} source${groups.length===1?'':'s'} · ${count.toLocaleString('en-GB')} linked passage${count===1?'':'s'}`;
    directory.innerHTML=sourceDirectoryMarkup(groups,data,authors,!!source||groups.length===1||(input.value.trim()&&count<=12))||'<p class="source-empty">No source records match these filters.</p>';
@@ -142,7 +149,9 @@ if(typeof document!=='undefined'){
     authors=new Map(catalogue.entries.map(a=>[a.dk,a]));
     const chapters=[...new Set(records.sources.flatMap(s=>s.passages.map(p=>p.chapter)))].sort((a,b)=>a-b);
     select.innerHTML='<option value="">All thinkers</option>'+chapters.filter(ch=>authors.has(ch)).map(ch=>`<option value="${ch}">DK ${ch} · ${esc(authors.get(ch).name)}</option>`).join('');
-    select.value=chapter;render(filtersEdited);
+    select.value=chapter;
+    if(select.selectedIndex<0)select.value='';
+    render(filtersEdited);
    } catch {
     status.textContent = 'Filtering is unavailable. Browse the sources below. ';
     const retry = document.createElement('button');
@@ -153,6 +162,11 @@ if(typeof document!=='undefined'){
    } finally {initializing=false;}
   }
   function applyFilters(){if(authors)render();else initialize();}
+  reset.addEventListener('click',()=>{
+   clearTimeout(timer);
+   input.value='';chapter='';select.value='';filtersEdited=true;
+   input.focus();applyFilters();
+  });
   input.addEventListener('input',()=>{filtersEdited=true;clearTimeout(timer);timer=setTimeout(applyFilters,100);});
   select.addEventListener('change',()=>{chapter=select.value;filtersEdited=true;clearTimeout(timer);applyFilters();});
   // Browsing the complete directory needs only the groups already in the HTML.

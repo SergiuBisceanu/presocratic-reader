@@ -40,7 +40,12 @@ export function researchExcerpt(text, matches, radius = 100) {
 if (typeof document !== 'undefined' && document.querySelector('[data-research-page]')) {
   const $ = selector => document.querySelector(selector);
   const form = $('#research-form'), results = $('#research-results'), status = $('#research-status');
+  const queryInput = $('#research-query');
+  const reset = document.createElement('button');
+  reset.type='button';reset.className='search-reset';reset.textContent='Reset';
+  $('.research-heading').append(reset);
   let index, collectionRequest, indexRequest, request = 0, lemmaId = '', offset = 0;
+  let initialChapter = '';
   const readJson = async path => {
     const response = await fetch(new URL(path,import.meta.url));
     if (!response.ok) throw new Error('Concordance data could not load.');
@@ -54,9 +59,11 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       const counts=greekPassageCounts(passages);
       const authors = catalogue.entries.filter(a => counts.has(String(a.dk))).sort((a,b) => a.dk-b.dk);
       const select = $('#research-chapter');
-      const current = select.value || new URLSearchParams(location.search).get('chapter');
+      const current = select.value || initialChapter;
       select.innerHTML = '<option value="">All thinkers</option>' + authors.map(a => `<option value="${a.dk}">DK ${a.dk} · ${esc(a.name)}</option>`).join('');
       if (counts.has(current)) select.value = current;
+      initialChapter='';
+      modeControls();
       return {passages, authors, counts};
     }).catch(error => {collectionRequest=null;throw error;});
   }
@@ -74,15 +81,17 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
   function modeControls() {
     const mode = $('#research-mode').value, grammatical = mode==='lemma'||mode==='surface';
     $('#research-grammar').hidden = !grammatical;
-    const activeFilters=grammarKeys.filter(key=>$('#research-'+key).value).length;
-    $('#research-grammar summary').textContent='Grammatical filters'+(activeFilters?' ('+activeFilters+')':'');
+    const activeFilters=grammarKeys.map(key=>$('#research-'+key)).filter(field=>field.value).map(field=>field.selectedOptions[0].textContent);
+    $('#research-grammar summary').textContent=['Grammatical filters',...activeFilters].join(' · ');
     $('#research-ambiguity-label').hidden = mode!=='lemma';
     $('#research-cross-label').hidden = mode!=='repeated';
+    reset.hidden = !queryInput.value && mode === 'lemma' && !activeFilters.length && !$('#research-chapter').value && !initialChapter && $('#research-ambiguous').checked;
     form.querySelector('button[type=submit]').textContent = mode==='repeated'?'Browse phrases':'Find passages';
     $('#research-query-note').textContent = mode==='repeated' ? 'Enter Greek to narrow the recurring three- and four-word phrases.' : mode==='phrase' ? 'Matches words in order within a sentence. Accents are optional.' : mode==='surface' ? 'Matches the whole written form. Accents are optional.' : 'Includes inflected forms. Accents are optional. Leave blank to filter by grammar.';
   }
   function restoreUrl() {
     const params = new URLSearchParams(location.search);
+    if(!collectionRequest)initialChapter=params.get('chapter')||'';
     $('#research-mode').value = modes.includes(params.get('mode'))?params.get('mode'):'lemma';
     $('#research-query').value = (params.get('q')||'').slice(0,120);
     for(const key of ['chapter',...grammarKeys]){
@@ -130,7 +139,10 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     }
     $('#research-author-counts').innerHTML=found.authors.length>1?'<details class="research-distribution"><summary>Occurrences by thinker ('+found.authors.length+')</summary><div>'+found.authors.map(a=>`<button type="button" data-research-chapter="${a.chapter}">${esc(a.author)} <span>${a.occurrences}</span></button>`).join('')+'</div></details>':'';
     const suggestions=found.error?[]:found.queryCandidates.length>1?found.queryCandidates:!found.results.length&&found.mode==='lemma'?suggestLemmas(index,found.query):[];
-    $('#research-suggestions').innerHTML=suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
+    const words=tokenizeGreek(found.query).length;
+    $('#research-suggestions').innerHTML=found.error && found.mode!=='phrase' && words>1 && words<=12
+      ? '<button type="button" data-research-as-phrase>Search as a phrase →</button>'
+      : suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
     results.innerHTML=found.results.map(hit=>{
       const forms=[...new Map(hit.matches.map(m=>[m.form+'|'+m.lemmas.join(','),m])).values()];
       return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a><span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span></header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches)}</p>${forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(multiple possible dictionary entries)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
@@ -183,14 +195,24 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       results.innerHTML='<button type="button" data-research-retry>Try again</button> · <a href="'+esc(catalogueUrl())+'">Browse thinkers</a>';
     }finally{if(current===request)results.setAttribute('aria-busy','false');}
   }
-  form.addEventListener('submit',event=>{event.preventDefault();offset=0;lemmaId='';run();});
-  form.addEventListener('change',event=>{if(event.target.id==='research-query')return;offset=0;lemmaId='';run();});
+  reset.addEventListener('click',()=>{
+    initialChapter='';form.reset();$('#research-grammar').open=false;
+    offset=0;lemmaId='';queryInput.focus();run();
+  });
+  queryInput.addEventListener('input',()=>{
+    lemmaId='';
+    if(queryInput.value)reset.hidden=false;
+    else {offset=0;run();}
+  });
+  form.addEventListener('submit',event=>{event.preventDefault();offset=0;run();});
+  form.addEventListener('change',event=>{if(event.target.id==='research-query')return;offset=0;if(event.target.id==='research-mode')lemmaId='';run();});
   document.querySelector('[data-research-page]').addEventListener('click',event=>{
     const target=event.target.closest('button');if(!target)return;
     if(target.hasAttribute('data-research-page')){offset=Number(target.dataset.researchPage);run({focus:true});return;}
     if(target.hasAttribute('data-research-chapter')){$('#research-chapter').value=target.dataset.researchChapter;offset=0;run();return;}
     if(target.hasAttribute('data-research-lemma')){lemmaId=target.dataset.researchLemma;$('#research-query').value=target.dataset.headword;offset=0;run();return;}
-    if(target.hasAttribute('data-research-example')){$('#research-query').value=target.dataset.researchExample;$('#research-mode').value='lemma';}
+    if(target.hasAttribute('data-research-as-phrase')){$('#research-mode').value='phrase';queryInput.focus();}
+    else if(target.hasAttribute('data-research-example')){$('#research-query').value=target.dataset.researchExample;$('#research-mode').value='lemma';}
     else if(target.hasAttribute('data-research-phrase')){$('#research-query').value=target.dataset.researchPhrase;$('#research-mode').value='phrase';$('#research-chapter').value='';}
     else if(target.hasAttribute('data-research-repeated')){$('#research-query').value='';$('#research-mode').value='repeated';}
     else if(!target.hasAttribute('data-research-retry'))return;

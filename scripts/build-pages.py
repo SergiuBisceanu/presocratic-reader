@@ -20,7 +20,7 @@ TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'
 
 ROOT_FILES = {'index.html', 'app.js', 'theme.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
               'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'frontispiece.js', 'gallery.css',
-              'study.js', 'study.css', 'practice.js', 'practice.css', 'grammar.js', 'sitemap.xml', 'licences.txt'}
+              'study.js', 'study.css', 'practice.js', 'practice.css', 'grammar.js', 'context.js', 'context.css', 'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
 

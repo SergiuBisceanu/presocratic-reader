@@ -1,5 +1,6 @@
 import {startPractice} from './practice.js';
 import {grammarHelp} from './grammar.js';
+import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, sensesOf} from './context.js';
 
 const key = 'presocratic.vocabulary';
 const word = '.greek-word[data-greek-word]';
@@ -54,17 +55,20 @@ function occurrence(button, scopes) {
     source: sourceOf(button),
     contextBefore: excerpt(range, true),
     contextAfter: excerpt(after, false),
-    uncertain: !!(button.querySelector('.papyrus-brackets') || button.hasAttribute('data-editorial') || /[⸌⸍\u0323]/u.test(button.textContent))
+    anchor: positionOf(button),
+    uncertain: uncertainForm(button)
   };
 }
 
+// A form can play two quite different roles even within a single sentence.
+const wordKey = ({form,anchor}) => anchor ? JSON.stringify([form,anchor.id,anchor.index]) : form;
 export function readVocabulary(json, logeionUrl) {
   const records = new Map();
   try {
     for (const item of JSON.parse(json)) {
       if (typeof item?.form !== 'string' || !logeionUrl(item.form, true)) continue;
       if (!['printed','contextBefore','contextAfter'].every(k => typeof item[k] === 'string')) continue;
-      records.set(item.form, item);
+      records.set(wordKey(item), item);
     }
   } catch { /* Missing or damaged browser data */ }
   return records;
@@ -82,12 +86,12 @@ function vocabulary() {
     refresh,
     get items() { return [...records.values()]; },
     get temporary() { return temporary; },
-    has: form => records.has(form),
+    has: item => records.has(wordKey(item)),
     toggle(item) {
-      if (records.has(item.form)) records.delete(item.form);
+      if (records.has(wordKey(item))) records.delete(wordKey(item));
       else {
-        const {form,printed,contextBefore,contextAfter,uncertain,source} = item;
-        records.set(form, {form,printed,contextBefore,contextAfter,uncertain,source});
+        const {form,printed,contextBefore,contextAfter,uncertain,source,anchor} = item;
+        records.set(wordKey(item), {form,printed,contextBefore,contextAfter,uncertain,source,anchor});
       }
       try { localStorage.setItem(key, JSON.stringify([...records.values()])); }
       catch { temporary = true; }
@@ -95,23 +99,28 @@ function vocabulary() {
   };
 }
 
-export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses = []) {
+export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses = [], fit) {
   const {form,uncertain} = card;
   const entries = result?.entries.filter(entry => entry.entryKind !== 'source-fragment') || [];
   const note = uncertain ? '<p class="study-note">Includes supplied or uncertain letters.</p>' : '';
   const approx = entries.length && result.match === 'folded' ? '<p class="study-note">Approximate accent match.</p>' : '';
   const morpho = logeionUrl(form, true);
   const link = morpho ? `<a class="to-morpho" href="${esc(morpho)}" target="_blank" rel="noopener noreferrer" aria-label="Analyse ${esc(form)} in Morpho (opens in a new tab)">Morpho ↗</a>` : '';
+  if (fit) analyses.push(fit.parse);
   const senses = entries.map(entry => {
     const parses = [...new Set((entry.analyses || []).map(formatAnalysis).filter(Boolean))];
-    analyses.push(...parses);
-    const meanings = (entry.definitions || []).filter(Boolean).slice(0,3).map(esc);
+    if (!fit) analyses.push(...parses);
+    const meanings = sensesOf(entry).slice(0,3).map(esc);
     const lemma = logeionUrl(entry.headword);
     const name = `<span lang="grc">${esc(entry.headword)}</span>`;
     const label = lemma ? `<a href="${esc(lemma)}" target="_blank" rel="noopener noreferrer" aria-label="Look up ${esc(entry.headword)} in Logeion (opens in a new tab)">${name} ↗</a>` : name;
     return `<div class="study-lemma">${label} ${meanings.join(' · ')}</div>` +
       (parses.length ? `<ul>${parses.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '<p class="study-note">No local parse for this headword.</p>');
   }).join('');
+  if (fit) {
+    const matches = senses ? `<details class="other-readings"><summary>LSJ senses and possible forms</summary>${approx}${senses}</details>` : '';
+    return contextMarkup(fit) + link + matches;
+  }
   return link + note + approx + (senses || `<p>${result ? 'No local reading for this form.' : 'The local dictionary could not load.'}</p>`);
 }
 
@@ -137,7 +146,7 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   function renderList(failed = false) {
     content.scrollTop = 0;
     content.innerHTML = `<div class="study-intro">
-      <span>${failed ? 'Dictionary unavailable' : 'Possible parses and selected LSJ senses'}</span>
+      <span>${failed ? 'Dictionary unavailable' : cards.length + (cards.length === 1 ? ' word' : ' words') + ' · Grammar & senses'}</span>
       <button type="button" data-practise>${failed ? 'Try again' : 'Practice'}</button>
       </div>${grammarHelp(cards.flatMap(card => card.analyses))}<ol class="study-list"></ol>`;
     content.querySelector('[data-practise]').onclick = failed ? () => analyse(false) : run;
@@ -163,7 +172,7 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
         } else updateButtons.forEach(update => update());
       };
       function update() {
-        const present = saved.has(card.form);
+        const present = saved.has(card);
         button.textContent = notebook ? 'Remove' : present ? (saved.temporary ? 'This visit ✓' : 'Saved ✓') : 'Save word';
         button.setAttribute('aria-label', button.textContent + ' · ' + card.form);
         if (!notebook) button.setAttribute('aria-pressed', present);
@@ -174,11 +183,12 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     });
   }
   async function analyse(direct) {
-    const data = await load().catch(() => null);
+    const [data,contexts] = await Promise.all([load().catch(() => null),loadContext()]);
     if (!dialog.open) return;
     cards = cards.map(card => {
       const analyses = [];
-      const answer = readingMarkup(card, data && lookupWord(data, card.form), formatAnalysis, logeionUrl, analyses);
+      const fit = contextFor(contexts,card.anchor,card.form,card.uncertain,data);
+      const answer = readingMarkup(card, data && lookupWord(data, card.form), formatAnalysis, logeionUrl, analyses,fit);
       return {...card, answer, analyses};
     });
     if (direct && data) run();
@@ -233,7 +243,7 @@ export function bindStudy(tools) {
     if (tip) {
       tip.innerHTML = `<button type="button" data-study-toggle aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Study Greek</button>
-        <span>Tap a word to look it up or select a phrase.</span>`;
+        <span>Tap a word for grammar and meanings.</span>`;
     }
     nav.insertAdjacentHTML('beforeend','<button type="button" data-vocabulary aria-haspopup="dialog" hidden></button>');
     refresh();
@@ -262,7 +272,7 @@ export function bindStudy(tools) {
       button.setAttribute('aria-pressed',active);
     }
     const hint = main.querySelector('.dictionary-tip span');
-    if (hint) hint.textContent = active ? 'Select words, then analyse or practice.' : 'Tap a word to look it up or select a phrase.';
+    if (hint) hint.textContent = active ? 'Select words, then analyse or practice.' : 'Tap a word for grammar and meanings.';
   }
   function clearWords() {
     for (const button of chosen) button.removeAttribute('aria-pressed');
@@ -300,19 +310,29 @@ export function bindStudy(tools) {
   }
   function dictionaryActions(nav, button) {
     nav.querySelector('.study-dictionary')?.remove();
+    nav.querySelector('.word-excerpt')?.remove();
     if (!button?.matches(word) || !main.contains(button)) return;
     const controls = document.createElement('div');
     controls.className = 'study-dictionary';
     controls.innerHTML = '<button type="button" data-add>Select more words</button><button type="button" data-keep></button>';
     nav.append(controls);
     const keep = controls.querySelector('[data-keep]');
-    const form = button.dataset.greekWord.normalize('NFC');
+    const item = occurrence(button,scopes);
+    if (item.contextBefore.trim() || item.contextAfter.trim()) {
+      const line = document.createElement('p');
+      line.className = 'word-excerpt';
+      line.lang = 'grc';
+      const mark = document.createElement('mark');
+      mark.textContent = item.printed;
+      line.append(item.contextBefore,mark,item.contextAfter);
+      nav.append(line);
+    }
     const update = () => {
-      keep.textContent = saved.has(form) ? saved.temporary ? 'Saved for this visit' : 'Saved ✓' : 'Save word';
-      keep.setAttribute('aria-pressed',saved.has(form));
+      keep.textContent = saved.has(item) ? saved.temporary ? 'Saved for this visit' : 'Saved ✓' : 'Save word';
+      keep.setAttribute('aria-pressed',saved.has(item));
     };
     update();
-    keep.onclick = () => { saved.toggle(occurrence(button,scopes)); refresh(); update(); };
+    keep.onclick = () => { saved.toggle(item); refresh(); update(); };
     controls.querySelector('[data-add]').onclick = () => {
       dialog.close();
       button.focus({preventScroll:true});

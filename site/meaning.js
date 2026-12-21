@@ -42,10 +42,15 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
  const $=selector=>document.querySelector(selector),form=$('#meaning-form'),input=$('#meaning-query'),status=$('#meaning-status'),results=$('#meaning-results'),progress=$('#meaning-progress');
  const supported=supportsMeaningSearch();
  let worker,requestId=0,currentQuery='';
+ const reset=document.createElement('button');
+ reset.type='button';reset.className='search-reset';reset.textContent='Reset';
+ reset.hidden=true;
+ $('.discovery-heading').append(reset);
  function remember(search) {
   try { history.replaceState({...history.state, meaningSearch:search},''); } catch { /* History storage is optional. */ }
  }
  function showResult(result) {
+  reset.hidden=false;
   progress.hidden=true;results.setAttribute('aria-busy','false');form.querySelector('button[type=submit]').textContent='Find matches';
   status.textContent=result.status==='zero'||!result.matches?.length?'No close English match.':`${result.matches.length} possible match${result.matches.length===1?'':'es'}`;
   results.innerHTML=meaningResults(result);
@@ -69,6 +74,7 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
  }
  function search(){
   if(!supported){showUnsupported();return;}
+  reset.hidden=false;
   const query=input.value.trim();requestId++;remember(null);
   const greek=greekSearchLink(query);
   if(greek||!usableMeaningQuery(query)){
@@ -82,6 +88,20 @@ if(typeof document!=='undefined'&&document.querySelector('[data-meaning-page]'))
   try{getWorker().postMessage({type:'search',requestId,query});}catch{worker?.terminate();worker=null;showError();}
  }
  form.addEventListener('submit',event=>{event.preventDefault();search();});
+ input.addEventListener('input',()=>{reset.hidden=!input.value&&!status.textContent;});
+ input.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&(event.metaKey||event.ctrlKey)&&!event.isComposing){
+   event.preventDefault();form.requestSubmit();
+  }
+ });
+ reset.addEventListener('click',()=>{
+  requestId++;remember(null);
+  if(!progress.hidden){worker?.terminate();worker=null;}
+  progress.hidden=true;results.setAttribute('aria-busy','false');
+  form.querySelector('button[type=submit]').textContent='Find matches';
+  results.replaceChildren();status.textContent='';input.value='';currentQuery='';
+  reset.hidden=true;input.focus();
+ });
  document.querySelector('[data-meaning-page]').addEventListener('click',event=>{
   const example=event.target.closest('[data-meaning-example]');if(example){input.value=example.dataset.meaningExample;search();}
   if(event.target.closest('[data-meaning-retry]')){if(!input.value.trim())input.value=currentQuery;search();}

@@ -157,10 +157,28 @@ function bindCatalogue(){
  if(!input)return;
  const items=$$('.thinker-list .thinker'),context=$('#catalogue-context'),defaultText=context.textContent;
  const authors=new Map(), contributors=new Map(), searchTerms=new Map(items.map(item=>[item,norm(item.textContent)]));
+ const fallback=document.createElement('button');
+ fallback.className='catalogue-fallback';
+ fallback.type='button';
+ fallback.hidden=true;
+ fallback.textContent='Search fragments →';
+ fallback.onclick=()=>{
+  openSearch();
+  $('#search-scope').value='all';
+  $('#global-search').value=input.value.trim();
+  renderSearch($('#global-search').value);
+ };
+ context.after(fallback);
+ input.placeholder='Name or DK number';
+ input.setAttribute('aria-label','Find a thinker by name or DK number');
+ input.setAttribute('aria-controls','catalogue-entries');
+ input.enterKeyHint='go';
+ const numbers=new Map(items.map(item=>[item,Number(item.querySelector('.thinker-number')?.textContent.match(/\d+/)?.[0])]));
  function filter(){
   const query=norm(input.value).trim();let count=0;
+  const dk=query.match(/^(?:dk\s*)?0*(\d{1,2})$/)?.[1];
   for(const item of items){
-   const matches=searchTerms.get(item).includes(query);
+   const matches=dk ? numbers.get(item)===Number(dk) : searchTerms.get(item).includes(query);
    if(contributors.has(item)){
     const match=Object.entries(contributors.get(item)).find(([name])=>norm(name)===query);
     item.hash=match ? match[1] : '';
@@ -168,9 +186,31 @@ function bindCatalogue(){
    item.closest('li').hidden=!matches;
    if(matches)count++;
   }
-  context.textContent=query?(count?`${count} of ${items.length} chapters`:'No matching thinkers.') : defaultText;
+  fallback.hidden=!!count;
+  const ref=!count && parseReference(query,[...authors.values()],a=>briefs[a.dk]?.[0]);
+  context.textContent=query?(count?`${count} of ${items.length} chapters`:ref?'Passage reference':'No matching thinkers.') : defaultText;
  }
  input.disabled=false;input.addEventListener('input',filter);
+ input.addEventListener('keydown',event=>{
+  if(event.isComposing || event.altKey || event.ctrlKey || event.metaKey)return;
+  const first=items.find(item=>!item.closest('li').hidden);
+  if(event.key==='ArrowDown' || (event.key==='Enter' && input.value.trim())){
+   event.preventDefault();
+   const target=first||fallback;
+   if(event.key==='Enter' && !items.some(item=>item!==first && !item.closest('li').hidden))target.click();
+   else target.focus();
+  }else if(event.key==='Escape'){
+   event.preventDefault();input.value='';filter();
+  }
+ });
+ $('#catalogue-entries').addEventListener('keydown',event=>{
+  if(!['ArrowDown','ArrowUp','Escape'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey)return;
+  const visible=items.filter(item=>!item.closest('li').hidden), index=visible.indexOf(event.target);
+  if(index<0)return;
+  event.preventDefault();
+  if(event.key==='Escape' || (!index && event.key==='ArrowUp'))input.focus();
+  else visible[index+(event.key==='ArrowDown'?1:-1)]?.focus();
+ });
  context.setAttribute('aria-live','polite');
  loadCatalogue().then(catalogue=>{
   for(const author of catalogue.entries)authors.set(author.slug,author);
@@ -458,7 +498,7 @@ function chapterAppendices(sections) {
  const links = sections.filter(section => section.key !== 'main').map(({label, members}) =>
   `<a href="#${esc(members[0].id)}">${label} (${members.length})</a>`
  );
- return links.length ? '<nav class="chapter-appendices" aria-label="Chapter appendices">' + links.join('') + '</nav>' : '';
+ return links.length ? '<button class="appendices-toggle" aria-expanded="false" aria-controls="chapter-appendices">More in this chapter</button><nav class="chapter-appendices" id="chapter-appendices" aria-label="Chapter appendices">' + links.join('') + '</nav>' : '';
 }
 function contributorLinks(a) {
  if(!a.contributors)return '';
@@ -499,6 +539,8 @@ function renderReader(a,id){
  const n=state.currentFragments.length,b=briefs[a.dk]||[],art=artworkFigure(a);const choices=getFragments(a.dk).length&&getOriginals(a.dk).length?`<select class="edition-select" id="edition-select" aria-label="Text edition"><option value="parallel" ${state.currentEdition==='parallel'?'selected':''}>Reading collection</option><option value="original" ${state.currentEdition==='original'?'selected':''}>Diels 1922</option></select>`:'';
  $('#main').innerHTML=`<div class="reader-layout">${sidebar(a)}<div class="reader-body view-${state.prefs.view||'both'}"><section class="reader-intro ${art?'with-art':''}"><div class="reader-heading"><div class="reader-title-line"><h1>${esc(a.name)}</h1>${b[0]?`<span class="author-greek" lang="grc">${esc(b[0])}</span>`:''}<span class="eyebrow">DK ${a.dk}</span></div>${art&&b[2]?`<p class="reader-summary">${esc(b[2])}</p>`:''}${contributorLinks(a)}<div class="coverage-line">${chapterExtentLinks(a)}${choices}<a href="/sources/?chapter=${a.dk}">Ancient sources</a><button data-action="chapter-translations" aria-haspopup="dialog">Translations</button></div>${resumeLink(a,id)}${chapterAppendices(sections)}</div>${art}</section>${n?'<p class="dictionary-tip">Select a Greek or Latin word to look it up.</p>'+readerContent(a,sections):emptyAuthor(a)}</div></div>`;
  $('#site-footer').innerHTML=footer();applyPreferences();bindReader();
+ const appendices=$('.appendices-toggle');
+ if(appendices)appendices.onclick=()=>appendices.setAttribute('aria-expanded',appendices.getAttribute('aria-expanded')!=='true');
  if(n){const target=id&&state.currentFragments.find(f=>f.id===id)?id:null;document.fonts.ready.then(()=>{requestAnimationFrame(()=>{if(renderId!==state.renderId||state.currentAuthor?.dk!==a.dk)return;if(target){openLinkedPassage(target)}else window.scrollTo(0,0);observeFragments()})})}else{window.scrollTo(0,0);$('.reading-location').textContent=''}
 }
 function readerContent(a,sections){const fs=state.currentFragments;return `<div class="reader-toolbar"><button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button><div class="view-switch" role="group" aria-label="Reading language"><button data-view="both" aria-pressed="${state.prefs.view==='both'}"  aria-label="Side by side"><span class="desktop-label">Side by side</span><span class="mobile-label">Both</span></button><button data-view="greek" aria-pressed="${state.prefs.view==='greek'}">Original</button><button data-view="english" aria-pressed="${state.prefs.view==='english'}" >Translation</button></div><div class="reading-options"><select id="fragment-jump" aria-label="Jump to fragment"><option value="">Jump to…</option>${fs.map(f=>`<option value="${esc(f.id)}">${esc(passageReference(f))}</option>`).join('')}</select><div class="font-buttons"><button data-action="smaller" aria-label="Decrease text size" title="Smaller type">A−</button><button data-action="larger" aria-label="Increase text size" title="Larger type">A+</button></div><button class="icon focus-toggle" data-action="focus" aria-label="Toggle focused reading" aria-pressed="${!!state.prefs.focus}" title="Focused reading">${icons.focus}</button><details class="reader-tools-menu"><summary aria-label="Reading tools" title="Reading tools">•••</summary><div class="reader-tools-panel">${chapterLanguageMenu(fs)}${a.sourceLabel?.startsWith('Freeman,')?`<a href="${esc(a.sourceUrl)}" rel="external">Freeman’s English chapter ↗</a>`:''}<button data-action="coverage">Editions &amp; coverage</button>${chapterFigureControl(fs)}<a href="/find/">Find a saying</a><a href="/concordance/">Greek concordance</a><button data-action="dictionary">Greek dictionary</button><button data-action="study" data-study-toggle aria-pressed="false">Study Greek</button><button data-action="print">Print / save PDF</button><button data-action="help">Reading guide</button><button data-action="reader-top">Back to the top</button></div></details></div></div><div class="column-heads"><span>${state.currentEdition==='original'?'Original text · Diels 1922':'Original text'}</span><span>Translation</span></div><div class="fragments">${chapterCards(sections)}</div>${readerEnd(a)}`}
@@ -713,7 +755,8 @@ function help(){openInfo('Reading guide',`
  <h3>Read and compare</h3><p>Choose an edition beside the passage. In <strong>Reading tools</strong>, select a language, Hermann Diels or AI English for the chapter. Passages without that option keep their current translation. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
  <h3>Find a passage</h3><p>Search by wording, thinker or reference. The <a href="/concordance/" data-close-dialog>Greek concordance</a> finds inflected forms. <a href="/find/" data-close-dialog>Find a saying</a> matches an English paraphrase.</p>
  <h3>Look up a word</h3><p>Select a Greek or Latin word. Logeion compares dictionaries and Morpho analyses the selected form. Both open in a new tab. Greek words also show LSJ senses here.</p><p>Tab to the original, move with ← or → and press Enter.</p>
- <h3>Study Greek</h3><p>Drag across a phrase, or choose <strong>Study Greek</strong> and tap individual words. Use <strong>Analyse</strong> for possible grammatical readings and <strong>Practice</strong> to recall each form in context. Saved words stay in this browser.</p>
+ <h3>Study Greek</h3><p>Drag across a phrase, or choose <strong>Study Greek</strong> and tap individual words. <strong>In context</strong> explains a reading in this passage. <strong>Likely here</strong> is an automated suggestion. If neither appears, compare the possible forms. <a href="/attribution/#dictionary" data-close-dialog>How readings are chosen</a></p>
+ <p>Save a word to keep this occurrence in your browser. Use <strong>Practice</strong> to recall its grammar in context.</p>
  <h3>Keep a passage</h3><p>Bookmarks stay in this browser. Share a link to the selected edition or copy the text with its citation. Print from <strong>Reading tools</strong>.</p>
  <label><input id="single-key-shortcuts" type="checkbox" ${state.prefs.singleKeyShortcuts?'checked':''}> Enable single-key shortcuts (/, J, K)</label>
  <table class="source-table"><tr><th>Shortcut</th><th>Action</th></tr><tr><td>/ or Ctrl/⌘ K</td><td>Search</td></tr><tr><td>J / K</td><td>Next / previous fragment</td></tr><tr><td>Esc</td><td>Close dialog</td></tr></table>`)}
