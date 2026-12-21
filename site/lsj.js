@@ -239,7 +239,6 @@ if(typeof document!=='undefined'){
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
     return;
    }
-   if(fit?.entryId)result.entries.sort((a,b)=>Number(b.entryId===fit.entryId)-Number(a.entryId===fit.entryId));
    const note=unmatched?'These LSJ entries are for other headwords.':supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
     (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{

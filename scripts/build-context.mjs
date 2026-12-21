@@ -55,12 +55,17 @@ for (const [id,index,form,headword,parse,reason,homonym] of notes) {
   const {words,picks} = passages[id];
   assert.equal(words[index],form,id + ' ' + index);
   assert.notEqual(typeof picks[index]?.[2], 'string', 'Duplicate note');
-  if (homonym) assert.equal(dict.entries[homonym].headword.normalize('NFC'),headword);
+  const supplementalId = homonym && !dict.entries[homonym] ? homonym : undefined;
   const entries = dict.forms[form]?.filter(x=>dict.entries[x.entryId].headword.normalize('NFC') === headword) || [];
-  if (!entries.length && !homonym) supplement(headword);
+  if (supplementalId || (!entries.length && !homonym)) supplement(headword);
+  if (homonym) {
+    const entry = dict.entries[homonym] || supplements[headword]?.find(e=>e.entryId===homonym);
+    assert.equal(entry?.headword.normalize('NFC'),headword,id+' '+index+' '+homonym);
+  }
+  // Keep the lemma readable by clients without the supplemental homonym field.
   const key = homonym || (entries.length === 1 ? entries[0].entryId : headword);
   if (!tags.includes(parse)) tags.push(parse);
-  picks[index] = [key,tags.indexOf(parse),reason];
+  picks[index] = supplementalId ? [headword,tags.indexOf(parse),reason,supplementalId] : [key,tags.indexOf(parse),reason];
 }
 for (const [id,{words,picks}] of Object.entries(passages)) {
   if (!picks.some(Boolean)) { delete passages[id]; continue; }
