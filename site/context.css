@@ -1,0 +1,48 @@
+@media screen {
+  .word-fit {
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+    border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 13px 17px; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .fit-label, .fit-reading {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 12px;
+    font: 13px/1.6 var(--sans);
+  }
+  .fit-label { justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .fit-label strong { color: var(--accent); font-weight: 600; letter-spacing: .085em; text-transform: uppercase; }
+  .fit-reading { margin-top: 3px; }
+  .fit-reading b { font: 23px/1.4 var(--greek); }
+  .word-fit p { margin: 6px 0 0; font: 19px/1.43 var(--serif); text-wrap: pretty; }
+  .study-dialog .word-fit { margin-block: 4px; }
+  .study-dialog .other-readings { margin: 0; }
+  .study-dialog .other-readings summary { padding: 12px 0; font: 13px/1.6 var(--sans); color: var(--accent); cursor: pointer; }
+  .study-dialog .other-readings[open] summary { padding-bottom: 5px; }
+  .other-readings summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .lsj-dialog .lsj-content .word-fit ~ .logeion-tools { margin-top: 0; }
+  .lsj-dialog .lsj-content .grammar-help { margin-top: 2px; border-bottom: 1px solid var(--rule); }
+  .lsj-dialog .lsj-word-nav { gap: 4px 10px; padding-block: 7px 4px; }
+  .lsj-dialog .word-excerpt {
+    grid-column: 1/-1; margin: 0; padding: 3px 0 10px; font: 19px/1.6 var(--greek);
+    text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .word-excerpt mark { color: var(--ink); background: var(--hover); border-radius: 3px; box-shadow: 0 0 0 2px var(--hover); }
+  .lsj-dialog .lsj-word-nav > button { border-radius: 7px; }
+  .lsj-dialog .lsj-heading { padding-block: 14px 10px; }
+  .lsj-dialog .lsj-search { padding-bottom: 12px; }
+  .lsj-dialog .lsj-search :is(input,button) { border-radius: 7px; }
+  .lsj-dialog .lsj-heading, .study-dialog .study-header { background: var(--surface); }
+  .lsj-dialog .lsj-search { background: var(--surface); }
+  .lsj-dialog .lsj-search input { background: var(--paper); }
+  .lsj-dialog .lsj-content { padding-top: 14px; }
+  .lsj-dialog .lsj-content .lsj-analysis summary { padding-block: 10px; }
+  .lsj-dialog .lsj-analysis { margin-block: 4px; }
+  .lsj-dialog .lsj-senses li::marker { color: var(--muted); font-size: .75em; }
+}
+@media screen and (max-width: 520px) {
+  .word-fit { padding: 11px 12px; }
+  .fit-reading { gap: 2px 9px; }
+  .lsj-dialog .lsj-word-nav { padding-inline: 14px; }
+  .lsj-dialog .lsj-heading { padding-block: 10px 6px; }
+  .word-fit p { font-size: 18px; }
+  .study-dialog .other-readings summary { line-height: 1.45; }
+}

@@ -1,5 +1,7 @@
 // Historical LSJ excerpts and build-time morphological analyses, served locally.
 import {bindStudy} from './study.js';
+import {grammarHelp} from './grammar.js';
+import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, sensesOf} from './context.js';
 // Dataset provenance and licences are recorded in data/lsj.json and the credits.
 export const greekTokens = text => [...text.matchAll(/(?=\p{L})\p{Script=Greek}(?:(?=\p{L})\p{Script=Greek}|\p{M})*(?:[’'᾽᾿ʼ])?/gu)];
 export const foldGreek = text => text.replace(/[’᾽᾿ʼ]/g,"'").normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/ς/g,'σ').normalize('NFC').trim();
@@ -85,7 +87,7 @@ export function papyrusForm(text) {
 }
 export function definitionMarkup(entry){
  if(entry.entryKind==='source-fragment')return '<p>This source record is a fragment of another dictionary article, not a separate word definition. Follow the source link for context.</p>';
- const definitions=(entry.definitions||[]).filter(Boolean);
+ const definitions=sensesOf(entry);
  return definitions.length?`<ul class="lsj-senses">${definitions.map(definition=>`<li>${escapeHtml(definition)}</li>`).join('')}</ul>`:'<p>This entry has no short definition. Follow the source link for the complete article.</p>';
 }
 export function setWordTabStop(word){
@@ -174,8 +176,8 @@ if(typeof document!=='undefined'){
   const passageWords=()=>origin?.matches(wordButtons)&&origin.isConnected?[...origin.closest(scopes).querySelectorAll(wordButtons)]:[];
   const updateWordNav=()=>{
    const words=passageWords(),at=words.indexOf(origin);
-   study.dictionaryActions(wordNav, origin);
-   wordNav.hidden=at<0 || (lastFull && origin.dataset.greekWord!==title.textContent);
+   study.dictionaryActions(wordNav, lastFull ? null : origin);
+   wordNav.hidden=at<0 || lastFull;
    if(at<0)return;
    wordNav.querySelector('.lsj-word-position').textContent=`Word ${at+1} of ${words.length}`;
    for(const button of wordNav.querySelectorAll('[data-lsj-step]')){
@@ -215,15 +217,17 @@ if(typeof document!=='undefined'){
    if(!entries.size)throw new Error('Dictionary entry unavailable');
    return {word,match:found.match,entries:[...entries.values()]};
   };
-  const render=(result,uncertain)=>{
+  const render=(result,uncertain,fit)=>{
    const headwords=result.entries.filter(e=>e.entryKind!=='source-fragment').map(e=>e.headword);
-   const tools=logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
+   const tools=contextMarkup(fit)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
    if(!result.entries.length){
     const suggestions=result.suggestions||[];
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
     return;
    }
-   const note=result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?'Several headwords are possible.':'';
+   if(fit?.entryId)result.entries.sort((a,b)=>Number(b.entryId===fit.entryId)-Number(a.entryId===fit.entryId));
+   const note=result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
+    (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];
     return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(concordanceLink(entry.headword))}">Find in the fragments →</a></section>`;
@@ -239,7 +243,9 @@ if(typeof document!=='undefined'){
    content.innerHTML='<p class="lsj-status" role="status">Opening LSJ…</p>';content.setAttribute('aria-busy','true');
    updateWordNav();openDialog();
    try{
-    const data=await load();let result=lookupWord(data,word);
+    const anchor=!full && origin?.dataset.greekWord===word ? positionOf(origin) : null;
+    const [data,contexts]=await Promise.all([load(),anchor?loadContext():null]);
+    let result=lookupWord(data,word);
     // An approximate hit can point to an unrelated word. The full index
     // distinguishes e.g. ποῦ (where?) from που (somewhere).
     if(full||result.match!=='exact'){
@@ -250,9 +256,8 @@ if(typeof document!=='undefined'){
      }catch(error){if(!result.entries.length)throw error;}
     }
     if(request!==activeRequest||!dialog.open)return;
-    const uncertain=origin?.dataset.greekWord===word &&
-     (origin.querySelector('.papyrus-brackets') || origin.hasAttribute('data-editorial') || /[⸌⸍\u0323]/u.test(origin.textContent));
-    render(result,uncertain);
+    const uncertain=!full && origin?.dataset.greekWord===word && uncertainForm(origin);
+    render(result,uncertain,contextFor(contexts,anchor,word,uncertain,data));
    }
    catch{if(request===activeRequest)content.innerHTML=logeionTools(word)+'<p class="lsj-status" role="status">The local dictionary could not load.</p><button class="lsj-retry" type="button">Try again</button>';}
    finally{if(request===activeRequest)content.setAttribute('aria-busy','false');}
@@ -294,10 +299,19 @@ if(typeof document!=='undefined'){
    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('button,a,script,style,.source-label,sup'))nodes.push(walker.currentNode);
    let hasTabStop=!!scope.querySelector(':is(.greek-word,.latin-word)[tabindex="0"]');
+   // A restoration may span several words and even several lines.
+   let supplied=0;
+   const scan=text=>{
+    for(const ch of text){
+     if('[⟨〈〈'.includes(ch))supplied++;
+     if(']⟩〉〉'.includes(ch))supplied=Math.max(0,supplied-1);
+    }
+   };
    for(const node of nodes){
     // Philolaus 44 B6 contains Greek and Latin paragraphs in one passage.
     const latin=node.parentElement.closest('[lang]')?.lang==='la';
-    const text=node.nodeValue,matches=readingWords(text,latin);if(!matches.length)continue;
+    const text=node.nodeValue,matches=readingWords(text,latin);if(!matches.length){scan(text);continue;}
+    let scanned=0;
     const fragment=document.createDocumentFragment();let cursor=0;
     for(const {word,index,end} of matches){
      const before=text.slice(cursor,index);
@@ -305,7 +319,8 @@ if(typeof document!=='undefined'){
      const closing=text.slice(end).match(/^[.,;:!?··…’)”»〉⟩〉\]\}]+/u)?.[0] || '';
      fragment.append(document.createTextNode(before.slice(0,before.length-opening.length)));
      const button=wordButton(word,!hasTabStop,latin);button.textContent=text.slice(index,end);hasTabStop=true;
-     if(/[\[\]〈〉⟨⟩〈〉]/u.test(opening+button.textContent+closing) || /[()]/u.test(button.textContent))button.dataset.editorial='';
+     scan(text.slice(scanned,index));scanned=index;
+     if(supplied || /[\[\]〈〉⟨⟩〈〉]/u.test(opening+button.textContent+closing) || /[()]/u.test(button.textContent))button.dataset.editorial='';
      if(opening || closing){
       const unit=document.createElement('span');
       unit.className='word-unit';
@@ -314,6 +329,7 @@ if(typeof document!=='undefined'){
      }else fragment.append(button);
      cursor=end+closing.length;
     }
+    scan(text.slice(scanned));
     fragment.append(document.createTextNode(text.slice(cursor)));node.replaceWith(fragment);
    }
   }
