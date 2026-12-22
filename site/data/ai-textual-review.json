@@ -30074,7 +30074,7 @@
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-b-4#edition-36-B-4-en-ai-reader-36-b-4",
       "qualification": "The comparative reading follows Diels. The first man’s name comes from outside the four verses.",
-      "contextOriginalSha256": "266cdab85740131c01377b6eb0d692da2cef62762c5dba6553460ad692a490f1",
+      "contextOriginalSha256": "9375f5204036ff091906b33c45f93def51ac67ef32104fff7e37a04d45ba1f96",
       "comparison": {
         "translator": "Charles Duke Yonge",
         "edition": "Diogenes Laertius, The Lives and Opinions of Eminent Philosophers, translated C. D. Yonge (1853; G. Bell and Sons stereotype reprint, 1915).",
@@ -30087,7 +30087,7 @@
       ],
       "finding": "The life enjoyed after death is now explicitly a source of joy for the soul.",
       "reviewedOn": "2026-12-15",
-      "originalSha256": "d7116ba15cf8ab76f0431be057703d29db6ba3cbf58d67180ff6880a862b28ba",
+      "originalSha256": "512d7afdba292d16b2c79c497e11f0092b874b6783f9be40c4d07a69c8ee8ba2",
       "translationSha256": "9ef857441ea54a151b829008feb54a135a03881f484decc07d81b8ed94779f10",
       "lineReview": [
         {
@@ -30107,8 +30107,8 @@
         },
         {
           "start": 128,
-          "incipit": "ἀνθρώπων γνώμας ἴδε",
-          "finding": "The comparison extends to all other men and concerns insight."
+          "incipit": "ἀνθρώπων γνώμας ἤιδεε",
+          "finding": "Diels prints ἤιδεε on p. 222, line 31. The pluperfect means “knew”. The rendering “saw more clearly” expresses intellectual insight, with γνώμας shared by both verbs."
         }
       ]
     },

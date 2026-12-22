@@ -100,6 +100,7 @@ function vocabulary() {
 }
 
 export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses = [], fit) {
+  if (fit?.caution) return contextMarkup(fit);
   const {form,uncertain} = card;
   const entries = entriesFor(result?.entries.filter(entry => entry.entryKind !== 'source-fragment') || [],fit);
   const note = uncertain ? '<p class="study-note">Includes supplied or uncertain letters.</p>' : '';
@@ -110,7 +111,7 @@ export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses
   const senses = entries.map(entry => {
     const parses = [...new Set((entry.analyses || []).map(formatAnalysis).filter(Boolean))];
     if (!fit) analyses.push(...parses);
-    const meanings = sensesOf(entry).slice(0,3).map(esc);
+    const meanings = sensesOf(entry,fit).slice(0,3).map(esc);
     const lemma = logeionUrl(entry.headword);
     const name = `<span lang="grc">${esc(entry.headword)}</span>`;
     const label = lemma ? `<a href="${esc(lemma)}" target="_blank" rel="noopener noreferrer" aria-label="Look up ${esc(entry.headword)} in Logeion (opens in a new tab)">${name} ↗</a>` : name;
@@ -159,7 +160,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     action.onclick = failed ? () => analyse(practice) : run;
     if (!failed && !cards.some(card=>card.ready)) {
       action.hidden=true;
-      content.querySelector('.study-intro span').textContent='No local answers for these words. Try Morpho.';
+      content.querySelector('.study-intro span').textContent=cards.some(card=>card.caution)
+        ? 'No secure readings to practise.' : 'No local answers for these words. Try Morpho.';
     }
     const list = content.querySelector('ol');
     const updateButtons = [];
@@ -201,9 +203,10 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
       const fit = contextFor(contexts,card.anchor,card.form,card.uncertain,data);
       const result=data && lookupWord(data, card.form);
       const answer = readingMarkup(card,result,formatAnalysis,logeionUrl,analyses,fit);
-      const ready=!!analyses.length || !!result?.entries.some(entry=>
-        entry.entryKind!=='source-fragment' && sensesOf(entry).length);
-      return {...card, answer, analyses,ready};
+      const caution=!!fit?.caution;
+      const ready=!caution && (analyses.length>0 || !!result?.entries.some(entry=>
+        entry.entryKind!=='source-fragment' && sensesOf(entry).length));
+      return {...card, answer, analyses,ready,caution};
     });
     if (direct && cards.some(card=>card.ready)) run();
     else renderList(!data);

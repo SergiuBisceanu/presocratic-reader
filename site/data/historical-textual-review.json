@@ -31307,8 +31307,8 @@
       "passage": "36-B-4",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/#36-B-4",
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/222/mode/1up",
-      "originalSha256": "d7116ba15cf8ab76f0431be057703d29db6ba3cbf58d67180ff6880a862b28ba",
-      "finding": "Diogenes quotes two different poems on Pherecydes. Only the second is Ion’s. Diels preserves its final conditional more closely than Yonge, Zévort or Ortiz y Sanz.",
+      "originalSha256": "512d7afdba292d16b2c79c497e11f0092b874b6783f9be40c4d07a69c8ee8ba2",
+      "finding": "Diogenes quotes two different poems on Pherecydes. Only the second is Ion’s. Diels preserves its final conditional more closely than Yonge, Zévort or Ortiz y Sanz. The final line follows ἤιδεε in Diels, p. 222, line 31.",
       "witnesses": [
         {
           "citation": "Diogenes Laertius 1.119–120",
@@ -31358,7 +31358,7 @@
           "translationSha256": "ccdc5e79d64b5657b7517fb70e447cab420fdcac8f0eca6ada4574d28cee7013"
         }
       ],
-      "contextOriginalSha256": "266cdab85740131c01377b6eb0d692da2cef62762c5dba6553460ad692a490f1"
+      "contextOriginalSha256": "9375f5204036ff091906b33c45f93def51ac67ef32104fff7e37a04d45ba1f96"
     },
     {
       "passage": "37-B-6",

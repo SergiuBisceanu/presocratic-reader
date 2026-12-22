@@ -9,6 +9,16 @@ const topics = [
   ['vocative', 3, 'Someone or something is being addressed directly.'],
   ['dual', 3, 'A form for two. Look for a pair in the passage.'],
   ['article', 3, 'Look for a noun or adjective with the same case, number and gender. An article can also introduce a whole phrase.'],
+  ['relative', 0, 'Look back for the noun the pronoun refers to. Its case usually depends on the work it does in its own clause.'],
+  ['interrogative', 0, 'Introduces a direct or indirect question. Compare τίς “who?” with indefinite τις “someone”.'],
+  ['indefinite', 0, 'Leaves a person or thing unspecified. Compare τις “someone” with τίς “who?”.'],
+  ['reflexive', 0, 'Refers back to the subject. Look for who acts and who is affected.'],
+  ['enclitic', 0, 'Leans on the preceding word for its accent. That word may gain a second accent.'],
+  ['crasis', 0, 'Two words have fused. For instance, κἀγώ combines καί and ἐγώ.'],
+  ['conjunction', 0, 'Connects words or clauses. Look for the two parts it links.'],
+  ['conditional conjunction', 0, 'Introduces a condition. Find the clause that tells you what follows if the condition holds.'],
+  ['negative particle', 0, 'Find what the negative rules out. It can affect a single word or a whole clause.'],
+  ['impersonal', 0, 'Often followed by an infinitive. With δεῖ, the infinitive gives the necessary action and an accusative can name who must act.'],
   ['preposition', 24, 'Find its object. The case of the object can change the sense of the preposition.'],
   ['particle', 0, 'A short word can signal a contrast, a connection or a shift of emphasis. Check the preceding clause.'],
   ['adverb', 64, 'Which action or quality does it modify?'],
@@ -28,6 +38,7 @@ const topics = [
   ['aorist', 10, 'Views an action as a whole. In the indicative it usually refers to the past.'],
   ['future', 10, 'Often points to what will happen or what someone intends.'],
   ['perfect', 12, 'Look for a state resulting from an earlier action.'],
+  ['future perfect', 0, 'Looks ahead to a state that will result from an earlier action.'],
   ['pluperfect', 12, 'Look for a state that already held at some point in the past.']
 ];
 

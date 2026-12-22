@@ -12,7 +12,7 @@ Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Ana
 
 Choose **Practice** from a selection or the saved list. Recall the headword and its role in the passage. Reveal the answer and grade yourself with **Again** (←) or **Got it** (→). A missed word comes back at the end of the queue. You can finish early or repeat just the words you missed. Words without a local answer stay in the list with a link to Morpho. A round lasts until you close it.
 
-**In context** gives an AI note tied to one occurrence. **Likely here** gives an automated reading, often with a clue from the syntax. Follow underlined Greek in the dictionary to inspect a related word, then use the back arrow to return. Other readings remain available. Uncertain letters and free searches receive no contextual preference.
+**In context** explains one occurrence. Follow underlined Greek to inspect a related word, then use the back arrow to return. **Uncertain text** explains why a damaged or disputed sequence cannot be parsed securely. These notes are AI-generated. Practice skips unresolved sequences. Free searches retain the dictionary order.
 
 The homepage cycles through 53 historical artworks across visits. Choose **View artwork** for the complete image and credits. The arrows browse the collection. Background motion follows the device’s reduced-motion setting and can be paused separately.
 
@@ -42,6 +42,8 @@ node --test scripts/test-context.mjs
 The builder checks three analyses against local Morpheus forms. A [second pass](scripts/review-greek.mjs) tests the same models with selected elisions expanded before vowels, acute accents in place of graves and subscript iota on two forms of the article. The lookup and the text retain the printed form. Each pass uses the same word positions. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Unstable suggestions may lose the explanation or be withheld entirely. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake.
 
 The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate. When one explanation covers a construction, give its consecutive words the same explanation and their own individual parses. The dictionary links these words under **Read together** for groups of two to six. Keep separate explanations across gaps and sentence boundaries. Check spelling, local syntax and the parallel translations before choosing a reading. Record material alternatives in the note when the evidence is inconclusive.
+
+[Textual cautions](scripts/greek-cautions.json) use the same positions and spelling. Reserve these for disputed readings or damaged sequences without a secure parse. A caution and an analysis cannot share a position. The reader shows the caution and Practice omits it.
 
 ## Local preview
 

@@ -85,9 +85,9 @@ export function papyrusForm(text) {
  const form=text.replace(/[\[\]⸌⸍\u0323]/gu,'').replace(/[,.;·]$/u,'');
  return form && greekTokens(form)[0]?.[0]===form ? form.normalize('NFC') : '';
 }
-export function definitionMarkup(entry){
+export function definitionMarkup(entry,fit){
  if(entry.entryKind==='source-fragment')return '<p>This source record is a fragment of another dictionary article, not a separate word definition. Follow the source link for context.</p>';
- const definitions=sensesOf(entry);
+ const definitions=sensesOf(entry,fit);
  return definitions.length?`<ul class="lsj-senses">${definitions.map(definition=>`<li>${escapeHtml(definition)}</li>`).join('')}</ul>`:'<p>This entry has no short definition. Follow the source link for the complete article.</p>';
 }
 export function setWordTabStop(word){
@@ -226,14 +226,20 @@ if(typeof document!=='undefined'){
    return {word,match:found.match,entries:[...entries.values()]};
   };
   const render=(result,uncertain,fit)=>{
+   if(fit?.caution){
+    content.innerHTML=contextMarkup(fit)+logeionTools(result.word,[]);
+    return;
+   }
    const entries=entriesFor(result.entries,fit);
    const supplemented=entries.length>result.entries.length;
    result={...result,entries};
    const headwords=result.entries.filter(e=>e.entryKind!=='source-fragment').map(e=>e.headword);
    // A proper name and a common noun may share a spelling. A match for
    // the printed form alone need not define the lemma in the passage.
-   const unmatched=fit?.reason && !headwords.some(h=>h.normalize('NFC')===fit.headword.normalize('NFC'));
-   const tools=contextMarkup(fit,true)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,unmatched?[fit.headword]:headwords)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
+   const unmatched=fit?.reason && !entries.some(e=>e.entryId===fit.entryId ||
+     e.headword.normalize('NFC')===fit.headword.normalize('NFC'));
+   const links=unmatched?[fit.headword]:fit?.reason?[fit.headword,...headwords]:headwords;
+   const tools=contextMarkup(fit,true)+(fit?grammarHelp([fit.parse]):'')+logeionTools(result.word,links)+(uncertain?'<p class="lsj-match-note">This reading includes supplied or uncertain letters.</p>':'');
    if(!result.entries.length){
     const suggestions=result.suggestions||[];
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
@@ -243,7 +249,7 @@ if(typeof document!=='undefined'){
     (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];
-    return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(concordanceLink(entry.headword))}">Find in the fragments →</a></section>`;
+    return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry,fit)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(concordanceLink(entry.headword))}">Find in the fragments →</a></section>`;
    }).join('');
   };
   const show=async(word,{full=false,latin=false}={})=>{
@@ -259,10 +265,12 @@ if(typeof document!=='undefined'){
    try{
     const anchor=!full && origin?.dataset.greekWord===word ? positionOf(origin) : null;
     const [data,contexts]=await Promise.all([load(),anchor?loadContext():null]);
+    const uncertain=!full && origin?.dataset.greekWord===word && uncertainForm(origin);
+    const fit=contextFor(contexts,anchor,word,uncertain,data);
     let result=lookupWord(data,word);
     // An approximate hit can point to an unrelated word. The full index
     // distinguishes e.g. ποῦ (where?) from που (somewhere).
-    if(full||result.match!=='exact'){
+    if(!fit?.caution && (full||result.match!=='exact')){
      try{
       const dictionary=await loadIndex(),found=findHeadwords(dictionary,word);
       if(found.records.length&&(found.match==='headword'||!result.entries.length||result.match!=='exact'))result=combineLookups(result,await readHeadwords(dictionary,found,word));
@@ -270,8 +278,7 @@ if(typeof document!=='undefined'){
      }catch(error){if(!result.entries.length)throw error;}
     }
     if(request!==activeRequest||!dialog.open)return;
-    const uncertain=!full && origin?.dataset.greekWord===word && uncertainForm(origin);
-    render(result,uncertain,contextFor(contexts,anchor,word,uncertain,data));
+    render(result,uncertain,fit);
    }
    catch{if(request===activeRequest)content.innerHTML=logeionTools(word)+'<p class="lsj-status" role="status">The local dictionary could not load.</p><button class="lsj-retry" type="button">Try again</button>';}
    finally{if(request===activeRequest)content.setAttribute('aria-busy','false');}
