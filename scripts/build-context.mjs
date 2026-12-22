@@ -11,11 +11,34 @@ assert.ok(process.argv[3],'Supply the comparison run after the original analyses
 const comparison = read(process.argv[3]);
 assert.deepEqual(comparison.models,models);
 const notes = read(new URL('./greek-notes.json',import.meta.url));
+const cautions = read(new URL('./greek-cautions.json',import.meta.url));
 const tags = [], passages = {}, source = greekPassages();
 // A headword identified in a passage note can be absent from the form
 // index. Include its exact LSJ record without changing the form elsewhere.
 const index = read(new URL('../site/data/lsj-index.json',import.meta.url));
+// LSJ sometimes uses one article for two accents, or marks vowel length
+// where the reader does not. Do not fold accents globally (e.g. ποτέ / πότε).
+const articleFor = new Map([
+  ['τίς','n104051'], ['ὅτι','n75695'], ['πῇ','n82863'], ['ἰχθύς','n51498'],
+  ['ἀποθνῄσκω','n12641'], ['αὐτίκα','n17595'], ['δόξα','n28002'],
+  ['σφαῖρα','n101560'], ['εὔνοια','n44552'], ['τόλμα','n104224'], ['μέχρι','n67281'],
+  ['πειθώ','n80328'], ['μοῦσα','n68876'], ['Κούρητες','n59456'], ['Εὐβουλεύς','n43517'],
+  ['βουκόλος','n20563'], ['φυσιολόγος','n112716'], ['Ἑστία','n42983']
+]);
+
 const supplements = {}, shards = new Map();
+const indexed = new Map();
+for (const [lemma,records] of Object.entries(index.headwords)) {
+  for (const record of records) indexed.set(record.entryId,{...record,lemma});
+}
+for (const [headword,id] of articleFor) {
+  const record=indexed.get(id);
+  assert.ok(record,headword+' '+id);
+  supplement(record.lemma);
+  const entry=supplements[record.lemma].find(e=>e.entryId===id);
+  assert.ok(entry,headword+' '+id);
+  supplements[headword]=[entry];
+}
 function supplement(headword) {
   if (Object.hasOwn(supplements,headword)) return;
   const records = index.headwords[headword];
@@ -55,7 +78,7 @@ for (const [id,index,form,headword,parse,reason,homonym] of notes) {
   const {words,picks} = passages[id];
   assert.equal(words[index],form,id + ' ' + index);
   assert.notEqual(typeof picks[index]?.[2], 'string', 'Duplicate note');
-  const supplementalId = homonym && !dict.entries[homonym] ? homonym : undefined;
+  const supplementalId = homonym ? (dict.entries[homonym] ? undefined : homonym) : articleFor.get(headword);
   const entries = dict.forms[form]?.filter(x=>dict.entries[x.entryId].headword.normalize('NFC') === headword) || [];
   if (supplementalId || (!entries.length && !homonym)) supplement(headword);
   if (homonym) {
@@ -67,8 +90,19 @@ for (const [id,index,form,headword,parse,reason,homonym] of notes) {
   if (!tags.includes(parse)) tags.push(parse);
   picks[index] = supplementalId ? [headword,tags.indexOf(parse),reason,supplementalId] : [key,tags.indexOf(parse),reason];
 }
-for (const [id,{words,picks}] of Object.entries(passages)) {
-  if (!picks.some(Boolean)) { delete passages[id]; continue; }
+// A damaged sequence may be worth explaining even when it cannot be parsed.
+// Keep it out of the analysis table, including any guess from a tagger.
+for (const [id,i,form,reason] of cautions) {
+  const passage = passages[id];
+  assert.equal(passage.words[i],form,id+' '+i);
+  assert.equal(source[id].uncertain[i],false);
+  assert.notEqual(typeof passage.picks[i]?.[2],'string');
+  assert.ok(reason.trim() && !passage.cautions?.[i]);
+  passage.picks[i] = null;
+  (passage.cautions ??= {})[i] = reason;
+}
+for (const [id,{words,picks,cautions}] of Object.entries(passages)) {
+  if (!cautions && !picks.some(Boolean)) { delete passages[id]; continue; }
   picks.forEach((v,i)=>{
     if (v && typeof v[2] !== 'string') {
       automatic++;

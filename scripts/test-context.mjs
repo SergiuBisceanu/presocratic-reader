@@ -167,16 +167,88 @@ test('Shared neuter endings alone do not decide case', () => {
   }
 });
 
-test('Each newly completed chapter has a passage note at every unmasked word', () => {
+test('Each unmasked position has a reading or a textual caution, never both', () => {
+  const cautions=read('./greek-cautions.json');
+  const expected=new Map(cautions.map(([id,i,w,text])=>[id+' '+i,[w,text]]));
+  assert.equal(expected.size,cautions.length);
   for (const [id,{words,uncertain}] of Object.entries(greekPassages())) {
-    if (!/^(10|31|58|68|73|75|82|84|85|87|88|89)-/.test(id)) continue;
     for (const [index,form] of words.entries()) {
       if (uncertain[index]) continue;
       const fit=at(id,index);
-      assert.ok(fit?.reason?.trim(),id+' '+index+' '+form);
+      const position=id+' '+index;
+      if (fit?.caution) {
+        assert.deepEqual(expected.get(position),[form,fit.caution]);
+        expected.delete(position);
+        assert.equal(data.passages[id].picks[index],null);
+        assert.equal(fit.parse,undefined);
+      } else {
+        assert.ok(fit?.reason?.trim(),position+' '+form);
+        assert.ok(fit.parse && fit.headword,position);
+      }
       assert.equal(fit.hint,undefined);
     }
   }
+  assert.equal(expected.size,0);
+});
+
+test('A damaged sequence cannot produce a dictionary answer in Practice', () => {
+  const fit=at('1-B-23',34), form='ου';
+  const result=lookupWord(dictionary,form);
+  assert.ok(result.entries.length,'The spelling otherwise gets a misleading match');
+  assert.deepEqual(entriesFor(result.entries,fit),[]);
+  const analyses=[];
+  const html=readingMarkup({form},result,formatAnalysis,logeionUrl,analyses,fit);
+  assert.match(html,/Uncertain text.*AI note/s);
+  assert.doesNotMatch(html,/fit-reading|study-lemma|Morpho|data-fit-peer/);
+  assert.deepEqual(analyses,[]);
+  assert.match(at('23-B-44a',0).caution,/disputed/);
+  assert.match(at('60-B-1a',22).caution,/corrupt/);
+  assert.equal(contextFor(data,{...anchor('1-B-23',34),before:'other'},form,false,dictionary),undefined);
+  assert.equal(contextFor(data,anchor('1-B-23',34),form,true,dictionary),undefined);
+});
+
+test('Every explicitly chosen dictionary article is available first, even for an unindexed spelling', () => {
+  const results=new Map();
+  for (const [id,index,form] of notes) {
+    const fit=at(id,index);
+    if (!fit.entryId) continue;
+    if (!results.has(form)) results.set(form,lookupWord(dictionary,form).entries);
+    const entries=entriesFor(results.get(form),fit);
+    assert.equal(entries[0].entryId,fit.entryId,id+' '+index+' '+form);
+    assert.equal(new Set(entries.map(e=>e.entryId)).size,entries.length);
+  }
+});
+
+test('Contested verbs, elision and dialect retain the evidence for the reading', () => {
+  const ion=at('36-B-4',24);
+  assert.equal(ion.words[24],'ἤιδεε');
+  assert.equal(ion.headword,'οἶδα');
+  assert.match(ion.parse,/pluperfect/);
+  assert.match(at('68-B-32',3).parse,/^perfect · indicative/);
+  assert.match(at('58-X-5',17).parse,/subjunctive/);
+  assert.match(at('31-B-98',13).parse,/participle.*dative/);
+  assert.match(at('44-B-4',7).parse,/indicative.*plural/);
+  assert.match(at('84-B-9',98).parse,/accusative · plural/);
+  assert.match(at('cairo-i-13',0).reason,/εἰμί/);
+  assert.match(at('strasbourg-a-i-8',11).parse,/future/);
+  assert.equal(at('strasbourg-a-ii-24',2).entryId,'n100766');
+  assert.equal(at('strasbourg-d-f-5',1).entryId,'n75695');
+});
+
+test('LSJ spelling conventions preserve interrogative accents and distinct homonyms', () => {
+  const fit=at('82-B-11a',646);
+  assert.equal(fit.headword,'τίς');
+  const article=entriesFor([],fit)[0];
+  assert.equal(article.headword,'τις');
+  assert.equal(sensesOf(article,fit)[0],'who? what?');
+  assert.match(sensesOf(article)[0],/any one/);
+  assert.equal(at('22-B-120',10).entryId,'n76022');
+  assert.equal(entriesFor([],at('1-B-23',87))[0].headword,'βουκόλος');
+  assert.equal(entriesFor([],at('75-B-2',187))[0].headword,'φυσιολόγος');
+  assert.equal(at('68-B-223',3).entryId,'n114619');
+  assert.equal(sensesOf(entriesFor([],at('31-B-84',7))[0])[0],'lamp');
+  assert.match(sensesOf(entriesFor([],at('22-B-91',15))[0])[0],/away/);
+  assert.match(sensesOf(entriesFor([],at('22-B-34',8))[0])[0],/absent/);
 });
 
 test('Passage-specific dictionary senses also lead on study cards, without changing free lookup', () => {
