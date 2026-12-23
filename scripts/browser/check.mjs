@@ -5,11 +5,31 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright-core';
-import {preferredEdition, readingForOption, translationReadingText} from '../../site/reader-edition.js';
+import {editionForLanguage, passageReference, preferredEdition, readerSearchFields, readingForOption, translationReadingText} from '../../site/reader-edition.js';
 
 const root = resolve(process.argv[2] || '_site');
 const read = file => readFileSync(join(root,file),'utf8');
 const data = file => JSON.parse(read('data/'+file+'.json'));
+// The lightweight register must return the same excerpts, editions and
+// citations as the chapter reader for every searchable field.
+function checkSearchProjection(){
+  const original=data('corpus').fragments.filter(f=>!f.aliasOf);
+  const compact=data('word-search').fragments;
+  assert.deepEqual(compact.map(f=>f.id),original.map(f=>f.id));
+  const signature=fragment=>({
+    label:passageReference(fragment), aliases:fragment.aliases, speaker:fragment.speaker,
+    preferred:preferredEdition(fragment)?.id,
+    choices:['en','human','ai','diels','de','fr','it','pt','es'].map(code=>editionForLanguage(fragment,code)?.id),
+    options:fragment.translations.map(option=>{
+      const f=readingForOption(fragment,option);
+      return [option.id,option.aliases,option.language,readerSearchFields(fragment,option,f),
+        f.translator,f.translationEdition,f.englishCredit,f.partialTranslation,f.translationForm,
+        f.fallbackTranslation?.translator,f.fallbackTranslation?.edition,f.fallbackTranslation?.partial];
+    })
+  });
+  for (const [i,row] of compact.entries())assert.deepEqual(signature(row),signature(original[i]),row.id);
+}
+checkSearchProjection();
 const base = read('index.html').match(/<link rel="canonical" href="([^"]+)"/)[1];
 const files = new Set(readdirSync(root,{recursive:true}));
 const pages = [...files].filter(f=>f.endsWith('index.html')).map(f=>f.slice(0,-10));
@@ -352,12 +372,42 @@ async function journeys() {
   await p.locator('.research-hit mark').filter({hasText:'δικα[ιοσ]ύνη'}).first().waitFor();
 
   // A transient failure must leave the page, the query and the retry usable.
-  await p.route('**/data/corpus.json',route=>route.abort(),{times:1});
+  await p.route('**/data/word-search.json',route=>route.abort(),{times:1});
   await p.keyboard.press('Control+k');
   await p.locator('#global-search').fill('Heraclitus fr. 50');
   await p.locator('[data-action=retry-search]').click();
   await p.locator('#search-results [data-fragment-id="22-B-50"]').waitFor();
   assert.equal(await p.locator('#global-search').inputValue(),'Heraclitus fr. 50');
+  await p.locator('#global-search').fill('foremost among the foremost');
+  await p.locator('#search-results [data-fragment-id="82-B-11a"]').click();
+  await p.waitForFunction(()=>CSS.highlights.has('reader-match'));
+  const visible=await p.evaluate(()=>{
+    const range=[...CSS.highlights.get('reader-match')][0];
+    const rect=range.getBoundingClientRect();
+    return rect.top>document.querySelector('.reader-toolbar').getBoundingClientRect().bottom
+      && rect.bottom<document.querySelector('.reading-position').getBoundingClientRect().top
+      && range.toString()==='foremost among the foremost';
+  });
+  assert.ok(visible,'A match in a long speech should open at the highlighted words');
+  await p.goto(base+'concordance/?context=1&chapter=22&q='+encodeURIComponent('λόγος'));
+  const firstHit=p.locator('.research-hit').first();
+  await firstHit.locator('.occurrence-notes').waitFor();
+  await firstHit.locator('summary').click();
+  await firstHit.locator('.occurrence-notes details a').first().click();
+  const match=p.locator('.matched-word');
+  await match.waitFor();
+  assert.equal(await match.textContent(),'λόγον','The second use should open at its own position');
+  await match.click();
+  await p.locator('#lsj-content .lsj-concordance[href*="context=1"]').first().waitFor();
+  await p.keyboard.press('Escape');
+  await p.locator('[data-view=greek]').click();
+  await jump(p,'22-B-50');
+  const atFifty=p.locator('[id="22-B-50"]');
+  const pick=atFifty.locator('[data-translation-select]');
+  const options=await pick.locator('option').evaluateAll(nodes=>nodes.map(node=>node.value));
+  const chosen=await pick.inputValue();
+  await pick.selectOption(options.find(id=>id!==chosen));
+  assert.ok(await atFifty.locator('.translation-text').isVisible(),'Choosing a translation should reveal it');
   await ctx.close();
   console.log('Resume, bookmarks, editions, sources, keyboard, word lookup and search recovery passed');
 }

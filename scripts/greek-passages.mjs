@@ -2,6 +2,7 @@
 // only within the exact sequence in its original-text column.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {editorialMask} from '../site/context.js';
 import {readingWords, papyrusForm} from '../site/lsj.js';
 
 const read = path => readFileSync(new URL('../site/' + path, import.meta.url), 'utf8');
@@ -13,21 +14,10 @@ export function greekPassages() {
       ? [...text.matchAll(/\S+/gu)].map(({0:token,index}) => ({word:papyrusForm(token), index, end:index+token.length})).filter(t=>t.word)
       : readingWords(text);
     if (!words.length) return;
-    const tokens = [], positions = [], uncertain = [];
-    let supplied = 0;
-    const scan = text => {
-      for (const ch of text) {
-        if ('[⟨〈〈'.includes(ch)) supplied++;
-        if (']⟩〉〉'.includes(ch)) supplied = Math.max(0,supplied-1);
-      }
-    };
+    const tokens = [], positions = [], uncertain = editorialMask(text, words);
     let last = 0;
     for (const {word,index,end} of words) {
       const gap = text.slice(last,index);
-      scan(gap);
-      const printed = text.slice(index,end);
-      uncertain.push(supplied>0 || /[\[\]〈〉⟨⟩〈〉⸌⸍()\u0323]/u.test(printed));
-      scan(printed);
       if (/[.;··!?…]/u.test(gap)) tokens.push('.');
       else if (gap.includes(',')) tokens.push(',');
       positions.push(tokens.length);

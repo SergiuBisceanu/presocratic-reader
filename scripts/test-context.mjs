@@ -335,6 +335,37 @@ test('A passage-specific headword preserves the printed form and the free lookup
   assert.equal(at('21-B-24',0).entryId,'n75858');
 });
 
+test('Read together preserves each form’s role in a contrast', () => {
+  const accuser=at('82-B-11',346);
+  const blame=at('82-B-11',344);
+  assert.equal(accuser.headword,blame.headword);
+  assert.match(accuser.parse,/participle · middle/);
+  assert.match(blame.parse,/infinitive · passive/);
+  assert.deepEqual(accuser.group,[345,346]);
+  assert.deepEqual(blame.group,[343,344]);
+  assert.match(contextMarkup(accuser,true),/data-fit-peer="344"/);
+  assert.deepEqual(at('82-B-11',442).group,[439,440,441,442,443,444]);
+  assert.deepEqual(at('82-B-11',448).group,[448,449,450]);
+  for (const i of [143,155,168,181,196]) {
+    const negation=at('87-B-44',i);
+    assert.equal(negation.headword,'οὐ');
+    assert.equal(negation.parse,'negative particle');
+  }
+});
+
+test('Passage readings respect lexical variants and the actual order of the Greek', () => {
+  const owner=at('88-B-15',21);
+  assert.equal(owner.entryId,'n80113');
+  assert.match(owner.reason,/possessor/);
+  assert.match(entriesFor([],owner)[0].definitions[0],/possessor/);
+  assert.equal(at('31-B-112',19).entryId,'n11760');
+  assert.equal(at('29-B-3',44).entryId,'n11761');
+  assert.match(at('68-B-11',0).reason,/comes first.*ἰδέαι/);
+  assert.match(at('68-B-11',45).parse,/dative/);
+  assert.deepEqual(at('68-B-11',45).group,[43,44,45]);
+  for (const i of [64,69]) assert.match(at('23-B-2',i).parse,/third person · singular/);
+});
+
 test('Vocabulary preserves distinct occurrences and can still read older cards', () => {
   const item = {form:'καὶ',printed:'καὶ',contextBefore:'',contextAfter:''};
   const cards = [item,...[9,13,9].map(index=>({...item,anchor:anchor('22-B-1',index)}))];

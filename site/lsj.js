@@ -94,8 +94,10 @@ export function setWordTabStop(word){
  const scope=word.closest(scopes);if(!scope)return;
  for(const item of scope.querySelectorAll(wordButtons))item.tabIndex=item===word?0:-1;
 }
-export function concordanceLink(headword,baseUrl=import.meta.url){
- const url=new URL('./concordance/',baseUrl);url.searchParams.set('mode','lemma');url.searchParams.set('q',headword);return url.href;
+export function concordanceLink(headword,baseUrl=import.meta.url,contextual=false){
+ const url=new URL('./concordance/',baseUrl);url.searchParams.set('mode','lemma');url.searchParams.set('q',headword);
+ if(contextual)url.searchParams.set('context','1');
+ return url.href;
 }
 
 export function findHeadwords(index,word){
@@ -245,11 +247,13 @@ if(typeof document!=='undefined'){
     content.innerHTML=tools+'<p class="lsj-status" role="status">No LSJ match. Try a headword or its first letters.</p>'+(suggestions.length?`<div class="lsj-suggestions"><p>Headwords beginning with these letters</p><div>${suggestions.map(word=>`<button type="button" lang="grc" data-lsj-lemma="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join('')}</div></div>`:'');
     return;
    }
-   const note=unmatched?'These LSJ entries are for other headwords.':supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
+    const note=unmatched?'These LSJ entries are for other headwords.':supplemented?'Headword from the passage note shown first.':result.match==='folded'?'Approximate accent match.':new Set(headwords).size>1?
     (fit?.entryId?'Best match first. Other headwords follow.':'Several headwords are possible.'):'';
    content.innerHTML=tools+`<p class="${note?'lsj-match-note':'visually-hidden'}" role="status">${note||'Selected LSJ senses'}</p>`+result.entries.map(entry=>{
     const analyses=[...new Set((entry.analyses||[]).map(formatAnalysis).filter(Boolean))];
-    return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry,fit)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(concordanceLink(entry.headword))}">Find in the fragments →</a></section>`;
+    const contextual=fit?.reason&&(entry.entryId===fit.entryId||entry.headword.normalize('NFC')===fit.headword.normalize('NFC'));
+    const matches=concordanceLink(contextual?fit.headword:entry.headword,import.meta.url,contextual);
+    return `<section class="lsj-entry"><h3 lang="grc">${escapeHtml(entry.headword)}</h3>${definitionMarkup(entry,fit)}${analyses.length?`<details class="lsj-analysis"><summary>Possible grammatical forms</summary><ul>${analyses.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></details>`:''}<a class="lsj-source" href="${escapeHtml(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">Full LSJ entry ↗</a><a class="lsj-concordance" href="${escapeHtml(matches)}">Find in the fragments →</a></section>`;
    }).join('');
   };
   const show=async(word,{full=false,latin=false}={})=>{

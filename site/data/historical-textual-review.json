@@ -1264,7 +1264,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/pherecydes/#7-B-2",
       "sourceEdition": "https://archive.org/details/diefragmentederv02dieluoft/page/202/mode/1up",
       "originalSha256": "2469f5b2bed257842daaa4c25d4bb7744259e83cf655931a3b415db599493c66",
-      "finding": "The canonical Greek selects Zas weaving Earth, Ogenus and its dwellings into the cloak. Losacco also translates this segment in a much longer passage; the full version should remain available.",
+      "finding": "Zas embroiders earth, Ogenus and its dwellings on the cloak. The Italian reading isolates this clause in the wedding papyrus. Both columns remain available in the full printed translation.",
       "witnesses": [
         {
           "citation": "Clement of Alexandria, Stromata, 6.2.9",
@@ -1299,8 +1299,9 @@
           "edition": "it-9d53079472fc240f",
           "language": "it",
           "source": "https://archive.org/details/LosaccoIntroduzioneStoriaFilosofiaGreca/page/n212/mode/1up",
-          "translationSha256": "365457dcf97c2ba5ff291e44a901228d4c546223ea9bd6f2a808e200b1da1e88",
-          "editionOriginalSha256": "2c7f113861cda33e882c76ef9cbad96083b94f4c428dad21613cbf17b6909c49"
+          "translationSha256": "e5e68132d0e501a7cfeb53f87cd4c460757925b1081358219f75719aab04487d",
+          "editionOriginalSha256": "2c7f113861cda33e882c76ef9cbad96083b94f4c428dad21613cbf17b6909c49",
+          "contextTranslationSha256": "365457dcf97c2ba5ff291e44a901228d4c546223ea9bd6f2a808e200b1da1e88"
         },
         {
           "edition": "de-hermann-diels-7-b-2",
@@ -1604,7 +1605,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaximander/#12-B-2",
       "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/13/mode/1up",
       "originalSha256": "0bd392d9965258ee5a1d09dc042e0c66d0e7225bf11a550ab2b2c54c54342dc7",
-      "finding": "Hippolytus’ demonstrative depends on the surrounding description of the unlimited. Burnet and Preysing supply reporting context; Tannery excerpts only the two adjectives.",
+      "finding": "Hippolytus’ demonstrative depends on the surrounding description of the unlimited. The introduction in Burnet remains in the full printed translation.",
       "witnesses": [
         {
           "citation": "Hippolytus, Refutation of All Heresies, 1.6.1",
@@ -1621,7 +1622,7 @@
           "edition": "en-09c77d3d7edd169d",
           "language": "en",
           "source": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/6/7/0/9/67097/67097-h/67097-h.htm#sec13",
-          "translationSha256": "6e240b3ad372ddbae308a356068ea0204639df3a2f18c95223a6f7a5c165894c",
+          "translationSha256": "f047aa7b14d103053a5b7a9e84978ac8022b0fff19a917b6980bec0c3efb2583",
           "lineReview": [
             {
               "start": 0,
@@ -1629,7 +1630,8 @@
               "finding": "“This” is the subject of both eternal and ageless. Preysing supplies its referent in his German."
             }
           ],
-          "lineReviewFinding": "“This” is the subject of both eternal and ageless. Preysing supplies its referent in his German."
+          "lineReviewFinding": "“This” is the subject of both eternal and ageless. Preysing supplies its referent in his German.",
+          "contextTranslationSha256": "6e240b3ad372ddbae308a356068ea0204639df3a2f18c95223a6f7a5c165894c"
         },
         {
           "edition": "de-konrad-preysing-12-b-2",
@@ -4061,7 +4063,7 @@
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-13",
       "sourceEdition": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/0189b9c8d8d1f148133f2f0af309b4ee90ea4332/data/tlg0555/tlg004/tlg0555.tlg004.perseus-grc2.xml",
       "originalSha256": "103c8a9562ef93a1ddf9fc9fe750fa86eb10a15daca539dac681e4687567e677",
-      "finding": "The Greek comparison names swine, mud and clean water. The shorter Diels and French translate another witness; the Italian includes an admonition to a well-born man.",
+      "finding": "The Greek comparison names swine, mud and clean water. The shorter readings translate the pleasure in mud. The admonition to a well-born man in Bodrero appears with the full source.",
       "witnesses": [
         {
           "citation": "Athen. V p. 178F",
@@ -4110,8 +4112,9 @@
           "edition": "it-f9af8ab495b46",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/117/mode/1up",
-          "translationSha256": "97c1d7220553b844305280d3280f650734e62e51f6c15f72a7583b0ddce45eba",
-          "editionOriginalSha256": "d3e12ad2de248c6bc90adec46c15f93970b3b8bff42ccd3b76e3c5718941f0dd"
+          "translationSha256": "6709e6707b38d3d9b456b566e87fc3a1030213dcea108350760e9614d51a79a5",
+          "editionOriginalSha256": "d3e12ad2de248c6bc90adec46c15f93970b3b8bff42ccd3b76e3c5718941f0dd",
+          "contextTranslationSha256": "97c1d7220553b844305280d3280f650734e62e51f6c15f72a7583b0ddce45eba"
         }
       ],
       "contextOriginalSha256": "bfebf7e21bdc6f511cdbd0b5029a89e8269819bacade0548f78fdb0ca24cef99"
@@ -7963,7 +7966,8 @@
           "edition": "it-8c7b635656097",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/142/mode/1up",
-          "translationSha256": "31b7409509db7160946eafd1312fec8bb9cc0772469a217e8a6a03ef8266d77b"
+          "translationSha256": "c564b8343419416fce835e99fe133b854904a22a981651e34fa186c2062e683d",
+          "contextTranslationSha256": "31b7409509db7160946eafd1312fec8bb9cc0772469a217e8a6a03ef8266d77b"
         }
       ]
     },
@@ -8183,7 +8187,8 @@
           "edition": "it-784df68225892",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/143/mode/1up",
-          "translationSha256": "4653cdbcc9ae6c685cfcfd953db271ecbfde843675cdf212093837bc3722aca6"
+          "translationSha256": "8a94cd58b3d50984b21a56c7c2169aca904cba76fa323e0d624a7b363a7aaf81",
+          "contextTranslationSha256": "4653cdbcc9ae6c685cfcfd953db271ecbfde843675cdf212093837bc3722aca6"
         }
       ]
     },
@@ -10096,7 +10101,8 @@
           "edition": "it-b7e626f4f8bbd",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/153/mode/1up",
-          "translationSha256": "47c1d0d96fbb298951f7d5af75db356d0e72bb1c4b3deb4cc791b1d20321357d"
+          "translationSha256": "9a7bcd5a7d312ec449bc3d0de534f532d4173cadf2c008f587d391b48c5bb223",
+          "contextTranslationSha256": "47c1d0d96fbb298951f7d5af75db356d0e72bb1c4b3deb4cc791b1d20321357d"
         }
       ]
     },
@@ -32910,7 +32916,8 @@
           "edition": "fr-8571b683d51bb",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n283/mode/1up",
-          "translationSha256": "e20595e644b2766ae1110321f2c3a0916cd9bdfad85b85e10ea4008ece0af56b"
+          "translationSha256": "d739352e8e47e7c23d8fa7d81b18c831fe86be7f365de84d215e25c3f7a35255",
+          "contextTranslationSha256": "e20595e644b2766ae1110321f2c3a0916cd9bdfad85b85e10ea4008ece0af56b"
         }
       ]
     },
@@ -35989,7 +35996,8 @@
           "edition": "de-hermann-diels-59-b-22",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/410/mode/1up",
-          "translationSha256": "f2d63da13b3faada057f654ca701c0225b6f2f83bb3822c18e2b797bc3b10f43"
+          "translationSha256": "e7d184e1d8b59a90057fbd281530797746da4282581542267bc8cd68fab1d5c6",
+          "contextTranslationSha256": "f2d63da13b3faada057f654ca701c0225b6f2f83bb3822c18e2b797bc3b10f43"
         },
         {
           "edition": "fr-b1bcf4aefef1d",
@@ -39024,13 +39032,15 @@
           "edition": "fr-173a3029c0f85",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Vies_et_doctrines_des_philosophes_de_l%E2%80%99Antiquit%C3%A9/Livre_IX#209",
-          "translationSha256": "0f0806f30a236e0c3c7e55cc19b1d5c44d6b674ec31d45833919cb925af4508a"
+          "translationSha256": "f72cbf947490cff9a5c984df804752229d49fe7944237c06fa2c4ef628c10d60",
+          "contextTranslationSha256": "0f0806f30a236e0c3c7e55cc19b1d5c44d6b674ec31d45833919cb925af4508a"
         },
         {
           "edition": "es-1b65ee96b6c8d",
           "language": "es",
           "source": "https://archive.org/details/BRes1401312/page/n257/mode/1up",
-          "translationSha256": "4660b579b5f69a47be51936764dff56a148a9e2f8b17ac21f7695094b2517cf7"
+          "translationSha256": "ee37a457be5c423a47462e50ecd3fdb14db319ce65835133621b02c756071f61",
+          "contextTranslationSha256": "4660b579b5f69a47be51936764dff56a148a9e2f8b17ac21f7695094b2517cf7"
         },
         {
           "edition": "en-c-d-yonge-68-b-116",
@@ -45952,7 +45962,7 @@
             {
               "start": 110,
               "incipit": "πολλῶν κεκλῆσθαι βούλεται πάτωρ δόμοις.",
-              "finding": "He wants the reputation of fathering wealth in his house. Wodhull gives “founder of a wealthy house.”"
+              "finding": "Wodhull gives “founder of a wealthy house”. The text printed here has πάτωρ, “possessor”, with the genitive χρημάτων πολλῶν."
             },
             {
               "start": 150,
@@ -49401,7 +49411,8 @@
           "edition": "fr-3735b4499162b477",
           "language": "fr",
           "source": "https://archive.org/details/oeuvrescomplte07demouoft/page/370/mode/1up",
-          "translationSha256": "5ea593cbafc5a87cf7fd7c58fe0562bf59eda14cac04728de660fd4ddd5c6725"
+          "translationSha256": "5a873e7ff5c2dbbf5ca77ec6f8734be70b82067f2a1bd254d84f0a9d44a9691e",
+          "contextTranslationSha256": "8aba25bedab6552a2f19c86dcaf914928cb5be163971ec41b66e51ec3fb6e9eb"
         },
         {
           "edition": "it-9146d60ca1409d62",
@@ -50063,7 +50074,8 @@
           "edition": "fr-01bdde05b141d",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Pour_l%E2%80%99histoire_de_la_science_hell%C3%A8ne/4#113",
-          "translationSha256": "ad1625d518493818c304851f7ce319ab8cee1cc54e747d015e8b9bd2f3130ba3"
+          "translationSha256": "d6069b36f7a7b96980f80c06841a011e325df3b078eedd6ab2ca6e17ea66c77e",
+          "contextTranslationSha256": "ad1625d518493818c304851f7ce319ab8cee1cc54e747d015e8b9bd2f3130ba3"
         }
       ]
     },
@@ -51386,7 +51398,8 @@
           "edition": "it-21cc967bba8b7",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/114/mode/1up",
-          "translationSha256": "9366ac9d7090f115f75ae3510e4f5e7dadb223d0ad47d06fe54fe4bcf4b525a5"
+          "translationSha256": "df65184c9ab125c0536118f083be82d27b4bdc632038242f870a5b1c78137619",
+          "contextTranslationSha256": "9366ac9d7090f115f75ae3510e4f5e7dadb223d0ad47d06fe54fe4bcf4b525a5"
         }
       ]
     },
@@ -54526,7 +54539,7 @@
           "edition": "en-h-stuart-jones-1895-40-b-2",
           "language": "en",
           "source": "https://archive.org/details/selectpassagesfr00joneuoft/page/129/mode/1up",
-          "translationSha256": "b199cbbbbabec81afdb3c125d3337fde56c9a701090646bba480b01714a7af0e",
+          "translationSha256": "43661d488c085861138cb92deb3c39f5213929a57bcf51549415ca7558a67c18",
           "lineReview": [
             {
               "start": 0,
@@ -54534,7 +54547,8 @@
               "finding": "The historical English treats the small amount as a unit and the many numbers as a chain. Diels reads a small margin and many ratios."
             }
           ],
-          "lineReviewFinding": "The historical English treats the small amount as a unit and the many numbers as a chain. Diels reads a small margin and many ratios."
+          "lineReviewFinding": "The historical English treats the small amount as a unit and the many numbers as a chain. Diels reads a small margin and many ratios.",
+          "contextTranslationSha256": "b199cbbbbabec81afdb3c125d3337fde56c9a701090646bba480b01714a7af0e"
         },
         {
           "edition": "de-685f0fe21ff2603f",
@@ -59056,7 +59070,7 @@
           "edition": "en-f-a-paley-1881-80-b-10",
           "language": "en",
           "source": "https://archive.org/details/greekwitcollecti02pale/page/117/mode/1up",
-          "translationSha256": "24d2d62e4b166367a1ddf253018769e5c1b3ac4e412ac1837bafb224b331d9c7",
+          "translationSha256": "b6a42e504d687af316c1af98cb8199056d55a1923a38cf4136fc6cc3adfa2481",
           "lineReview": [
             {
               "start": 0,
@@ -59064,7 +59078,8 @@
               "finding": "The repeated relation of skill and practice is an inversion. The translator inserts the attribution mid-sentence."
             }
           ],
-          "lineReviewFinding": "The repeated relation of skill and practice is an inversion. The translator inserts the attribution mid-sentence."
+          "lineReviewFinding": "The repeated relation of skill and practice is an inversion. The translator inserts the attribution mid-sentence.",
+          "contextTranslationSha256": "24d2d62e4b166367a1ddf253018769e5c1b3ac4e412ac1837bafb224b331d9c7"
         },
         {
           "edition": "de-9f595b5fee614b37",

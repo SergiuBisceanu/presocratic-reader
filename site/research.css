@@ -176,3 +176,39 @@
   .research-grammar-fields { grid-template-columns: minmax(0,1fr); gap: 8px; }
 }
 @media print { .search-reset { display: none; } }
+
+.research-options [hidden], .research-query-note[hidden] { display:none; }
+.research-options small, .occurrence-notes > small {
+  color:var(--accent); font:550 10px/1.5 var(--sans); letter-spacing:.07em; text-transform:uppercase;
+}
+.research-options small { border:1px solid var(--rule); border-radius:4px; padding:2px 6px; }
+.research-shell .occurrence-notes {
+  margin-block:14px 0; border-left:2px solid #ad8b59; padding-left:16px; max-width:76ch;
+  font:14px/1.55 var(--sans); color:var(--ink);
+}
+.occurrence-notes ul { list-style:none; margin:4px 0; padding:0; }
+.occurrence-notes li+li { border-top:1px solid var(--rule); padding-top:14px; margin-top:14px; }
+.occurrence-notes li a { display:inline-flex; gap:12px; align-items:baseline; flex-wrap:wrap; color:var(--accent); font-size:12px; }
+.occurrence-notes a [lang=grc] { font:21px/1.6 var(--greek); }
+.occurrence-notes a:hover { text-decoration:underline; text-underline-offset:.2em; }
+.occurrence-parse { display:block; font-size:12px; color:var(--muted); }
+.research-hit .occurrence-notes p { font:inherit; margin:4px 0; color:var(--ink); }
+.research-hit .occurrence-notes summary { min-height:36px; display:list-item; color:var(--accent); }
+@media screen and (max-width:540px) {
+  .research-shell .occurrence-notes { padding-left:12px; }
+  .research-options { gap:0 12px; }
+}
+
+@media screen {
+  .research-form.has-query + .research-examples { display:none; }
+  .research-status { scroll-margin-block-start:calc(var(--header) + 10px); }
+  .research-hit:has(.occurrence-notes) { display:grid; gap:0 28px; }
+  .research-hit:has(.occurrence-notes) > header { grid-column:1/-1; }
+  .research-hit .occurrence-notes { margin-top:0; }
+}
+@media screen and (min-width:801px) {
+  .research-hit:has(.occurrence-notes) { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items:start; }
+}
+@media screen and (max-width:700px) {
+  .research-hit:has(.occurrence-notes) .research-excerpt { font-size:20px; line-height:1.55; }
+}

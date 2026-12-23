@@ -4,7 +4,9 @@ By Sergiu Alexandru Bîsceanu.
 
 Read the early Greek philosophers in Diels–Kranz order. Choose an edition beside a passage or open **Translations** to change the whole chapter. The reader opens with the most recent complete human English translation that matches the displayed text. For a single surviving word, a dictionary translation that cites the passage can open first. Excerpts stay in the menu when AI is the only complete English version. **English** returns to the recommended edition after a language switch. Saved choices and links to specific editions take precedence. **English · AI translation** and **Hermann Diels · German** select specific editions. Passages without the requested edition keep their current translation. The original stays in place. The same index links directly to the texts without JavaScript.
 
-Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. The ancient-source directory links each passage to the work that preserves it.
+Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. Search ranks whole words first. Use quotes for whole words only, or enter a range such as **Heraclitus B50–B52**. The ancient-source directory links each passage to the work that preserves it.
+
+The [Greek concordance](https://sergiubisceanu.github.io/presocratic-reader/concordance/) searches possible dictionary analyses by default. Choose **In context** to filter by the AI reading for each occurrence. A case or tense filter counts a reading only when the note identifies that feature. Follow the word number to locate a particular occurrence. The contextual index covers the Greek in the reading collection, excluding supplied or disputed text.
 
 Greek word lookups run locally. In the dictionary and the Greek concordance, choose a headword under **Logeion** to compare dictionaries or the selected form under **Morpho** to check its grammar. These links open the University of Chicago’s site in a new tab. Select a word in a Latin passage to send its printed form to either service.
 

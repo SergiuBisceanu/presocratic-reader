@@ -832,3 +832,16 @@ test('Reporting asides and the explanation of the screw stay in the source view'
   assert.ok(fuller.translations.find(o => o.reading.translator === 'Arthur Fairbanks').reading.greek.startsWith('γναφέων '));
   assert.equal(data('coverage').summary.alignedExcerptEntries, sources.filter(f => f.witnessContext).length);
 });
+
+test('Critias B15 distinguishes possession in the Greek from Wodhull’s reading', () => {
+  const f = data('corpus').fragments.find(f => f.id === '88-B-15');
+  const ai = f.translations.find(o => o.reading.translationKind === 'ai');
+  const human = f.translations.find(o => o.reading.translator === 'Michael Wodhull');
+  assert.match(f.greek, /χρημάτων\nπολλῶν κεκλῆσθαι βούλεται πάτωρ δόμοις/u);
+  assert.match(ai.reading.english, /known\nas a man who has great wealth at home\./u);
+  assert.match(human.reading.english, /founder of a wealthy house/u);
+  assert.match(human.reading.editionScopeNote, /πάτωρ.*possessor/u);
+  const chunks = data('meaning-index').chunks.filter(c => c.translationId === ai.id);
+  assert.ok(chunks.some(c => c.text.includes('great wealth at home')));
+  assert.ok(chunks.every(c => !c.text.includes('founder')));
+});

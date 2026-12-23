@@ -1,3 +1,4 @@
+import {loadContext} from './context.js';
 import {createResearchIndex, searchResearch, suggestLemmas, repeatedPhrases, tokenizeGreek} from './research-core.js';
 import {formatAnalysis, logeionTools, lookupWord} from './lsj.js';
 
@@ -22,7 +23,7 @@ export function catalogueUrl(base=import.meta.url){
 export function researchExcerpt(text, matches, radius = 100) {
   const first = matches[0];
   let start = Math.max(0, (first?.start || 0) - radius);
-  let end = Math.min(text.length, Math.max(start + 280, first?.end || 0));
+  let end = Math.min(text.length, Math.max(start + 2*radius+80, first?.end || 0));
   // Avoid clipping a restored spelling, a word or a combining accent.
   while(start>0 && !/\s/u.test(text[start-1]))start--;
   while(end<text.length && !/\s/u.test(text[end]))end++;
@@ -67,15 +68,24 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       return {passages, authors, counts};
     }).catch(error => {collectionRequest=null;throw error;});
   }
-  function loadIndex(collection) {
-    return indexRequest ??= readJson('./data/lsj.json').then(dictionary => {
-      index=createResearchIndex(collection.passages,dictionary,collection.authors);
-    }).catch(error => {indexRequest=null;throw error;});
+  let dictionary, contextualIndex;
+  async function loadIndex(collection, contextual) {
+    if(contextual&&contextualIndex)return contextualIndex;
+    if(!contextual&&index)return index;
+    dictionary ??= await (indexRequest ??= readJson('./data/lsj.json').catch(error=>{
+      indexRequest=null;
+      throw error;
+    }));
+    if(!contextual)return index ??= createResearchIndex(collection.passages,dictionary,collection.authors);
+    const data=await loadContext();
+    if(!data)throw new Error('Passage readings unavailable.');
+    return contextualIndex ??= createResearchIndex(collection.passages,dictionary,collection.authors,data);
   }
 
   function readControls() {
     return {mode:$('#research-mode').value, query:$('#research-query').value.trim(), chapter:$('#research-chapter').value,
       grammar:Object.fromEntries(grammarKeys.map(key=>[key,$('#research-'+key)?.value || ''])),
+      contextual:!$('#research-context-label').hidden&&$('#research-context').checked,
       includeAmbiguous:$('#research-ambiguous').checked,crossAuthors:$('#research-cross').checked,lemmaId,offset,limit:pageSize};
   }
   function modeControls() {
@@ -83,9 +93,12 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     $('#research-grammar').hidden = !grammatical;
     const activeFilters=grammarKeys.map(key=>$('#research-'+key)).filter(field=>field.value).map(field=>field.selectedOptions[0].textContent);
     $('#research-grammar summary').textContent=['Grammatical filters',...activeFilters].join(' · ');
-    $('#research-ambiguity-label').hidden = mode!=='lemma';
+    const contextual=grammatical&&$('#research-context').checked;
+    $('#research-context-label').hidden=!grammatical;
+    $('#research-context-help').hidden=!contextual;
+    $('#research-ambiguity-label').hidden=mode!=='lemma'||contextual;
     $('#research-cross-label').hidden = mode!=='repeated';
-    reset.hidden = !queryInput.value && mode === 'lemma' && !activeFilters.length && !$('#research-chapter').value && !initialChapter && $('#research-ambiguous').checked;
+    reset.hidden = !contextual && !queryInput.value && mode === 'lemma' && !activeFilters.length && !$('#research-chapter').value && !initialChapter && $('#research-ambiguous').checked;
     form.querySelector('button[type=submit]').textContent = mode==='repeated'?'Browse phrases':'Find passages';
     $('#research-query-note').textContent = mode==='repeated' ? 'Enter Greek to narrow the recurring three- and four-word phrases.' : mode==='phrase' ? 'Matches words in order within a sentence. Accents are optional.' : mode==='surface' ? 'Matches the whole written form. Accents are optional.' : 'Includes inflected forms. Accents are optional. Leave blank to filter by grammar.';
   }
@@ -100,6 +113,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       if(select.selectedIndex<0)select.value='';
     }
     $('#research-ambiguous').checked = params.get('ambiguous')!=='0';
+    $('#research-context').checked = params.get('context')==='1';
     $('#research-cross').checked = params.get('cross')!=='0';
     lemmaId=params.get('lemma')||'';
     const page=Number(params.get('page'));offset=(Number.isFinite(page)&&page>=1?Math.floor(page)-1:0)*pageSize;
@@ -111,16 +125,21 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     if(options.mode!=='lemma')url.searchParams.set('mode',options.mode);
     if(options.chapter)url.searchParams.set('chapter',options.chapter);
     if(options.mode==='lemma'||options.mode==='surface')for(const [key,value]of Object.entries(options.grammar))if(value)url.searchParams.set(key,value);
-    if(options.mode==='lemma'&&!options.includeAmbiguous)url.searchParams.set('ambiguous','0');
+    if(options.contextual)url.searchParams.set('context','1');
+    else if(options.mode==='lemma'&&!options.includeAmbiguous)url.searchParams.set('ambiguous','0');
     if(options.mode==='repeated'&&!options.crossAuthors)url.searchParams.set('cross','0');
     if(options.mode==='lemma'&&lemmaId)url.searchParams.set('lemma',lemmaId);
     if(offset)url.searchParams.set('page',String(Math.floor(offset/pageSize)+1));
     if(url.href!==location.href)history.pushState(null,'',url.href);
   }
-  function passageUrl(hit) {
+  function passageUrl(hit,match=hit.matches[0]) {
     const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',import.meta.url);
     // The Greek is common to every edition. Keep the reader’s chosen translation.
     url.searchParams.set('show','original');
+    if (match?.position){
+      url.searchParams.set('word',match.last ? match.position+'-'+match.last : match.position);
+      url.searchParams.set('match',match.first||match.form);
+    }
     url.hash=hit.id;
     return url.href;
   }
@@ -128,7 +147,16 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     const nav=$('#research-pagination');nav.hidden=total<=pageSize;
     nav.innerHTML=total>pageSize?`<button type="button" data-research-page="${Math.max(0,offset-pageSize)}" ${offset===0?'disabled':''}>← Previous</button><span>${offset+1}–${Math.min(offset+pageSize,total)} of ${total}</span><button type="button" data-research-page="${offset+pageSize}" ${offset+pageSize>=total?'disabled':''}>Next →</button>`:'';
   }
-  function renderHits(found) {
+  function noteLink(hit,match){
+    return `<li><a href="${esc(passageUrl(hit,match))}"><span lang="grc">${esc(match.form)} → ${esc(match.lemmas[0])}</span> <span>Word ${match.position} ↗</span></a>
+      <span class="occurrence-parse">${esc(match.parse)}</span><p>${esc(match.reason)}</p></li>`;
+  }
+  function contextNotes(hit){
+    const [first,...rest]=hit.matches;
+    return `<div class="occurrence-notes"><small>In context · AI</small><ul>${noteLink(hit,first)}</ul>${rest.length?
+      `<details><summary>${rest.length} more in this passage</summary><ul>${rest.map(match=>noteLink(hit,match)).join('')}</ul></details>`:''}</div>`;
+  }
+  function renderHits(found,index) {
     status.textContent=found.error||`${found.totalOccurrences.toLocaleString('en-GB')} occurrence${found.totalOccurrences===1?'':'s'} in ${found.totalPassages.toLocaleString('en-GB')} passage${found.totalPassages===1?'':'s'}.`;
     if(!found.error && found.query && found.mode!=='phrase'){
       const form=tokenizeGreek(found.query)[0].form;
@@ -145,7 +173,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
       : suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
     results.innerHTML=found.results.map(hit=>{
       const forms=[...new Map(hit.matches.map(m=>[m.form+'|'+m.lemmas.join(','),m])).values()];
-      return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a><span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span></header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches)}</p>${forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(multiple possible dictionary entries)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
+      return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a><span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span></header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches,index.contextual?42:100)}</p>${index.contextual?contextNotes(hit):forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(multiple possible dictionary entries)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
     }).join('') || (found.error?'':'<p class="research-empty">No matching passages. Try another form, remove a grammatical filter, or search the word as written.</p>');
     pagination(found.totalPassages);
   }
@@ -172,7 +200,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
         status.textContent=`${count.toLocaleString('en-GB')} passage${count===1?'':'s'} with Greek text.`;
         results.innerHTML='';$('#research-pagination').hidden=true;$('#research-suggestions').innerHTML='';$('#research-author-counts').innerHTML='';
       }else{
-        await loadIndex(collection);
+        const index=await loadIndex(collection,options.contextual);
         if(current!==request)return;
         if(options.mode==='repeated'){
           let found=repeatedPhrases(index,{...options,minWords:3,maxWords:4});
@@ -181,17 +209,21 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
         }else{
           let found=searchResearch(index,options);
           if(offset>=found.totalPassages&&offset){offset=0;found=searchResearch(index,{...options,offset:0});}
-          renderHits(found);
+          renderHits(found,index);
         }
       }
+      form.classList.toggle('has-query',!!query||grammatical||options.mode==='repeated');
       if(save)writeUrl(options);
       if(focus){
         results.focus({preventScroll:true});
-        results.scrollIntoView({behavior:'instant',block:'start'});
+        (offset?results:status).scrollIntoView({behavior:'instant',block:'start'});
       }
     }catch(error){
       if(current!==request)return;
-      status.textContent='The concordance could not load.';
+      status.textContent=readControls().contextual?'Context notes could not load. Retry or turn off In context.':'The concordance could not load.';
+      $('#research-pagination').hidden=true;
+      $('#research-suggestions').replaceChildren();
+      $('#research-author-counts').replaceChildren();
       results.innerHTML='<button type="button" data-research-retry>Try again</button> · <a href="'+esc(catalogueUrl())+'">Browse thinkers</a>';
     }finally{if(current===request)results.setAttribute('aria-busy','false');}
   }
@@ -204,8 +236,8 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     if(queryInput.value)reset.hidden=false;
     else {offset=0;run();}
   });
-  form.addEventListener('submit',event=>{event.preventDefault();offset=0;run();});
-  form.addEventListener('change',event=>{if(event.target.id==='research-query')return;offset=0;if(event.target.id==='research-mode')lemmaId='';run();});
+  form.addEventListener('submit',event=>{event.preventDefault();offset=0;run({focus:true});});
+  form.addEventListener('change',event=>{if(event.target.id==='research-query')return;offset=0;if(['research-mode','research-context'].includes(event.target.id))lemmaId='';run();});
   document.querySelector('[data-research-page]').addEventListener('click',event=>{
     const target=event.target.closest('button');if(!target)return;
     if(target.hasAttribute('data-research-page')){offset=Number(target.dataset.researchPage);run({focus:true});return;}

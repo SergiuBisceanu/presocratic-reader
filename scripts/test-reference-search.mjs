@@ -19,6 +19,9 @@ test('Reader and source directory accept citations copied from a card or book',(
   }
   assert.deepEqual(parse('Ηρακλειτος 50'),ref);
   assert.deepEqual(ids('Heraclitus B50–52'),['22-B-50','22-B-51','22-B-52']);
+  assert.deepEqual(ids('22 B50–B52'),['22-B-50','22-B-51','22-B-52']);
+  assert.deepEqual(ids('Heraclitus B50 – B52'),['22-B-50','22-B-51','22-B-52']);
+  assert.equal(parse('22 B50–A52'),null);
   assert.deepEqual(ids('Heraclitus 126b'),['22-B-126b']);
   assert.deepEqual(ids('Dissoi Logoi § 2'),['90-S-2']);
   assert.deepEqual(ids('Thales X1'),['11-X-1']);

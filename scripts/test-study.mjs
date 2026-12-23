@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {logeionUrl, lookupWord, formatAnalysis} from '../site/lsj.js';
-import {readingMarkup, readVocabulary, sourceLink} from '../site/study.js';
+import {readingMarkup, readVocabulary, sourceLink, vocabulary} from '../site/study.js';
 import {grammarHelp} from '../site/grammar.js';
 
 test('Study hints follow only the grammatical terms in the selection', () => {
@@ -48,4 +48,68 @@ test('A damaged saved list never becomes a lookup URL', () => {
   assert.match(sourceLink(source),/heraclitus\/\?show=original#22-B-1">&lt;Heraclitus&gt;/);
   assert.equal(sourceLink({...source,path:'../evil/'}),'');
   assert.equal(sourceLink({...source,hash:'//example.com'}),'');
+  const saved={...card,anchor:{id:'22-B-1',index:2}};
+  assert.match(sourceLink(source,saved),/word=3&amp;match=.+#22-B-1/);
+  assert.doesNotMatch(sourceLink({...source,hash:'#22-B-2'},saved),/word=/);
+});
+
+test('Saving and removing an occurrence from stale tabs is idempotent and preserves other words', async () => {
+  let json = '[]';
+  const storage = () => ({ getItem: () => json, setItem: (_,value) => { json = value; } });
+  let locked = false;
+  const locks = () => ({request: async (name, persist) => {
+    assert.equal(name,'presocratic.vocabulary');
+    locked = true;
+    return persist();
+  }});
+  const first = vocabulary(logeionUrl,storage,locks);
+  const second = vocabulary(logeionUrl,storage,() => undefined);
+  const word = {form:'καὶ', printed:'καὶ', contextBefore:'', contextAfter:'', anchor:{id:'22-B-1',index:9}};
+  const other = {...word,anchor:{...word.anchor,index:14}};
+  first.refresh();
+  second.refresh();
+  await first.set(word,true);
+  assert.ok(locked);
+  await second.set(other,true);
+  await second.set(word,true);
+  assert.deepEqual(second.items.map(item => item.anchor),[word.anchor,other.anchor]);
+  await first.set(word,false);
+  await second.set(word,false);
+  first.refresh();
+  assert.deepEqual(first.items,[other]);
+  assert.deepEqual(second.items,[other]);
+});
+
+test('Word study stays usable when locks or persistent storage are denied', async () => {
+  const denied = () => { throw new Error('unavailable'); };
+  const saved = vocabulary(logeionUrl, () => ({getItem: () => null, setItem:denied}),denied);
+  const word = {form:'λόγου', printed:'λόγου',contextBefore:'', contextAfter:''};
+  await saved.set(word,true);
+  saved.refresh();
+  assert.ok(saved.temporary);
+  assert.ok(saved.has(word));
+  await saved.set(word,false);
+  assert.equal(saved.items.length,0);
+});
+
+test('Leaving before a pending save finishes persists the last choice and respects other tabs', async () => {
+  let json = '[]';
+  const storage = () => ({ getItem: () => json, setItem: (_,value) => { json = value; } });
+  const queue = [];
+  const saved = vocabulary(logeionUrl,storage,() => ({request: (_,fn) => new Promise(resolve => {
+    queue.push(() => resolve(fn()));
+  })}));
+  const word = {form:'λόγου', printed:'λόγου',contextBefore:'', contextAfter:''};
+  const second = {...word,form:'τις',printed:'τις'};
+  const third = {...word,form:'τινός',printed:'τινός'};
+  const writes = [saved.set(word,true),saved.set(second,true),saved.set(word,false)];
+  assert.ok(saved.has(second));
+  assert.equal(saved.has(word),false);
+  json = JSON.stringify([third]);
+  saved.flush();
+  assert.deepEqual(JSON.parse(json),[third,second]);
+  json = '[]';
+  for (const grant of queue) grant();
+  await Promise.all(writes);
+  assert.equal(json,'[]');
 });
