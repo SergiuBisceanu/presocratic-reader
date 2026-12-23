@@ -33594,14 +33594,14 @@
         "url": "https://archive.org/details/nineteentragedi00unkngoog/page/n398/mode/1up"
       },
       "checks": [
-        "μηδὲν ὑγιές is the object of λέγοντι. The criticism concerns what the man says, rather than his ability to think.",
-        "πείθειν τοὺς πέλας is what pleases him and τόλμηι κακῆι tells how he does it. Wodhull likewise explicitly gives the man’s speech.",
-        "The two lines remain between the pursuit of wealth and the pursuit of shameful gain. The supplied connective in the last couplet remains marked."
+        "The perfect passive κεκλῆσθαι means “to be known as”. The nominative πάτωρ gives the description the man wants others to use.",
+        "Read χρημάτων across the line break with πολλῶν. The genitive names what he possesses, and δόμοις places it at home.",
+        "The next man speaks nothing sound (μηδὲν ὑγιές) and persuades others by his audacity. The supplied ⟨But⟩ in line nine marks the speaker’s turn to his own wish."
       ],
-      "finding": "The perfect infinitive κεκλῆσθαι expresses the reputation the second man wants. Wodhull also takes πάτωρ as the founder of a family fortune.",
-      "reviewedOn": "2026-12-15",
+      "finding": "LSJ cites this line under πάτωρ, “possessor”. Wodhull’s “founder of a wealthy house” gives a different reading.",
+      "reviewedOn": "2026-12-23",
       "originalSha256": "8e6fd8f7ff604edd2bd49b21f7bc6b29a7ce6166bd12b40a7d9c6fc69b6cc73f",
-      "translationSha256": "345847c2e4dd31f6643e6ab3709b2e0784c3398d1ceb10c81048c480ae8a3d10",
+      "translationSha256": "2ac849ded03916475301500272b193d70787892a1243ef66a2d071c3ae2fd06f",
       "lineReview": [
         {
           "start": 0,
@@ -33621,7 +33621,7 @@
         {
           "start": 110,
           "incipit": "πολλῶν κεκλῆσθαι βού",
-          "finding": "He wants credit for the family fortune."
+          "finding": "He wants to be known for possessing great wealth at home. The genitive χρημάτων πολλῶν depends on πάτωρ."
         },
         {
           "start": 150,
@@ -33653,7 +33653,12 @@
           "incipit": "δόξαν δὲ βουλοίμην ἂ",
           "finding": "The speaker asks for honourable repute."
         }
-      ]
+      ],
+      "lexicon": {
+        "headword": "πάτωρ",
+        "source": "LSJ, s.v. πάτωρ, Critias 15.4",
+        "url": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n80113/"
+      }
     },
     {
       "passage": "88-B-22",

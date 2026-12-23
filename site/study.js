@@ -32,11 +32,17 @@ function sourceOf(button) {
 }
 
 // Rebuild links from the reader's own paths. Never treat stored data as a URL.
-export function sourceLink(source) {
+export function sourceLink(source,card) {
   if (!source || !/^[a-z0-9-]+\/(?:poem\/|papyri\/)?$/.test(source.path) ||
       !/^#[\w%.-]+$/.test(source.hash) || typeof source.title !== 'string') return '';
   const url = new URL('./read/' + source.path,import.meta.url);
   url.searchParams.set('show','original');
+  const anchor=card?.anchor;
+  if(anchor && '#'+anchor.id===source.hash && Number.isInteger(anchor.index) &&
+      anchor.index>=0 && anchor.index<10000 && typeof card.form==='string'){
+    url.searchParams.set('word',anchor.index+1);
+    url.searchParams.set('match',card.form);
+  }
   url.hash = source.hash;
   return `<a class="study-source" data-close-dialog href="${esc(url.href)}">${esc(source.title)} →</a>`;
 }
@@ -74,28 +80,60 @@ export function readVocabulary(json, logeionUrl) {
   return records;
 }
 
-function vocabulary() {
+export function vocabulary(logeionUrl, storage = () => localStorage, getLocks = () => globalThis.navigator?.locks) {
   let records = new Map();
+  const pending = new Map();
+  const observers = new Set();
   let temporary = false;
-  function refresh(logeionUrl) {
-    if (temporary) return;
-    try { records = readVocabulary(localStorage.getItem(key) || '[]', logeionUrl); }
-    catch { temporary = true; }
-  }
-  return {
-    refresh,
-    get items() { return [...records.values()]; },
-    get temporary() { return temporary; },
-    has: item => records.has(wordKey(item)),
-    toggle(item) {
-      if (records.has(wordKey(item))) records.delete(wordKey(item));
-      else {
-        const {form,printed,contextBefore,contextAfter,uncertain,source,anchor} = item;
-        records.set(wordKey(item), {form,printed,contextBefore,contextAfter,uncertain,source,anchor});
-      }
-      try { localStorage.setItem(key, JSON.stringify([...records.values()])); }
+  function notify() { for (const update of observers) update(); }
+  function refresh() {
+    if (!temporary) {
+      try { records = readVocabulary(storage().getItem(key) || '[]', logeionUrl); }
       catch { temporary = true; }
     }
+    for (const [id, card] of pending) {
+      if (card) records.set(id,card);
+      else records.delete(id);
+    }
+  }
+  function flush() {
+    if (!pending.size) return;
+    refresh();
+    pending.clear();
+    if (temporary) return;
+    try { storage().setItem(key, JSON.stringify([...records.values()])); }
+    catch { temporary = true; }
+    notify();
+  }
+  // Another tab can change this list while a dictionary or notebook is open.
+  // Re-read inside the lock and apply the requested action even if the
+  // corresponding storage event has not arrived yet.
+  async function set(item, keep) {
+    const {form,printed,contextBefore,contextAfter,uncertain,source,anchor} = item;
+    pending.set(wordKey(item), keep ? {form,printed,contextBefore,contextAfter,uncertain,source,anchor} : null);
+    // Keep rapid clicks responsive while the browser grants the lock.
+    refresh();
+    notify();
+    if (!temporary) {
+      try {
+        const locks = getLocks();
+        if (locks) return await locks.request(key, flush);
+      } catch { /* Storage may still work without Web Locks. */ }
+    }
+    flush();
+  }
+  return {
+    refresh, set,
+    // A navigation can discard the tab before an asynchronous lock is granted.
+    flush,
+    observe(update) {
+      observers.add(update);
+      return () => observers.delete(update);
+    },
+    notify,
+    get items() { return [...records.values()]; },
+    get temporary() { return temporary; },
+    has: item => records.has(wordKey(item))
   };
 }
 
@@ -125,7 +163,7 @@ export function readingMarkup(card, result, formatAnalysis, logeionUrl, analyses
   return link + note + approx + (senses || `<p>${result ? 'No local reading for this form.' : 'The local dictionary could not load.'}</p>`);
 }
 
-function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl}, refresh, practice, notebook) {
+function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl}, practice, notebook) {
   const dialog = document.createElement('dialog');
   dialog.className = 'study-dialog';
   dialog.setAttribute('aria-labelledby', 'study-title');
@@ -134,7 +172,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     <button type="button" aria-label="Close word study" autofocus>×</button></div>
     <div class="study-content"><p role="status">Opening LSJ…</p></div>`;
   document.body.append(dialog);
-  dialog.addEventListener('close', () => dialog.remove(), {once: true});
+  const stopWatching = saved.observe(refreshList);
+  dialog.addEventListener('close', () => { stopWatching(); dialog.remove(); }, {once: true});
   dialog.querySelector('.study-header button').onclick = () => dialog.close();
   dialog.onclick = event => {
     if (event.target !== dialog) return;
@@ -143,10 +182,15 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   };
   dialog.showModal();
   const content = dialog.querySelector('.study-content');
+  let data, contexts, updateButtons = [];
   const run = () => {
     const ready=cards.filter(card=>card.ready);
     startPractice(content,ready,()=>{
-      renderList();
+      if (notebook) {
+        cards = prepare(saved.items);
+        if (!cards.length) return dialog.close();
+      }
+      renderList(!data);
       content.querySelector('[data-practise]').focus();
     },cards.length-ready.length);
   };
@@ -164,26 +208,15 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
         ? 'No secure readings to practise.' : 'No local answers for these words. Try Morpho.';
     }
     const list = content.querySelector('ol');
-    const updateButtons = [];
+    updateButtons = [];
     cards.forEach((card, i) => {
       const row = document.createElement('li');
-      const context = notebook ? `${sourceLink(card.source)}<p class="study-context" lang="grc">${esc(card.contextBefore)}<b>${esc(card.printed)}</b>${esc(card.contextAfter)}</p>` : '';
+      const context = notebook ? `${sourceLink(card.source,card)}<p class="study-context" lang="grc">${esc(card.contextBefore)}<b>${esc(card.printed)}</b>${esc(card.contextAfter)}</p>` : '';
       const heading = card.printed.replace(/^\[([^\]]+)$/u,'$1').replace(/^([^\[]+)\]$/u,'$1');
       row.innerHTML = `<div class="study-row"><h3 lang="grc">${esc(heading)}</h3>
         <button type="button" data-save="${i}"></button></div>${context}<div class="study-answer">${card.answer}</div>`;
       const button = row.querySelector('button');
-      button.onclick = () => {
-        saved.toggle(card);
-        refresh();
-        if (notebook) {
-          cards.splice(i, 1);
-          if (!cards.length) { dialog.close(); return; }
-          const offset = content.scrollTop;
-          renderList(failed);
-          content.scrollTop = offset;
-          content.querySelectorAll('[data-save]')[Math.min(i,cards.length-1)].focus();
-        } else updateButtons.forEach(update => update());
-      };
+      button.onclick = () => saved.set(card, !notebook && button.getAttribute('aria-pressed') !== 'true');
       function update() {
         const present = saved.has(card);
         button.textContent = notebook ? 'Remove' : present ? (saved.temporary ? 'This visit ✓' : 'Saved ✓') : 'Save word';
@@ -195,10 +228,22 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
       update();
     });
   }
-  async function analyse(direct) {
-    const [data,contexts] = await Promise.all([load().catch(() => null),loadContext()]);
-    if (!dialog.open) return;
-    cards = cards.map(card => {
+  function refreshList() {
+    // Keep an active practice round intact until the reader returns to the list.
+    if (!dialog.open || !content.querySelector('.study-list')) return;
+    if (!notebook) return updateButtons.forEach(update => update());
+    const items = saved.items;
+    if (!items.length) return dialog.close();
+    if (items.length === cards.length && items.every((item,i) => wordKey(item) === wordKey(cards[i]))) return;
+    const offset = content.scrollTop;
+    const index = document.activeElement?.dataset.save;
+    cards = prepare(items);
+    renderList(!data);
+    content.scrollTop = offset;
+    if (index != null) content.querySelectorAll('[data-save]')[Math.min(index,cards.length-1)].focus();
+  }
+  function prepare(items) {
+    return items.map(card => {
       const analyses = [];
       const fit = contextFor(contexts,card.anchor,card.form,card.uncertain,data);
       const result=data && lookupWord(data, card.form);
@@ -208,6 +253,12 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
         entry.entryKind!=='source-fragment' && sensesOf(entry).length));
       return {...card, answer, analyses,ready,caution};
     });
+  }
+  async function analyse(direct) {
+    [data,contexts] = await Promise.all([load().catch(() => null),loadContext()]);
+    if (!dialog.open) return;
+    cards = prepare(notebook ? saved.items : cards);
+    if (!cards.length) return dialog.close();
     if (direct && cards.some(card=>card.ready)) run();
     else renderList(!data);
   }
@@ -216,7 +267,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
 
 export function bindStudy(tools) {
   const {main,dialog,scopes,logeionUrl,setWordTabStop} = tools;
-  const saved = vocabulary();
+  const saved = vocabulary(logeionUrl);
+  let updateDictionary;
   if (new URL(location.href).searchParams.get('show') === 'original') {
     const toggle = main.querySelector('#show-originals');
     if (toggle) toggle.checked = true;
@@ -245,7 +297,9 @@ export function bindStudy(tools) {
       button.hidden = !count;
       button.textContent = `${saved.temporary ? 'Words this visit' : 'Saved words'} (${count})`;
     }
+    updateDictionary?.();
   }
+  saved.observe(refresh);
   function setup() {
     let tip = main.querySelector('.dictionary-tip');
     const poem = main.querySelector('.poem-controls,.text-view');
@@ -265,8 +319,8 @@ export function bindStudy(tools) {
     refresh();
   }
   function syncSaved() {
-    saved.refresh(logeionUrl);
-    refresh();
+    saved.refresh();
+    saved.notify();
   }
   syncSaved();
   setup();
@@ -305,6 +359,7 @@ export function bindStudy(tools) {
     if (replaced || [...chosen,...highlighted].some(button=>!main.contains(button))) restoreSelection();
   }).observe(main, {childList:true,subtree:true});
   window.addEventListener('pageshow',syncSaved);
+  window.addEventListener('pagehide',saved.flush);
   window.addEventListener('storage',event => { if (!event.key || event.key === key) syncSaved(); });
 
   function updateTray() {
@@ -357,6 +412,7 @@ export function bindStudy(tools) {
     return true;
   }
   function dictionaryActions(nav, button) {
+    updateDictionary = null;
     nav.querySelector('.study-dictionary')?.remove();
     nav.querySelector('.word-excerpt')?.remove();
     if (!button?.matches(word) || !main.contains(button)) return;
@@ -380,7 +436,8 @@ export function bindStudy(tools) {
       keep.setAttribute('aria-pressed',saved.has(item));
     };
     update();
-    keep.onclick = () => { saved.toggle(item); refresh(); update(); };
+    updateDictionary = update;
+    keep.onclick = () => saved.set(item, keep.getAttribute('aria-pressed') !== 'true');
     controls.querySelector('[data-add]').onclick = () => {
       dialog.close();
       button.focus({preventScroll:true});
@@ -397,7 +454,7 @@ export function bindStudy(tools) {
     const items = [...chosen].filter(button => main.contains(button))
       .sort((a,b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
     if (!items.length) { stop(); return; }
-    showStudy(items.map(button => occurrence(button, scopes)), saved, tools, refresh, practice, false);
+    showStudy(items.map(button => occurrence(button, scopes)), saved, tools, practice, false);
   }
   analyse.onclick = () => open(false);
   quiz.onclick = () => open(true);
@@ -410,7 +467,7 @@ export function bindStudy(tools) {
     }
     if (event.target.closest('[data-vocabulary]')) {
       syncSaved();
-      if (saved.items.length) showStudy(saved.items,saved,tools,refresh,false,true);
+      if (saved.items.length) showStudy(saved.items,saved,tools,false,true);
     }
     if (event.target.closest('[data-view="english"],#view-en,#show-originals') && active) stop();
   });

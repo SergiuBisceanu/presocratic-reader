@@ -305,6 +305,8 @@ export function parseReference(query, authors=[], greekName=()=>null) {
     const extra=supplementQuery(value);
     if (extra) return extra;
   }
+  // The repeated section letter in “22 B1–B3” must agree with the first.
+  value=value.replace(/([abcβ])([\s.-]*\d+[a-z]?)\s*-\s*\1\s*(?=\d)/,'$1$2-');
   const match=value.match(/^(\d+)[\s.·-]*([abcβ])[\s.·-]*(\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?)?$/);
   if (match && +match[1]>=1 && +match[1]<=90) {
     return {chapter:+match[1],section:match[2]==='β'?'B':match[2].toUpperCase(),

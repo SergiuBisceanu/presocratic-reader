@@ -60,7 +60,10 @@
       <label>Voice<select id="research-voice"><option value="">Any voice</option><option value="act">Active</option><option value="mid">Middle</option><option value="pass">Passive</option><option value="mp">Middle/passive</option></select></label>
       <label>Gender<select id="research-gender"><option value="">Any gender</option><option value="masc">Masculine</option><option value="fem">Feminine</option><option value="neut">Neuter</option></select></label>
     </div></details>
-    <div class="research-options"><label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include forms with multiple possible dictionary entries</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
+    <div class="research-options">
+      <label id="research-context-label"><input id="research-context" type="checkbox" aria-describedby="research-context-help"> In context <small>AI notes</small></label>
+      <label id="research-ambiguity-label"><input id="research-ambiguous" type="checkbox" checked> Include ambiguous headwords</label><label id="research-cross-label" hidden><input id="research-cross" type="checkbox" checked> Shared by different thinkers</label></div>
+    <p id="research-context-help" class="research-query-note" hidden>Search the reading proposed for each word. Supplied and disputed forms are excluded.</p>
   </form>
   <div class="research-examples" role="group" aria-label="Example searches"><span>Try</span><button lang="grc" data-research-example="λόγος">λόγος</button><button lang="grc" data-research-example="φύσις">φύσις</button><button lang="grc" data-research-example="νοῦς">νοῦς</button><button lang="grc" data-research-example="ψυχή">ψυχή</button><button data-research-repeated>Recurring phrases</button></div>
   <p id="research-status" class="research-status" role="status" aria-live="polite">Opening the concordance…</p>
@@ -68,7 +71,7 @@
   <div id="research-author-counts" class="research-author-counts" role="group" aria-label="Results by thinker"></div>
   <div id="research-results" class="research-results" role="region" aria-label="Concordance results" tabindex="-1"></div>
   <nav id="research-pagination" class="research-pagination" aria-label="Concordance result pages" hidden></nav>
-  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the Greek in the reading collection. Supplied letters count as part of a word. Headword and grammar searches use dictionary analyses. Written-form and phrase searches also include unrecognised words.</p><p>Phrases ignore case and accents and stop at sentence breaks or omissions. Recurring-phrase counts cover the whole collection, even when filtered by thinker.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
+  <details class="research-scope"><summary>What is counted?</summary><p>Counts use the Greek in the reading collection. Dictionary search includes possible analyses and supplied letters. <strong>In context</strong> uses the AI note for each occurrence. A filter only counts a reading when the note identifies that feature. Turn it off to see alternatives. Written-form and phrase searches also include words missing from the dictionary.</p><p>Phrases ignore case and accents and stop at sentence breaks or omissions. Recurring-phrase counts cover the whole collection, even when filtered by thinker.</p><p><a href="/attribution/#dictionary">Dictionary sources</a> · <a href="/coverage/">Corpus coverage</a></p></details>
 </div>
 <noscript><style>.research-form,.research-options,.research-examples,#research-status{display:none}</style><p class="research-shell">The concordance requires JavaScript. <a href="/catalogue/">Browse the reading texts</a>.</p></noscript>
 </main>

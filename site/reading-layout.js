@@ -138,7 +138,7 @@ export function alignTranslationMarkup(reading, markup) {
   if (lineStarts[id]) return divideAt(markup, lineStarts[id], '<br>', false);
   if (reading.greekHtml.indexOf('</p>') !== reading.greekHtml.lastIndexOf('</p>')) return markup;
   // In a single original paragraph, remove space between the translator's
-  // subdivisions. Preserve verse, column labels and speaker changes as lines.
-  const hasLines = markup.includes('<br') || separatedPassages.has(reading.id) || id === 'it-9d53079472fc240f';
+  // subdivisions. Preserve verse and speaker changes as lines.
+  const hasLines = markup.includes('<br') || separatedPassages.has(reading.id);
   return markup.replace(paragraphBreak, hasLines ? '<br>' : ' ');
 }

@@ -23,6 +23,29 @@ export function positionOf(button) {
 export const uncertainForm = button => !!(button.querySelector('.papyrus-brackets') ||
   button.hasAttribute('data-editorial') || /[⸌⸍\u0323]/u.test(button.textContent));
 
+// A supplied span may cross spaces or lines. Both the offline index and
+// concordance must exclude the same uncertain positions as the reader.
+export function editorialMask(text, words) {
+  let supplied = 0;
+  const scan = text => {
+    for (const ch of text) {
+      if ('[⟨〈〈'.includes(ch)) supplied++;
+      if (']⟩〉〉'.includes(ch)) supplied = Math.max(0,supplied-1);
+    }
+  };
+  let last = 0;
+  const uncertain = [];
+  for (const {index,end} of words) {
+    const gap = text.slice(last,index);
+    scan(gap);
+    const printed = text.slice(index,end);
+    uncertain.push(supplied>0 || /[\[\]〈〉⟨⟩〈〉⸌⸍()\u0323]/u.test(printed));
+    scan(printed);
+    last=end;
+  }
+  return uncertain;
+}
+
 // Load on the first Greek lookup. A failed optional download must leave
 // both the local dictionary and the external resources usable.
 let pending;

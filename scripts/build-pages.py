@@ -19,7 +19,7 @@ from witness_evidence import sync as sync_witness_evidence
 TEXT_SUFFIXES = {'.html', '.js', '.css', '.json', '.xml', '.txt', '.csv', '.svg'}
 
 ROOT_FILES = {'index.html', 'app.js', 'theme.js', 'lsj.js', 'research.js', 'research-core.js', 'research.css', 'discovery.css', 'meaning.js', 'meaning-core.js', 'meaning-worker.js', 'transmission.js', 'reader-edition.js', 'style.css', 'favicon.svg', 'robots.txt',
-              'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'frontispiece.js', 'gallery.css',
+              'text-search.js', 'dialogue.js', 'reading-layout.js', 'reading-quotations.js', 'frontispiece.js', 'gallery.css',
               'study.js', 'study.css', 'practice.js', 'practice.css', 'grammar.js', 'context.js', 'context.css', 'sitemap.xml', 'licences.txt'}
 
 PUBLIC_DIRECTORIES = {'read', 'data', 'art', 'fonts', 'attribution', 'catalogue', 'coverage', 'concordance', 'find', 'sources', 'models', 'vendor'}
@@ -74,6 +74,10 @@ def transform_html(text, old_origin, new_origin, base_path):
     return text
 
 def transform_js(text, base_path):
+    # Local source previews use the full corpus. Production can read the smaller
+    # search projection unless a chapter is still loading or needs recovery.
+    text = text.replace("const searchFile = '/data/corpus.json';",
+                        "const searchFile = '/data/word-search.json';")
     if base_path == '/':
         return text
     pathname = "location.pathname.replace(/^\\/|\\/$/g,'')"
@@ -369,8 +373,48 @@ def validate_reader_data(output, base_path='/'):
         raise ValueError('Rebuild the English search index for this corpus.')
 
 
+def build_search_collection(output, fragments):
+    """Keep every searchable text and credit, omitting plates, HTML and review records."""
+    def subset(row, fields):
+        return {key: row[key] for key in fields.split() if key in row}
+
+    def reading(row, parent=None):
+        out = subset(row, 'english translator englishCredit translationEdition translationKind '
+                          'translationForm partialTranslation greek originalLanguage')
+        fields = [('fallbackTranslation', 'text language translator edition partial'),
+                  ('witnessEnglish', 'text language')]
+        if parent is None:
+            fields += [('translationIntermediary', 'text language'),
+                       ('witnessContext', 'greek originalLanguage'),
+                       ('sourceDossier', 'greek originalLanguage'),
+                       ('lexicalGloss', 'englishGloss')]
+        elif out.get('greek') == parent.get('greek'):
+            # Only a genuinely different edition witness has its own search field.
+            out.pop('greek', None)
+            out.pop('originalLanguage', None)
+        for field, keys in fields:
+            if row.get(field):
+                out[field] = subset(row[field], keys)
+        return out
+
+    passages = []
+    for row in fragments:
+        if row.get('aliasOf'):
+            continue
+        passage = subset(row, 'id chapter number dk displayReference supplement speaker aliases '
+                              'contextEditions defaultTranslationId')
+        passage.update(reading(row))
+        passage['translations'] = [
+            dict(subset(option, 'id aliases language'), reading=reading(option['reading'], row))
+            for option in row['translations']]
+        passages.append(passage)
+    target = output / 'data/word-search.json'
+    target.write_text(json.dumps({'fragments': passages}, ensure_ascii=False, separators=(',', ':')))
+
+
 def build_concordance_collection(output):
     collection = json.loads((output / 'data/corpus.json').read_bytes())['fragments']
+    build_search_collection(output, collection)
     fields = ('id', 'chapter', 'number', 'dk', 'displayReference', 'supplement', 'defaultTranslationId', 'greek')
     originals = [{key: passage[key] for key in fields if key in passage}
                  for passage in collection if not passage.get('aliasOf') and not passage.get('originalEdition')]

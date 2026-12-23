@@ -1,8 +1,9 @@
 import {findEdition, passageReference} from './reader-edition.js';
+import {contextFor, editorialMask} from './context.js';
 import {dictionaryQuery, readingWords} from './lsj.js';
 
 // Search the default originals in the included reading collection.
-// Morpheus/LSJ mappings supply candidates, never contextual disambiguation.
+// Dictionary candidates and passage-specific readings stay in separate indexes.
 // This module has no DOM, network, storage or corpus mutation side effects.
 
 const own = (object, key) => object && Object.hasOwn(object, key) ? object[key] : undefined;
@@ -74,7 +75,30 @@ function contiguous(text, left, right) {
   return !/[\p{L}\p{N}.;!?··…]|\[\s*\]/u.test(text.slice(left.end, right.start));
 }
 
-export function createResearchIndex(fragments, dictionary, authors = []) {
+// A grammatical filter may use only what the passage note actually settles.
+// A nominative/accusative ambiguity, for example, matches neither case alone.
+const contextTags = new Map(Object.entries({
+  nominative:'nom',genitive:'gen',dative:'dat',accusative:'acc',vocative:'voc',
+  singular:'sg',dual:'dual',plural:'pl',masculine:'masc',feminine:'fem',neuter:'neut',
+  present:'pres',imperfect:'imperf',future:'fut',aorist:'aor',perfect:'perf',pluperfect:'plup','future perfect':'futperf',
+  indicative:'ind',subjunctive:'subj',optative:'opt',imperative:'imperat',infinitive:'inf',participle:'part',
+  active:'act',middle:'mid',passive:'pass','middle/passive':'mp'
+}));
+function contextualTokens(data, dictionary, id, text, tokens){
+  const words=tokens.map(t=>t.form.normalize('NFC'));
+  const uncertain=editorialMask(text,tokens.map(t=>({index:t.start,end:t.end})));
+  return tokens.map((token,index)=>{
+    const anchor={id,index,count:words.length,before:words[index-1]||'',after:words[index+1]||''};
+    const fit=contextFor(data,anchor,token.form,uncertain[index],dictionary);
+    if(!fit?.reason || fit.parse.includes('uncertain reading'))return [];
+    const lemma=fit.headword.normalize('NFC');
+    const tags=fit.parse.split(' · ').map(tag=>contextTags.get(tag)).filter(Boolean);
+    // The LSJ article for τίς also serves τις. Distinguish the contextual
+    // headwords by spelling even when they share the very same article.
+    return [{entryId:'lemma:'+lemma,lemma,analyses:[tags.join(' ')],parse:fit.parse,reason:fit.reason}];
+  });
+}
+export function createResearchIndex(fragments, dictionary, authors = [], contexts = null) {
   if (!Array.isArray(fragments) || !dictionary?.forms || !dictionary.entries) throw new TypeError('Research data is incomplete.');
   const authorMap = new Map(authors.map(author => [Number(author.dk), author]));
   const formCache = new Map(), lemmas = new Map(), passages = [];
@@ -86,9 +110,11 @@ export function createResearchIndex(fragments, dictionary, authors = []) {
     const {reading,translationId} = defaultOriginal(fragment), text = String(reading.greek || ''), tokens = tokenizeGreek(text);
     const author = authorMap.get(Number(fragment.chapter));
     const passage = {id:fragment.id, chapter:Number(fragment.chapter), author:author?.name || fragment.author || '', slug:author?.slug || '', reference:passageReference(fragment), number:fragment.number ?? fragment.id, translationId, text, tokens};
-    for (const token of tokens) {
-      if (!formCache.has(token.form)) formCache.set(token.form, dictionaryCandidates(dictionary, token.form));
-      const lookup = formCache.get(token.form);
+    const readings=contexts&&contextualTokens(contexts,dictionary,fragment.id,text,tokens);
+    for (const [at,token] of tokens.entries()) {
+      token.position=at+1;
+      if (!contexts&&!formCache.has(token.form)) formCache.set(token.form, dictionaryCandidates(dictionary, token.form));
+      const lookup = contexts?{match:'context',candidates:readings[at]}:formCache.get(token.form);
       token.candidates = lookup.candidates; token.match = lookup.match; token.ambiguous = lookup.candidates.length > 1;
       tokenCount++;
       if (lookup.candidates.length) matchedTokenCount++;
@@ -102,7 +128,7 @@ export function createResearchIndex(fragments, dictionary, authors = []) {
     passages.push(passage);
   }
   passages.sort(passageCompare);
-  return {passages, lemmas, dictionary, formCache, stats:{passages:passages.length, greekPassages:passages.filter(passage => passage.tokens.length).length, tokenCount, matchedTokenCount, ambiguousTokenCount, fallbackTokenCount}, phraseCache:new Map()};
+  return {passages, lemmas, dictionary, formCache, contextual:!!contexts, stats:{passages:passages.length, greekPassages:passages.filter(passage => passage.tokens.length).length, tokenCount, matchedTokenCount, ambiguousTokenCount, fallbackTokenCount}, phraseCache:new Map()};
 }
 
 // LSJ can divide a spelling between several articles. Morpheus gives all of
@@ -128,7 +154,15 @@ export function resolveLemmas(index, query, lemmaId = '') {
   if (!tokenizeGreek(query).length) return [];
   let found = [...index.lemmas.values()].filter(lemma => exactGreek(lemma.lemma) === exact);
   if (!found.length) found = [...index.lemmas.values()].filter(lemma => foldGreek(lemma.lemma) === folded);
-  if (!found.length) found = dictionaryCandidates(index.dictionary, query).candidates.map(candidate => index.lemmas.get(candidate.entryId)).filter(Boolean);
+  if (!found.length && index.contextual) {
+    // Resolve inflected and dialectal spellings only through attested uses.
+    const ids=new Set();
+    for(const passage of index.passages)for(const token of passage.tokens){
+      if(token.folded===folded)for(const candidate of token.candidates)ids.add(candidate.entryId);
+    }
+    found=[...ids].map(id=>index.lemmas.get(id));
+  }
+  if (!found.length && !index.contextual) found = dictionaryCandidates(index.dictionary, query).candidates.map(candidate => index.lemmas.get(candidate.entryId)).filter(Boolean);
   // A chosen candidate may narrow the entered word, never replace it with an
   // unrelated headword supplied through a stale form or a shared URL.
   const selected=lemmaId && found.find(lemma=>lemma.entryId===lemmaId);
@@ -145,7 +179,8 @@ function summarizeAuthors(results) {
   return [...groups.values()].sort((a,b) => a.chapter - b.chapter);
 }
 function tokenMatch(token, candidates = token.candidates) {
-  return {start:token.start, end:token.end, form:token.form, lemmas:unique(candidates.map(candidate => candidate.lemma)), entryIds:candidates.map(candidate => candidate.entryId), analyses:unique(candidates.flatMap(candidate => candidate.analyses)), match:token.match, ambiguous:token.ambiguous};
+  const context=token.match==='context'?candidates[0]:null;
+  return {position:token.position,parse:context?.parse,reason:context?.reason,start:token.start, end:token.end, form:token.form, lemmas:unique(candidates.map(candidate => candidate.lemma)), entryIds:candidates.map(candidate => candidate.entryId), analyses:unique(candidates.flatMap(candidate => candidate.analyses)), match:token.match, ambiguous:token.ambiguous};
 }
 
 export function searchResearch(index, options = {}) {
@@ -169,9 +204,10 @@ export function searchResearch(index, options = {}) {
       for (let at = 0; at <= tokens.length - queryTokens.length; at++) {
         const sequence = tokens.slice(at, at + queryTokens.length);
         if (!sequence.every((token,i) => token.folded === queryTokens[i].folded && (!i || contiguous(passage.text, sequence[i-1], token)))) continue;
-        matches.push({start:sequence[0].start, end:sequence.at(-1).end, form:passage.text.slice(sequence[0].start, sequence.at(-1).end), lemmas:[], entryIds:[], analyses:[], match:'surface', ambiguous:false});
+        matches.push({position:at+1,last:at+sequence.length,first:sequence[0].form,start:sequence[0].start, end:sequence.at(-1).end, form:passage.text.slice(sequence[0].start, sequence.at(-1).end), lemmas:[], entryIds:[], analyses:[], match:'surface', ambiguous:false});
       }
     } else for (const token of tokens) {
+      if (index.contextual&&!token.candidates.length)continue;
       if (!grammarOnly && mode === 'surface' && token.folded !== queryTokens[0].folded) continue;
       if (!grammarOnly && mode === 'lemma' && !token.candidates.some(candidate => lemmaIds.has(candidate.entryId))) continue;
       if (mode === 'lemma' && !includeAmbiguous && token.ambiguous) continue;
