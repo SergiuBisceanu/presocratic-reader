@@ -648,7 +648,8 @@ function openThreadContents(){
    return {option,text,folded:searchText(text)};
   });
   const title=jumpLabel(base);
-  return {base,title,versions,number:positions.get(base.id),greek:searchText(base.greek),
+  return {base,title,versions,number:positions.get(base.id),original:searchText(base.greek),
+   workRef:base.threadVoice?compact(passageReference(base)):null,
    labels:[title,base.sourceCitation,briefs[base.chapter]?.[0]].filter(Boolean).map(compact)};
  });
  const showCurrent=()=> $('[aria-current]',contents)?.scrollIntoView({block:'nearest'});
@@ -665,18 +666,19 @@ function openThreadContents(){
   const matches=value=>{const hit=locate(value,needle);return hit&&(!exact||hit.whole)};
   for(const item of items){
    const {base,title,versions}=item;
-   const byTitle=number!==null?item.number===number:ref?matchesReference(base,ref):
+   // “Parmenides 137c” is a Platonic citation as well as a possible DK shorthand.
+   const byTitle=number!==null?item.number===number:ref?item.workRef===key||matchesReference(base,ref):
     !exact&&key&&item.labels.some(label=>label.includes(key));
    if(!byTitle&&(number!==null||ref))continue;
-   const greek=!byTitle&&matches(item.greek);
-   const hit=byTitle||greek?versions[0]:versions.find(v=>matches(v.folded));
+   const original=!byTitle&&matches(item.original);
+   const hit=byTitle||original?versions[0]:versions.find(v=>matches(v.folded));
    if(!hit)continue;
    const link=document.createElement('a');
    link.dataset.closeDialog='';
-   link.href=fragmentLink(base,hit.option,byTitle?{}:{show:greek?'original':'translation',match:q});
-   const sample=excerpt(greek?base.greek:hit.text,byTitle?'':q,120);
-   const lang=greek?base.originalLanguage:hit.option.language;
-   const credit=greek?'Greek':translationLabel(base,hit.option);
+   link.href=fragmentLink(base,hit.option,byTitle?{}:{show:original?'original':'translation',match:q});
+   const sample=excerpt(original?base.greek:hit.text,byTitle?'':q,120);
+   const lang=original?markupLanguage(base.originalLanguage):hit.option.language;
+   const credit=original?({grc:'Greek',la:'Latin',mul:'Greek and Latin'}[lang]||'Original'):translationLabel(base,hit.option);
    link.innerHTML=`<span class="thread-range">${item.number}</span><span>${esc(title)}</span>
     <small lang="${esc(lang)}">${byTitle?esc(sample):highlight(sample,q)}</small>
     <span class="thread-credit">${esc(credit)}</span>`;
@@ -838,7 +840,10 @@ function setReadingPosition(id,remember=true){
   const entry=$('[data-thread-entry]');
   if(entry){
    const key=state.thread.includes(id)?id:state.thread[0];
-   if(entry.hash!=='#'+key)entry.hash=key;
+   // A shared edition can differ from both the default and the saved preference.
+   const edition=key===id?selectedTranslation(f)?.id:null;
+   const href='/one-and-many/'+(edition?'?translation='+encodeURIComponent(edition):'')+'#'+key;
+   if(entry.getAttribute('href')!==href)entry.setAttribute('href',href);
   }
  }
  const previous=$('[data-action=previous-fragment]'),next=$('[data-action=next-fragment]');if(previous)previous.disabled=i===0;if(next)next.disabled=i===n-1;

@@ -58,11 +58,16 @@ def later_card(row, first):
     def lines(text):
         return escape(text).replace(' …', '&nbsp;…').replace('… ', '…&nbsp;').replace('\n', '<br>')
 
+    def translation(text):
+        # Match the reader's initial capital after a lacuna, leaving the edition intact.
+        return lines(re.sub(r'^([\s.…«»“”‘’"\'¿¡()\[\]⟨⟩—–<>]*)([a-z])',
+                            lambda m: m[1] + m[2].upper(), text))
+
     greek = lines(row['original'])
     versions = row.get('humans', []) + [dict(key='ai', translator='AI translation', text=row['english'])]
     first, *others = versions
     option = f'en-{first["key"]}-{key}'
-    english = lines(first['text'])
+    english = translation(first['text'])
 
     def credit(h):
         if h['key'] == 'ai':
@@ -80,7 +85,7 @@ def later_card(row, first):
     links = [f'<a href="{escape(e["url"])}" rel="noreferrer">{escape(e["translator"])} · {e["year"]} · {escape(e["locator"])} ↗</a>'
              for e in row.get('externalEnglishEditions', [])]
     external = '<p class="external-english"><strong>English in other editions</strong> · ' + ' · '.join(links) + '</p>' if links else ''
-    alternatives = ''.join(f'<details><summary>{credit(h)}</summary><p>{lines(h["text"])}</p>{edition_note(h)}</details>'
+    alternatives = ''.join(f'<details><summary>{credit(h)}</summary><p>{translation(h["text"])}</p>{edition_note(h)}</details>'
                            for h in others)
     return f'''<article class="fragment thread-later" id="{key}" data-default-translation-id="{option}" aria-label="{escape(row['name'])} · {label}">
 {title}
