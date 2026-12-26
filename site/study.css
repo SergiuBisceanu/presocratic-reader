@@ -3,7 +3,7 @@
   main button.greek-word { -webkit-user-select: text; user-select: text; scroll-margin-block: 190px 92px; }
   main .dictionary-tip { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; }
   .poem-page .dictionary-tip, .papyrus-page .dictionary-tip { margin: 14px 0; }
-  .view-english [data-study-toggle], .view-english .dictionary-tip > span,
+  .view-english .dictionary-tip > span,
   .poem-page main:not(:has(#show-originals:checked)) .dictionary-tip,
   .papyrus-page main:has(#view-en:checked) .dictionary-tip { display: none; }
   .dictionary-tip button, .collection-links button[data-vocabulary] {
@@ -13,7 +13,6 @@
     display: inline-flex; gap: 8px; align-items: center;
     border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 6px 12px;
   }
-  .reader-body.view-english .dictionary-tip [data-study-toggle] { display: none; }
   .dictionary-tip button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
   .dictionary-tip button:hover, .collection-links [data-vocabulary]:hover { text-decoration: underline; text-underline-offset: .24em; }
   .dictionary-tip button[aria-pressed=true] { border-color: var(--accent); background: var(--hover); }
@@ -83,3 +82,18 @@
 .grammar-help dt { font-weight: 600; padding-right: 4px; }
 .grammar-help a { color: var(--accent); }
 @media (max-width: 520px) { .study-content > .grammar-help { padding: 0 15px; } }
+
+.study-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; padding:0 24px; }
+.study-actions button,.study-actions span,.study-next {
+  min-height:36px; display:inline-flex; align-items:center; font:500 12px/1.5 var(--sans); color:var(--muted);
+}
+.study-actions button { padding:0; color:var(--accent); }
+.study-actions button:disabled { color:var(--muted); text-decoration:none; }
+.study-next { margin-right:auto; font-weight:400; }
+.study-tray [data-open-list] { color:var(--accent); padding-inline:4px; flex-shrink:0; }
+.study-tray:has([data-open-list]:not([hidden])) [role=status] { padding-inline:6px; }
+@media (max-width:520px) {
+  .study-actions { padding:0 15px; }
+  .study-tray:has([data-open-list]:not([hidden])) [role=status] { font-size:11px; }
+  .study-tray [data-open-list]:not([hidden]) { font-size:12px; padding-inline:2px; }
+}

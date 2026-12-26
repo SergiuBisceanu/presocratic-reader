@@ -1,6 +1,32 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {practiceRound} from '../site/practice.js';
+import {checkGap,practiceRound} from '../site/practice.js';
+
+test('A missing word is checked against its printed inflection', () => {
+  assert.equal(checkGap('  ΛΌΓΟΣ  ', 'λόγος'), 'exact');
+  assert.equal(checkGap('λόγοσ', 'λόγος'), 'exact');
+  assert.equal(checkGap('τοῦ'.normalize('NFD'), 'τοῦ'), 'exact');
+  assert.equal(checkGap('λογου', 'λόγου'), 'marks');
+  assert.equal(checkGap('λόγος', 'λόγου'), 'different');
+  assert.equal(checkGap('ἒν', 'ἕν'), 'marks');
+  assert.equal(checkGap("δ'", 'δ’'), 'exact');
+  assert.equal(checkGap('δ', 'δ’'), 'marks');
+  assert.equal(checkGap('  ', 'δ’'), 'empty');
+});
+
+test('Latin input covers ordinary Greek letters without merging short and long vowels', () => {
+  assert.equal(checkGap('LOGOS', 'λόγος'), 'latin');
+  assert.equal(checkGap('hen', 'ἕν'), 'latin');
+  assert.equal(checkGap('en', 'ἕν'), 'latin');
+  assert.equal(checkGap('hen', 'ἐν'), 'different');
+  assert.equal(checkGap('phusis', 'φύσις'), 'latin');
+  assert.equal(checkGap('psychē', 'ψυχή'), 'latin');
+  assert.equal(checkGap('psukhH', 'ψυχή'), 'latin');
+  assert.equal(checkGap('anthrwpos', 'ἄνθρωπος'), 'latin');
+  assert.equal(checkGap('anthropos', 'ἄνθρωπος'), 'different');
+  assert.equal(checkGap('λogos', 'λόγος'), 'different');
+  assert.equal(checkGap('λόγος.', 'λόγος'), 'different');
+});
 
 test('Again moves only that occurrence behind the remaining cards', () => {
   const cards = Object.freeze([{form: 'λόγου'}, {form: 'λόγου'}, {form: 'θεοῦ'}]);

@@ -73,7 +73,7 @@ async function accessibility(page,path) {
 // have both a reading collection and an independently browsable 1922 edition.
 async function surface(page,path,interactive,anchor='') {
   await page.goto(base+path+anchor);
-  if (interactive && /^read\/[^/]+\/$/.test(path)) await page.locator('#fragment-jump').waitFor();
+  if (interactive && (path==='one-and-many/' || /^read\/[^/]+\/$/.test(path))) await page.locator('#fragment-jump').waitFor();
   const result=await page.evaluate(async()=>{
     await document.fonts.ready;
     const main=document.querySelector('main');
@@ -139,7 +139,17 @@ async function checkEditions(page,rows,staticCards,liveCards) {
 
 async function collection(){
   const plain=await session(false,375),enhanced=await session(true,320);
-  const todo=[...pages];
+  // This route reuses chapter IDs. Give edition sweeps separate storage
+  // so the last translation tried here is not a chapter's initial preference.
+  const path='one-and-many/';
+  const thread=await session(true,320);
+  const a=await plain.newPage(),b=await thread.newPage();
+  const [stat,live]=await Promise.all([surface(a,path,false),surface(b,path,true)]);
+  assert.deepEqual([...stat.keys()],[...live.keys()]);
+  await checkEditions(b,data('one-and-many').fragments,stat,live);
+  await thread.close();
+  await a.close();
+  const todo=pages.filter(page=>page!==path);
   async function worker(){
     let editions=0,cards=0;
     const a=await plain.newPage(),b=await enhanced.newPage();
@@ -443,7 +453,137 @@ async function practiceRecovery() {
   await ctx.close();
 }
 
+async function oneAndMany(){
+  const ctx=await session(true,390);
+  const home=await ctx.newPage(), chapter=await ctx.newPage();
+  const mode=base+'one-and-many/';
+  await home.goto(base);
+  await home.locator('.thinker-order').waitFor();
+  assert.ok(await home.locator('.thinker-list .thinker').count()>=53);
+  await chapter.goto(base+'read/heraclitus/#22-B-46');
+  await chapter.locator('[id="22-B-46"].target').waitFor();
+  await home.locator('[data-continue][href$="#22-B-46"]').waitFor();
+  await chapter.locator('#edition-select').selectOption('original');
+  await chapter.locator('[id="ogl-22-46"].target').waitFor();
+  await chapter.locator('#edition-select').selectOption('parallel');
+  await chapter.locator('[id="22-B-46"].target').waitFor();
+  await chapter.locator('#fragment-jump').selectOption('22-B-50');
+  await home.locator('[data-continue][href$="#22-B-50"]').waitFor();
+  assert.equal(await home.locator('[data-continue] span').count(),1);
+  assert.equal(await chapter.locator('[data-thread-entry]').evaluate(a=>a.href),mode+'#22-B-50');
+  await chapter.close();
+  await home.locator('.long-readings .thread-link').click();
+  const p=home;
+  await p.locator('#fragment-jump').waitFor();
+  const expected=data('one-and-many').fragments.map(f=>f.id).concat(JSON.parse(read('one-and-many/later.json')).map(f=>f.id));
+  assert.deepEqual(await p.locator('.fragment').evaluateAll(nodes=>nodes.map(el=>el.id)),expected);
+  assert.equal(await p.locator('.fragment .thread-heading').count(),expected.length);
+  assert.equal(await p.locator('.fragment .thread-heading h2').count(),18);
+  assert.equal(await p.locator('.thread-index nav a').count(),18);
+  await p.locator('.reader-toolbar>.mobile-contents').click();
+  await p.locator('.thread-toc a[href="#22-B-10"]').click();
+  await p.locator('[id="22-B-10"].target').waitFor();
+  await p.locator('[data-action=next-fragment]').click();
+  const card=p.locator('[id="22-B-50"]');
+  await p.locator('[id="22-B-50"].target').waitFor();
+  const text=await card.locator('.original-text').first().textContent();
+  await card.locator('[data-translation-select]').selectOption('de-hermann-diels-22-b-50');
+  assert.equal(await card.locator('.original-text').first().textContent(),text);
+  assert.ok(p.url().startsWith(mode+'?translation=de-hermann-diels-22-b-50'));
+  assert.ok((await card.locator('.thread-heading a').evaluate(a=>a.href)).startsWith(base+'read/heraclitus/?translation=de-'));
+  await p.goBack();
+  await card.locator('.parallel-text>.translation-text[lang=en]').waitFor();
+  await card.locator('.original-text .greek-word').first().click();
+  await p.locator('#lsj-content .word-fit').waitFor();
+  await p.keyboard.press('Escape');
+  await p.locator('#fragment-jump').selectOption('one-numenius');
+  const late=p.locator('#one-numenius');
+  await late.locator('[data-action=save]').click();
+  await p.locator('#one-numenius [data-action=save][aria-pressed=true]').waitFor();
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage['presocratic.last']).id),'22-B-50');
+  await p.goto(base);
+  await p.locator('[data-continue][href$="#22-B-50"]').waitFor();
+  await p.locator('[data-action=bookmarks]').click();
+  await p.locator('.bookmark-item a[href$="#one-numenius"]').click();
+  await p.locator('#one-numenius.target').waitFor();
+  assert.ok(p.url().startsWith(mode));
+  await p.goto(mode);
+  await p.locator('.resume-reading[href$="#one-numenius"]').click();
+  await p.locator('#one-numenius.target').waitFor();
+  await p.locator('#fragment-jump').selectOption('one-synesius');
+  await p.locator('[data-action=next-fragment]:disabled').waitFor();
+  await ctx.close();
+  console.log('Chronology, editions, vocabulary, bookmarks and independent reading positions');
+}
+
+
+async function greekLearning(){
+  const ctx=await session(true,320);
+  const p=await ctx.newPage(), q=sel=>p.locator(sel);
+  await p.goto(base+'one-and-many/#one-numenius');
+  await q('#one-numenius.target').waitFor();
+  // Use a finger on the sticky toolbar. The automation's scrollIntoView
+  // would otherwise centre the toolbar by scrolling to a different passage.
+  const rect=await q('.reader-tools-menu summary').first().boundingBox();
+  await p.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
+  await q('[data-action="word-list"]').click();
+  await q('.word-list-rows li').first().waitFor();
+  await accessibility(p,'Passage vocabulary');
+  for(const form of ['σχιζ','θεο']){
+    await q('.word-list-tools input').fill(form);
+    await q('.word-list-rows li:visible input').first().check();
+  }
+  await q('.word-list-dialog [data-study]').click();
+  await q('.study-list .word-fit').first().waitFor();
+  assert.equal(await q('.study-list .word-fit').count(),2);
+  const download=p.waitForEvent('download');
+  await q('[data-anki]').click();
+  const file=await download;
+  assert.equal(file.suggestedFilename(),'presocratic-greek.txt');
+  const deck=readFileSync(await file.path(),'utf8');
+  assert.match(deck,/σχίζεται/);
+  assert.match(deck,/Numenius/);
+  assert.equal(deck.trim().split('\n').filter(line=>!line.startsWith('#')).length,2);
+  await q('[data-save-all]').click();
+  await q('[data-save-all]:disabled').waitFor();
+  await q('[data-practise]').click();
+  await q('[data-practice=gap]').check();
+  await q('#practice-input').fill('θεος');
+  await q('#practice-input').press('Enter');
+  await q('.practice-feedback').filter({hasText:'Right letters'}).waitFor();
+  await q('[data-practice=known]').click();
+  await q('[data-practice=back]').click();
+  await p.keyboard.press('Escape');
+  await p.goto(base);
+  await q('[data-vocabulary]').click();
+  await q('[data-due]').click();
+  assert.equal(await q('.practice-prompt mark').innerText(),'σχίζεται');
+  await q('[data-practice=reveal]').click();
+  await q('[data-practice=known]').click();
+  await q('#practice-summary').waitFor();
+  await q('[data-practice=back]').click();
+  await q('.study-actions span').filter({hasText:'tomorrow'}).waitFor();
+  await q('.study-source').last().click();
+  await q('#one-numenius.target').waitFor();
+  assert.ok(p.url().includes('word='));
+  await p.goto(base+'read/heraclitus/#22-B-50');
+  await q('[id="22-B-50"].target').waitFor();
+  await q('[data-view="english"]').click();
+  await q('.reader-body.view-english').waitFor();
+  await q('.dictionary-tip [data-study-toggle]').click();
+  await q('.reader-body.view-both').waitFor();
+  await q('[data-open-list]').click();
+  await q('.word-list-dialog [data-batch]').click();
+  await q('.study-list .word-fit').first().waitFor();
+  assert.ok(await q('.study-list > li').count()<=10);
+  await ctx.close();
+  console.log('Passage vocabulary, missing words, spaced review, export and exact return links passed');
+}
+
+
 try {
+  await greekLearning();
+  await oneAndMany();
   await journeys();
   await practiceRecovery();
   await collection();

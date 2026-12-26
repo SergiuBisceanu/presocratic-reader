@@ -1,3 +1,5 @@
+import {canExportAnki, downloadAnki} from './anki.js';
+import {openWordList} from './word-list.js';
 import {startPractice} from './practice.js';
 import {grammarHelp} from './grammar.js';
 import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, entriesFor, sensesOf} from './context.js';
@@ -25,6 +27,10 @@ function sourceOf(button) {
   if (!ref) return;
   const url = new URL(ref.href);
   const chapter = new URL('./read/',import.meta.url);
+  const thread = new URL('./one-and-many/',import.meta.url);
+  if (url.origin===thread.origin && url.pathname===thread.pathname) {
+    return {path:'one-and-many',hash:url.hash,title:passage.querySelector('.thread-heading')?.firstElementChild.textContent.replace('↗','').trim()+' · '+ref.textContent};
+  }
   if (!url.href.startsWith(chapter.href)) return;
   const path = url.pathname.slice(chapter.pathname.length);
   const label = passage.getAttribute('aria-label') || ref.getAttribute('aria-label') || ref.textContent;
@@ -33,9 +39,9 @@ function sourceOf(button) {
 
 // Rebuild links from the reader's own paths. Never treat stored data as a URL.
 export function sourceLink(source,card) {
-  if (!source || !/^[a-z0-9-]+\/(?:poem\/|papyri\/)?$/.test(source.path) ||
+  if (!source || (source.path!=='one-and-many' && !/^[a-z0-9-]+\/(?:poem\/|papyri\/)?$/.test(source.path)) ||
       !/^#[\w%.-]+$/.test(source.hash) || typeof source.title !== 'string') return '';
-  const url = new URL('./read/' + source.path,import.meta.url);
+  const url = new URL(source.path==='one-and-many'?'./one-and-many/':'./read/' + source.path,import.meta.url);
   url.searchParams.set('show','original');
   const anchor=card?.anchor;
   if(anchor && '#'+anchor.id===source.hash && Number.isInteger(anchor.index) &&
@@ -80,6 +86,29 @@ export function readVocabulary(json, logeionUrl) {
   return records;
 }
 
+// Review intervals use local calendar days. Extra repetitions on the
+// same day never promote a card through several intervals.
+const intervals = [1,3,7,14,30,60,120];
+export function studyDay(date = new Date()) {
+  return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000;
+}
+function validReview(review) {
+  return Number.isInteger(review?.due) && Number.isInteger(review.level) &&
+    review.level>=-1 && review.level<intervals.length;
+}
+export function nextReview(previous, known, today = studyDay()) {
+  if (!known) return {level:-1,due:today};
+  const prior = validReview(previous) ? previous : null;
+  if (prior?.due > today) return prior;
+  const level = Math.min((prior?.level ?? -1)+1, intervals.length-1);
+  return {level,due:today+intervals[level]};
+}
+export function dueCards(cards, today=studyDay()) {
+  const due = card => validReview(card.review) ? card.review.due : today+1;
+  return cards.filter(card=>card.ready && (!validReview(card.review) || due(card)<=today))
+    .sort((a,b)=>due(a)-due(b));
+}
+
 export function vocabulary(logeionUrl, storage = () => localStorage, getLocks = () => globalThis.navigator?.locks) {
   let records = new Map();
   const pending = new Map();
@@ -92,8 +121,11 @@ export function vocabulary(logeionUrl, storage = () => localStorage, getLocks = 
       catch { temporary = true; }
     }
     for (const [id, card] of pending) {
-      if (card) records.set(id,card);
-      else records.delete(id);
+      if (!card) records.delete(id);
+      else if (card.grade) {
+        const old=records.get(id);
+        if (old) records.set(id,{...old,review:nextReview(old.review,card.grade.known,card.grade.today)});
+      } else if (!records.has(id)) records.set(id,card);
     }
   }
   function flush() {
@@ -108,9 +140,19 @@ export function vocabulary(logeionUrl, storage = () => localStorage, getLocks = 
   // Another tab can change this list while a dictionary or notebook is open.
   // Re-read inside the lock and apply the requested action even if the
   // corresponding storage event has not arrived yet.
-  async function set(item, keep) {
+  function set(item, keep) {
     const {form,printed,contextBefore,contextAfter,uncertain,source,anchor} = item;
     pending.set(wordKey(item), keep ? {form,printed,contextBefore,contextAfter,uncertain,source,anchor} : null);
+    return commit();
+  }
+  function grade(item,known) {
+    const id=wordKey(item);
+    if (!records.has(id)) return;
+    if (pending.has(id)) flush();
+    pending.set(id,{grade:{known,today:studyDay()}});
+    return commit();
+  }
+  async function commit() {
     // Keep rapid clicks responsive while the browser grants the lock.
     refresh();
     notify();
@@ -123,7 +165,7 @@ export function vocabulary(logeionUrl, storage = () => localStorage, getLocks = 
     flush();
   }
   return {
-    refresh, set,
+    refresh, set, grade,
     // A navigation can discard the tab before an asynchronous lock is granted.
     flush,
     observe(update) {
@@ -183,8 +225,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   dialog.showModal();
   const content = dialog.querySelector('.study-content');
   let data, contexts, updateButtons = [];
-  const run = () => {
-    const ready=cards.filter(card=>card.ready);
+  const run = (dueOnly=false) => {
+    const ready=dueOnly ? dueCards(cards) : cards.filter(card=>card.ready);
     startPractice(content,ready,()=>{
       if (notebook) {
         cards = prepare(saved.items);
@@ -192,29 +234,76 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
       }
       renderList(!data);
       content.querySelector('[data-practise]').focus();
-    },cards.length-ready.length);
+    },dueOnly?0:cards.length-ready.length,saved.grade);
   };
   function renderList(failed = false) {
     content.scrollTop = 0;
+    updateButtons = [];
     content.innerHTML = `<div class="study-intro">
       <span>${failed ? 'Dictionary unavailable' : cards.length + (cards.length === 1 ? ' word' : ' words') + ' · Grammar & senses'}</span>
       <button type="button" data-practise>${failed ? 'Try again' : 'Practice'}</button>
       </div>${grammarHelp(cards.flatMap(card => card.analyses))}<ol class="study-list"></ol>`;
     const action=content.querySelector('[data-practise]');
-    action.onclick = failed ? () => analyse(practice) : run;
+    action.onclick = failed ? () => analyse(practice) : () => run();
+    if (!failed) {
+      const tools = document.createElement('div');
+      tools.className='study-actions';
+      function tool(label, name, click) {
+        const button=document.createElement('button');
+        button.type='button';
+        button.dataset[name]='';
+        button.textContent=label;
+        button.onclick=click;
+        tools.append(button);
+        return button;
+      }
+      if (notebook) {
+        const due=dueCards(cards);
+        const scheduled=cards.filter(card=>card.ready && validReview(card.review));
+        if (scheduled.length && due.length) tool('Review due ('+due.length+')','due',()=>run(true));
+        if (scheduled.length && !due.length) {
+          const days=Math.min(...scheduled.map(card=>card.review.due))-studyDay();
+          const info=document.createElement('span');
+          info.textContent=days===1?'Next review tomorrow':'Next review in '+days+' days';
+          tools.append(info);
+        }
+      } else if (cards.length>1) {
+        const saveAll=tool('Save all','saveAll',async()=>{
+          for (const card of cards) if (!saved.has(card)) await saved.set(card,true);
+        });
+        updateButtons.push(()=>{
+          const complete=cards.every(card=>saved.has(card));
+          saveAll.textContent=complete?saved.temporary?'Saved for this visit':'All saved':'Save all';
+          saveAll.disabled=complete;
+        });
+      }
+      const available=cards.filter(canExportAnki).length;
+      if (available) {
+        const button=tool('Export to Anki'+(available<cards.length?' ('+available+')':''),'anki',()=>downloadAnki(cards));
+        button.title='Download a tab-separated file with contextual readings for Anki';
+      }
+      if (tools.children.length) content.querySelector('.study-intro').after(tools);
+    }
     if (!failed && !cards.some(card=>card.ready)) {
       action.hidden=true;
       content.querySelector('.study-intro span').textContent=cards.some(card=>card.caution)
         ? 'No secure readings to practise.' : 'No local answers for these words. Try Morpho.';
     }
     const list = content.querySelector('ol');
-    updateButtons = [];
+    updateButtons.forEach(update=>update());
     cards.forEach((card, i) => {
       const row = document.createElement('li');
       const context = notebook ? `${sourceLink(card.source,card)}<p class="study-context" lang="grc">${esc(card.contextBefore)}<b>${esc(card.printed)}</b>${esc(card.contextAfter)}</p>` : '';
       const heading = card.printed.replace(/^\[([^\]]+)$/u,'$1').replace(/^([^\[]+)\]$/u,'$1');
       row.innerHTML = `<div class="study-row"><h3 lang="grc">${esc(heading)}</h3>
         <button type="button" data-save="${i}"></button></div>${context}<div class="study-answer">${card.answer}</div>`;
+      if (notebook && card.ready) {
+        const label=document.createElement('span');
+        label.className='study-next';
+        const days=validReview(card.review)?card.review.due-studyDay():null;
+        label.textContent=days===null?'New':days<=0?'Due':days===1?'Tomorrow':'In '+days+' days';
+        row.querySelector('h3').after(label);
+      }
       const button = row.querySelector('button');
       button.onclick = () => saved.set(card, !notebook && button.getAttribute('aria-pressed') !== 'true');
       function update() {
@@ -234,7 +323,7 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     if (!notebook) return updateButtons.forEach(update => update());
     const items = saved.items;
     if (!items.length) return dialog.close();
-    if (items.length === cards.length && items.every((item,i) => wordKey(item) === wordKey(cards[i]))) return;
+    if (items.length === cards.length && items.every((item,i) => wordKey(item) === wordKey(cards[i]) && item.review?.due===cards[i].review?.due)) return;
     const offset = content.scrollTop;
     const index = document.activeElement?.dataset.save;
     cards = prepare(items);
@@ -251,7 +340,10 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
       const caution=!!fit?.caution;
       const ready=!caution && (analyses.length>0 || !!result?.entries.some(entry=>
         entry.entryKind!=='source-fragment' && sensesOf(entry).length));
-      return {...card, answer, analyses,ready,caution};
+      const matches = fit?.headword && !caution ? entriesFor(result?.entries || [],fit).filter(entry=>
+        fit.entryId ? entry.entryId===fit.entryId : entry.headword.normalize('NFC')===fit.headword) : [];
+      const glosses=matches.length===1?sensesOf(matches[0],fit).slice(0,3):[];
+      return {...card, answer, analyses,ready,caution,fit,glosses};
     });
   }
   async function analyse(direct) {
@@ -283,6 +375,7 @@ export function bindStudy(tools) {
   tray.setAttribute('role','group');
   tray.setAttribute('aria-label','Study selected Greek words');
   tray.innerHTML = `<span role="status"></span>
+    <button type="button" data-open-list aria-haspopup="dialog" hidden>Passage vocabulary</button>
     <button type="button" data-analyse aria-haspopup="dialog">Analyse</button>
     <button type="button" data-quiz aria-haspopup="dialog">Practice</button>
     <button type="button" data-stop aria-label="End word selection">×</button>`;
@@ -311,7 +404,7 @@ export function bindStudy(tools) {
     const nav = tip || main.querySelector('.home-opening .collection-links');
     if (!nav || nav.querySelector('[data-vocabulary]')) return;
     if (tip) {
-      tip.innerHTML = `<button type="button" data-study-toggle aria-pressed="false">
+      tip.innerHTML = `<button type="button" data-action="study" data-study-toggle aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Study Greek</button>
         <span>Tap a word for grammar and meanings.</span>`;
     }
@@ -355,6 +448,7 @@ export function bindStudy(tools) {
   new MutationObserver(changes=>{
     const replaced=changes.some(change=>change.target===main);
     if (replaced) setup();
+    else if (changes.some(change=>[...change.addedNodes].some(el=>el.matches?.('.reader-toolbar')))) refresh();
     if (!active && !highlighted.length) return;
     if (replaced || [...chosen,...highlighted].some(button=>!main.contains(button))) restoreSelection();
   }).observe(main, {childList:true,subtree:true});
@@ -369,8 +463,10 @@ export function bindStudy(tools) {
     document.body.classList.toggle('selecting-greek',active);
     document.body.classList.toggle('has-study-tray',!tray.hidden);
     analyse.hidden = quiz.hidden = !valid;
+    const offerList = active && !n && !!main.querySelector('#fragment-jump');
+    tray.querySelector('[data-open-list]').hidden=!offerList;
     status.textContent = n > limit ? 'Select up to ' + limit + ' words' :
-      n ? n + (n === 1 ? ' word' : ' words') : 'Tap Greek words to study them together.';
+      n ? n + (n === 1 ? ' word' : ' words') : offerList ? 'Tap words or browse' : 'Tap Greek words to study them together.';
     for (const button of main.querySelectorAll('[data-study-toggle]')) {
       button.setAttribute('aria-pressed',active);
     }
@@ -456,10 +552,22 @@ export function bindStudy(tools) {
     if (!items.length) { stop(); return; }
     showStudy(items.map(button => occurrence(button, scopes)), saved, tools, practice, false);
   }
+  function listWords() {
+    const passage=document.getElementById(main.querySelector('#fragment-jump')?.value);
+    if (!passage) return;
+    const scope=passage.querySelector('.parallel-text > .original-text');
+    if (scope && !scope.querySelector('.greek-word')) tools.enhance(scope);
+    stop();
+    passage.tabIndex=-1;
+    passage.focus({preventScroll:true});
+    openWordList(passage,tools,buttons=>showStudy(buttons.map(b=>occurrence(b,scopes)),saved,tools,false,false));
+  }
+  tray.querySelector('[data-open-list]').onclick = listWords;
   analyse.onclick = () => open(false);
   quiz.onclick = () => open(true);
   tray.querySelector('[data-stop]').onclick = () => { stop(); window.getSelection()?.removeAllRanges(); };
   main.addEventListener('click', event => {
+    if (event.target.closest('[data-action="word-list"]')) return listWords();
     const button = event.target.closest('[data-study-toggle]');
     if (button) {
       if (active) stop();

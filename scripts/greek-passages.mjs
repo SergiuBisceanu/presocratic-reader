@@ -39,6 +39,7 @@ export function greekPassages() {
       for (const line of section.lines) add(slug+'-'+section.id+'-'+line.n,line.grc,true);
     }
   }
+  for (const {id,original} of JSON.parse(read('one-and-many/later.json'))) add(id,original);
   return passages;
 }
 // A second, offline pass tests how sensitive the parsers are to spelling.

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {logeionUrl, lookupWord, formatAnalysis} from '../site/lsj.js';
-import {readingMarkup, readVocabulary, sourceLink, vocabulary} from '../site/study.js';
+import {readingMarkup, readVocabulary, sourceLink, vocabulary, studyDay, nextReview, dueCards} from '../site/study.js';
 import {grammarHelp} from '../site/grammar.js';
 
 test('Study hints follow only the grammatical terms in the selection', () => {
@@ -112,4 +112,38 @@ test('Leaving before a pending save finishes persists the last choice and respec
   for (const grant of queue) grant();
   await Promise.all(writes);
   assert.equal(json,'[]');
+});
+
+
+test('Review starts tomorrow, repeated practice cannot skip days, and mistakes restart the interval',()=>{
+  const day=studyDay(new Date(2026,1,28,23,59));
+  assert.equal(studyDay(new Date(2026,2,1,0,1)),day+1);
+  const first=nextReview(undefined,true,day);
+  assert.deepEqual(first,{level:0,due:day+1});
+  assert.deepEqual(nextReview(first,true,day),first);
+  const second=nextReview(first,true,day+1);
+  assert.deepEqual(second,{level:1,due:day+4});
+  const missed=nextReview(second,false,day+2);
+  assert.deepEqual(missed,{level:-1,due:day+2});
+  assert.equal(nextReview(missed,true,day+2).due,day+3);
+  const items=[undefined,second,first,missed].map(review=>({ready:true,review}));
+  assert.deepEqual(dueCards([...items,{ready:false}],day+2),[items[2],items[3],items[0]]);
+});
+
+test('Review follows just the saved occurrence and cannot restore a word removed in another tab',async()=>{
+  let json='[]';
+  const open=()=>vocabulary(logeionUrl,()=>({getItem:()=>json,setItem:(_,s)=>{json=s}}),()=>undefined);
+  const a=open(),b=open();
+  const word={form:'θεός',printed:'θεός',contextBefore:'',contextAfter:'',anchor:{id:'one-philo',index:1}};
+  const other={...word,anchor:{...word.anchor,index:8}};
+  await a.set(word,true);
+  await a.set(other,true);
+  await a.grade(word,true);
+  b.refresh();
+  assert.equal(b.items[0].review.level,0);
+  assert.equal(b.items[1].review,undefined);
+  await b.set(word,false);
+  await a.grade(word,false);
+  assert.deepEqual(a.items,[other]);
+  assert.match(sourceLink({title:'Philo',path:'one-and-many',hash:'#one-philo'}),/one-and-many\/\?show=original#one-philo/);
 });
