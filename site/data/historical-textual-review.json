@@ -2,11 +2,11 @@
   "reviewedOn": "2026-12-26",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
-    "passages": 1232,
-    "editionPlacements": 3912,
+    "passages": 1242,
+    "editionPlacements": 3927,
     "editionsByLanguage": {
       "de": 908,
-      "en": 1723,
+      "en": 1738,
       "es": 172,
       "fr": 621,
       "it": 471,
@@ -82252,6 +82252,158 @@
       ]
     },
     {
+      "passage": "10-X-60",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-oldfather-1946-10-x-60#10-X-60",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#6",
+      "originalSha256": "62bf3af113b8ae025cc50bc31e763978203e65af85d604a50bee9f6b92952236",
+      "finding": "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle.",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.6",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#6"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-oldfather-1946-10-x-60",
+          "language": "en",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/9%2A.html#6",
+          "translationSha256": "d58fcf1f3d16223a61e5783e36531c0a430248fc3072586628f7ca8bd2bcff10",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τίς ἐστιν αὐτοῦ",
+              "finding": "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle."
+            }
+          ],
+          "lineReviewFinding": "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle.",
+          "checks": [
+            "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle.",
+            "Oldfather embeds the question in a past-tense narrative. The opening capital and question mark are supplied here.",
+            "The embedded question runs from “who” to “he”. The oracle’s verse reply follows it and is excluded."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-61",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-oldfather-1946-10-x-61#10-X-61",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.3",
+      "originalSha256": "2eabcdd359cd5ffd6d88ddef3c52a0e607c41847c6cb09e0033311d929946bba",
+      "finding": "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals.",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.3",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.3"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-oldfather-1946-10-x-61",
+          "language": "en",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/9%2A.html#26.3",
+          "translationSha256": "d508f1a207be37b0eab3199bb81f9a92ca277436400e161924f38c6d12fb409c",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ δὲ τὰ",
+              "finding": "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals."
+            }
+          ],
+          "lineReviewFinding": "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals.",
+          "checks": [
+            "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals.",
+            "Oldfather gives the reason in direct speech. “They alone” renders μόνα and “willingly” renders προθύμως.",
+            "The answer includes the reporting verb and the reason ending in ἐλευθερίας. Croesus’s next question belongs to §4."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-62",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-oldfather-1946-10-x-62#10-X-62",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.4",
+      "originalSha256": "b4e6479a13458395b2729bc92ae7e1cff252590ffb4cad500db635b7912d446a",
+      "finding": "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα.",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.4",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.4"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-oldfather-1946-10-x-62",
+          "language": "en",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/9%2A.html#26.4",
+          "translationSha256": "61a2c54162cc484edcb28caa7f314cfd1b3cc2fcdefa4c131e3f71fe5b18dfe4",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ δὲ πάλιν",
+              "finding": "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα."
+            }
+          ],
+          "lineReviewFinding": "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα.",
+          "checks": [
+            "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα.",
+            "Oldfather recasts the reply as direct speech. His “institutions” renders εὑρήματα, things devised or discovered.",
+            "The reply includes the last comparison of divine and human inventions. The king’s question about wisdom begins §5."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-63",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-oldfather-1946-10-x-63#10-X-63",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.5",
+      "originalSha256": "621d5d408f3e91a4541a51444005bb5ec686f2f96bd7df9e55b86800ca09185b",
+      "finding": "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom.",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.5",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.5"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-oldfather-1946-10-x-63",
+          "language": "en",
+          "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/9%2A.html#26.5",
+          "translationSha256": "d67bd8a90baa6a83b7dc83ae80392cf33892b448294b5aca5eb116e224a549ae",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "ὁ δὲ συγκαταθέμενος",
+              "finding": "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom."
+            }
+          ],
+          "lineReviewFinding": "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom.",
+          "checks": [
+            "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom.",
+            "“Ordinance” follows Dindorf’s θέσεως for the manuscript’s φύσεως. Compare θέσιν in the preceding reply.",
+            "Oldfather retains the assent and renders προτιμᾶν as showing greater respect. The king’s laughter follows the explanation."
+          ]
+        }
+      ]
+    },
+    {
       "passage": "10-X-64",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-charles-duke-yonge-1854-10-x-64#10-X-64",
       "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-grc3.xml#L10766-L10768",
@@ -82437,6 +82589,330 @@
             "Οὗτος points to the monkey. The two datives contrast nature with practice. The second clause takes its predicate from the first.",
             "Anacharsis had sat through the jesters without smiling. He laughed when a monkey was brought in.",
             "The anecdote about the monkey supplies the antecedent of “this fellow”. Both parts of the final comparison are preserved."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-69",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-bury-1935-10-x-69#10-X-69",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/sextus-empiricus-against-mathematicians-qou-aa.grc.md?plain=1#L192",
+      "originalSha256": "d0869ae8937a1e336edad372ff61c519c1eb4e31f182377117cb79c00da8b069",
+      "finding": "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument.",
+      "witnesses": [
+        {
+          "citation": "Sextus Empiricus, Against the Logicians 1.55",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/sextus-empiricus-against-mathematicians-qou-aa.grc.md?plain=1#L192"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-bury-1935-10-x-69",
+          "language": "en",
+          "source": "https://archive.org/details/in.ernet.dli.2015.183448/page/n36/mode/1up",
+          "translationSha256": "6fe651a33957f4a003092e4f8f1c4a13f044ed76bff0e04094a3fc58a3cf65f1",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τίς γάρ ἐστι,",
+              "finding": "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument."
+            }
+          ],
+          "lineReviewFinding": "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument.",
+          "checks": [
+            "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument.",
+            "“By rules of art” modifies the act of judging. “Says he” is the interruption φησίν. Bury’s quotation marks extend beyond this selection and are omitted.",
+            "The two questions end with τεχνίτης. Sextus develops the argument through §59, starting with the case of the non-expert."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-70",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-70#10-X-70",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430",
+      "originalSha256": "d692eacb42aa6148c9ee6d7341b1b6ea29ab28525eb1c2f47cd1575b4fda4270",
+      "finding": "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-harbottle-1897-10-x-70",
+          "language": "en",
+          "source": "https://archive.org/details/dictionaryofquot00harbiala/page/n417/mode/1up",
+          "translationSha256": "1b80947019c3844918fcdf2616b9c8d25696f15470bb3acc36800dc189d59c23",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "κιρναμένου κρατῆρος ἐφεστίου,",
+              "finding": "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”."
+            }
+          ],
+          "lineReviewFinding": "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”.",
+          "checks": [
+            "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”.",
+            "Harbottle prints κρατῆρος ἐφεστίου without κιρναμένου. His English adds “libation” and calls the last cup the fourth.",
+            "The four effects are in the same order. The English omits the opening genitive absolute about mixing wine at home. Only the complete reading can be the default."
+          ],
+          "extent": "excerpt"
+        }
+      ]
+    },
+    {
+      "passage": "10-X-71",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-casserly-1842-10-x-71#10-X-71",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464",
+      "originalSha256": "4b4e37dd2be930d82196d61f36a1c5f067b801173854e1ff77a8bf297fa6d06a",
+      "finding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-casserly-1842-10-x-71",
+          "language": "en",
+          "source": "https://archive.org/details/atranslationjac00cassgoog/page/n56/mode/1up",
+          "translationSha256": "b6a4f23ed7ab0898f7022bd0921dd86c088de8cd8e1fac6e0c60f95b99370d6a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ ὁρῴη τοὺς",
+              "finding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted."
+            }
+          ],
+          "lineReviewFinding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+          "checks": [
+            "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+            "Casserly offers this wording in note 6. His literal version reads “if he would observe men intoxicated, what they do.”",
+            "Jacobs has ἔφη where Stobaeus has φησίν. Both tags fall outside the reply. The final ποιοῦσι differs from ποιοῦσιν only by movable nu."
+          ]
+        },
+        {
+          "edition": "en-anthon-1854-10-x-71",
+          "language": "en",
+          "source": "https://archive.org/details/B-001-002-095/page/n247/mode/1up",
+          "translationSha256": "7ba22937427337ba0fd769fbe337d65983e1d103f241a1764f149db05ed23c96",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ ὁρῴη τοὺς",
+              "finding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted."
+            }
+          ],
+          "lineReviewFinding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+          "checks": [
+            "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+            "Anthon explains how τοὺς μεθύοντας, the object of “see”, also supplies the subject of “do”. The reporting verb ἔφη is omitted.",
+            "Jacobs has ἔφη where Stobaeus has φησίν. Both tags fall outside the reply. The final ποιοῦσι differs from ποιοῦσιν only by movable nu."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-72",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-hicks-1925-10-x-72#10-X-72",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17134",
+      "originalSha256": "b47ff83616efdee101a86fcbe7c7c18333f8e27da7c44f6015fadd8706e4b23a",
+      "finding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 4.26",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17134"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-hicks-1925-10-x-72",
+          "language": "en",
+          "source": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml#L191",
+          "translationSha256": "6483022ab7b7ec55af7b976b38a41323c5dc731932f17c09835e67922cdabc90",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διὰ φιλοτεκνίαν.",
+              "finding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage."
+            }
+          ],
+          "lineReviewFinding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+          "checks": [
+            "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+            "Hicks turns the causal phrase into a clause. The opening capital is supplied.",
+            "The question about childlessness supplies the subject. Only the identical two-word answer διὰ φιλοτεκνίαν is taken from the parallel."
+          ]
+        },
+        {
+          "edition": "en-c-d-yonge-10-x-72",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html#Page_15",
+          "translationSha256": "1e4a2fe16bbaa81daa803ad9cdf9b831cb0c7c0a88b745bd2e85010e6f2b4058",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "διὰ φιλοτεκνίαν.",
+              "finding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage."
+            }
+          ],
+          "lineReviewFinding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+          "checks": [
+            "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+            "Yonge renders φιλοτεκνία as fondness for children. The answer is extracted from indirect speech and capitalized.",
+            "The question about childlessness supplies the subject. Only the identical two-word answer διὰ φιλοτεκνίαν is taken from the parallel."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-73",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-anthon-1854-10-x-73#10-X-73",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384",
+      "originalSha256": "ece22e2623c0e39317ccb9bc9f5a6dc304004efea80085fdd0c2661ac2b39872",
+      "finding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 4.28",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-anthon-1854-10-x-73",
+          "language": "en",
+          "source": "https://archive.org/details/B-001-002-095/page/n221/mode/1up",
+          "translationSha256": "05f49dc04244dff518e29c11d9dfe6c213355761ac3844f5d370e60362a99942",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τῷ γένει, ἀλλ’",
+              "finding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb."
+            }
+          ],
+          "lineReviewFinding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+          "checks": [
+            "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+            "Anthon supplies the implied Σκύθης εἰμί. He explains “manner of acting” as character.",
+            "The question supplies “Scythian”. The answer contrasts birth and character. Diogenes Laertius 1.104 gives a different retort."
+          ]
+        },
+        {
+          "edition": "en-casserly-1842-10-x-73",
+          "language": "en",
+          "source": "https://archive.org/details/atranslationjac00cassgoog/page/n28/mode/1up",
+          "translationSha256": "59a9aef2b3578e08b1e1241f0c06a1567fcff02a37eeda36e6cc333e5a634935",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "τῷ γένει, ἀλλ’",
+              "finding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb."
+            }
+          ],
+          "lineReviewFinding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+          "checks": [
+            "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+            "Casserly keeps the two phrases without a verb. “Manner” here means character or way of life.",
+            "The question supplies “Scythian”. The answer contrasts birth and character. Diogenes Laertius 1.104 gives a different retort."
+          ]
+        }
+      ]
+    },
+    {
+      "passage": "10-X-74",
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-harbottle-1897-10-x-74#10-X-74",
+      "sourceEdition": "https://dcc.dickinson.edu/greek-reader/pronouns",
+      "originalSha256": "ce3e6fc7a6001c38a80c863c54d8837933d6250409469bd211b2d4d1f54782e8",
+      "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.2",
+          "url": "https://dcc.dickinson.edu/greek-reader/pronouns"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "editions": [
+        {
+          "edition": "en-harbottle-1897-10-x-74",
+          "language": "en",
+          "source": "https://archive.org/details/dictionaryofquot00harbiala/page/n516/mode/1up",
+          "translationSha256": "05c1b938a9233c778eb529329f9fd7aca303c0ab721237e1a05a8460deab0d0d",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐτοὶ ἑαυτοῖς.",
+              "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted."
+            }
+          ],
+          "lineReviewFinding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+          "checks": [
+            "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+            "Harbottle expresses the Greek plural distributively. “His own” takes “enemy” from the question. His added “chief” in the question has no equivalent in the Greek.",
+            "The English covers αὐτοὶ ἑαυτοῖς alone. The opening question supplies the idea of hostility and remains separate."
+          ]
+        },
+        {
+          "edition": "en-anthon-1854-10-x-74",
+          "language": "en",
+          "source": "https://archive.org/details/B-001-002-095/page/n226/mode/1up",
+          "translationSha256": "b4233b64581fd9ce44ab103987d6c514e0a4d145fb1465d1c4f036a3cd53990a",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐτοὶ ἑαυτοῖς.",
+              "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted."
+            }
+          ],
+          "lineReviewFinding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+          "checks": [
+            "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+            "Anthon preserves the two emphases. People are both the enemies and the ones they harm.",
+            "The English covers αὐτοὶ ἑαυτοῖς alone. The opening question supplies the idea of hostility and remains separate."
+          ]
+        },
+        {
+          "edition": "en-casserly-1842-10-x-74",
+          "language": "en",
+          "source": "https://archive.org/details/atranslationjac00cassgoog/page/n33/mode/1up",
+          "translationSha256": "96ff799bf2485a52c55f991de24ea5262172eafd8faa870950206bc2aedc6a30",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "αὐτοὶ ἑαυτοῖς.",
+              "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted."
+            }
+          ],
+          "lineReviewFinding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+          "checks": [
+            "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+            "Casserly keeps the two plural pronouns, with “to” marking the dative. The printed word split over the page break is rejoined.",
+            "The English covers αὐτοὶ ἑαυτοῖς alone. The opening question supplies the idea of hostility and remains separate."
           ]
         }
       ]
