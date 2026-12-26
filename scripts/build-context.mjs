@@ -6,13 +6,17 @@ import {comparisonTokens,greekPassages} from './greek-passages.mjs';
 
 const read = file=>JSON.parse(readFileSync(file,'utf8'));
 const dict = read(new URL('../site/data/lsj.json',import.meta.url));
-const {passages: predictions,models} = read(process.argv[2]);
-assert.ok(process.argv[3],'Supply the comparison run after the original analyses');
-const comparison = read(process.argv[3]);
-assert.deepEqual(comparison.models,models);
+// The reviewed edition has no automatic suggestions left. Rebuild directly
+// from occurrence notes, preserving tag IDs and the original model provenance.
+const reviewedOnly = process.argv[2]==='--notes-only';
+const previous = reviewedOnly && read(new URL('../site/data/greek-context.json',import.meta.url));
+const {passages: predictions,models} = previous || read(process.argv[2]);
+if (!reviewedOnly) assert.ok(process.argv[3],'Supply the comparison run after the original analyses');
+const comparison = !reviewedOnly && read(process.argv[3]);
+if (!reviewedOnly) assert.deepEqual(comparison.models,models);
 const notes = read(new URL('./greek-notes.json',import.meta.url));
 const cautions = read(new URL('./greek-cautions.json',import.meta.url));
-const tags = [], passages = {}, source = greekPassages();
+const tags = previous.tags || [], passages = {}, source = greekPassages();
 // A headword identified in a passage note can be absent from the form
 // index. Include its exact LSJ record without changing the form elsewhere.
 const index = read(new URL('../site/data/lsj-index.json',import.meta.url));
@@ -53,6 +57,10 @@ function supplement(headword) {
 let automatic = 0, distinct = 0, hints = 0;
 assert.equal(models.length,3,'Run check-greek.py to include the third analysis');
 for (const [id,{words,tokens}] of Object.entries(source)) {
+  if (reviewedOnly) {
+    passages[id] = {words,picks:Array(words.length).fill(null)};
+    continue;
+  }
   assert.deepEqual(predictions[id].tokens,tokens,id);
   assert.deepEqual(predictions[id].positions,source[id].positions,id);
   const predictionsHere = predictions[id].predictions;
@@ -111,6 +119,17 @@ for (const [id,{words,picks,cautions}] of Object.entries(passages)) {
       if (entries.length > 1 || entries.some(r=>r.analyses.length > 1 || r.analyses[0]?.includes('/'))) distinct++;
     }
   });
+}
+if (reviewedOnly) {
+  // A notes-only build must never drop an existing analysis or warning.
+  for (const [id,old] of Object.entries(previous.passages)) {
+    assert.deepEqual(passages[id]?.words,old.words,id);
+    old.words.forEach((_,i)=>{
+      if (old.picks[i] || old.cautions?.[i]) {
+        assert.ok(passages[id].picks[i] || passages[id].cautions?.[i],id+' '+i);
+      }
+    });
+  }
 }
 console.log({automatic,distinct,hints,notes:notes.length,passages:Object.keys(passages).length});
 writeFileSync(new URL('../site/data/greek-context.json',import.meta.url),JSON.stringify({models,tags,passages,supplements})+'\n');

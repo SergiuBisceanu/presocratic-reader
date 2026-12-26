@@ -373,3 +373,18 @@ test('Vocabulary preserves distinct occurrences and can still read older cards',
   assert.equal(saved.length,3);
   assert.deepEqual(saved.map(c=>c.anchor?.index),[undefined,9,13]);
 });
+
+test('The later readings have a contextual note and dictionary lemma at every Greek word', () => {
+  for (const {id} of read('../site/one-and-many/later.json')) {
+    const {words} = data.passages[id];
+    assert.ok(words.length,id);
+    for (const [index,word] of words.entries()) {
+      const fit = at(id,index);
+      const label = [id,index,word].join(' ');
+      assert.ok(fit?.reason && fit.parse && fit.headword, label);
+      const entries = entriesFor(lookupWord(dictionary,word).entries || [],fit);
+      assert.ok(entries.some(entry => fit.entryId ? entry.entryId === fit.entryId :
+        entry.headword.normalize('NFC') === fit.headword), label);
+    }
+  }
+});

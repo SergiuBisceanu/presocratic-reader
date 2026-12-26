@@ -189,9 +189,26 @@ const shortSenses = {
   n98561:['be present together'], n98562:['march alongside'],
   n11583:['all, the whole'], n29881:['of himself, herself or itself'],
   n64310:['lamp'], n12641:['die, be killed'], n2244:['Hades, the underworld'],
-  n4927:['passable by wagons', 'carriage road'], n51498:['fish']
+  n4927:['passable by wagons', 'carriage road'], n51498:['fish'],
+  n112720:['nature, constitution'], n95661:['wise, skilled'], n63772:['word, account'],
+  n70911:['thought'], n101882:['split, divide'], n106601:['matter, material']
+};
+// Short glosses for articles whose extracts start with a dialect form,
+// a grammatical discussion, or an example of a contrasting word.
+const conciseGlosses = {
+  n30817:['if, whether'], n75730:['not'], n6207:['marks possibility or contingency'],
+  n21618:['for, since'], n37776:['seem', 'be like'], n51951:['and, also, even'],
+  n66260:['on the one hand', 'indeed'], n23596:['but, and', 'on the other hand'],
+  n75512:['who, which', 'this, that'], n68449:['unit, monad', 'solitary'],
+  n48291:['god, deity'], n12210:['single, simple', 'plain, straightforward'],
+  n30657:['I'], n91038:['first'], n102752:['and, both'], n66572:['with, among', 'after'],
+  n6330:['necessary', 'compulsory'], n67283:['not'], n75516:['as often as'],
+  n29859:['if, whenever'], n21902:['beget, give birth to'], n43206:['the other', 'different'],
+  n76029:['being, essence', 'substance, property'], n4357:['but, rather'],
+  n24295:['indeed, now'], n97903:['compound, combination']
 };
 export function sensesOf(entry,fit) {
+  if (Object.hasOwn(conciseGlosses,entry.entryId)) return conciseGlosses[entry.entryId];
   const selected = entry.entryId && entry.entryId===fit?.entryId;
   const first = selected && (fit.headword==='τίς' ? 'who? what?' :
     fit.headword==='πῇ' ? 'in what way? how?' :

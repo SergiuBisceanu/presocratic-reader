@@ -4,6 +4,8 @@ By Sergiu Alexandru Bîsceanu.
 
 Read the early Greek philosophers in Diels–Kranz order. Choose an edition beside a passage or open **Translations** to change the whole chapter. The reader opens with the most recent complete human English translation that matches the displayed text. For a single surviving word, a dictionary translation that cites the passage can open first. Excerpts stay in the menu when AI is the only complete English version. **English** returns to the recommended edition after a language switch. Saved choices and links to specific editions take precedence. **English · AI translation** and **Hermann Diels · German** select specific editions. Passages without the requested edition keep their current translation. The original stays in place. The same index links directly to the texts without JavaScript.
 
+[The One and the Many](https://sergiubisceanu.github.io/presocratic-reader/one-and-many/) is an optional chronological reading from Xenophanes to Synesius. It links 32 passages from the collection with ten later Greek excerpts. It remembers its own place. The early passages share bookmarks and edition choices with their chapters.
+
 Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. Search ranks whole words first. Use quotes for whole words only, or enter a range such as **Heraclitus B50–B52**. The ancient-source directory links each passage to the work that preserves it.
 
 The [Greek concordance](https://sergiubisceanu.github.io/presocratic-reader/concordance/) searches possible dictionary analyses by default. Choose **In context** to filter by the AI reading for each occurrence. A case or tense filter counts a reading only when the note identifies that feature. Follow the word number to locate a particular occurrence. The contextual index covers the Greek in the reading collection, excluding supplied or disputed text.
@@ -12,7 +14,11 @@ Greek word lookups run locally. In the dictionary and the Greek concordance, cho
 
 Drag over a Greek phrase or choose **Study Greek** and tap up to 30 words. **Analyse** lists readings in passage order. To use the keyboard, move between words with the arrow keys, press Space to select, then Shift+Enter to analyse. **Saved words** keeps the forms and their passages in this browser.
 
-Choose **Practice** from a selection or the saved list. Recall the headword and its role in the passage. Reveal the answer and grade yourself with **Again** (←) or **Got it** (→). A missed word comes back at the end of the queue. You can finish early or repeat just the words you missed. Words without a local answer stay in the list with a link to Morpho. A round lasts until you close it.
+In **Reading tools → Passage vocabulary**, search by lemma, inflected form or English gloss. Pick individual occurrences or use **Quick study** for up to ten words from this passage. **Save all** adds the selection to your saved words.
+
+Choose **Practice** from a selection or the saved list. Recall the headword and its role in the passage. Reveal the answer and grade yourself with **Again** (←) or **Got it** (→). A missed word comes back at the end of the queue. You can finish early or repeat just the words you missed. Words without a local answer stay in the list with a link to Morpho. Turn on **Fill the gap** to type a missing word using Greek or Roman letters.
+
+Saved words return for review after 1, 3, 7, 14, 30, 60 and 120 days. A miss resets that word. **Review due** includes new words and scheduled reviews. **Practice** is always available. **Export to Anki** downloads a tab-separated text file of eligible readings for import as Basic notes. It omits damaged text and readings without a specific, unambiguous parse and note.
 
 **In context** explains one occurrence. Follow underlined Greek to inspect a related word, then use the back arrow to return. **Uncertain text** explains why a damaged or disputed sequence cannot be parsed securely. These notes are AI-generated. Practice skips unresolved sequences. Free searches retain the dictionary order.
 
@@ -46,6 +52,8 @@ The builder checks three analyses against local Morpheus forms. A [second pass](
 The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate. When one explanation covers a construction, give its consecutive words the same explanation and their own individual parses. The dictionary links these words under **Read together** for groups of two to six. Keep separate explanations across gaps and sentence boundaries. Check spelling, local syntax and the parallel translations before choosing a reading. Record material alternatives in the note when the evidence is inconclusive.
 
 [Textual cautions](scripts/greek-cautions.json) use the same positions and spelling. Reserve these for disputed readings or damaged sequences without a secure parse. A caution and an analysis cannot share a position. The reader shows the caution and Practice omits it.
+
+Run `python3 scripts/one_many.py` to refresh the static chronological reading after changes to the site header, its source chapters or `site/one-and-many/later.json`. The Pages build repeats this after applying the preferred editions. For edits to reviewed notes, `node scripts/build-context.mjs --notes-only` reuses the existing analyses and checks word positions.
 
 ## Local preview
 
