@@ -153,6 +153,7 @@ function englishYear({translator, translationEdition = ''}) {
 // Some older readings are closer to the displayed text or clearer in English.
 // Keep them selectable, but prefer a closer human reading when one is available.
 const variantEnglish = new Set([
+  'en-guthrie-1919-one-porphyry', // Stanley preserves both union with the parts and their shared breath.
   'en-hicks-1925-10-x-1', // Solon. Yonge keeps both island names.
   'en-70804bcce15a1',     // Xenophanes B15. Horses appear only in the comparison.
   'en-052a4373302a1',     // Xenophanes B37. Fairbanks preserves the address and epithet.
@@ -376,6 +377,7 @@ export function laterPassage(row) {
     translationReview:{basis:'source edition',edition:row.ref,url:row.url,checks:row.checks}
   }});
   return {...translations[0].reading,id:row.id,threadVoice:row.name,greek:row.original,
+    externalEnglishEditions:row.externalEnglishEditions,
     greekHtml:verse(row.original),originalLanguage:'grc',sourceUrl:row.url,
     displayReference:row.short,sourceCitation:row.ref,sourceDescription:row.ref,
     notes:[row.note,...(translations[0].reading.notes || [])],defaultTranslationId:translations[0].id,translations};

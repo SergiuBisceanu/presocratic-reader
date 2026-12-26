@@ -147,6 +147,17 @@ async function collection(){
   const [stat,live]=await Promise.all([surface(a,path,false),surface(b,path,true)]);
   assert.deepEqual([...stat.keys()],[...live.keys()]);
   const allReadings=[...data('one-and-many').fragments,...JSON.parse(read('one-and-many/later.json')).map(laterPassage)];
+  // Editions of a differently punctuated text and external editions belong in
+  // the notes. Neither should replace the parallel text or a saved AI choice.
+  const ion=b.locator('[id="36-B-1"]');
+  assert.match(await ion.locator('.edition-witness').filter({hasText:'Isaac Preston Cory'}).textContent(),/virtue of each one of these three/);
+  for(const id of ['one-isidorus','one-nicomachus','82-B-3']){
+    const external=allReadings.find(f=>f.id===id).externalEnglishEditions[0];
+    assert.equal(await b.locator(`[id="${id}"] .external-english a`).first().getAttribute('href'),external.url);
+  }
+  const porphyry=b.locator('#one-porphyry');
+  assert.match(await porphyry.locator('.parallel-text .source-label').first().textContent(),/Stanley/);
+  assert.match(await a.locator('#one-porphyry .fragment-notes').textContent(),/Guthrie/);
   const modeEditions=await checkEditions(b,allReadings,stat,live);
   console.log(allReadings.length+' chronological readings, '+modeEditions+' editions');
   await thread.close();

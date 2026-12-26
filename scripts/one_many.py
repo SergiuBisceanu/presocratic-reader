@@ -74,7 +74,13 @@ def later_card(row, first):
     if len(set(row['checks'])) != 3 or not all(row['checks']):
         raise ValueError(f'Incomplete review for {key}')
     review = ''.join(f'<li>{escape(note)}</li>' for note in row['checks'])
-    alternatives = ''.join(f'<details><summary>{credit(h)}</summary><p>{lines(h["text"])}</p></details>'
+    def edition_note(h):
+        return f'<p>{escape(h["note"])}</p>' if h.get('note') else ''
+
+    links = [f'<a href="{escape(e["url"])}" rel="noreferrer">{escape(e["translator"])} · {e["year"]} · {escape(e["locator"])} ↗</a>'
+             for e in row.get('externalEnglishEditions', [])]
+    external = '<p class="external-english"><strong>English in other editions</strong> · ' + ' · '.join(links) + '</p>' if links else ''
+    alternatives = ''.join(f'<details><summary>{credit(h)}</summary><p>{lines(h["text"])}</p>{edition_note(h)}</details>'
                            for h in others)
     return f'''<article class="fragment thread-later" id="{key}" data-default-translation-id="{option}" aria-label="{escape(row['name'])} · {label}">
 {title}
@@ -82,7 +88,7 @@ def later_card(row, first):
 <div class="parallel-text"><div class="original-text" lang="grc"><p>{greek}</p></div>
 <div class="translation-text" lang="en"><p>{english}</p><span class="source-label">{credit(first)}</span></div></div>
 <div class="fragment-details"><details class="fragment-notes"><summary>Notes &amp; source</summary>
-{alternatives}<details><summary>Three AI translation checks</summary><ol>{review}</ol></details><p>{escape(row['note'])}</p><p><a class="text-link" href="{escape(row['url'])}" rel="noreferrer">{escape(row['ref'])} ↗</a></p></details>
+{external}{edition_note(first)}{alternatives}<details><summary>Three AI translation checks</summary><ol>{review}</ol></details><p>{escape(row['note'])}</p><p><a class="text-link" href="{escape(row['url'])}" rel="noreferrer">{escape(row['ref'])} ↗</a></p></details>
 <div class="fragment-tools"></div></div></article>'''
 
 

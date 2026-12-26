@@ -5,11 +5,48 @@ import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {
   findEdition, replacementForRetiredEdition, readingForOption, readerSearchFields, capitalizeTranslationOpening, capitalizeTranslationMarkup,
-  chapterSections, chapterTranslationIndex, translationGroups, editionForLanguage, preferredEdition, isDictionaryGloss, passageReference, matchesReference, supplementQuery
+  chapterSections, chapterTranslationIndex, translationGroups, editionForLanguage, preferredEdition, isDictionaryGloss, passageReference, matchesReference, supplementQuery, laterPassage
 } from '../site/reader-edition.js';
 import {sourceGroups, sourceDirectoryMarkup} from '../site/transmission.js';
 import {chunkTranslations} from '../site/meaning-core.js';
 import {createResearchIndex} from '../site/research-core.js';
+
+test('Historical readings of the One and the Many keep their Greek, credits and previous AI links', () => {
+  const rows = JSON.parse(readFileSync(new URL('../site/one-and-many/later.json', import.meta.url)));
+  const preferred = new Map([
+    ['one-eudorus','taylor-1806'], ['one-moderatus','taylor-1817'], ['one-theon','taylor-1816'],
+    ['one-sextus','stanley-1701'], ['one-porphyry','stanley-1701']
+  ]);
+  for (const row of rows) {
+    const f = laterPassage(row);
+    const first = preferredEdition(f);
+    assert.equal(first.id, f.defaultTranslationId, row.id);
+    assert.equal(first, editionForLanguage(f,'en'));
+    const ai = findEdition(f.translations, 'en-ai-' + row.id);
+    assert.equal(ai, editionForLanguage(f,'ai'));
+    assert.equal(readingForOption(f,ai).english, row.english);
+    for (const h of row.humans || []) {
+      const option = findEdition(f.translations,'en-' + h.key + '-' + row.id);
+      const reading = readingForOption(f,option);
+      assert.equal(reading.greek, row.original);
+      assert.equal(reading.english, h.text);
+      assert.equal(reading.translationSourceUrl, h.url);
+      assert.equal(reading.translator, h.translator);
+      assert.ok(!reading.translationReview);
+      assert.ok(!h.note || reading.notes.includes(h.note));
+      assert.ok(!h.note || !readingForOption(f,ai).notes.includes(h.note));
+    }
+    if (!preferred.has(row.id)) continue;
+    assert.equal(first.id,'en-' + preferred.get(row.id) + '-' + row.id);
+    if (row.id === 'one-porphyry') {
+      const guthrie = findEdition(f.translations,'en-guthrie-1919-one-porphyry');
+      assert.equal(editionForLanguage(f,'en',guthrie),guthrie);
+      assert.match(guthrie.reading.english,/harmonizes/);
+    }
+    preferred.delete(row.id);
+  }
+  assert.equal(preferred.size, 0);
+});
 
 // A selector that changed the underlying fragment in place could otherwise appear
 // to agree with its own mutated "expected" value.
