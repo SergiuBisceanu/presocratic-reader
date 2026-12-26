@@ -623,47 +623,83 @@ function loadLaterTexts(){
   laterLoaded=true;
  }).catch(error=>{laterRequest=null;throw error});
 }
-function openThreadContents(index){
+function openThreadContents(){
+ const index=$('.thread-index').cloneNode(true);
+ $('summary',index).remove();
+ let current;
+ const positions=new Map(state.currentFragments.map((base,i)=>[base.id,i+1]));
+ for(const link of $$('nav a',index)){
+  const id=link.hash.slice(1);
+  if(positions.get(id)<=positions.get(state.currentId))current=link;
+  // A bare hash would carry the last query, language or witness into a new reading.
+  link.href=fragmentLink(state.byId.get(id));
+  link.dataset.closeDialog='';
+ }
+ current?.setAttribute('aria-current','location');
  openInfo('The One and the Many',`<div class="thread-toc">
-  <input type="search" aria-label="Search The One and the Many" placeholder="Find a name, reference or phrase">
+  <input type="search" aria-label="Search The One and the Many" placeholder="Name, passage number or phrase">
   ${index.innerHTML}<div role="status"></div><nav hidden aria-label="Matching passages"></nav></div>`);
  const box=$('.thread-toc'), field=$('input',box), info=$('p',box), count=$('[role=status]',box);
  const [contents,results]=$$('nav',box);
- const items=state.currentFragments.map(base=>({
-  base, title:voiceName(base)+' · '+passageReference(base),
-  versions:translationOptions(base).map(option=>({option,text:modernText(readingForOption(base,option))}))
- }));
+ const items=state.currentFragments.map(base=>{
+  const selected=selectedTranslation(base);
+  const versions=[selected,...translationOptions(base).filter(o=>o.id!==selected.id)].map(option=>{
+   const text=modernText(readingForOption(base,option));
+   return {option,text,folded:searchText(text)};
+  });
+  const title=jumpLabel(base);
+  return {base,title,versions,number:positions.get(base.id),greek:searchText(base.greek),
+   labels:[title,base.sourceCitation,briefs[base.chapter]?.[0]].filter(Boolean).map(compact)};
+ });
+ const showCurrent=()=> $('[aria-current]',contents)?.scrollIntoView({block:'nearest'});
  field.oninput=()=>{
-  const q=compact(field.value);
-  contents.hidden=info.hidden=!!q;
-  results.hidden=!q;
+  const {q,exact}=wording(field.value), needle=searchText(q), key=compact(q);
+  const number=!exact&&/^#?\d+$/.test(q)?Number(q.replace('#','')):null;
+  const ref=!exact && (parseReference(q,state.authors,a=>briefs[a.dk]?.[0]) ||
+   (/^[bβ]\s*\d+[a-z]?$/i.test(q) && {section:'B',number:key.slice(1)}));
+  contents.hidden=info.hidden=!!needle;
+  results.hidden=!needle;
   count.textContent='';
   results.replaceChildren();
-  if(!q)return;
-  for(const {base,title,versions} of items){
-   const greek=compact(base.greek).includes(q);
-   const other=versions.find(v=>compact(v.text).includes(q));
-   const byName=compact(title+' '+(base.sourceCitation||'')).includes(q);
-   if(!byName&&!greek&&!other)continue;
-   const hit=!byName&&!greek?other:null;
-   const text=hit?.text || (greek&&!byName?base.greek:modernText(readingFor(base)));
-   const link=document.createElement('a'),snippet=document.createElement('small');
+  if(!needle){showCurrent();return}
+  const matches=value=>{const hit=locate(value,needle);return hit&&(!exact||hit.whole)};
+  for(const item of items){
+   const {base,title,versions}=item;
+   const byTitle=number!==null?item.number===number:ref?matchesReference(base,ref):
+    !exact&&key&&item.labels.some(label=>label.includes(key));
+   if(!byTitle&&(number!==null||ref))continue;
+   const greek=!byTitle&&matches(item.greek);
+   const hit=byTitle||greek?versions[0]:versions.find(v=>matches(v.folded));
+   if(!hit)continue;
+   const link=document.createElement('a');
    link.dataset.closeDialog='';
-   link.textContent=title;
-   link.href=fragmentLink(base,hit?.option||selectedTranslation(base),byName?{}:{show:greek?'original':'translation',match:field.value.trim()});
-   const offset=byName?0:Math.max(0,norm(text).indexOf(norm(field.value.trim()))-32);
-   snippet.textContent=(offset?'…':'')+text.slice(offset,offset+98)+(text.length>offset+98?'…':'');
-   if(greek&&!byName)snippet.lang=base.originalLanguage;
-   link.append(snippet);
+   link.href=fragmentLink(base,hit.option,byTitle?{}:{show:greek?'original':'translation',match:q});
+   const sample=excerpt(greek?base.greek:hit.text,byTitle?'':q,120);
+   const lang=greek?base.originalLanguage:hit.option.language;
+   const credit=greek?'Greek':translationLabel(base,hit.option);
+   link.innerHTML=`<span class="thread-range">${item.number}</span><span>${esc(title)}</span>
+    <small lang="${esc(lang)}">${byTitle?esc(sample):highlight(sample,q)}</small>
+    <span class="thread-credit">${esc(credit)}</span>`;
    results.append(link);
   }
   const n=results.childElementCount;
-  count.textContent=n===1?'1 passage':n+' passages';
+  count.textContent=n===1?'1 passage':n?n+' passages':'No matching passages';
+  results.scrollTop=0;
  };
- field.onkeydown=e=>{
-  if(e.key==='Enter'&&results.firstElementChild){e.preventDefault();results.firstElementChild.click()}
+ box.onkeydown=e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.target===field&&e.key==='Enter'&&results.firstElementChild){
+   e.preventDefault();results.firstElementChild.click();return;
+  }
+  const list=results.hidden?contents:results;
+  const row=e.target.closest('a');
+  const next=e.key==='ArrowDown'?(row?row.nextElementSibling:list.firstElementChild):
+   e.key==='ArrowUp'&&row?(row.previousElementSibling||field):null;
+  if(next){e.preventDefault();next.focus()}
  };
- field.focus();
+ // Leave the contents visible above a phone's on-screen keyboard until a tap.
+ if(!matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true});
+ showCurrent();
 }
 
 function threadRoute(){
@@ -716,7 +752,7 @@ function jumpLabel(f){
  return threadPage?voiceName(f)+' · '+passageReference(f):passageReference(f);
 }
 function modeControl(){
- if(threadPage)return `<button class="icon mobile-contents" data-action="chronology" aria-label="Chronological contents" title="Chronological contents" aria-haspopup="dialog">${icons.menu}</button>`;
+ if(threadPage)return `<button class="icon mobile-contents" data-action="chronology" aria-label="Contents in chronological order" title="Chronological contents" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg><span>Contents</span></button>`;
  return `<button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button>`;
 }
 function switchEdition(edition){
@@ -1468,13 +1504,7 @@ document.addEventListener('click',async e=>{
   case 'study':
    if(action.getAttribute('aria-pressed')==='true'&&$('.reader-body.view-english'))preserveReadingLayout(()=>displayView('both'));
    break;
-  case 'chronology':{
-   const index=$('.thread-index').cloneNode(true);
-   index.querySelector('summary').remove();
-   for(const link of $$('a',index))link.dataset.closeDialog='';
-   openThreadContents(index);
-   break;
-  }
+  case 'chronology':openThreadContents();break;
   case 'contents':toggleContents();break;
   case 'previous-fragment':stepFragment(-1);break;
   case 'next-fragment':stepFragment(1);break;

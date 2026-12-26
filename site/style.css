@@ -1399,17 +1399,28 @@ p[data-group] a[rel=external] { text-decoration: underline; text-underline-offse
 /* The optional chronological reading shares the shelf with the poem and papyri. */
 .long-readings { grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 12px; }
 .long-readings small { display:block; margin:3px 0 0; }
-.long-readings .thread-link svg { color:var(--olive); }
-.catalogue-heading .catalogue-thread { font:500 13px/1.5 var(--sans); }
+.thread-link::before, .catalogue-thread::before, .thread-intro::before {
+  content:""; display:block; flex:none; width:32px; aspect-ratio:64/58;
+  background-color:var(--olive);
+  -webkit-mask:url("one-and-many/palmette.svg") center/contain no-repeat;
+  mask:url("one-and-many/palmette.svg") center/contain no-repeat;
+}
+.catalogue-heading .catalogue-thread { display:inline-flex; gap:8px; align-items:center; font:500 13px/1.5 var(--sans); }
+.catalogue-thread::before { width:20px; }
+@media (forced-colors:active) {
+  .thread-link::before, .catalogue-thread::before, .thread-intro::before {
+    forced-color-adjust:none; background-color:CanvasText;
+  }
+}
 @media (max-width:850px) {
   .long-readings a { padding-inline:5px; gap:7px; font-size:20px; }
-  .long-readings svg { width:26px; }
+  .long-readings svg, .thread-link::before { width:26px; }
 }
 @media (max-width:700px) {
   .long-readings { grid-template-columns:1fr 1fr; gap:0 10px; }
   .long-readings a { padding:8px 3px; font-size:clamp(17px,4.7vw,21px); }
   .long-readings .thread-link { grid-column:1/-1; align-items:center; border-top:1px solid var(--rule); border-radius:0; }
-  .long-readings .thread-link svg { display:block; width:24px; height:24px; }
+  .long-readings .thread-link::before { width:24px; }
   .long-readings .thread-link small { display:inline-block; margin:0 0 0 10px; }
 }
 @media (max-width:500px) {

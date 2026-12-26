@@ -40,9 +40,9 @@ export function matchRange(text,q) {
   return found ? [starts[found.at],ends[found.at+needle.length-1]] : null;
 }
 
-export function excerpt(text,q) {
+export function excerpt(text,q,length=230) {
   const range=matchRange(text,q),at=range?.[0]??0;
-  let start=at>80?at-60:0,end=Math.max(start+230,range?.[1]??0);
+  let start=at>80?at-60:0,end=Math.max(start+length,range?.[1]??0);
   while(start>0&&!/\s/u.test(text[start-1]))start--;
   while(end<text.length&&!/\s/u.test(text[end]))end++;
   return (start?'…':'')+text.slice(start,end)+(text.length>end?'…':'');
