@@ -162,6 +162,14 @@
       "The first half-line continues a list of divine names.",
       "The verb of naming must be understood with the accusative Θιοῦιν.",
       "μούνη and ἅπασαι contrast one goddess with all the others. Both refer to the addressee."
+    ],
+    "externalEnglishEditions": [
+      {
+        "translator": "Vera F. Vanderlip",
+        "year": 1972,
+        "locator": "Hymn I, lines 23–24",
+        "url": "https://www.attalus.org/poetry/isis_hymns.html"
+      }
     ]
   },
   {
@@ -175,6 +183,16 @@
     "id": "one-eudorus",
     "short": "Fragment 5",
     "year": -30,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1806",
+        "edition": "1806",
+        "text": "It is evident, therefore, that the one which is the principle of all things is different from that one which is opposed to the duad, which one also they call the monad.",
+        "url": "https://teresapelka.com/wp-content/uploads/2019/09/taylor-aristotle-physics.pdf#page=80",
+        "note": "Taylor translates Simplicius in his notes to Aristotle’s Physics, p. 54. His “duad” is the dyad. Only the second of the two ones is called the monad here."
+      }
+    ],
     "checks": [
       "The excerpt starts at Simplicius 181.28.",
       "The repeated ἄλλο distinguishes two uses of one.",
@@ -246,6 +264,16 @@
     "id": "one-moderatus",
     "short": "The three Ones",
     "year": 65,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1817",
+        "edition": "1817",
+        "text": "For he, conformably to the Pythagoreans, evinced that the first one is above being, and all essence; but he says, that forms are the second one, which is true being and the intelligible; and that the third one, which is psychical, or belonging to soul, participates of the one, and of forms …",
+        "url": "https://archive.org/details/b29318178/page/41/mode/1up",
+        "note": "Taylor quotes Simplicius in Select Works, p. 41 n. 1. “He” is Moderatus. “Or belonging to soul” explains ψυχικόν. The excerpt ends before the discussion of sensible things."
+      }
+    ],
     "checks": [
       "The reporting voice is retained in the third person.",
       "The first One is beyond being. The second is identified with what truly is.",
@@ -317,6 +345,16 @@
     "id": "one-theon",
     "short": "On the monad",
     "year": 115,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1816",
+        "edition": "1816",
+        "text": "For as often as the monad is multiplied into itself, it remains the monad; since once one is one; and if we multiply the monad to infinity, it still continues to be the monad.",
+        "url": "https://classicalliberalarts.com/resources/Theoretic_arithmetic.pdf#page=56",
+        "note": "Theoretic Arithmetic, p. 5. Taylor cites Theon on p. 4, note 2. The opening “for” is capitalized here."
+      }
+    ],
     "checks": [
       "Both the claim and the numerical illustration are included.",
       "The reflexive ἑαυτήν makes the unit its own multiplier.",
@@ -328,16 +366,24 @@
     "date": "Early 2nd c. CE",
     "ref": "Pseudo-Iamblichus, Theology of Arithmetic 3.1–3 de Falco",
     "original": "… τὸν θεόν φησιν ὁ Νικόμαχος τῇ μονάδι ἐφαρμόζειν, σπερματικῶς ὑπάρχοντα πάντα τὰ ἐν τῇ φύσει ὄντα ὡς αὐτὴν ἐν ἀριθμῷ …",
-    "english": "… Nicomachus says that god corresponds to the monad. In him all things in nature are present as in a seed, just as all numbers are in the monad …",
+    "english": "… Nicomachus says that god corresponds to the monad, for he is, in seed, everything that exists in nature, just as the monad is everything in the realm of number …",
     "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=71",
-    "note": "An anonymous compiler reports Nicomachus. The image of a seed explains how what is one can already hold the many in potential.",
+    "note": "An anonymous compiler reports Nicomachus. The image of the seed explains how the one can be many in potential.",
     "id": "one-nicomachus",
     "short": "Theology of Arithmetic",
     "year": 120,
     "checks": [
       "The attribution φησιν ὁ Νικόμαχος is part of the transmitted wording.",
-      "The accusative τὸν θεόν supplies the subject of the infinitive.",
-      "σπερματικῶς introduces the image of a seed. The last words compare the unit in number."
+      "The participle ὑπάρχοντα agrees with θεόν. The plural πάντα τὰ ἐν τῇ φύσει ὄντα tells us what god is.",
+      "σπερματικῶς means “in seed”. The feminine αὐτήν refers back to the monad, with the same predicate understood."
+    ],
+    "externalEnglishEditions": [
+      {
+        "translator": "Frank Egleston Robbins",
+        "year": 1926,
+        "locator": "Excerpt and commentary, p. 96",
+        "url": "https://archive.org/details/nicomachus-introduction-to-arithmetic/page/96/mode/1up"
+      }
     ]
   },
   {
@@ -480,11 +526,21 @@
     "ref": "Against the Mathematicians X.260–261",
     "original": "… καὶ γὰρ ἡ δυὰς μία τις ἐστὶ δυάς, καὶ ἡ τριὰς ἕν τι ἐστί, τριάς, καὶ ἡ δεκὰς ἓν ἀριθμοῦ κεφάλαιον …",
     "english": "… for a pair is a single pair, a triad is one thing — a triad — and ten is a single numerical sum …",
-    "url": "https://eulogikon.org/works/sextus-empiricus-against-mathematicians-book-10-qou-aad",
+    "url": "https://eulogikon.org/works/sextus-empiricus-against-mathematicians-book-10-qou-af",
     "note": "Sextus is explaining why the Pythagoreans trace all numbers to one. He reports their argument as a sceptic.",
     "id": "one-sextus",
     "short": "Against the Mathematicians X",
     "year": 200,
+    "humans": [
+      {
+        "translator": "Thomas Stanley",
+        "key": "stanley-1701",
+        "edition": "1701",
+        "text": "… for the Duad is one Duad, the Triad one Triad, and the Decad one summary of number …",
+        "url": "https://archive.org/details/b30450494/page/403/mode/1up",
+        "note": "The History of Philosophy, part IX, pp. 402–403. Stanley’s “summary of number” means a single total. The three examples are two, three and ten."
+      }
+    ],
     "checks": [
       "The passage takes three numbers in sequence.",
       "The singular expressions qualify each collection as one in its own right.",
@@ -583,6 +639,24 @@
     "id": "one-porphyry",
     "short": "Life of Pythagoras 49",
     "year": 280,
+    "humans": [
+      {
+        "translator": "Thomas Stanley",
+        "key": "stanley-1701",
+        "edition": "1701",
+        "text": "For the one which is in particulars, is such — united to the parts, and conspiring by participation of the first cause.",
+        "url": "https://archive.org/details/b30450494/page/379/mode/1up",
+        "note": "The History of Philosophy, part IX, p. 379. “Conspiring” renders σύμπνουν, breathing together. The dash after “such” is editorial."
+      },
+      {
+        "translator": "Kenneth Sylvan Guthrie",
+        "key": "guthrie-1919",
+        "edition": "1919",
+        "text": "For unity in the details harmonizes all the parts of a whole, as by the participation of the First Cause.",
+        "url": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=143",
+        "note": "Pythagoras, Source Book and Library, p. 145. Guthrie renders union and shared breath together as “harmonizes”. In the Greek, the one is itself united with the parts."
+      }
+    ],
     "checks": [
       "The one in particular things is the grammatical subject.",
       "The participle expresses union with the parts and σύμπνουν evokes breathing together.",

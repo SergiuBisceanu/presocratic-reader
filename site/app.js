@@ -514,7 +514,10 @@ function externalEnglish(f) {
  const editions=f.externalEnglishEditions || [];
  if (!editions.length) return '';
  const links=editions.map(e=>`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.translator+' · '+e.year+' · '+e.locator)} ↗</a>`);
- return '<p class="external-english"><strong>English in other editions</strong> · '+links.join(' · ')+'</p>';
+ const variants=editions.filter(e=>e.variantText).map(e=>
+  `<details class="edition-witness"><summary>Different punctuation · ${esc(e.translator)}</summary><p lang="en">${esc(e.variantText)}</p><p>${esc(e.check)}</p></details>`
+ );
+ return '<p class="external-english"><strong>English in other editions</strong> · '+links.join(' · ')+'</p>'+variants.join('');
 }
 function textForCopy(markup) {
  const template = document.createElement('template');
