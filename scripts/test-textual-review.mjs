@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {chapterSections, matchesReference} from '../site/reader-edition.js';
+import {chapterSections, matchesReference, preferredEdition} from '../site/reader-edition.js';
 
 function data(name) {
   return JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url)));
@@ -27,6 +27,41 @@ test('The Sages have individual reading links without changing the DK inventory'
     const extra = fragments.filter(f => f.chapter === chapter);
     assert.ok(extra.length && extra.every(f => f.supplement && f.type === 'X'));
   }
+});
+
+test('Anacharsis keeps the reported sayings apart from the speeches Plutarch composed', () => {
+  const {fragments} = data('corpus');
+  const sections = chapterSections(fragments.filter(f => f.chapter === 10));
+  const sayings = sections.find(s => s.key === 'anacharsis').members;
+  const dialogue = sections.find(s => s.key === 'banquet').members;
+  const entries = [...sayings, ...dialogue];
+  assert.equal(sayings.length, 42);
+  assert.equal(dialogue.length, 8);
+  assert.ok(entries.every(f => f.speaker === 'Anacharsis' && f.supplement && !f.dielsReference));
+  assert.ok(dialogue.every(f => f.literaryDialogue && f.sourceDescription.includes('Dinner of the Seven Wise Men')));
+  assert.ok(sayings.every(f => !f.literaryDialogue));
+  const contexts = data('greek-context').passages;
+  const witnesses = data('transmission').entries;
+  for (const f of entries) {
+    const human = f.translations.some(t => t.language === 'en' && t.reading.translationKind !== 'ai');
+    assert.equal(preferredEdition(f).reading.translationKind === 'ai', !human, f.id);
+    assert.equal(preferredEdition(f).id, f.defaultTranslationId, f.id);
+    assert.ok(contexts[f.id].picks.every(pick => typeof pick?.[2] === 'string'), f.id);
+    for (const t of f.translations) {
+      assert.equal(t.reading.greek, f.greek);
+      assert.ok(witnesses[f.id].options[t.id].witnesses.some(w => w.sourceUrl === f.sourceUrl && w.locator));
+    }
+  }
+  const lives = sayings.filter(f => f.sourceId === 'perseus-hicks');
+  assert.equal(lives.length, 19);
+  for (const f of lives) {
+    assert.deepEqual(new Set(f.translations.map(t => t.language)), new Set(['en','fr','it','de','es']));
+  }
+  const byId = new Map(entries.map(f => [f.id, f]));
+  assert.match(byId.get('10-X-36').english, /three bunches/);
+  assert.match(byId.get('10-X-47').translations.find(t => t.language === 'de').reading.editionScopeNote, /πλέοντας/);
+  assert.match(byId.get('10-X-53').editionScopeNote, /dismisses/);
+  assert.match(byId.get('10-X-72').editionScopeNote, /Thales/);
 });
 
 test('Lycophron’s separate examples stay paired across editions', () => {

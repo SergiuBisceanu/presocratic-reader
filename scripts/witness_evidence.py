@@ -12,7 +12,14 @@ NOTE = re.compile(r'<p class="witness-evidence"[^>]*>.*?</p>', re.S)
 START, END = '<!-- reviewed evidence begins -->', '<!-- reviewed evidence ends -->'
 SUPPLEMENT = '<details class="original-edition-sources">'
 LABELS = {'words': 'Words and expressions', 'testimony': 'Indirect and disputed evidence',
-          'quotations': 'Additional quotations', 'sayings': 'Attributed sayings'}
+          'quotations': 'Additional quotations', 'sayings': 'Attributed sayings',
+          'anacharsis': 'Anacharsis the Scythian', 'banquet': 'Anacharsis in Plutarch’s dialogue'}
+INTRO = {
+    'anacharsis': 'Ἀνάχαρσις · Sixth century BCE. Some lists include him among the Seven Sages. '
+                  'His writings are lost. These sayings and anecdotes come from later authors.',
+    'banquet': 'In the Dinner of the Seven Wise Men, Plutarch imagines Anacharsis in conversation '
+               'with the sages, Aesop and their hosts.'
+}
 STATUS = {'uncertain': 'Uncertain attribution', 'spurious': 'Spurious attribution',
           'reassigned': 'Reassigned', 'indirect': 'Indirect testimony'}
 FORMS = {'word': 'Isolated word', 'terms': 'Separate terms', 'expression': 'Expression',
@@ -79,8 +86,9 @@ def group_cards(section, register, order, supplements):
     for group, cards in groups.items():
         if cards:
             opened = '' if regular else ' open'
+            intro = f'<p class="reader-summary">{escape(INTRO[group])}</p>' if group in INTRO else ''
             output.extend([f'<details class="witness-section"{opened}><summary>{LABELS[group]} '
-                           f'<span>({len(cards)})</span></summary>', *cards, '</details>'])
+                           f'<span>({len(cards)})</span></summary>', intro, *cards, '</details>'])
     return prefix + START + ''.join(output) + END + section[end:]
 
 
@@ -92,6 +100,9 @@ def sync(check):
                if not row.get('aliasOf')]
     order = {row['id']: index for index, row in enumerate(records)}
     supplements = {r['id']: r['supplement'] for r in records if r.get('supplement')}
+    for row in records:
+        if row.get('speaker') == 'Anacharsis':
+            supplements[row['id']] = 'banquet' if row.get('literaryDialogue') else 'anacharsis'
     for key, entry in register.items():
         if (entry['kind'] not in FORMS or entry['attribution'] not in {'named', *STATUS}
                 or not entry['witness'] or not entry['note'] or not entry['sourceUrl'].startswith('https://')):

@@ -693,7 +693,37 @@ async function greekLearning(){
 }
 
 
+async function anacharsis() {
+  const ctx=await session(true,390);
+  const p=await ctx.newPage();
+  await p.goto(base+'catalogue/');
+  await p.locator('#index-search').fill('Ἀνάχαρσις');
+  await p.locator('.thinker[href$="#10-X-33"]').click();
+  const jump=p.locator('#fragment-jump');
+  await p.locator('[id="10-X-33"].target').waitFor();
+  await p.evaluate(()=>document.fonts.ready);
+  await p.locator('[data-group="anacharsis"] > .reader-summary').waitFor();
+  assert.equal(await jump.inputValue(),'10-X-33');
+  await p.locator('[data-action="next-fragment"]:visible').first().click();
+  await p.locator('[id="10-X-34"].target').waitFor();
+  await jump.selectOption('10-X-47');
+  const sailors=p.locator('[id="10-X-47"]');
+  const original=await sailors.locator('.original-text').innerText();
+  await sailors.locator('[data-translation-select]').selectOption('de-apelt-10-x-47');
+  assert.equal(await sailors.locator('.original-text').innerText(),original);
+  assert.match(await sailors.innerText(),/Variant reading/);
+  await jump.selectOption('10-X-75');
+  await p.locator('[data-group="banquet"][open] [id="10-X-75"].target').waitFor();
+  assert.equal(await jump.inputValue(),'10-X-75');
+  await p.goto(base+'read/anaxarchus/');
+  await jump.waitFor();
+  await p.locator('.coverage-line a[href$="#10-X-33"]').click();
+  await p.locator('[data-group="anacharsis"][open] [id="10-X-33"].target').waitFor();
+  await ctx.close();
+}
+
 try {
+  await anacharsis();
   await greekLearning();
   await oneAndMany();
   await journeys();

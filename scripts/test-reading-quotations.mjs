@@ -46,7 +46,8 @@ test('All editions and source passages have been checked for whole-entry quotati
   // Only interrupted speech, separate quotations, and separately quoted terms
   // may still have matching quotation marks at the two ends of a passage.
   const internal = {
-    translation: new Set(['22-B-56', '68-B-20', '82-B-15', '87-B-80']),
+    original: new Set(['10-X-42']), // “πῶς,” ἔλεγεν, “ἀπαγορεύοντες …”
+    translation: new Set(['10-X-42', '22-B-56', '68-B-20', '82-B-15', '87-B-80']),
     'context-translation': new Set(['2-B-5', 'ogl-2-5', '13-B-2', '36-B-3b', '68-B-11', '80-B-10',
       '87-B-14', '87-B-30', '87-B-34', '87-B-55', '87-B-56', '87-B-63', '87-B-65', '87-B-69',
       '87-B-71', '87-B-100', '87-B-106a', '87-B-116', '88-B-61', '88-B-62'])

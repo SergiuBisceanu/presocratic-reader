@@ -57,6 +57,7 @@ const briefs = {
  64:['Διογένης','Apollonia · fifth century BCE','Air as the intelligent, living principle that orders the world.'],
  67:['Λεύκιππος','Atomist tradition','The early atomist, whose surviving words and doctrines are difficult to separate from those of Democritus.'],
  68:['Δημόκριτος','Abdera · fifth–fourth centuries BCE','Fragments on atomism, knowledge, and ethics, including disputed attributions.'],
+ 72:['Ἀνάξαρχος','Abdera · fourth century BCE','Anaxarchus of Abdera accompanied Alexander the Great in the fourth century BCE.'],
  73:['Ἑκαταῖος','Abdera','Fragments and reports about distant peoples attributed to Hecataeus.'],
  75:['Ναυσιφάνης','Teos','Philodemus preserves the argument that a student of nature can speak persuasively. B2 brings together eighteen excerpts from his discussion. The two shorter reports come from Clement and Seneca.'],
  80:['Πρωταγόρας','Abdera','Human measure, speech, and the limits of knowledge about the gods.'],
@@ -167,7 +168,11 @@ function availableLabel(a){const n=translatedCount(a.dk);return n?n+' translated
 function footer(){return `<footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts & licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer>`}
 
 function listedThinkers(){return state.authors.filter(avail).sort((a,b)=>a.dk-b.dk)}
-function thinkerSearchText(a){return norm([a.name,...Object.keys(a.contributors||{}),...(a.aliases||[]),briefs[a.dk]?.[0]||'',String(a.dk),'DK '+a.dk,'DK '+String(a.dk).padStart(2,'0')].join(' '))}
+function contributorNames(a,name){return [name,...(a.contributorAliases?.[name]||[])]}
+function contributorMatch(a,query,fold){
+ return Object.keys(a.contributors||{}).find(name=>contributorNames(a,name).some(alias=>fold(alias)===query));
+}
+function thinkerSearchText(a){return norm([a.name,...Object.keys(a.contributors||{}).flatMap(name=>contributorNames(a,name)),...(a.aliases||[]),briefs[a.dk]?.[0]||'',String(a.dk),'DK '+a.dk,'DK '+String(a.dk).padStart(2,'0')].join(' '))}
 function bindCatalogue(){
  const input=$('#index-search');
  if(!input)return;
@@ -215,8 +220,12 @@ function bindCatalogue(){
   for(const item of items){
    const matches=dk ? numbers.get(item)===Number(dk) : searchTerms.get(item).includes(query);
    if(contributors.has(item)){
-    const match=Object.entries(contributors.get(item)).find(([name])=>norm(name)===query);
-    item.hash=match ? match[1] : '';
+    const {author,label,meta}=contributors.get(item);
+    const match=contributorMatch(author,query,norm);
+    item.hash=match ? author.contributors[match] : '';
+    item.querySelector('.thinker-title').textContent=match||author.name;
+    item.querySelector('.thinker-meta').textContent=match ? author.name : meta;
+    item.setAttribute('aria-label',match ? match+' · '+author.name : label);
    }
    item.closest('li').hidden=!matches;
    if(matches)count++;
@@ -253,7 +262,7 @@ function bindCatalogue(){
    const slug=new URL(item.href).pathname.split('/').filter(Boolean).pop();
    const author=authors.get(slug);
    if(author)searchTerms.set(item,thinkerSearchText(author));
-   if(author?.contributors)contributors.set(item,author.contributors);
+   if(author?.contributors)contributors.set(item,{author,label:item.getAttribute('aria-label')||author.name,meta:item.querySelector('.thinker-meta').textContent});
   }
   filter();
   const resume=$('a[data-continue]');
@@ -278,7 +287,7 @@ function bindCatalogue(){
  }).catch(()=>{}); // The static name and chapter filters still work offline.
 }
 
-function sidebar(a){return `<dialog id="contents-dialog" class="contents-dialog" aria-label="Choose a thinker"><aside class="reader-sidebar" aria-label="Thinkers"><div class="sidebar-heading"><a href="/catalogue/" class="eyebrow">THINKERS</a><button class="icon mobile-contents" data-action="contents" aria-label="Close contents">×</button></div><input class="sidebar-search" type="search" placeholder="Find a thinker…" aria-label="Find a thinker in contents"><div class="sidebar-authors">${listedThinkers().map(x=>`<a class="sidebar-author ${x.dk===a.dk?'active':''}" href="${routeFor(x)}" data-author-name="${esc(thinkerSearchText(x))}" ${x.dk===a.dk?'aria-current="page"':''}><small>${String(x.dk).padStart(2,'0')}</small><span>${esc(x.name)}</span><span class="small-count">${chapterSize(x.dk)}</span></a>`).join('')}</div><div class="sidebar-divider"><button class="text-link" data-action="sources">Texts & licences ↗</button></div></aside></dialog>`}
+function sidebar(a){return `<dialog id="contents-dialog" class="contents-dialog" aria-label="Choose a thinker"><aside class="reader-sidebar" aria-label="Thinkers"><div class="sidebar-heading"><a href="/catalogue/" class="eyebrow">THINKERS</a><button class="icon mobile-contents" data-action="contents" aria-label="Close contents">×</button></div><input class="sidebar-search" type="search" placeholder="Find a thinker…" aria-label="Find a thinker in contents"><div class="sidebar-authors">${listedThinkers().map(x=>`<a class="sidebar-author ${x.dk===a.dk?'active':''}" href="${routeFor(x)}" data-chapter="${x.dk}" data-author-name="${esc(thinkerSearchText(x))}" ${x.dk===a.dk?'aria-current="page"':''}><small>${String(x.dk).padStart(2,'0')}</small><span>${esc(x.name)}</span><span class="small-count">${chapterSize(x.dk)}</span></a>`).join('')}</div><div class="sidebar-divider"><button class="text-link" data-action="sources">Texts & licences ↗</button></div></aside></dialog>`}
 function markupLanguage(code){
  const aliases={deu:'de',ger:'de',lat:'la',fre:'fr',fra:'fr',eng:'en',mixed:'mul'};
  return aliases[code] || (['grc','la','de','fr','en','it','es','pt','mul','und','syr','he','ar'].includes(code)?code:'');
@@ -556,10 +565,11 @@ const chapterEvidence = new Map($$('article > .witness-evidence').map(note => [
  note.closest('article').id, {group: note.dataset.group, markup: note.outerHTML}
 ]));
 function chapterCards(sections) {
- return sections.map(({key, label, members}, index) => {
+ return sections.map(({key, label, members, intro}, index) => {
   const cards = members.map(fragmentCard).join('');
   if (key === 'main') return cards;
-  return `<details class="witness-section" data-group="${key}"${index ? '' : ' open'}><summary>${label} <span>(${members.length})</span></summary>${cards}</details>`;
+  const note = intro ? `<p class="reader-summary">${esc(intro)}</p>` : '';
+  return `<details class="witness-section" data-group="${key}"${index ? '' : ' open'}><summary>${label} <span>(${members.length})</span></summary>${note}${cards}</details>`;
  }).join('');
 }
 function chapterAppendices(sections) {
@@ -575,6 +585,7 @@ function contributorLinks(a) {
  return `<nav class="chapter-contributors" aria-label="${esc(a.name)}">${links.join('')}</nav>`;
 }
 function chapterExtentLinks(a) {
+ if(a.dk===72)return '<a href="/read/the-seven-sages/#10-X-33">Anacharsis the Scythian ↗</a>';
  const poem = a.dk === 28 ? '<a class="poem-link" href="/read/parmenides/poem/">Read the surviving poem <span aria-hidden="true">→</span></a>' : '';
  const papyri = a.dk === 31 ? '<a class="poem-link" href="/read/empedocles/papyri/">Read the papyrus fragments <span aria-hidden="true">→</span></a>' : '';
  const extent = [22, 28, 31].includes(a.dk) ? `<a href="/coverage/#extent-${a.dk}">What survives</a>` : '';
@@ -802,9 +813,29 @@ function bindReader(){
 
  bindChapterArt();
  for (const section of $$('.witness-section')) section.addEventListener('toggle', observeFragments);
- const drawer=$('#contents-dialog');drawer?.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}});const search=$('.sidebar-search');search?.addEventListener('input',e=>{const q=norm(e.target.value).trim();$$('.sidebar-author').forEach(a=>a.hidden=!a.dataset.authorName.includes(q))});$('#fragment-jump')?.addEventListener('change',e=>{if(e.target.value)jumpTo(e.target.value,true,true)});$('#edition-select')?.addEventListener('change',e=>switchEdition(e.target.value));const selected=$('.sidebar-author.active');if(selected&&selected.offsetTop>400)$('.reader-sidebar').scrollTop=selected.offsetTop-200;const toolbar=$('.reader-toolbar'),header=$('.masthead');const updateOffset=()=>document.documentElement.style.setProperty('--reader-offset',readingTop()+'px');updateOffset();state.layoutObserver=new ResizeObserver(updateOffset);for(const element of [header,toolbar])if(element)state.layoutObserver.observe(element);}
+ const drawer=$('#contents-dialog');drawer?.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}});
+ const contributors=new Map(state.authors.filter(a=>a.contributors).map(a=>[a.dk,a]));
+ $('.sidebar-search')?.addEventListener('input',e=>{
+  const q=norm(e.target.value).trim();
+  for(const link of $$('.sidebar-author')){
+   link.hidden=!link.dataset.authorName.includes(q);
+   const chapter=contributors.get(Number(link.dataset.chapter));
+   if(!chapter)continue;
+   const speaker=contributorMatch(chapter,q,norm);
+   link.hash=speaker ? chapter.contributors[speaker] : '';
+   link.querySelector('span').textContent=speaker||chapter.name;
+   link.querySelector('.small-count').hidden=!!speaker;
+  }
+ });
+ $('#fragment-jump')?.addEventListener('change',e=>{if(e.target.value)jumpTo(e.target.value,true,true)});$('#edition-select')?.addEventListener('change',e=>switchEdition(e.target.value));const selected=$('.sidebar-author.active');if(selected&&selected.offsetTop>400)$('.reader-sidebar').scrollTop=selected.offsetTop-200;const toolbar=$('.reader-toolbar'),header=$('.masthead');const updateOffset=()=>document.documentElement.style.setProperty('--reader-offset',readingTop()+'px');updateOffset();state.layoutObserver=new ResizeObserver(updateOffset);for(const element of [header,toolbar])if(element)state.layoutObserver.observe(element);}
 
 function readingTop(){const header=$('.masthead'),toolbar=$('.reader-toolbar');const fixed=header&&['fixed','sticky'].includes(getComputedStyle(header).position);return Math.min(Math.max(0,innerHeight-80),(fixed?header.getBoundingClientRect().height:0)+(toolbar?.getBoundingClientRect().height||0)+12)}
+// The introductory attribution belongs to the first passage in its section.
+// The jump target and the scroll tracker must agree about where it starts.
+function passageStart(el){
+ return el.previousElementSibling?.classList.contains('reader-summary')
+  ? el.closest('.witness-section') || el : el;
+}
 function observeFragments(){
  state.observer?.disconnect();const elements=$$('.fragment').filter(el=>!el.closest('.witness-section:not([open])'));if(!elements.length)return;let frame=0;
  const update=()=>{
@@ -823,7 +854,7 @@ function observeFragments(){
   let low=0,high=elements.length;
   while(low<high){
    const mid=(low+high)>>1;
-   if(elements[mid].getBoundingClientRect().top<=line+1)low=mid+1;
+   if(passageStart(elements[mid]).getBoundingClientRect().top<=line+1)low=mid+1;
    else high=mid;
   }
   const element=elements[Math.max(0,low-1)];
@@ -873,7 +904,7 @@ function jumpTo(id,update=true,focusPassage=false){
  $$('.fragment.target').forEach(x=>x.classList.remove('target'));
  el.classList.add('target');
  if(focusPassage){el.tabIndex=-1;el.focus({preventScroll:true})}
- el.scrollIntoView({behavior:'instant',block:'start'});
+ passageStart(el).scrollIntoView({behavior:'instant',block:'start'});
  setReadingPosition(id);
  if(update){
   const href=fragmentLink(state.byId.get(id));
@@ -1236,9 +1267,10 @@ function searchCollection(query,scope='all'){
  // Diels's 1922 numbering is separate. Only a chapter, never a DK B number,
  // can safely identify a group of witnesses in this collection.
  const witnessChapter=scope==='witnesses'&&reference&&(namedThinker||/^dk\s*\d+$/i.test(q));
- if(!exact&&language&&!reference){
+ if(!exact&&scope!=='witnesses'&&!reference){
   for(const author of state.authors){
-   const speaker=Object.keys(author.contributors||{}).find(name=>searchText(name)===nq);
+   const speaker=contributorMatch(author,nq,searchText);
+   if(!language&&!author.contributorAliases?.[speaker])continue;
    if(speaker){reference={chapter:author.dk,speaker};break}
   }
  }
