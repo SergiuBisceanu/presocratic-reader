@@ -43,6 +43,7 @@ test('The same source layout works for continuous prose, several quotations and 
   assert.doesNotMatch(edition('22-B-5', 'en-11550a3e65f8d6b2'), /<br>|<\/p><p>/);
   assert.match(edition('59-B-4', 'fr-004a7f16a4d6e'), /<br>Avant la distinction/);
   assert.match(edition('44-B-6', 'en-5aa18c19a4e9b9ac'), /<\/p><p>These are the definitions/);
+  assert.match(edition('44-B-6', 'fr-c25cf612a59b5'), /<\/p><p>Voici quelles définitions/);
   assert.match(edition('31-B-33', 'en-leonard-1908-31-b-33'), /<br>/);
   const tablet = edition('1-B-18', 'de-hermann-diels-1-b-18');
   assert.match(tablet, /<br>Seliger/);

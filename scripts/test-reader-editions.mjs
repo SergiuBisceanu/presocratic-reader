@@ -709,3 +709,38 @@ test('The AI register and translation credits cover English only', () => {
     }
   }
 });
+
+test('The One and the Many keeps historical readings separate from corrections', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  const edition = (id, option) => byId.get(id).translations.find(o => o.id === option).reading;
+
+  for (const id of ['29-B-1', '29-B-2', '29-B-3']) {
+    const passage = byId.get(id);
+    assert.equal(preferredEdition(passage).reading.translator, 'John Burnet');
+    assert.ok(passage.translations.some(o => o.reading.translator === 'Arthur Fairbanks'));
+  }
+  assert.match(preferredEdition(byId.get('29-B-1')).reading.english, /nor will one thing not be compared/);
+  assert.equal(preferredEdition(byId.get('59-B-12')).reading.translator, 'Arthur Fairbanks');
+
+  for (const [id, key, printed, correction] of [
+    ['59-B-12', 'en-cd7ddac626309', /rare is separated off from the dense/, /dense is separated off from the rare/],
+    ['44-B-11', 'en-0bb6137a2ce5215c', /are numberless/, /admit no falsehood/],
+    ['30-B-9', 'en-22644f2cd101e33c', /if it had body/, /if it had thickness/]
+  ]) {
+    const reading = edition(id, key);
+    assert.match(reading.english, printed);
+    assert.ok(reading.editionScopeNote.includes('Based on ' + reading.translator + '’s translation'));
+    assert.match(reading.editionScopeNote, /AI-assisted correction/);
+    assert.match(reading.editionScopeNote, correction);
+  }
+  assert.match(edition('68-B-124', 'en-ai-reader-68-b-124').editionScopeNote, /conjecture/);
+  assert.doesNotMatch(edition('44-B-6', 'fr-c25cf612a59b5').fallbackTranslation.text, /Cependant Philolaüs|n’ont pis/);
+  assert.match(edition('31-B-20', 'fr-a4f20d91bf74e').fallbackTranslation.text, /oiseaux de mer/);
+  assert.match(edition('28-B-8', 'fr-7c18321fb8547').fallbackTranslation.text, /ont été bannies/);
+  for (const [id, key] of [['31-B-17', 'fr-2d9a665b3cc03'], ['44-B-10', 'de-hermann-diels-44-b-10']]) {
+    const reading = edition(id, key);
+    assert.equal(reading.partialTranslation, true);
+    assert.ok(reading.editionScopeNote);
+  }
+});

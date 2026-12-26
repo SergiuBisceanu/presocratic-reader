@@ -1,12 +1,12 @@
 {
-  "reviewedOn": "2026-12-16",
+  "reviewedOn": "2026-12-26",
   "scope": "Historical editions of passages with published translations, including supplementary source editions. Each record identifies the ancient witness, the wording and extent of each edition, and the status of Diels’s German. The AI translation review covers AI editions separately.",
   "summary": {
     "passages": 1192,
-    "editionPlacements": 3770,
+    "editionPlacements": 3773,
     "editionsByLanguage": {
       "de": 889,
-      "en": 1660,
+      "en": 1663,
       "es": 150,
       "fr": 602,
       "it": 452,
@@ -6495,7 +6495,7 @@
           "edition": "it-5df99772fc987",
           "language": "it",
           "source": "https://archive.org/details/eraclitotestimon00bodruoft/page/136/mode/1up",
-          "translationSha256": "b0041e8bb8cffaf754b91c14f539923bd5ec587e9d3937fc368f828e0371bb40"
+          "translationSha256": "435a3b71dca3c992f40edd4de705ba9409be78854f0bc421b2cea5a4fae862cf"
         }
       ]
     },
@@ -13772,7 +13772,7 @@
           "edition": "fr-7c18321fb8547",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Pour_l%E2%80%99histoire_de_la_science_hell%C3%A8ne/9#244",
-          "translationSha256": "4a7c7101d870e09b74f189378495901cde00001c243d2a73d2ae0b3928c04ad3"
+          "translationSha256": "77edc3e56b3bca0fa0fa60df03a1308685dba006b9efe64b671a8f2ecf3ec14b"
         },
         {
           "edition": "it-679ccf13f50b3",
@@ -14447,6 +14447,25 @@
           "language": "fr",
           "source": "https://commons.wikimedia.org/w/index.php?title=File:Burnet_-_L%27aurore_de_la_philosophie_grecque,_trad_Reymond,_1919.djvu&page=370",
           "translationSha256": "b95e76f317342ca991f08e1da5f0bd60df839e5c1d31144d90aad27ec7bbac32"
+        },
+        {
+          "edition": "en-john-burnet-29-b-1",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/67097/pg67097-images.html#Ze.1",
+          "translationSha256": "93c33e8ea6230e0ef747d25d21cc5fabebc07eb16456f7c615e88e3db7b6da50",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "μέγεθος, πάχος and distance precede the repeated projection."
+            }
+          ],
+          "lineReviewFinding": "Beginning at εἰ δὲ ἔστιν. Burnet’s prefatory line before the break falls outside the Greek printed here. His note 883 follows Diels on the double negative.",
+          "checks": [
+            "μέγεθος, πάχος and distance precede the repeated projection.",
+            "The double negative agrees with Diels’s nie … ohne Beziehung. Burnet discusses it in note 883.",
+            "The quotation starts at εἰ δὲ ἔστιν and ends with the two extremes of size."
+          ]
         }
       ],
       "contextOriginalSha256": "8b8b69c5de2b5371fb6eb5012febc0d23ef5517cb0e27c074ab98df8a509ec7a"
@@ -14518,6 +14537,25 @@
           "language": "fr",
           "source": "https://commons.wikimedia.org/w/index.php?title=File:Burnet_-_L%27aurore_de_la_philosophie_grecque,_trad_Reymond,_1919.djvu&page=370",
           "translationSha256": "6b2641602e131dd525e91c9082b8606a6236f04efe3c77279aee0f9586462bfb"
+        },
+        {
+          "edition": "en-john-burnet-29-b-2",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/67097/pg67097-images.html#Ze.2",
+          "translationSha256": "1f4853198f5f0ee6b0325c81d6aef920bd9a913b842302ecd0c4360c0a91da65",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The added item has no magnitude. The argument does not deny magnitude itself."
+            }
+          ],
+          "lineReviewFinding": "Burnet translates both parts of Zeno’s argument. He leaves Simplicius’s parenthetic φησί (“he says”) implicit.",
+          "checks": [
+            "The added item has no magnitude. The argument does not deny magnitude itself.",
+            "Diels likewise treats zero magnitude as a property of the added term.",
+            "Both subtraction and addition are present. Burnet leaves φησί implicit."
+          ]
         }
       ]
     },
@@ -14594,6 +14632,25 @@
           "language": "it",
           "source": "https://archive.org/details/lascienzagrecaip00miel/page/445/mode/1up",
           "translationSha256": "421afd47576877722a3eb39e6d85158196b11fd8d726b17c63d452a63f764c27"
+        },
+        {
+          "edition": "en-john-burnet-29-b-3",
+          "language": "en",
+          "source": "https://www.gutenberg.org/cache/epub/67097/pg67097-images.html#Ze.3",
+          "translationSha256": "b54cc7de29978db943b977c6143319c01c0cf703ff9cfad32f777768053f182f",
+          "lineReview": [
+            {
+              "start": 0,
+              "incipit": "εἰ",
+              "finding": "The first argument makes the number determinate. The second repeatedly inserts intervening things."
+            }
+          ],
+          "lineReviewFinding": "Both arguments are given in their printed order, the finite number first and the infinite number second.",
+          "checks": [
+            "The first argument makes the number determinate. The second repeatedly inserts intervening things.",
+            "Diels and Burnet both make number the respect in which the many are bounded and unbounded.",
+            "The break at page 365 separates the two arguments. Neither conclusion is dropped."
+          ]
         }
       ]
     },
@@ -17439,7 +17496,8 @@
           "edition": "fr-2d9a665b3cc03",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#243",
-          "translationSha256": "2763d1b19a2497f6cd127195ed98c12d8fee7f80397d414a28376dcfe8005c6f"
+          "translationSha256": "d7ba236c11c33d39d39a79ca0216632369039ee6e20326927c1aac50494093b7",
+          "extent": "excerpt"
         },
         {
           "edition": "it-3f50eb9312733",
@@ -17769,7 +17827,7 @@
           "edition": "fr-a4f20d91bf74e",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#244",
-          "translationSha256": "e2772e8ccf6037f255625ce582bf296a0ed30cf7efa0d3a6c1b9ec9813cb0d14"
+          "translationSha256": "121bb34fa1c90e88b4af315195ed3aad3b4657d555507cdada438a42739c5638"
         },
         {
           "edition": "it-79d5dd97c3dbf",
@@ -18466,7 +18524,7 @@
           "edition": "fr-d64dfe398b3ef",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#245",
-          "translationSha256": "13e50b9cbf79c0c2fb53e79bc3a205ce61daf1cdaa1613fe5eb45715a8bca85f"
+          "translationSha256": "4502c1b67b7b7366f652528e84fac95868f6820f577c05986ed6efa2cacdf9e0"
         },
         {
           "edition": "it-ad476d909b3d2",
@@ -18816,7 +18874,7 @@
           "edition": "fr-4b56fae014388",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#245",
-          "translationSha256": "1839e711964428ba9ba24dd73587ffa4750c8972cd965e7d1473c719921548ba"
+          "translationSha256": "98697cfdb76c85f27db625357b78066351ce518cc22e0b79e6e57c7ca26c562f"
         },
         {
           "edition": "it-a0351de5245cb",
@@ -19845,7 +19903,7 @@
           "edition": "fr-444ef15d5ce6c",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#246",
-          "translationSha256": "2443cc836426d4be865dd1a7c044bdde8c76a0a01f8c8a0412efdea342214ea1"
+          "translationSha256": "73bd82f8e9c62157bcde98794085a84fd65bd86bf507ad3344ebbcdd23c25156"
         },
         {
           "edition": "it-a6cfe85ef5423",
@@ -32147,7 +32205,7 @@
           "edition": "fr-c25cf612a59b5",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n268/mode/1up",
-          "translationSha256": "a1487c3b9f360a158dc36724d15344faae554b65edd3d875126fbd5826d48a7b"
+          "translationSha256": "a5cb8feefff56e889ad7c849dda335336c4cfcc16cae2dd6002e7dd7fd901165"
         }
       ]
     },
@@ -32345,7 +32403,8 @@
           "edition": "de-hermann-diels-44-b-10",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up",
-          "translationSha256": "badb8965519dcfb0d13b8bb958a3155c863323af12d43ba925b608575eec81c5"
+          "translationSha256": "badb8965519dcfb0d13b8bb958a3155c863323af12d43ba925b608575eec81c5",
+          "extent": "excerpt"
         },
         {
           "edition": "fr-1db878604a5f7",
