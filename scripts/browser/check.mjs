@@ -244,6 +244,19 @@ async function artworkAndPrint() {
     return failed;
   },images.map(path=>base+path));
   assert.deepEqual(bad,[]);
+  // Incorrect plate dimensions cause a layout jump when a lazy image loads.
+  const plates=data('figures').figures.flatMap(f=>f.plates);
+  const mismatches=await page.evaluate(async rows=>{
+    const errors=[];
+    for (const {src,width,height} of rows){
+      const img=new Image();
+      img.src=src;
+      await img.decode();
+      if(img.naturalWidth!==width||img.naturalHeight!==height)errors.push(src);
+    }
+    return errors;
+  },plates.filter(p=>p.file.endsWith('.jpg')).map(p=>({...p,src:base+'art/figures/'+p.file})));
+  assert.deepEqual(mismatches,[]);
   console.log(images.length+' images decoded and print state restored');
   await ctx.close();
 }
@@ -288,6 +301,13 @@ async function journeys() {
   await target.locator('.transmission-witnesses').waitFor();
   await target.locator('[data-action=compare]').click();
   assert.equal(await p.locator('[data-comparison-side]').count(),2);
+  await p.locator('.comparison-original summary').click();
+  const negative=p.locator('.comparison-original [data-greek-word="οὐκ"]').first();
+  await negative.click();
+  await p.locator('#lsj-content[aria-busy=false]').waitFor();
+  assert.match(await p.locator('#lsj-content .word-fit').innerText(),/οὐ.*adverb.*ἀλλὰ/s);
+  await p.keyboard.press('Escape');
+  await negative.waitFor();
   await p.keyboard.press('Escape');
 
   await jump(p,'22-B-1');
@@ -520,6 +540,13 @@ async function oneAndMany(){
   assert.deepEqual(order.filter(id=>!id.startsWith('one-')),expected.filter(id=>!id.startsWith('one-')));
   assert.deepEqual(order.filter(id=>id.startsWith('one-')),expected.filter(id=>id.startsWith('one-')));
   assert.equal(await p.locator('.fragment .thread-heading').count(),expected.length);
+  // The citation must retain the qualification shown above the words.
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
+    value:{writeText:async text=>{window.copiedCitation=text}}}));
+  for(const [id,voice] of [['44-B-8','Attributed to Philolaus'],['58-B-1a','Pythagorean Memoirs']]){
+    await p.locator('[id="'+id+'"] [data-action=copy-text]').click();
+    assert.ok((await p.evaluate(()=>window.copiedCitation)).startsWith(voice+' — '),id);
+  }
   const stops=await p.locator('.thread-index nav a').count();
   assert.ok(stops>=30);
   assert.equal(await p.locator('.fragment .thread-heading h2').count(),stops);
@@ -719,6 +746,25 @@ async function anacharsis() {
   await jump.waitFor();
   await p.locator('.coverage-line a[href$="#10-X-33"]').click();
   await p.locator('[data-group="anacharsis"][open] [id="10-X-33"].target').waitFor();
+  await jump.selectOption('10-X-70');
+  const bowl=p.locator('[id="10-X-70"] .figure-zoom');
+  await bowl.click();
+  await p.locator('#info-dialog .enlarged-figure img[src$="young-krater-173.jpg"]').waitFor();
+  assert.equal(await p.locator('.figure-switch').count(),0);
+  await p.keyboard.press('Escape');
+  await p.goto(base+'read/critias/#88-B-2');
+  await jump.waitFor();
+  const first=p.locator('[id="88-B-2"] .figure-zoom').first();
+  await first.press('Enter');
+  const other=p.locator('.figure-switch button').nth(1);
+  await other.click();
+  assert.equal(await other.getAttribute('aria-pressed'),'true');
+  assert.ok(await other.evaluate(el=>document.activeElement===el));
+  const plate=p.locator('.enlarged-figure');
+  assert.ok((await plate.locator('img').getAttribute('src')).endsWith('walters-stand.jpg'));
+  assert.ok((await plate.locator('figcaption a').getAttribute('href')).endsWith('#fig118'));
+  await p.keyboard.press('Escape');
+  assert.ok(await first.evaluate(el=>document.activeElement===el));
   await ctx.close();
 }
 

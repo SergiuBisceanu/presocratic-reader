@@ -11,6 +11,7 @@ export function positionOf(button) {
   if (scope.matches('.poem-original')) id = 'poem-' + scope.closest('.poem-passage')?.getAttribute('aria-labelledby');
   else if (scope.matches('.papyrus-greek')) id = scope.closest('.papyrus-line')?.id;
   else if (scope.matches('.parallel-text > .original-text')) id = scope.closest('.fragment')?.id;
+  else if (scope.matches('.comparison-original > .original-text')) id = scope.parentElement.dataset.passageId;
   if (!id) return;
   const words = [...scope.querySelectorAll('.greek-word[data-greek-word]')];
   const index = words.indexOf(button);

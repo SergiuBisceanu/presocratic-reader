@@ -1054,6 +1054,10 @@ dialog .chapter-language, dialog .chapter-language-note { padding-inline: 0; fon
 .figure-sources a { font-size: .79rem; color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; }
 .figure-sources a:hover { text-decoration-color: currentColor; }
 .enlarged-figure { margin: 0; }
+.figure-switch { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: .8rem; }
+.figure-switch button { font: .85rem/1.5 var(--sans); color: var(--muted); min-height: 44px; border-bottom: 2px solid transparent; }
+.figure-switch button:hover { color: var(--ink); }
+.figure-switch button[aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
 .enlarged-figure > a { display: block; width: fit-content; margin: auto; max-width: 100%; cursor: zoom-in; }
 .enlarged-figure img { display: block; margin: 0 auto 1rem; width: auto; height: auto; max-width: 100%; max-height: 53vh; }
 .enlarged-figure figcaption { margin: auto; color: var(--ink); }
