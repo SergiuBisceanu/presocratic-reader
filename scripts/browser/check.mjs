@@ -500,11 +500,22 @@ async function oneAndMany(){
   await chapter.close();
   const ornament=el=>getComputedStyle(el,'::before').maskImage;
   assert.match(await home.locator('.thread-link').evaluate(ornament),/one-and-many\/palmette\.svg/);
-  await home.locator('.long-readings .thread-link').click();
+  assert.equal(await home.locator('.epigraph a').count(),0);
+  assert.match(await home.locator('.epigraph figcaption').innerText(),/Peter Kingsley, Reality/);
+  const feature=home.locator('.home-opening .thread-link');
+  assert.equal(await feature.evaluate(a=>a.href),mode);
+  const position=await feature.boundingBox();
+  assert.ok(position.y>=0 && position.y+position.height<=home.viewportSize().height,
+    'The chronological reading should be visible without scrolling on mobile');
+  const description=await feature.locator('small').innerText();
+  await feature.click();
   const p=home;
   await p.locator('#fragment-jump').waitFor();
+  assert.equal(await p.locator('.thread-intro figure a').count(),0);
+  assert.match(await p.locator('.thread-intro figcaption').innerText(),/Thomas McEvilley, quoted by Algis Uždavinys/);
   assert.match(await p.locator('.thread-intro').evaluate(ornament),/one-and-many\/palmette\.svg/);
   const expected=data('one-and-many').fragments.map(f=>f.id).concat(JSON.parse(read('one-and-many/later.json')).map(f=>f.id));
+  assert.ok(description.startsWith(expected.length+' passages'), 'Home page understates or overstates the reading');
   const order=await p.locator('.fragment').evaluateAll(nodes=>nodes.map(el=>el.id));
   assert.deepEqual(order.filter(id=>!id.startsWith('one-')),expected.filter(id=>!id.startsWith('one-')));
   assert.deepEqual(order.filter(id=>id.startsWith('one-')),expected.filter(id=>id.startsWith('one-')));

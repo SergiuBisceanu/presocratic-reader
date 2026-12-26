@@ -153,6 +153,14 @@ function englishYear({translator, translationEdition = ''}) {
 // Some older readings are closer to the displayed text or clearer in English.
 // Keep them selectable, but prefer a closer human reading when one is available.
 const variantEnglish = new Set([
+  'en-270ab930da245c10', // Empedocles B105. Leonard retains the nourishment of the heart.
+  'en-7ef03fc9cf403d7e', // B111. Fairbanks keeps both the ruined crops and the single dead man.
+  'en-leonard-1908-31-b-111',
+  'en-5f5555c0dee56787', // B137. Leonard has the victims implore those sacrificing them.
+  'en-decdca961dd76dfd', // B139. Fairbanks preserves the speaker as the one devising the deed.
+  'en-leonard-1908-31-b-139',
+  'en-leonard-1908-31-b-140', // B140. Fairbanks names the laurel and retains πάμπαν.
+  'en-6b2043970d1c0', // Anaxagoras B14. Fairbanks distinguishes completed and ongoing separation.
   'en-cd7ddac626309', // Anaxagoras B12. Fairbanks has the dense separate from the rare.
   'en-guthrie-1919-one-porphyry', // Stanley preserves both union with the parts and their shared breath.
   'en-hicks-1925-10-x-1', // Solon. Yonge keeps both island names.

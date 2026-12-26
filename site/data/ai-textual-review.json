@@ -3836,13 +3836,14 @@
           }
         ]
       },
-      "finding": "The maxim recommends reflection at night. The direct invitation to seek wisdom keeps the matter open.",
+      "finding": "The indefinite τί with σοφόν leaves open what is sought. It is this same thing that the listener should consider at night.",
       "changes": [
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "744ffc06a38372b1d674991bc57e92c0f4f6aea0cf239f514df832ef68024dc5",
-      "translationSha256": "fc45a5c62794b7fe2daccb4dd54638278ff2275e1a616f245ac878e504c46276",
+      "translationSha256": "ff55568407885f108dcf2d032124f99a79dc16607526747e21cf240f7bf38619",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-27#23-B-27",
       "comparison": {
         "translator": "Hermann Diels",
@@ -3854,12 +3855,12 @@
         "The verbal adjective ἐνθυμητέον prescribes thought. The time expression τᾶς νυκτός places that reflection at night.",
         "Diels’s Suchst du etwas Kluges leaves the subject of the inquiry unspecified. The separate maxim about discoveries at night is outside this quotation."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
           "incipit": "αἴ τί κα ζατῆις σοφόν,",
-          "finding": "The maxim recommends reflection at night. The direct invitation to seek wisdom keeps the matter open."
+          "finding": "The indefinite τί with σοφόν leaves open what is sought. It is this same thing that the listener should consider at night."
         }
       ],
       "parallelEditions": [
@@ -6271,21 +6272,22 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv01diel_0/page/410/mode/1up",
         "note": "Diels prints Victor Ryssel’s German translation from Syriac. The reader gives this text under Ryssel’s name."
       },
-      "finding": "The English now gives the injunction in the same declarative form as the Syriac and Ryssel’s German, with the attribution confined to the witness.",
+      "finding": "The opening says to whom death seems bitter (ܠܒܢܝ ܐܢܫܐ). Ryssel has den Menschen. The speaker’s personal testimony comes later.",
       "changes": [
         "translation wording",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "0d8c0e6536866aaf90008178b871064cced1de4fe161e75e0436e15d25dbd5ee",
-      "translationSha256": "007a0a934c79118c1209f0b1c446730e3165fc4e25adaf9b118c478331589bde",
+      "translationSha256": "ac84fb30ac54135119fc0e1b8f8f2c418527b921bbe50a01db80b92580c2aaaf",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-23#59-B-23",
       "comparison": {
         "translator": "Victor Ryssel",
         "edition": "Rheinisches Museum 51 (1896), no. 30, p. 538. Reprinted by Hermann Diels, 4th ed. (1922), vol. I, p. 410.",
         "url": "https://archive.org/details/diefragmentederv01diel_0/page/410/mode/1up"
       },
-      "contextTranslationSha256": "f1633cb4d5d7a703f0892df518077d17a20182ae84758af315b9539a427ef5a9",
+      "contextTranslationSha256": "d33c83856ab59bf7f715b55beeeff6ebf9d939e2cec614b3c1f5c78a78f4dfdb",
       "qualification": "See finding.",
       "intermediary": {
         "language": "de",
@@ -6296,7 +6298,7 @@
         "Ryssel distinguishes the inability of distress to avert what is certain from the power of cheerfulness to conceal it temporarily.",
         "The image of the harbour precedes the closing change to the first person. The final reference to Sheol remains part of the saying."
       ],
-      "reviewedOn": "2026-12-12",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
@@ -11526,14 +11528,15 @@
           }
         ]
       },
-      "finding": "The two parallel passives keep the shaping force of the gains from fortune and wisdom.",
+      "finding": "One passive verb governs both clauses. The English repeats it to keep the parallel between what fortune brings and what wisdom brings.",
       "changes": [
         "translation wording",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "7b0ae8edf6e952af782062302915bb42dcd90861445b4ee7fc81a8d31d28d95b",
-      "translationSha256": "40e06e0334365ba5f332dc7c62f36b22389d5cb14d0222cb73978f8773a5c0d3",
+      "translationSha256": "141b82c6072280d349fd87bea7b636921ce3a8584314c3ab8b9a12b9818aa24f",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-197#68-B-197",
       "comparison": {
         "translator": "Hermann Diels",
@@ -11545,12 +11548,12 @@
         "Diels’s Kenner solcher Gewinne makes the second group knowledgeable about the rewards just mentioned.",
         "The unexpressed noun following τοῖς in the last clause is κέρδεσιν again. The same turn of phrase distinguishes wisdom from fortune."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἀνοήμονες ῥυσμοῦνται τοῖς τῆς τύχης",
-          "finding": "The two parallel passives keep the shaping force of the gains from fortune and wisdom."
+          "finding": "One passive verb governs both clauses. The English repeats it to keep the parallel between what fortune brings and what wisdom brings."
         }
       ],
       "parallelEditions": [
@@ -16035,20 +16038,21 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/157/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, pp. 157–158. Diels prints the source without a parallel German translation."
       },
-      "finding": "The two speeches are compared in the way they are framed. The qualification σχεδόν limits the claim that form alone distinguishes them.",
+      "finding": "Πρὸς τοῦτο points back to the subject of persuasion. The speaker later compares how far to go in explaining an idea with how far to go in questioning a learner.",
       "changes": [
         "translation",
         "notes",
         "quotation boundary",
         "wording or typography",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "originalSha256": "4f34a74f0bfd0472b1cf94d0a036737bd955d1d84c52730ac8b0071c95c3473b",
-      "translationSha256": "74346026dd6466c4534b731a6e5017cb8fa53ecf60ce1996e6f99a0e87e2b3a5",
+      "translationSha256": "11724325a68c09cf04da556a526b0cc57831d730da960103f25a3e591bf50824",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/nausiphanes/?translation=en-ai-reader-75-b-2#75-B-2",
       "qualification": "Some papyrus clauses break off, and the change between quoted and reporting voices is not always recoverable.",
       "contextOriginalSha256": "04ff3d88d8abc8e8a3d4c3237ea2c795723238a5f0181a73c9a8941d9ff02cfa",
-      "contextTranslationSha256": "55091a614cceeba33aa99583049b6d3afb710ec18395bc3a47a6ebd43569b1fd",
+      "contextTranslationSha256": "92f66cbbe42485bfb40d80b9790ee0eab63b4c80f7abef7a72e5cf78a803761b",
       "checks": [
         "In ὁμοίως αὑτῶι πείθοι ἂν ὁ φυσικός the reflexive can refer to the student of nature. This construal makes his own conviction the one shared by ὁποιονοῦν ἔθνος.",
         "The repeated πείθω roots link conviction about what is advantageous to the failure of other means of persuasion. The supplied οὐδενί remains marked.",
@@ -16077,7 +16081,7 @@
         "20. The philosopher’s divisions are of a teachable size and concern what is obscure and hard to grasp.",
         "21. ὅτ〈ωι〉 refers back to the style of speech and depends on “uses”. Only the endings of the relative and the participle “dividing” are restored. The governing sentence for “would be unable” is missing."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
@@ -23791,22 +23795,23 @@
         "sourceUrl": "https://archive.org/details/diefragmentederv02dieluoft/page/313/mode/1up",
         "note": "Hermann Diels, 4th ed. (1922), vol. II, p. 313. The source is printed in the appendix without a parallel German translation by Diels."
       },
-      "finding": "Gave the final invention a clear predicate across the three lines.",
+      "finding": "In the opening couplet the wine drops are arrows aimed at a target. At the close the city is identified by its victory monument.",
       "changes": [
         "translation",
         "translation wording",
         "wording or typography",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "originalSha256": "90727874c17a888898f05181a95dbeec2fa9de9d1b56a152f8c2d26d076c4a41",
-      "translationSha256": "b08bb42623d6c253c545f510eac5a71c919518ba870a157808e3d8ec4ea5d6f5",
+      "translationSha256": "e88af7d0fd497347af9e4952317e3d3204b7a0c531e4e042deb20b9d08135885",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/critias/?translation=en-ai-reader-88-b-2#88-B-2",
       "checks": [
         "γαίας τε καμίνου τ’ ἔκγονον preserves the two parents of pottery.",
         "χρήσιμον οἰκονόμον personifies the vessel as a useful household steward.",
         "ἡ … καταστήσασα identifies the city by its victory monument without naming it."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
@@ -32728,7 +32733,8 @@
       },
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/metrodorus-of-chios/?translation=en-ai-reader-70-b-1#edition-70-B-1-en-ai-reader-70-b-1",
       "qualification": "The translation follows the Greek displayed in this entry.",
@@ -32740,17 +32746,17 @@
       "checks": [
         "οὐδεὶς ἡμῶν includes the speaker in the denial.",
         "οὐδ’ αὐτὸ τοῦτο turns the denial back on the very claim to knowledge.",
-        "Diels also makes the last question one of knowing anything or nothing."
+        "The choice πότερον οἴδαμεν ἢ οὐκ οἴδαμεν repeats the same verb. Diels makes the objects of knowledge explicit."
       ],
-      "finding": "The second sentence applies the original claim to knowledge itself.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The closing question repeats the verb first positively and then negatively, as in Gifford. Diels phrases the alternatives as knowing something or nothing.",
+      "reviewedOn": "2026-12-26",
       "originalSha256": "1f8f00a49eff68ce65ecfdc75edefb3956aedfa95083cd7110d0be08472758e5",
-      "translationSha256": "e9c8210fb54618ede17a35b48fa021e97d023d208b93d3dcc7337a8cadac97af",
+      "translationSha256": "7cb575cb870bb6c87e63e4c8059bd4bf32f9d16ae7171010fcc58c14698d1f50",
       "lineReview": [
         {
           "start": 0,
           "incipit": "οὐδεὶς ἡμῶν οὐδὲν οἶδεν",
-          "finding": "The second sentence applies the original claim to knowledge itself."
+          "finding": "The closing question repeats the verb first positively and then negatively, as in Gifford. Diels phrases the alternatives as knowing something or nothing."
         }
       ]
     },
@@ -35441,19 +35447,20 @@
       "changes": [
         "new translation",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-x-4#23-X-4",
       "qualification": "In Hope or Wealth, a professional dinner guest describes his evening.",
       "checks": [
         "χαρίης, ποιέω πολὺν γέλωτα and ἐπαινέω describe the guest’s charm, the laughter he provokes and his praise of his host.",
-        "ὀλισθράζων gives the slippery footing as he walks alone in the dark without a lamp.",
+        "The Doric particle ὦν separates ἀπ’ from ἠχθόμαν. Together they give the aorist of ἀπεχθάνομαι, to incur hatred.",
         "The fifteen lines keep the turn from flattery to a beating and end with the unmixed wine still holding his wits."
       ],
-      "finding": "One sentence carries the guest’s three boasts. His footing gives way on the walk home.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The speaker quarrels with the man who contradicts his host and earns that man’s hatred. The action turns on ἀπ’ … ἠχθόμαν.",
+      "reviewedOn": "2026-12-26",
       "originalSha256": "2b35e1f7cf14817c553c539c4d845ac938c95d65d776847d1cd63989928409fe",
-      "translationSha256": "66eefc025bf79a344fc28d1827e5fbbd79290e7bd411ecca2760cd9e2a583023",
+      "translationSha256": "df381a8170f386240fb12c299f8d160678814b3dcd85c34da38387bc4ab6f44f",
       "lineReview": [
         {
           "start": 0,
@@ -40055,7 +40062,8 @@
       "changes": [
         "new translation",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-x-8#58-X-8",
       "qualification": "Pythagorean oral teaching recorded by Iamblichus.",
@@ -40069,15 +40077,15 @@
         "Οὖς is the cup’s handle. The instruction distinguishes the point of pouring from the point of drinking.",
         "Taylor supplies the reference of τοῦ αὐτοῦ in brackets. Both the omen and the practical aim belong to the instruction."
       ],
-      "finding": "The first reason, οἰωνοῦ ἕνεκεν, concerns an omen. Taylor likewise distinguishes the omen from the practical reason for choosing where to pour.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The handle is the point of reference for pouring. The two reasons given are the omen and the wish to avoid drinking from the same spot.",
+      "reviewedOn": "2026-12-26",
       "originalSha256": "0686ab03404f6c626b19a35ef9c4e271866038c5be98f97a97373772c7d626ed",
-      "translationSha256": "7214d0856253dace2cfba05d5070efc4456b3ba1ebc6ee474e9b78784eaf4de3",
+      "translationSha256": "b4a1783e114514e352647a40e80a740a87323ceb7c863ab7fdd4bfed298b3f4a",
       "lineReview": [
         {
           "start": 0,
           "incipit": "σπένδειν τοῖς",
-          "finding": "The first reason, οἰωνοῦ ἕνεκεν, concerns an omen. Taylor likewise distinguishes the omen from the practical reason for choosing where to pour."
+          "finding": "The handle is the point of reference for pouring. The two reasons given are the omen and the wish to avoid drinking from the same spot."
         }
       ]
     },

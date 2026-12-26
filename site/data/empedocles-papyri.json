@@ -284,7 +284,7 @@
       {
         "id": "c",
         "title": "c · Mortal limbs",
-        "note": "This piece overlaps B20, quoted by Simplicius. Only parts of two words survive in line 1. Janko places it after a(ii). The bracketed verse at line 5 survives in Simplicius alone. In line 3 the papyrus first had a first-person verb. A second hand changed the ending. The boats on wings in line 8 are birds.",
+        "note": "This piece overlaps B20, quoted by Simplicius. Only parts of two words survive in line 1. Janko places it after a(ii). The bracketed verse at line 5 survives in Simplicius alone. In line 3 the papyrus first had a first-person verb. A second hand changed the ending. The restoration in line 8 likens the birds to winged boats (compare B20).",
         "lines": [
           {
             "n": "1",
@@ -324,7 +324,7 @@
           {
             "n": "8",
             "grc": "[θηρσί τ’ ὀρειλεχέεσσιν ἰδὲ πτ]ε̣ρ̣ο̣[βάμοσι κύμβαις.]",
-            "en": "[with beasts that sleep in the hills and boats that travel] on wings."
+            "en": "[with beasts that sleep in the hills and birds that sail] on wings."
           }
         ],
         "sources": [

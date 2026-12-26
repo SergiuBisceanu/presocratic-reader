@@ -744,3 +744,49 @@ test('The One and the Many keeps historical readings separate from corrections',
     assert.ok(reading.editionScopeNote);
   }
 });
+
+test('The recommended readings retain the distinctions in the facing text', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  for (const [id, phrase] of [
+    ['31-B-105', /heart is nourished/],
+    ['31-B-111', /blow down the crops[\s\S]+of a man that is dead/],
+    ['31-B-137', /Imploring their destroyers/],
+    ['31-B-139', /I devised/],
+    ['31-B-140', /entirely from laurel leaves/],
+    ['59-B-14', /were separated.*are being separated/]
+  ]) {
+    const f = byId.get(id);
+    const option = preferredEdition(f);
+    assert.equal(option, editionForLanguage(f, 'en'), id);
+    assert.match(option.reading.english, phrase, id);
+    for (const other of f.translations) assert.equal(readingForOption(f,other).greek, f.greek, id);
+  }
+
+  const philolaus = preferredEdition(byId.get('44-B-21')).reading;
+  assert.match(philolaus.english, /since the mover has been acting/);
+  assert.match(philolaus.witnessEnglish.text, /since the mover has been acting/);
+  assert.match(philolaus.english, /to the moon[\s\S]+to the moon/);
+  assert.match(philolaus.editionScopeNote, /Based on Kenneth Sylvan Guthrie’s translation \(AI-assisted correction\).*from the moon to the earth/);
+  const french = editionForLanguage(byId.get('47-B-1'), 'fr').reading;
+  assert.equal(french.partialTranslation, true);
+  assert.match(french.fallbackTranslation.text, /l’extrémité inférieure et qu’on souffle dedans/);
+  assert.doesNotMatch(french.fallbackTranslation.text, /il résume sa discussion/);
+  assert.match(french.editionScopeNote, /spherics/);
+});
+
+test('The Greek study text and the reviewed English use the same readings', () => {
+  const {fragments} = JSON.parse(readFileSync(new URL('../site/data/corpus.json', import.meta.url)));
+  const byId = new Map(fragments.map(f => [f.id, f]));
+  const ai = id => editionForLanguage(byId.get(id), 'ai').reading.english;
+  const notes = JSON.parse(readFileSync(new URL('greek-notes.json', import.meta.url)));
+  const note = (id, index) => notes.find(([p,i]) => p === id && i === index);
+  assert.match(byId.get('22-B-30').greek, /ἦν ἀεὶ καὶ ἔστιν καὶ ἔσται/);
+  assert.deepEqual(note('22-B-30', 12).slice(2,4), ['ἦν','εἰμί']);
+  assert.deepEqual(note('23-X-4', 39).slice(2,5),
+    ['ἠχθόμαν','ἀπεχθάνομαι','aorist · indicative · middle · first person · singular']);
+  assert.match(ai('23-X-4'), /earn his hatred/);
+  assert.match(ai('88-B-2'), /our arrows the last drops of wine/);
+  assert.match(ai('70-B-1'), /whether we know or do not know/);
+  assert.doesNotMatch(ai('58-X-8'), /lip of the cup/);
+});

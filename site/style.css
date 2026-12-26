@@ -1396,16 +1396,25 @@ p[data-group] a[rel=external] { text-decoration: underline; text-underline-offse
 }
 @media print { .thinker-order {display:none} }
 
-/* The optional chronological reading shares the shelf with the poem and papyri. */
-.long-readings { grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 12px; }
-.long-readings small { display:block; margin:3px 0 0; }
+/* Lead into the chronological reading beside the home controls. */
+.thread-link {
+  display:flex; align-items:center; gap:16px; max-width:24rem;
+  padding:13px 17px; margin-top:18px; border-radius:5px;
+  background:#893b25; color:#fff9ee; font:500 24px/1.1 var(--serif);
+}
+.thread-link small { display:block; font:400 12px/1.45 var(--sans); margin-top:4px; }
+.thread-link b { margin-left:auto; font:400 21px/1 var(--sans); }
+.thread-link:is(:hover,:focus-visible) { background:#71301e; color:white; }
+:root[data-theme=night] .thread-link { background:#612e20; border:1px solid #aa644a; }
+:root[data-theme=night] .thread-link:is(:hover,:focus-visible) { background:#853f2a; }
 .thread-link::before, .catalogue-thread::before, .thread-intro::before {
   content:""; display:block; flex:none; width:32px; aspect-ratio:64/58;
   background-color:var(--olive);
   -webkit-mask:url("one-and-many/palmette.svg") center/contain no-repeat;
   mask:url("one-and-many/palmette.svg") center/contain no-repeat;
 }
-.catalogue-heading .catalogue-thread { display:inline-flex; gap:8px; align-items:center; font:500 13px/1.5 var(--sans); }
+.thread-link::before { width:40px; background-color:#f6d395; }
+.catalogue-heading .catalogue-thread { color:var(--olive); display:inline-flex; gap:8px; align-items:center; font:500 13px/1.5 var(--sans); }
 .catalogue-thread::before { width:20px; }
 @media (forced-colors:active) {
   .thread-link::before, .catalogue-thread::before, .thread-intro::before {
@@ -1414,15 +1423,17 @@ p[data-group] a[rel=external] { text-decoration: underline; text-underline-offse
 }
 @media (max-width:850px) {
   .long-readings a { padding-inline:5px; gap:7px; font-size:20px; }
-  .long-readings svg, .thread-link::before { width:26px; }
+  .long-readings svg { width:26px; }
+  .thread-link { margin-top:12px; padding:11px 13px; font-size:22px; gap:12px; }
+  .thread-link::before { width:34px; }
+  .thread-link small { font-size:11px; }
 }
 @media (max-width:700px) {
-  .long-readings { grid-template-columns:1fr 1fr; gap:0 10px; }
+  .long-readings { gap:0 10px; }
   .long-readings a { padding:8px 3px; font-size:clamp(17px,4.7vw,21px); }
-  .long-readings .thread-link { grid-column:1/-1; align-items:center; border-top:1px solid var(--rule); border-radius:0; }
-  .long-readings .thread-link::before { width:24px; }
-  .long-readings .thread-link small { display:inline-block; margin:0 0 0 10px; }
 }
-@media (max-width:500px) {
-  .long-readings .thread-link small { display:block; margin:2px 0 0; }
+@media (max-width:360px) {
+  .thread-link { padding:10px; gap:8px; font-size:20px; }
+  .thread-link::before { width:28px; }
+  .thread-link small { font-size:10px; }
 }
