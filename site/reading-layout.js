@@ -64,7 +64,7 @@ const paragraphStarts = {
   'de-hermann-diels-28-b-8': ['Auch teilbar', 'Aber unbeweglich', 'Denken und des', 'Aber da eine letzte Grenze', '(50) Damit beschließe ich', 'Denn sie haben ihre Ansichten'],
   'fr-7c18321fb8547': ['Il n’est pas non plus divisé', 'Mais il est immobile', 'C’est une même chose', 'Mais, puisqu’il est parfait', 'J’arrête ici le discours', 'On a constitué pour la connaissance'],
   'en-5aa18c19a4e9b9ac': ['These are the definitions'], // Philolaus B6: Greek and Latin witnesses.
-  'fr-c25cf612a59b5': ['Cependant Philolaüs'],
+  'fr-c25cf612a59b5': ['Voici quelles définitions'],
   'de-hermann-diels-47-b-3': ['Aufruhr dämpfts'],
   'en-4e71c434204da93d': ['When the art of reflexion was discovered'], // Archytas B3.
   'fr-ruelle-berthelot-1887-68-b-300': ['« La nature jouit'],

@@ -39,7 +39,7 @@
     "date": "4th c. BCE",
     "ref": "Parmenides 143a",
     "original": "Οὐκοῦν ἄπειρον ἂν τὸ πλῆθος οὕτω τὸ ἓν ὂν εἴη;\nἜοικεν.",
-    "english": "Wouldn’t the One that is, then, be infinitely many?\nSo it seems.",
+    "english": "Wouldn’t the One that is, then, be unlimited in number?\nSo it seems.",
     "url": "https://www.tha.de/~harsch/graeca/Chronologia/S_ante04/Platon/pla_pa05.html",
     "note": "Parmenides tries again. If the One has being, we can distinguish its oneness from its being.",
     "id": "one-plato-143a",
@@ -65,7 +65,7 @@
     ],
     "checks": [
       "The conclusion belongs to the second deduction.",
-      "ἄπειρον construes the multitude as unlimited.",
+      "ἄπειρον agrees with τὸ ἓν ὄν. The accusative τὸ πλῆθος specifies in what respect it is unlimited.",
       "The participle ὄν qualifies the One. The brief ἔοικεν remains a separate reply."
     ]
   },
@@ -77,7 +77,7 @@
     "ref": "Philebus 16c",
     "short": "Philebus 16c",
     "original": "… ὡς ἐξ ἑνὸς μὲν καὶ πολλῶν ὄντων τῶν ἀεὶ λεγομένων εἶναι, πέρας δὲ καὶ ἀπειρίαν ἐν αὑτοῖς σύμφυτον ἐχόντων.",
-    "english": "… that what we always say exists is made up of one and many, with limit and the unlimited inherent in it.",
+    "english": "… that the things we always speak of as existing are made up of one and many, and have within them both limit and the unlimited.",
     "note": "Socrates reports a teaching handed down by the ancients. The position of ἀεί also allows “things said always to be”.",
     "url": "https://moderntranslationproject.com/plato/philebus/greek/text/",
     "humans": [
@@ -152,7 +152,7 @@
     "date": "Early 1st c. BCE",
     "ref": "Hymn to Isis I.23–24 · Bernand, Inscriptions métriques 175",
     "original": "Αἰγύπτιοι δὲ Θιοῦιν, ὅτι μούνη εἶ σὺ ἅπασαι\nαἱ ὑπὸ τῶν ἐθνῶν ὀνομαζόμεναι θεαὶ ἄλλαι.",
-    "english": "The Egyptians call you Thiouis, for you alone are all\nthe other goddesses the nations name.",
+    "english": "But the Egyptians call you Thiouis, for you alone are all\nthe other goddesses named by the nations.",
     "url": "https://eulogikon.org/works/isidorus-hymns-isis-wks-aa",
     "note": "Inscribed at the temple of Isis at Medinet Madi in Egypt. The preceding verses list Syrian, Lycian, Thracian and Greek names for the goddess.",
     "id": "one-isidorus",
@@ -160,7 +160,7 @@
     "year": -80,
     "checks": [
       "The first half-line continues a list of divine names.",
-      "The verb of naming must be understood with the accusative Θιοῦιν.",
+      "The verb “call” carries over from the preceding names. Θιοῦιν is the name in the accusative, and δέ turns to Egypt.",
       "μούνη and ἅπασαι contrast one goddess with all the others. Both refer to the addressee."
     ],
     "externalEnglishEditions": [
@@ -177,7 +177,7 @@
     "date": "1st c. BCE",
     "ref": "Fragment 5 Mazzarelli · Simplicius, On the Physics 181.28–30",
     "original": "Καὶ δῆλον ὅτι ἄλλο μέν ἐστιν ἓν ἡ ἀρχὴ τῶν πάντων, ἄλλο δὲ ἓν τὸ τῇ δυάδι ἀντικείμενον, ὃ καὶ μονάδα καλοῦσιν.",
-    "english": "Clearly, the One that is the source of all things is distinct from the one opposed to the dyad, which they also call the monad.",
+    "english": "Clearly, the One that is the principle of all things is distinct from the one opposed to the dyad. It is this second one that they also call the monad.",
     "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=40",
     "note": "Simplicius quotes Eudorus explaining how the Pythagoreans used the word ‘one’.",
     "id": "one-eudorus",
@@ -204,7 +204,7 @@
     "date": "Late 1st c. BCE",
     "ref": "On Plato’s Doctrines, fragment 1 · Eusebius, Preparation for the Gospel XI.23.4",
     "original": "Ὃν τρόπον δὲ σφραγῖδος μιᾶς ἐκμαγεῖα γίνεσθαι πολλὰ καὶ συχνὰς εἰκόνας ἑνὸς ἀνδρός, οὕτως ἐκ μιᾶς ἑκάστης ἰδέας αἰσθητῶν σωμάτων φύσεις παμπληθεῖς …",
-    "english": "As one seal leaves many impressions and one man has many portraits, so from each single Form come countless instances of its nature in perceptible bodies …",
+    "english": "Just as one seal yields many impressions and one man many likenesses, so from each single Form arise countless natures of perceptible bodies …",
     "url": "https://www.greekdoc.com/DOCUMENTS/eusebius/evangelica/book-11.html",
     "note": "Eusebius names Didymus, usually identified as Arius Didymus. The example that follows is the one Form of humanity and all human beings.",
     "id": "one-didymus",
@@ -223,7 +223,7 @@
     "checks": [
       "The comparisons with a seal and with portraits both precede the conclusion.",
       "The genitives μιᾶς and ἑνός each give the single model.",
-      "The conclusion concerns many sensible bodies for each Form, without collapsing all Forms into one."
+      "φύσεις is the plural subject of the second comparison. The many natures belong to sensible bodies, and each Form is a single model."
     ]
   },
   {
@@ -366,7 +366,7 @@
     "date": "Early 2nd c. CE",
     "ref": "Pseudo-Iamblichus, Theology of Arithmetic 3.1–3 de Falco",
     "original": "… τὸν θεόν φησιν ὁ Νικόμαχος τῇ μονάδι ἐφαρμόζειν, σπερματικῶς ὑπάρχοντα πάντα τὰ ἐν τῇ φύσει ὄντα ὡς αὐτὴν ἐν ἀριθμῷ …",
-    "english": "… Nicomachus says that god corresponds to the monad, for he is, in seed, everything that exists in nature, just as the monad is everything in the realm of number …",
+    "english": "… Nicomachus says that god corresponds to the monad. God is, in germ, all that exists in nature, just as the monad is all that exists in number …",
     "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=71",
     "note": "An anonymous compiler reports Nicomachus. The image of the seed explains how the one can be many in potential.",
     "id": "one-nicomachus",
@@ -375,7 +375,7 @@
     "checks": [
       "The attribution φησιν ὁ Νικόμαχος is part of the transmitted wording.",
       "The participle ὑπάρχοντα agrees with θεόν. The plural πάντα τὰ ἐν τῇ φύσει ὄντα tells us what god is.",
-      "σπερματικῶς means “in seed”. The feminine αὐτήν refers back to the monad, with the same predicate understood."
+      "σπερματικῶς means “in germ”, as in a seed. The feminine αὐτήν refers back to the monad, with the same predicate understood."
     ],
     "externalEnglishEditions": [
       {
@@ -552,7 +552,7 @@
     "date": "1st–3rd c. CE",
     "ref": "Corpus Hermeticum IV.10 · The Mixing Bowl",
     "original": "Μονὰς οὖσα οὖν ἀρχὴ πάντα ἀριθμὸν ἐμπεριέχει, ὑπὸ μηδενὸς ἐμπεριεχομένη, καὶ πάντα ἀριθμὸν γεννᾷ ὑπὸ μηδενὸς γεννωμένη ἑτέρου ἀριθμοῦ.",
-    "english": "As the first principle, the monad contains every number and none contains it. It gives birth to every number and no other number gives birth to it.",
+    "english": "The monad, then, as first principle, contains every number and is contained by none. It generates every number and is generated by no other number.",
     "url": "https://archangelraziel.com/library/hermetic/corpus-hermeticum/4/",
     "note": "Hermes speaks to Tat in an anonymous Greek dialogue. Its exact date is uncertain.",
     "id": "one-hermes",
@@ -570,7 +570,7 @@
     ],
     "checks": [
       "The two halves concern containment and generation.",
-      "The oppositions turn on active and passive participles.",
+      "The finite verbs ἐμπεριέχει and γεννᾷ are active. Each is answered by a passive participle agreeing with μονάς.",
       "The final denial concerns generation by another number."
     ]
   },
@@ -606,7 +606,7 @@
     "date": "1st–3rd c. CE",
     "ref": "Corpus Hermeticum XVI.3 · Definitions of Asclepius to King Ammon",
     "original": "Τῶν πάντων γὰρ τὸ πλήρωμα ἕν ἐστι καὶ ἐν ἑνί, οὐ δευτεροῦντος τοῦ ἑνός, ἀλλ’ ἀμφοτέρων ἑνὸς ὄντος.",
-    "english": "For the fullness of all things is one and is in one. This does not make the One two, for both are one.",
+    "english": "For the fullness of all things is one and is in the One. This One is no second One. Both are one.",
     "url": "https://apoliteia.ru/corpus-hermeticum",
     "note": "Asclepius opens his address by invoking the god who is both One and All. He asks the king to keep this idea in mind throughout.",
     "id": "one-asclepius",
@@ -668,7 +668,7 @@
     "date": "c. 300 CE",
     "ref": "On the Mysteries VIII.2",
     "original": "Ἀρχὴ γὰρ οὗτος καὶ θεὸς θεῶν, μονὰς ἐκ τοῦ ἑνός, προούσιος καὶ ἀρχὴ τῆς οὐσίας.",
-    "english": "For he is the first principle and god of gods, a monad from the One, prior to being and the source of being.",
+    "english": "For he is the principle and god of gods, a monad from the One, prior to being and the principle of being.",
     "url": "https://plato-scroll.netlify.app/s/iamb-mysteries-e/",
     "note": "Writing as the Egyptian priest Abammon, Iamblichus describes the self-sufficient god who shines forth from the One.",
     "id": "one-iamblichus",

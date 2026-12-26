@@ -5843,10 +5843,11 @@
       "changes": [
         "translation wording",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "0132fb15c857599bda02b989c785b045951edf92494bd64436d0b01f501e5110",
-      "translationSha256": "0094d4096d0ca519b063d56dc48cd0804b71fe07bf0b5e9d5a48a2b74b19e33b",
+      "translationSha256": "003c6c70a7b8011063e66cfa98b2542b956c6fc9960d380ff365b3a2f743e945",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/ion-of-chios/?translation=en-ai-reader-36-b-1#36-B-1",
       "comparison": {
         "translator": "Hermann Diels",
@@ -5858,7 +5859,7 @@
         "The comparative phrase οὐδὲν πλέον ἢ ἔλασσον reinforces the number three.",
         "The noun τριάς corresponds to Diels’s Dreiheit. The three following nouns name the constituents in order."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "lineReview": [
         {
           "start": 0,
@@ -16571,14 +16572,15 @@
         "quotation boundary",
         "translation wording",
         "wording or typography",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "originalSha256": "5c003245875f341d9db0a9b42add6ea117e6dd30a4d61110be7f1acb2ca99812",
-      "translationSha256": "0ad9a92928d49369027aed703fc0cecc81644e10e87e3d9a41dd6e08a11aa907",
+      "translationSha256": "8992f4e39ef38bd6f487e1e8e7dd9da465fc871adaef75c0ae9478d6c94a08c9",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?translation=en-ai-reader-82-b-3#82-B-3",
       "qualification": "Sextus paraphrases the treatise and §79 includes disputed wording.",
       "contextOriginalSha256": "4548825be48982ec6bbd079992249c950ede38cd888ee58003d22cd5b990e4d3",
-      "contextTranslationSha256": "5c3d35c67d310fd16a8c139a477d960c9427f966ba8c76656278b8e25e9e91d4",
+      "contextTranslationSha256": "32bf3db9d0a2e3ef134e98136c55384e470858d3e0511c942707d834d0619782",
       "checks": [
         "In §§69–71 ἀγένητον excludes a beginning for the eternal, while τὸ γεννητικόν must itself partake in existence. The two steps remain distinct.",
         "In §77 καὶ κατὰ λόγον endorses the conditional before the analogy with white things. In §79 εὐθέως qualifies the imagined event. The bracketed sentence remains separate. In §80 οὐ φρονηθήσεται is a simple negative future.",
@@ -16608,7 +16610,7 @@
         "§85. Taste and colour produce speech concerning those qualities. The direction of indication runs from the external stimulus to the speech.",
         "§86. Even granting that speech subsists, external bodies and words reach us through different organs. Sextus’s independent judgement comes in §87 outside this excerpt."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2026-12-26",
       "paragraphReview": [
         {
           "section": 65,
@@ -41105,7 +41107,8 @@
       "finding": "Checked the repeated opening and the sequence of the four elements, Strife and Love against Diels and Burnet.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-17#edition-31-B-17-en-ai-reader-31-b-17",
       "checks": [
@@ -41114,7 +41117,7 @@
         "Kept the supplied ninth line, the repeated opening and the closing questions about the whole."
       ],
       "originalSha256": "55e7ab6fed1bfe976adaf4bac81a509b15859a6363ae08ddec58ae2b71250208",
-      "translationSha256": "2a5f43b7cd9103d9067f17969ccc24437e5b5144b4e33b328d56c9f2faf529ca",
+      "translationSha256": "4ff70e52be031120e01734440f0df997f8b9d3a5ca2dafe159e73befba2284e1",
       "lineReview": [
         {
           "start": 0,
@@ -41151,7 +41154,8 @@
           "incipit": "πῆι δέ κε κἠξαπόλοιτο, ἐπεὶ τῶνδ’ οὐδὲ",
           "finding": "The rhetorical questions exclude an external destination or source."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "31-B-20",
@@ -41177,7 +41181,8 @@
       "finding": "Compared the coastal image with Diels and Burnet. The Greek closes with an image of winged boats for birds.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-20#edition-31-B-20-en-ai-reader-31-b-20",
       "checks": [
@@ -41186,14 +41191,15 @@
         "Left τοῦτο pointing back without inserting an explanation of the contest. The final two lines extend the image beyond the human frame."
       ],
       "originalSha256": "dea08d840bb73aa8cc9e1965a3752176d1aa2e27ce443b53e46b6322a49a9e07",
-      "translationSha256": "7b794b052dab81fc9305a1628b26ebcb45373cc003c60a6c9eb97e38ee6e3ebe",
+      "translationSha256": "a526ba31ffb46d4f2332036a34ba3bd2f612d1d038f56d3d7a5d3de866db99d3",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τοῦτο μὲν ἂν βροτέων μελέων ἀριδείκετο",
           "finding": "Compared the coastal image with Diels and Burnet. The Greek closes with an image of winged boats for birds."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "31-B-23",
@@ -41534,7 +41540,8 @@
       "finding": "Compared the nine Greek paragraphs of the Memoirs report in Diogenes Laertius with Apelt and Hicks, including the final ritual prohibitions.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-b-1a#edition-58-B-1a-en-ai-reader-58-b-1a",
       "checks": [
@@ -41543,7 +41550,7 @@
         "Retained both breaks after νῦν δέ and before ῥόον, without borrowing the conjectural continuations in either translation."
       ],
       "originalSha256": "e48204f7b421d82836ccbaf91361ed9edfa7d8a848de5cbf46b7e62cb561eb6b",
-      "translationSha256": "ea1b7cd8b6fe5477f2cb7b825243ca7a0793edd6b57ba14b08ffe122d3db8241",
+      "translationSha256": "165c7f90d90db7cccc70b110a3015d120bfc46503a19014943672b1e9d0ba148",
       "contextOriginalSha256": "5b885d6c8d86517956ca5d5b2fb0ebffbef0ddb7ca0d5d78b4fde9ea929fd31b",
       "lineReview": [
         {
@@ -41591,7 +41598,8 @@
           "incipit": "ὅρκιόν τε εἶναι τὸ δίκαιον, καὶ διὰ το",
           "finding": "The final sequence links justice and oaths, harmony and virtue, and the ritual rules."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "59-B-1",
@@ -42016,7 +42024,8 @@
       "finding": "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-6#edition-44-B-6-en-ai-reader-44-b-6",
       "checks": [
@@ -42025,7 +42034,7 @@
         "Retained the switch to third-person Latin testimony and its bracketed omission. Kept all three definitions without supplying the omitted one."
       ],
       "originalSha256": "77968adfe80e2683577cf7a12b065d512107c753a8f2d3c5b28c93afe0affdf2",
-      "translationSha256": "ecdfa4745654cc12609428fe03899f53badb880fae4aade3c9b756817fc70b55",
+      "translationSha256": "be1b2835f2575b448084ba70f64ab667a837645b2ea682ae75ca2cd5322ed233",
       "lineReview": [
         {
           "start": 0,
@@ -42037,7 +42046,8 @@
           "incipit": "Philolaus igitur haec atque his minora",
           "finding": "The Latin ending is translated separately and remains attributed by the reporting voice."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "44-B-17",
@@ -42190,7 +42200,8 @@
       "finding": "Compared Diels and Guthrie on the decad and gnomon. The Greek ψεῦδος … οὐδὲν δέχεται excludes falsehood where Guthrie prints “numberless”.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-11#edition-44-B-11-en-ai-reader-44-b-11",
       "checks": [
@@ -42199,14 +42210,15 @@
         "Marked the gap after κοινωνοῦσα and retained the subsequent argument through the final statement about truth."
       ],
       "originalSha256": "7c3dfe1e311ff9aac4125b24f2fd51aed9760db345c19589b5c8ad50ee4cb483",
-      "translationSha256": "a701b7acf8548fa2778a2eb66f7985880a55d07cdb6eb3f6a04470366ae2d46b",
+      "translationSha256": "ef40cefe6e45cb8ebf807e1f7cd6282a94acfc32cdc074239b76ef26de350891",
       "lineReview": [
         {
           "start": 0,
           "incipit": "θεωρεῖν δεῖ τὰ ἔργα καὶ τὴν οὐσίαν τῶ",
           "finding": "Compared Diels and Guthrie on the decad and gnomon. The Greek ψεῦδος … οὐδὲν δέχεται excludes falsehood where Guthrie prints “numberless”."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "44-B-20",
@@ -42626,7 +42638,8 @@
       "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-57#edition-22-B-57-en-ai-reader-22-b-57",
       "checks": [
@@ -42635,14 +42648,15 @@
         "The last assertion unites day and night as in Diels. No explanation of the unity is added."
       ],
       "originalSha256": "0f0ac28db0b77c5edc0b27ff45d563659f2e473c045fb40a466298881c56d2d7",
-      "translationSha256": "57da42f88515779602b410382a0c8cad71892e79d395f7fa0ae588deee1df8ec",
+      "translationSha256": "a9efed9eab4f2bcacee25c8c96ec0bb404caac6d9bbba08309bf09f30378bdb8",
       "lineReview": [
         {
           "start": 0,
           "incipit": "διδάσκαλος δὲ πλείστων Ἡσίοδος· τοῦτον",
           "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "22-B-59",
@@ -42672,7 +42686,8 @@
       "finding": "The reading γναφείωι admits a reference to the fuller’s work. Diels specifies a screw, an interpretation of the setting.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-59#edition-22-B-59-en-ai-reader-22-b-59",
       "checks": [
@@ -42681,7 +42696,7 @@
         "The closing expression echoes B60. The precise implement is left open."
       ],
       "originalSha256": "e0873252dce1d9c90e5dc6aeaa46a45e561a9ebf861175abc6fe5084f225c30f",
-      "translationSha256": "5ae659c0a108d26e4cfa2bbdee59fc94ed5ecd10f2ba7cb2188a132519fb54dd",
+      "translationSha256": "d094a6796960a99464b4e1dfb9ae79498e41c6b5ddf78c783a14d92c8ae84013",
       "contextOriginalSha256": "133030ff2fb3f40d4a0ba657e60837bca192f5e3747909d268d548cf95a0e799",
       "lineReview": [
         {
@@ -42689,7 +42704,8 @@
           "incipit": "γναφείωι ὁδὸς εὐθεῖα καὶ σκολιὴ μία ἐσ",
           "finding": "The reading γναφείωι admits a reference to the fuller’s work. Diels specifies a screw, an interpretation of the setting."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "22-B-60",
@@ -43059,7 +43075,8 @@
       "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-32#edition-22-B-32-en-ai-reader-22-b-32",
       "checks": [
@@ -43068,14 +43085,15 @@
         "The negation comes first. The ending retains the explicit reference to the name of Zeus."
       ],
       "originalSha256": "f5d72a695a2a0ca950687c61c6d397f2ceeaf5f743add1c7c9f5323548d3633e",
-      "translationSha256": "ddcbd44a4a9bc99c73669c07063a66534ad14741a662e5350296d32da19dfeff",
+      "translationSha256": "5b1497070ad4dac5d74cf839221c9dd4fdb18cfb90c74040840d8a0f7b33f24e",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἕν τὸ σοφὸν μοῦνον λέγεσθαι οὐκ ἐθέλει",
           "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels."
         }
-      ]
+      ],
+      "reviewedOn": "2026-12-26"
     },
     {
       "passage": "23-B-2",
