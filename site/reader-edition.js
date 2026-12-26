@@ -359,3 +359,24 @@ export function chapterTranslationIndex(fragments) {
     return '<details class="chapter-language-group"><summary><span>' + name + '</span><small>' + count + '</small></summary><div class="chapter-language-links">' + links.join(' ') + '</div></details>';
   }).join('');
 }
+
+// Short texts after the Presocratics share edition, comparison and
+// deep-link behaviour with chapter fragments. They have no DK number.
+export function laterPassage(row) {
+  const verse = text => '<p>' + text.replaceAll('&','&amp;').replaceAll('<','&lt;')
+    .replaceAll('>','&gt;').replaceAll(' …','&nbsp;…').replaceAll('… ','…&nbsp;').replaceAll('\n','<br>') + '</p>';
+  const translations = (row.humans || []).map(h => ({
+    id:'en-'+h.key+'-'+row.id, language:'en',
+    reading:{english:h.text,englishHtml:verse(h.text),translationKind:'published',
+      translator:h.translator,translationEdition:h.edition,translationSourceUrl:h.url,
+      translationLicense:'Public domain',notes:h.note?[h.note]:[]}
+  }));
+  translations.push({id:'en-ai-'+row.id,language:'en',reading:{
+    english:row.english,englishHtml:verse(row.english),translationKind:'ai',translator:'AI translation',
+    translationReview:{basis:'source edition',edition:row.ref,url:row.url,checks:row.checks}
+  }});
+  return {...translations[0].reading,id:row.id,threadVoice:row.name,greek:row.original,
+    greekHtml:verse(row.original),originalLanguage:'grc',sourceUrl:row.url,
+    displayReference:row.short,sourceCitation:row.ref,sourceDescription:row.ref,
+    notes:[row.note,...(translations[0].reading.notes || [])],defaultTranslationId:translations[0].id,translations};
+}

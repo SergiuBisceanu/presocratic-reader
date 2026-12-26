@@ -4,7 +4,7 @@ import {
  findEdition, replacementForRetiredEdition, preferredEdition, readingForOption, translationReadingMarkup, translationReadingText,
  readerSearchFields, intermediaryTranslation, translationLanguages, chapterEditions,
  isDielsEdition, isEnglishAI, isDictionaryGloss, isExcerpt, isScopeDetail, editionForLanguage, matchesEdition, translationGroups, chapterTranslationIndex,
- passageReference, chapterSections, parseReference, matchesReference
+ laterPassage, passageReference, chapterSections, parseReference, matchesReference
 } from './reader-edition.js';
 import {readingQuotation} from './reading-quotations.js';
 const $ = (q, root = document) => root.querySelector(q);
@@ -118,7 +118,7 @@ function fragmentLink(base, option=selectedTranslation(base), {context='',show='
  const inThread=base.threadVoice||(threadPage&&state.currentFragments.includes(base));
  const path=inThread?'/one-and-many/#'+encodeURIComponent(base.id):routeFor(authorFor(base.chapter),base.id);
  const at=path.indexOf('#'), query=new URLSearchParams();
- if(option?.id&&!base.threadVoice)query.set('translation',option.id);
+ if(option?.id&&(!base.threadVoice||base.translations.length>1))query.set('translation',option.id);
  if(context)query.set('context',context);
  if(show)query.set('show',show);
  if(match)query.set('match',match);
@@ -142,7 +142,7 @@ function applyLinkTranslation(id){
  if(key!==option.id){url.searchParams.set('translation',option.id);history.replaceState(history.state,'',url)}
  state.translationSelections[base.id]=option.id;
  const article=document.getElementById(base.id);
- if(!base.threadVoice&&article?.dataset.fragment&&article.dataset.translation!==option.id)refreshFragment(base);
+ if(article?.dataset.fragment&&article.dataset.translation!==option.id)refreshFragment(base);
 }
 function savedPosition(author) {
  const position = state.positions[author.slug];
@@ -377,6 +377,8 @@ function translationLanguage(f){return f.english?'en':f.fallbackTranslation?.lan
 // Full credits stay below the text and in the control's title. In the compact
 // menu, shorten unambiguous personal names and expand any colliding labels.
 function menuName(translator) {
+ if(translator==='Charles Gordon Browne and James Edward Swallow')return 'Browne & Swallow';
+ if(translator?.includes(', revised by William W. Goodwin'))return menuName(translator.split(',')[0]);
  if (translator?.startsWith('Henry George Liddell and Robert Scott')) return 'Liddell & Scott';
  if (translator==='Robert B. English') return 'R. B. English';
  if (translator==='José Ortiz y Sanz') return 'Ortiz y Sanz';
@@ -503,6 +505,7 @@ function translationOptionCount(){return state.coverage?.summary.translationOpti
 function multilingualEntryCount(){return state.coverage?.summary.multilingualEntries??state.fragments.filter(f=>new Set(translationOptions(f).map(t=>t.language)).size>1).length}
 function reviewMarkup(f){
  const review=f.translationReview;
+ if(f.threadVoice && review)return `<details class="translation-review"><summary>Three AI translation checks</summary><ol>${review.checks.map(note=>'<li>'+esc(note)+'</li>').join('')}</ol></details>`;
  if(!review)return '';
  const edition=[review.translator,review.edition].filter(Boolean).join(' · ');
  return `<p>${review.basis==='source edition'?'Translation basis':'Historical comparison'} · <a href="${esc(review.url)}" target="_blank" rel="noopener noreferrer">${esc(edition)} ↗</a></p><details class="translation-review"><summary>Three AI translation checks</summary><ol>${review.checks.map(note=>'<li>'+esc(note)+'</li>').join('')}</ol>${review.revision?'<p>'+esc(review.revision)+'</p>':''}</details>`;
@@ -530,7 +533,7 @@ function textForCopy(markup) {
 }
 function originalTextForCopy(f) { return f.greekHtml ? textForCopy(textMarkup(f, 'greek')) : f.greek || ''; }
 function copyReadingText(f){
- if(f.threadVoice)return [f.threadVoice+' — '+f.sourceCitation,f.greek,f.english,'English · AI translation',f.sourceUrl].join('\n\n');
+ if(f.threadVoice)return [f.threadVoice+' — '+f.sourceCitation,f.greek,modernText(f),['English',f.translator,f.translationEdition].filter(Boolean).join(' · '),f.sourceUrl,f.translationSourceUrl].filter(Boolean).join('\n\n');
  const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${passageReference(f)}`,originalTextForCopy(f)||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)?textForCopy(translationMarkup(f)):'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
 function partialLabel(f){return f.english&&f.partialTranslation?'PARTIAL ENGLISH':!f.english&&f.fallbackTranslation?.partial?'PARTIAL '+languageName(f.fallbackTranslation.language).toUpperCase():''}
 function translationMarkup(f) {
@@ -590,7 +593,7 @@ function relatedPassages(fragment) {
  }).filter(Boolean);
  return links.length?`<p>Related passages: ${links.join(' · ')}</p>`:'';
 }
-function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=passageReference(f);const notes=editionNotes(f);return `<article class="fragment ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-edition">${translationControl(base)}<button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="${saved?'Remove saved fragment':'Save fragment'}">${icons.bookmark}</button></div></div>${papyrusParallels.get(base.id) || ''}${chapterEvidence.get(base.id)?.markup || ''}${base.supplement?editionScope(f):''}${argumentFigures.get(base.id)||''}<div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':translationMarkup(f)}<span class="source-label" lang="en">${isDictionaryGloss(f)?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${base.supplement?'':editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details><details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${isScopeDetail(f.translationScope)&&f.translationScope!==f.editionScopeNote&&!notes.includes(f.translationScope)?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${relatedPassages(f)}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details><div class="fragment-tools">${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button></div></div></article>`}
+function fragmentCard(base){const f=readingFor(base);const saved=state.bookmarks.has(f.id);const isOriginal=!modernText(f);const fallback=!f.english&&f.fallbackTranslation;const lang=(f.originalLanguage==='mixed'?'mul':f.originalLanguage)||(/^[^\u0370-\u03ff\u1f00-\u1fff]*$/.test(f.greek||'')?'la':'grc');const sourceCredit=f.englishCredit||'Published translation';const label=passageReference(f);const notes=editionNotes(f);return `<article class="fragment ${f.threadVoice?'thread-later':''} ${isOriginal?'no-translation':''}" id="${esc(f.id)}" data-fragment="${esc(f.id)}" data-translation="${esc(f.selectedTranslationId||'')}" aria-label="${esc(label)}"><div class="fragment-top"><a href="${fragmentLink(base)}" class="fragment-ref">${esc(label)}${partialLabel(f)?`<span class="tag">${partialLabel(f)}</span>`:''}${f.editionVariant?'<span class="tag">Textual variant</span>':''}${f.originalLabel?`<span class="tag">${esc(f.originalLabel)}</span>`:lang==='la'?'<span class="tag">Latin witness</span>':''}${f.authenticity==='reassigned'?'<span class="tag">Reassigned</span>':f.authenticity==='spurious'?'<span class="tag">Spurious</span>':f.authenticity==='doubtful'||f.status==='doubtful'?'<span class="tag">Doubtful</span>':''}</a><div class="fragment-edition">${translationControl(base)}<button class="icon ${saved?'saved':''}" data-action="save" data-id="${esc(f.id)}" aria-label="${saved?'Unsave':'Save'} ${esc(label)}" aria-pressed="${saved}" title="${saved?'Remove saved fragment':'Save fragment'}">${icons.bookmark}</button></div></div>${papyrusParallels.get(base.id) || ''}${chapterEvidence.get(base.id)?.markup || ''}${base.supplement?editionScope(f):''}${argumentFigures.get(base.id)||''}<div class="parallel-text"><div class="original-text" lang="${lang}">${originalMarkup(base)}</div><div class="translation-text" lang="${fallback?fallback.language:'en'}">${isOriginal?'<p class="unavailable-text">No modern-language translation is included for this entry.</p>':translationMarkup(f)}<span class="source-label" lang="en">${isDictionaryGloss(f)?'Lexical gloss · ':''}${isOriginal?'Original-language text':fallback?esc(shortCredit(fallback.translator,fallback.edition)):esc(f.translator?shortCredit(f.translator,f.translationEdition):sourceCredit)}</span>${base.supplement?'':editionScope(f)}</div></div><div class="fragment-details">${fullSourceContext(base,f)}${dielsInPrint(base)}${f.threadVoice?'':`<details class="transmission" data-transmission-id="${esc(f.id)}" data-transmission-option="${esc(f.selectedTranslationId||'')}"><summary>Ancient sources</summary><div class="transmission-content"><p>Opening the source record…</p></div></details>`}<details class="fragment-notes"><summary>${base.externalEnglishEditions?.length?'Notes & English sources':notes.length?'Notes & source':'Source & edition'}</summary>${externalEnglish(base)}${reviewMarkup(f)}${editionWitness(base,selectedTranslation(base))}${notes.map(n=>`<p>${esc(n)}</p>`).join('')}${isScopeDetail(f.translationScope)&&f.translationScope!==f.editionScopeNote&&!notes.includes(f.translationScope)?`<p><strong>Translation scope:</strong> ${esc(f.translationScope)}</p>`:''}${fallbackNotes(f)}${lexicalNotes(f)}<p>${f.sourceId==='forage'?'Greek text from Diels (1903), as transcribed by Forage.':esc(f.sourceDescription||'Hermann Diels, Die Fragmente der Vorsokratiker (1922). Digital edition: Open Greek and Latin, First1KGreek.')} <a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original source ↗</a></p>${f.attributionCorrectionSourceUrl?`<p><a href="${esc(f.attributionCorrectionSourceUrl)}" target="_blank" rel="noopener noreferrer">DK attribution correction ↗</a></p>`:''}${relatedPassages(f)}${f.withheldCrossReferences?.length?`<p>Related entries awaiting translation: ${f.withheldCrossReferences.map(id=>`<a href="/coverage/#untranslated-${esc(id)}">${esc(id)}</a>`).join(' · ')}</p>`:''}${f.english&&f.translationSourceUrl?`<p>English: ${esc(f.translator)} · ${esc(f.translationEdition)} <a href="${esc(f.translationSourceUrl)}" target="_blank" rel="noopener noreferrer">${f.translationReview?'AI translation method':'Published translation'} ↗</a></p>`:""}${f.translationSources?.length?`<p>Additional translation sources: ${f.translationSources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc([s.translator,s.passage].filter(Boolean).join(' · ')||'Source')}</a>`).join(' · ')}</p>`:''}${f.translationSourceUrls?.length?`<p>Source pages: ${f.translationSourceUrls.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i+1}</a>`).join(' · ')}</p>`:''}${f.sourceDossier&&(!f.translationIntermediary||f.sourceDossier.originalLanguage!==f.translationIntermediary.language)?`<details class="source-dossier"><summary>Additional original-language witness</summary>${f.sourceDossier.sourceDescription?`<p>${esc(f.sourceDossier.sourceDescription)}</p>`:""}${(f.sourceDossier.originalEditorialNotes||[]).map(n=>`<p>${esc(n)}</p>`).join("")}<div class="witness-text" lang="${esc(f.sourceDossier.originalLanguage||'grc')}">${textMarkup(f.sourceDossier,'greek')}</div><a href="${esc(f.sourceDossier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Witness source ↗</a>${f.sourceDossier.originalLicense?`<p>${esc(f.sourceDossier.originalLicense)}${f.sourceDossier.originalLicenseUrl?` · <a href="${esc(f.sourceDossier.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:""}</p>`:""}</details>`:''}${f.copyrightNotice?`<p>${esc(f.copyrightNotice)}</p>`:''}${f.originalLicense?`<p>Original edition: ${esc(f.originalLicense)}${f.originalLicenseUrl?` · <a href="${esc(f.originalLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}${f.english&&f.translationLicense?`<p>English translation: ${esc(f.translationLicense)}${f.translationLicenseUrl?` · <a href="${esc(f.translationLicenseUrl)}" target="_blank" rel="noopener noreferrer">Licence terms ↗</a>`:''}</p>`:''}</details><div class="fragment-tools">${translationOptions(base).length>1?`<button class="compare-button" data-action="compare" data-id="${esc(f.id)}" aria-label="Compare translations of ${esc(label)}">Compare</button>`:''}<button class="icon" data-action="copy-text" data-id="${esc(f.id)}" aria-label="Copy text and citation for ${esc(label)}" title="Copy text and citation">${icons.copy}</button><button class="icon" data-action="copy-link" data-id="${esc(f.id)}" aria-label="Copy link to ${esc(label)}" title="Copy fragment link">${icons.link}</button></div></div></article>`}
 function artworkFigure(a){const art=state.artworks.find(x=>x.chapter===a.dk);return art?chapterArtwork(art,'/attribution/#art-'+art.id):''}
 function renderReader(a,id){
  state.observer?.disconnect();state.layoutObserver?.disconnect();state.currentAuthor=a;const exact=id&&state.byId.get(id);state.currentEdition=exact?.originalEdition?'original':getFragments(a.dk).length?'parallel':'original';
@@ -607,25 +610,59 @@ function renderReader(a,id){
 }
 // The thread borrows chapter passages by identity. Its later texts are indexed
 // for navigation and saved items only, never as new DK chapters or search hits.
-let laterRequest;
+let laterRequest, laterLoaded=false;
+function retiredReading(id){
+ return laterLoaded && id.startsWith('one-') && !state.byId.has(id);
+}
 function loadLaterTexts(){
  return laterRequest??=readJson('/one-and-many/later.json').then(rows=>{
-  for(const row of rows){
-   const reading={english:row.english,translationKind:'ai',translator:'AI translation'};
-   const option={id:'en-ai-'+row.id,language:'en',reading};
-   state.byId.set(row.id,{...reading,id:row.id,threadVoice:row.name,greek:row.original,
-    sourceUrl:row.url,displayReference:row.short,sourceCitation:row.ref,
-    defaultTranslationId:option.id,translations:[option]});
-  }
+  for(const row of rows)state.byId.set(row.id,laterPassage(row));
+  laterLoaded=true;
  }).catch(error=>{laterRequest=null;throw error});
 }
-function prepareLaterCard(f,article){
- const id=esc(f.id),label=esc(f.threadVoice+' · '+passageReference(f));
- article.dataset.fragment=id;
- $('.fragment-edition',article).innerHTML=`<button class="icon" data-action="save" data-id="${id}" aria-label="Save ${label}">${icons.bookmark}</button>`;
- $('.fragment-tools',article).innerHTML=`<button class="icon" data-action="copy-text" data-id="${id}" aria-label="Copy text and citation for ${label}" title="Copy text and citation">${icons.copy}</button>
- <button class="icon" data-action="copy-link" data-id="${id}" aria-label="Copy link to ${label}" title="Copy passage link">${icons.link}</button>`;
+function openThreadContents(index){
+ openInfo('The One and the Many',`<div class="thread-toc">
+  <input type="search" aria-label="Search The One and the Many" placeholder="Find a name, reference or phrase">
+  ${index.innerHTML}<div role="status"></div><nav hidden aria-label="Matching passages"></nav></div>`);
+ const box=$('.thread-toc'), field=$('input',box), info=$('p',box), count=$('[role=status]',box);
+ const [contents,results]=$$('nav',box);
+ const items=state.currentFragments.map(base=>({
+  base, title:voiceName(base)+' · '+passageReference(base),
+  versions:translationOptions(base).map(option=>({option,text:modernText(readingForOption(base,option))}))
+ }));
+ field.oninput=()=>{
+  const q=compact(field.value);
+  contents.hidden=info.hidden=!!q;
+  results.hidden=!q;
+  count.textContent='';
+  results.replaceChildren();
+  if(!q)return;
+  for(const {base,title,versions} of items){
+   const greek=compact(base.greek).includes(q);
+   const other=versions.find(v=>compact(v.text).includes(q));
+   const byName=compact(title+' '+(base.sourceCitation||'')).includes(q);
+   if(!byName&&!greek&&!other)continue;
+   const hit=!byName&&!greek?other:null;
+   const text=hit?.text || (greek&&!byName?base.greek:modernText(readingFor(base)));
+   const link=document.createElement('a'),snippet=document.createElement('small');
+   link.dataset.closeDialog='';
+   link.textContent=title;
+   link.href=fragmentLink(base,hit?.option||selectedTranslation(base),byName?{}:{show:greek?'original':'translation',match:field.value.trim()});
+   const offset=byName?0:Math.max(0,norm(text).indexOf(norm(field.value.trim()))-32);
+   snippet.textContent=(offset?'…':'')+text.slice(offset,offset+98)+(text.length>offset+98?'…':'');
+   if(greek&&!byName)snippet.lang=base.originalLanguage;
+   link.append(snippet);
+   results.append(link);
+  }
+  const n=results.childElementCount;
+  count.textContent=n===1?'1 passage':n+' passages';
+ };
+ field.onkeydown=e=>{
+  if(e.key==='Enter'&&results.firstElementChild){e.preventDefault();results.firstElementChild.click()}
+ };
+ field.focus();
 }
+
 function threadRoute(){
  if(!state.authors.length)return;
  const cards=$$('.fragments article.fragment');
@@ -647,11 +684,7 @@ function threadRoute(){
   }
   document.body.insertAdjacentHTML('beforeend','<div class="progress" aria-hidden="true"><span></span></div>');
   $('.fragments').insertAdjacentHTML('beforebegin',readerToolbar(state.currentAuthor));
-  cards.forEach((card,i)=>{
-   const f=passages[i];
-   if(f.threadVoice)prepareLaterCard(f,card);
-   else refreshFragment(f,false,false);
-  });
+  for(const f of passages)refreshFragment(f,false,false);
   $('.thread-index').hidden=true;
   refreshBookmarkButtons();
   applyPreferences();
@@ -663,11 +696,19 @@ function threadRoute(){
  document.fonts.ready.then(()=>requestAnimationFrame(()=>{
   if(renderId!==state.renderId)return;
   if(target)openLinkedPassage(target.id);
-  else if(!location.hash||location.hash==='#main')window.scrollTo(0,0);
+  else if(retiredReading(location.hash.slice(1))){
+   history.replaceState(null,'',location.pathname);
+   window.scrollTo(0,0);
+   toast('This passage is no longer in The One and the Many.');
+  }else if(!location.hash||location.hash==='#main')window.scrollTo(0,0);
   observeFragments();
  }));
 }
-function voiceName(f){return f.threadVoice||authorFor(f.chapter)?.name||''}
+function voiceName(f){
+ if(threadPage && f.chapter===44 && ['44-B-8','44-B-10','44-B-11','44-B-20'].includes(f.id))return 'Attributed to Philolaus';
+ if(threadPage && f.id==='58-B-1a')return 'Pythagorean Memoirs';
+ return f.threadVoice||authorFor(f.chapter)?.name||'';
+}
 function jumpLabel(f){
  return threadPage?voiceName(f)+' · '+passageReference(f):passageReference(f);
 }
@@ -910,7 +951,7 @@ function openComparison(base){
  const options=translationOptions(base);if(options.length<2)return;
  const left=selectedTranslation(base),right=options.find(t=>t.id!==left.id);
  state.comparison={id:base.id,left:left.id,right:right.id};
- openInfo((authorFor(base.chapter)?.name||'')+' · '+passageReference(base),'');$('#info-dialog').classList.add('comparison-dialog');renderComparison();
+ openInfo(voiceName(base)+' · '+passageReference(base),'');$('#info-dialog').classList.add('comparison-dialog');renderComparison();
 }
 
 function about(){openInfo('About the reader',`<p>Original texts in Diels–Kranz order, with historical translations in six languages. AI translations are labelled and available only in English. Each passage credits its sources.</p><p><a href="/coverage/" data-close-dialog>Corpus coverage</a> · <a href="/attribution/" data-close-dialog>Texts &amp; licences</a></p>`)}
@@ -935,7 +976,7 @@ function renderCoverage(){
 }
 function help(){openInfo('Reading guide',`
  <p><strong>DK 22 B 50</strong> means chapter 22 (Heraclitus), section B, fragment 50. Chapters 89–90 use section numbers, such as DK 90 §5. <strong>X</strong> marks an additional quotation or attributed saying. Search by thinker and number, e.g. <strong>Thales X1</strong>.</p>
- <p><a href="/one-and-many/" data-close-dialog>The One and the Many</a> follows one question across the centuries. Linked names lead back to the full chapters.</p>
+ <p><a href="/one-and-many/" data-close-dialog>The One and the Many</a> follows one question across the centuries. Search its contents by name, reference or wording in any edition. Linked names lead back to the full chapters.</p>
  <h3>Read and compare</h3><p>Choose an edition beside the passage. In <strong>Reading tools</strong>, select a language, Hermann Diels or AI English for the chapter. Passages without that option keep their current translation. <strong>Compare</strong> shows two translations of the same original. <strong>Ancient sources</strong> identifies its witnesses. <strong>Notes &amp; source</strong> gives translation credits and AI review records.</p>
  <h3>Find a passage</h3><p>Try <strong>22 B1–B3</strong> or put a word in quotes for whole-word matches. In the <a href="/concordance/" data-close-dialog>Greek concordance</a>, choose <strong>In context</strong> to filter by the AI reading of each occurrence. <a href="/find/" data-close-dialog>Find a saying</a> matches an English paraphrase.</p>
  <h3>Look up a word</h3><p>Select a Greek or Latin word. Logeion compares dictionaries and Morpho analyses the selected form. Both open in a new tab. Greek words also show LSJ senses here.</p><p>Tab to the original, move with ← or → and press Enter.</p>
@@ -959,7 +1000,12 @@ async function openBookmarks(){
 }
 function bookmarks(){
  const items=[...state.bookmarks].map(id=>state.byId.get(id)).filter(Boolean);
- const unavailable=items.length<state.bookmarks.size;
+ const retired=[...state.bookmarks].filter(retiredReading);
+ const unavailable=items.length+retired.length<state.bookmarks.size;
+ const archived=retired.map(id=>{
+  const label=esc(id.slice(4).replaceAll('-',' '));
+  return `<div class="bookmark-item"><span>The One and the Many · ${label}<small>No longer in the selection</small></span><button class="icon saved" data-action="save" data-id="${esc(id)}" aria-label="Remove ${label} from saved fragments">${icons.bookmark}</button></div>`;
+ }).join('');
  const notice=unavailable?'<p role="status">Some saved source passages could not load.</p><button class="text-link" data-action="bookmarks">Try again</button>':'';
  const editions=readStore('translations',{});
  const list=items.map(base=>{
@@ -968,7 +1014,7 @@ function bookmarks(){
   return `<div class="bookmark-item"><a data-close-dialog href="${fragmentLink(base,selected,{show:modernText(f)?'translation':'original'})}">${esc(voiceName(f))} · ${esc(passageReference(f))}<small>${esc(text.slice(0,125))}${text.length>125?'…':''}</small></a><button class="icon saved" data-action="save" data-id="${esc(f.id)}" aria-label="Remove ${esc(passageReference(f))} from saved fragments">${icons.bookmark}</button></div>`;
  }).join('');
  const empty='<div class="empty-state" style="padding:30px 0"><h3>No saved fragments</h3><p>Bookmark a fragment to keep it here after you close the tab.</p></div>';
- openInfo('Saved fragments',notice+(list||(!unavailable?empty:'')));
+ openInfo('Saved fragments',notice+(list+archived||(!unavailable?empty:'')));
 }
 function refreshBookmarkButtons(){
  for(const button of $$('.fragment-edition [data-action=save]')){
@@ -993,9 +1039,10 @@ window.addEventListener('storage',event=>{
 });
 window.addEventListener('pageshow',event=>{if(event.persisted)syncBookmarks()});
 async function saveFragment(id){
- const passage=state.byId.get(id);if(!passage)return;
+ const passage=state.byId.get(id);
  const removing=state.bookmarks.has(id);
- const edition=selectedTranslation(passage);
+ if(!passage&&!(removing&&retiredReading(id)))return;
+ const edition=removing?null:selectedTranslation(passage);
  function persist(){
   const next=storedBookmarks(state.byId);
   if(removing)next.delete(id);else next.add(id);
@@ -1277,7 +1324,7 @@ function openLinkedPassage(id){
  const view=state.prefs.view||'both';
  displayView((show==='original'&&view==='english')||(show==='translation'&&view==='greek')?'both':view);
  jumpTo(id,false);
- const selector=query.get('witness')==='1'?'.transmission':context==='notes'?'.fragment-notes':Object.hasOwn(searchSections,context)?searchSections[context].selector:'';
+ const selector=query.get('witness')==='1'?(state.byId.get(id)?.threadVoice?'.fragment-notes':'.transmission'):context==='notes'?'.fragment-notes':Object.hasOwn(searchSections,context)?searchSections[context].selector:'';
  const article=document.getElementById(id),match=query.get('match');
  if(!selector){
   const column=show==='original'?'.original-text':show==='translation'?'.translation-text':null;
@@ -1422,7 +1469,7 @@ document.addEventListener('click',async e=>{
    const index=$('.thread-index').cloneNode(true);
    index.querySelector('summary').remove();
    for(const link of $$('a',index))link.dataset.closeDialog='';
-   openInfo('The One and the Many','<div class="thread-toc">'+index.innerHTML+'</div>');
+   openThreadContents(index);
    break;
   }
   case 'contents':toggleContents();break;

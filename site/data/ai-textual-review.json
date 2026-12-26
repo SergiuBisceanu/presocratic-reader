@@ -1,14 +1,14 @@
 {
-  "reviewedOn": "2026-12-16",
+  "reviewedOn": "2026-12-26",
   "scope": "English AI translations in the DK collection, additional quotations and sayings, and the Diels selection. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation. For passages outside the historical review, parallelEditions records the sources and checksums of the accompanying historical texts.",
   "summary": {
-    "editionPlacements": 733,
-    "distinctEditions": 719,
+    "editionPlacements": 787,
+    "distinctEditions": 773,
     "distinctEditionsByLanguage": {
-      "en": 719
+      "en": 773
     },
     "placementsByLanguage": {
-      "en": 733
+      "en": 787
     },
     "parallelEditionPlacements": 174
   },
@@ -40624,6 +40624,2498 @@
           "start": 479,
           "incipit": "οὐκ ἀγαθὸς ἄρα ἦν",
           "finding": "The conclusion names Archilochus as a witness on his own behalf."
+        }
+      ]
+    },
+    {
+      "passage": "28-B-8",
+      "edition": "en-ai-reader-28-b-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv12diel/page/154/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Simpl. phys. 144, 29",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:8/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-28-b-8",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/154/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Diels and Burnet with the Greek. The gap after the question about growth is left open, without Diels’s explanatory reconstruction.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/parmenides/?translation=en-ai-reader-28-b-8#edition-28-B-8-en-ai-reader-28-b-8",
+      "checks": [
+        "Compared Diels and Burnet with the Greek. The gap after the question about growth is left open, without Diels’s explanatory reconstruction.",
+        "The rendering distinguishes ἀτέλεστον, “without end”, from the denial of incompleteness at line 32. The sphere remains a comparison.",
+        "Kept all 61 lines, including the supplied alternative in line 36, the turn to mortal opinion and the bracketed adjective for fire."
+      ],
+      "originalSha256": "665e5ab114dd2e2bd359c7678451936aa7dafabf2acf434c2c56e200c3298949",
+      "translationSha256": "96aa4e188a38d672ee2a4fc1fd09352f313d355a96c8a87360ca492df5673945",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "μοῦνος δ’ ἔτι μῦθος ὁδοῖο",
+          "finding": "Compared Diels and Burnet with the Greek. The gap after the question about growth is left open, without Diels’s explanatory reconstruction."
+        },
+        {
+          "start": 168,
+          "incipit": "οὐδὲ ποτ’ ἦν οὐδ’ ἔσται, ἐπεὶ νῦν ἔστι",
+          "finding": "Past and future are both denied before the assertion of what is now, all at once."
+        },
+        {
+          "start": 455,
+          "incipit": "οὕτως ἢ πάμπαν πελέναι χρεών ἐστιν ἢ ο",
+          "finding": "The alternative concerns being altogether or not at all. It introduces no intermediate state."
+        },
+        {
+          "start": 737,
+          "incipit": "τὴν μὲν ἐᾶν ἀνόητον ἀνώνυμον (οὐ γὰρ ἀ",
+          "finding": "The choice between the two roads rules out the path that cannot be thought or named."
+        },
+        {
+          "start": 942,
+          "incipit": "τὼς γένεσις μὲν ἀπέσβεσται καὶ ἄπυστος",
+          "finding": "The metaphor of extinguishing belongs to coming to be. The next argument concerns division."
+        },
+        {
+          "start": 1086,
+          "incipit": "οὐδέ τι χειρότερον, πᾶν δ’ ἔμπλεόν ἐστ",
+          "finding": "Fullness and continuity exclude any local excess or deficiency of being."
+        },
+        {
+          "start": 1318,
+          "incipit": "ταὐτόν τ’ ἐν ταὐτῶι τε μένον καθ’ ἑαυτ",
+          "finding": "Remaining the same and remaining in the same place are retained as separate expressions."
+        },
+        {
+          "start": 1557,
+          "incipit": "ταὐτὸν δ’ ἐστὶ νοεῖν τε καὶ οὕνεκέν ἐσ",
+          "finding": "The connection between thought and its object is distinguished from the subsequent act of naming."
+        },
+        {
+          "start": 1987,
+          "incipit": "πάντοθεν, εὐκύκλου σφαίρης ἐναλίγκιον",
+          "finding": "The image of a sphere supplies the comparison. Nothing outside being acts as its material."
+        },
+        {
+          "start": 2271,
+          "incipit": "οἷ γὰρ πάντοθεν ἶσον, ὁμῶς ἐν πείρασι",
+          "finding": "Equality in every direction completes the account before the change of voice."
+        },
+        {
+          "start": 2400,
+          "incipit": "μάνθανε κόσμον ἐμῶν ἐπέων ἀπατηλὸν ἀκο",
+          "finding": "The goddess introduces the opinions of mortals. What follows belongs to their account."
+        },
+        {
+          "start": 2539,
+          "incipit": "τἀντία δ’ ἐκρίναντο δέμας καὶ σήματ’ ἔ",
+          "finding": "The two forms are marked off by opposed signs. The closing contrast is between fire and night."
+        }
+      ]
+    },
+    {
+      "passage": "29-B-1",
+      "edition": "en-ai-reader-29-b-1",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#29B1",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 30 v 141, 1.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_113"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-29-b-1",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/173/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the succession of projecting parts against Diels and Fairbanks.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-b-1#edition-29-B-1-en-ai-reader-29-b-1",
+      "checks": [
+        "Checked the succession of projecting parts against Diels and Fairbanks.",
+        "The difficult double negative after ἔσχατον is read with Diels as affirming a continuing relation between parts.",
+        "Both extremes survive, from having no magnitude to having no limit."
+      ],
+      "originalSha256": "05ac91e04c321afc63fc963f43d32fe5a33bf51f6e55e8abfad5730011bd8c0b",
+      "translationSha256": "b0e648eb144441223f530c6ef45372a13a4b0b5c1d2d1210d7bee692d871d6f5",
+      "contextOriginalSha256": "8b8b69c5de2b5371fb6eb5012febc0d23ef5517cb0e27c074ab98df8a509ec7a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ δὲ ἔστιν, ἀνάγκη ἕκαστον μέγεθός τι",
+          "finding": "Checked the succession of projecting parts against Diels and Fairbanks."
+        }
+      ]
+    },
+    {
+      "passage": "29-B-2",
+      "edition": "en-ai-reader-29-b-2",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#29B2",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 30 r 139, 11.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_113"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-29-b-2",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/174/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Diels’s zero magnitude with the Greek and Fairbanks.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-b-2#edition-29-B-2-en-ai-reader-29-b-2",
+      "checks": [
+        "Compared Diels’s zero magnitude with the Greek and Fairbanks.",
+        "The lack of magnitude belongs to the proposed addition. The argument does not deny magnitude in general.",
+        "Retained the reporter’s φησί and the reverse test of subtraction."
+      ],
+      "originalSha256": "74d13a9fbbc516a3bf10bfcae316531dccd777e898f5b720a984ca9cf6eaa8fb",
+      "translationSha256": "50fe548190364e3b6638f7a579cc4673a3fdd4311afeb5582b6be45f4c39e794",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ γὰρ ἄλλωι ὄντι, φησί, προσγένοιτο,",
+          "finding": "Compared Diels’s zero magnitude with the Greek and Fairbanks."
+        }
+      ]
+    },
+    {
+      "passage": "29-B-3",
+      "edition": "en-ai-reader-29-b-3",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#29B3",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 30 r 140, 29.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_113"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-29-b-3",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/175/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked both counts against Diels and Fairbanks.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-b-3#edition-29-B-3-en-ai-reader-29-b-3",
+      "checks": [
+        "Checked both counts against Diels and Fairbanks.",
+        "The repeated τοσαῦτα … ὅσα makes this a question of number, not of spatial extent.",
+        "Kept the second opening and the repeated conclusion of the argument from intermediates."
+      ],
+      "originalSha256": "0aa8628cbf9d536ba6bb6a570801181ce33b875ad5bbb557f10777035dd960e1",
+      "translationSha256": "263684af3b93ca8c9d2fbfb3bde1a0be520ff7eaef8dad8c9af50d22cc66d03f",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ πολλά ἐστιν, ἀνάγκη τοσαῦτα εἶναι ὅ",
+          "finding": "Checked both counts against Diels and Fairbanks."
+        }
+      ]
+    },
+    {
+      "passage": "30-B-5",
+      "edition": "en-ai-reader-30-b-5",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#30B5",
+      "witnesses": [
+        {
+          "citation": "l. 5. (Fr. 10.)",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-30-b-5",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the boundary in Diels and Burnet with περανεῖ.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/?translation=en-ai-reader-30-b-5#edition-30-B-5-en-ai-reader-30-b-5",
+      "checks": [
+        "Compared the boundary in Diels and Burnet with περανεῖ.",
+        "πρὸς ἄλλο places the limit where one thing meets another.",
+        "Only the single conditional survives here."
+      ],
+      "originalSha256": "b885d8a86959318e03b5eafb70618588b4fc542f902ac33d4fe6ec627f557ff7",
+      "translationSha256": "c2df7f6e29007fc1d15f48928b42411b0e9048713873cfe7b5856a1dcdba9be8",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ μὴ ἓν εἴη, περανεῖ πρὸς ἄλλο.",
+          "finding": "Compared the boundary in Diels and Burnet with περανεῖ."
+        }
+      ]
+    },
+    {
+      "passage": "30-B-6",
+      "edition": "en-ai-reader-30-b-6",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#30B6",
+      "witnesses": [
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s On the Heavens p. 557.14 Heiberg.",
+          "url": "https://archive.org/details/inaristotelisdec07simp/page/557/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-30-b-6",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
+          }
+        ]
+      },
+      "finding": "Diels and Burnet both take the opening to refer back to boundlessness.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/?translation=en-ai-reader-30-b-6#edition-30-B-6-en-ai-reader-30-b-6",
+      "checks": [
+        "Diels and Burnet both take the opening to refer back to boundlessness.",
+        "The first εἴη has no expressed complement. The plural ἄπειρα refers to the pair.",
+        "The implied premise is left implicit and the mutual limits close the argument."
+      ],
+      "originalSha256": "fe9fc3aa51469b97c64f1e69dfae73128d9f03b17da2817cce1a1797e4fc326b",
+      "translationSha256": "2bc37d24e3a5ac643f25ea56ca5c2f364731f84a8a9f8ab90113f4ed58050d23",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ γὰρ εἴη, ἓν εἴη ἄν· εἰ γὰρ δύο εἴη,",
+          "finding": "Diels and Burnet both take the opening to refer back to boundlessness."
+        }
+      ]
+    },
+    {
+      "passage": "30-B-7",
+      "edition": "en-ai-reader-30-b-7",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#30B7",
+      "witnesses": [
+        {
+          "citation": "Phys. 247 r 111, 19.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-30-b-7",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
+          }
+        ]
+      },
+      "finding": "Diels confirms the opening reference to rearrangement, absent from Burnet’s opening list.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/?translation=en-ai-reader-30-b-7#edition-30-B-7-en-ai-reader-30-b-7",
+      "checks": [
+        "Diels confirms the opening reference to rearrangement, absent from Burnet’s opening list.",
+        "Pain and distress render separate verbs. The test of fullness keeps ἤ, “or”, between the two possibilities.",
+        "Matched the three Greek blocks, including the parenthesis on pain and the final inference about motion."
+      ],
+      "originalSha256": "bfecfc9a872926138aea76241e62dd4c36ab04f32c56313901370c1bb3e17c4a",
+      "translationSha256": "631aff8f447ef68d6e179abcf71729adfe7af540a6f18139b107b6de8df12702",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὕτως οὖν ἀίδιόν ἐστι καὶ ἄπειρον καὶ",
+          "finding": "Diels confirms the opening reference to rearrangement, absent from Burnet’s opening list."
+        },
+        {
+          "start": 641,
+          "incipit": "οὐδὲ ἀλγεῖ· οὐ γὰρ ἂν πᾶν εἴη ἀλγέον (",
+          "finding": "The argument about pain uses loss and addition as tests of possible change."
+        },
+        {
+          "start": 1275,
+          "incipit": "τὸ γὰρ ἀραιὸν οὐκ ἀνυστὸν πλέων εἶναι",
+          "finding": "The argument from density distinguishes thinness from fullness before excluding movement."
+        }
+      ]
+    },
+    {
+      "passage": "30-B-8",
+      "edition": "en-ai-reader-30-b-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#30B8",
+      "witnesses": [
+        {
+          "citation": "Simpl. de Coelo , 137 r",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_123"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-30-b-8",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/190/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the order of the elements and the example of iron against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/?translation=en-ai-reader-30-b-8#edition-30-B-8-en-ai-reader-30-b-8",
+      "checks": [
+        "Checked the order of the elements and the example of iron against Diels and Burnet.",
+        "The repeated δοκεῖ marks the appearances that challenge the claim to perceive correctly.",
+        "Kept the three Greek blocks and the return to the initial hypothesis about the many."
+      ],
+      "originalSha256": "69b4a3d326acf2c181557c63ff71e11318422f5e435a3d1940cfe257d8e5d788",
+      "translationSha256": "563a83954e13f1181ad50f1dd7326dd6c6b7d60be0993c1173fb6fc888c461c6",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "μέγιστον μὲν οὖν σημεῖον οὗτος ὁ λόγος",
+          "finding": "Checked the order of the elements and the example of iron against Diels and Burnet."
+        },
+        {
+          "start": 567,
+          "incipit": "δοκεῖ δὲ ἡμῖν τό τε θερμὸν ψυχρὸν γίνε",
+          "finding": "The examples give what the senses seem to show. The argument does not grant their veracity."
+        },
+        {
+          "start": 1190,
+          "incipit": "δῆλον τοίνυν, ὅτι οὐκ ὀρθῶς ἑωρῶμεν, ο",
+          "finding": "The conclusion returns to the conditional argument about the many."
+        }
+      ]
+    },
+    {
+      "passage": "30-B-9",
+      "edition": "en-ai-reader-30-b-9",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#30B9",
+      "witnesses": [
+        {
+          "citation": "Phys. 24 r 110, 1.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-30-b-9",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/192/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked Diels’s distinction between body and thickness against Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/melissus/?translation=en-ai-reader-30-b-9#edition-30-B-9-en-ai-reader-30-b-9",
+      "checks": [
+        "Checked Diels’s distinction between body and thickness against Burnet.",
+        "The Greek shifts from σῶμα to πάχος in the argument about parts.",
+        "The angle brackets enclose only the final conditional."
+      ],
+      "originalSha256": "f3cf2a42d99f2bf337009894579868a068e648d00d00b63562e73d8548cad97a",
+      "translationSha256": "75971857b6897c770a8c61b5a2eaeb158d1be2444c28bbbce15ce48325af3878",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ μὲν οὖν εἴη, δεῖ αὐτὸ ἓν εἶναι· ἓν",
+          "finding": "Checked Diels’s distinction between body and thickness against Burnet."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-17",
+      "edition": "en-ai-reader-31-b-17",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B17",
+      "witnesses": [
+        {
+          "citation": "Simpl. in Arist. Phys. 34 r 158, 1 sq",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-17",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/229/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the repeated opening and the sequence of the four elements, Strife and Love against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-17#edition-31-B-17-en-ai-reader-31-b-17",
+      "checks": [
+        "Checked the repeated opening and the sequence of the four elements, Strife and Love against Diels and Burnet.",
+        "“Grow” and “grow apart” preserve the alternation of φύεσθαι and διαφύντος. “Gods” in Diels has no counterpart in this Greek.",
+        "Kept the supplied ninth line, the repeated opening and the closing questions about the whole."
+      ],
+      "originalSha256": "55e7ab6fed1bfe976adaf4bac81a509b15859a6363ae08ddec58ae2b71250208",
+      "translationSha256": "2a5f43b7cd9103d9067f17969ccc24437e5b5144b4e33b328d56c9f2faf529ca",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "δίπλ’ ἐρέω· τοτὲ μὲν γὰρ ἓν ηὐξήθη μόν",
+          "finding": "Checked the repeated opening and the sequence of the four elements, Strife and Love against Diels and Burnet."
+        },
+        {
+          "start": 189,
+          "incipit": "ἡ δὲ πάλιν διαφυομένων θρεφθεῖσα διέπτ",
+          "finding": "Both generation and dissolution are described through a pair of opposed processes."
+        },
+        {
+          "start": 372,
+          "incipit": "⟨οὕτως ἧι μὲν ἓν ἐκ πλεόνων μεμάθηκε φ",
+          "finding": "The supplied text is marked where the poem returns to the growth of one from many."
+        },
+        {
+          "start": 741,
+          "incipit": "ἐκ πλεόνων, τοτὲ δ’ αὖ διέφυ πλέον’ ἐξ",
+          "finding": "The second account names the constituent elements and contrasts Love with Strife."
+        },
+        {
+          "start": 934,
+          "incipit": "τὴν σὺ νόωι δέρκευ, μηδ’ ὄμμασιν ἧσο τ",
+          "finding": "The command to attend with the mind is addressed to the listener. Love remains the object."
+        },
+        {
+          "start": 1306,
+          "incipit": "ἐν δὲ μέρει κρατέουσι περιπλομένοιο χρ",
+          "finding": "Each power has its turn. The argument against absolute loss begins from their persistence."
+        },
+        {
+          "start": 1500,
+          "incipit": "πῆι δέ κε κἠξαπόλοιτο, ἐπεὶ τῶνδ’ οὐδὲ",
+          "finding": "The rhetorical questions exclude an external destination or source."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-20",
+      "edition": "en-ai-reader-31-b-20",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B20",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 258 r.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-20",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/232/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the coastal image with Diels and Burnet. The Greek closes with an image of winged boats for birds.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-20#edition-31-B-20-en-ai-reader-31-b-20",
+      "checks": [
+        "Compared the coastal image with Diels and Burnet. The Greek closes with an image of winged boats for birds.",
+        "In τὰ σῶμα λέλογχε, the body receives the limbs as its share. Diels takes the limbs as subject.",
+        "Left τοῦτο pointing back without inserting an explanation of the contest. The final two lines extend the image beyond the human frame."
+      ],
+      "originalSha256": "dea08d840bb73aa8cc9e1965a3752176d1aa2e27ce443b53e46b6322a49a9e07",
+      "translationSha256": "7b794b052dab81fc9305a1628b26ebcb45373cc003c60a6c9eb97e38ee6e3ebe",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τοῦτο μὲν ἂν βροτέων μελέων ἀριδείκετο",
+          "finding": "Compared the coastal image with Diels and Burnet. The Greek closes with an image of winged boats for birds."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-23",
+      "edition": "en-ai-reader-31-b-23",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B23",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 34 r 160, 1.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-23",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/234/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the pigments and the final divine speaker with Diels and Burnet. The Greek θεοῦ leaves the speaker’s gender open.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-23#edition-31-B-23-en-ai-reader-31-b-23",
+      "checks": [
+        "Compared the pigments and the final divine speaker with Diels and Burnet. The Greek θεοῦ leaves the speaker’s gender open.",
+        "The dual forms δεδαῶτε, μείξαντε and κτίζοντε point to a pair of painters.",
+        "Kept the comparison through the gods, then the warning and final command to the listener."
+      ],
+      "originalSha256": "6e477e47e01c2245883aca842d7505b04592d2fe9c8654b30c8298a3b115e2ab",
+      "translationSha256": "bfaa4a4a2bef175d07d8bd03b5e82d19068f7222c87d11393a665529b99baccc",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὡς δ’ ὁπόταν γραφέες ἀναθήματα ποικίλλ",
+          "finding": "Compared the pigments and the final divine speaker with Diels and Burnet. The Greek θεοῦ leaves the speaker’s gender open."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-26",
+      "edition": "en-ai-reader-31-b-26",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B26",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 8 r 33, 19.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-26",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/236/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the cycle against Diels and Burnet and the recurring lines in B 17.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-26#edition-31-B-26-en-ai-reader-31-b-26",
+      "checks": [
+        "Checked the cycle against Diels and Burnet and the recurring lines in B 17.",
+        "The difficult ὑπένερθε γένηται is read as yielding. The Greek leaves the victor unnamed.",
+        "Preserved the contrast between a single κόσμος and the later unity of the whole across all twelve lines."
+      ],
+      "originalSha256": "c76ab4b736567294cdd5114a9cfdd91b954555ce6da48f5e077f5cff22117ddd",
+      "translationSha256": "c190af637af78f4284583ea1e39d9246a90d33488367869e8058faaf88c66cd0",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐν δὲ μέρει κρατέουσι περιπλομένοιο κύ",
+          "finding": "Checked the cycle against Diels and Burnet and the recurring lines in B 17."
+        },
+        {
+          "start": 184,
+          "incipit": "ἄλλοτε μὲν Φιλότητι συνερχόμεν’ εἰς ἕν",
+          "finding": "Love brings together what Strife draws apart."
+        },
+        {
+          "start": 372,
+          "incipit": "ἠδὲ πάλιν διαφύντος ἑνὸς πλέον’ ἐκτελέ",
+          "finding": "The recurrence of the many balances the formation of one."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-27",
+      "edition": "en-ai-reader-31-b-27",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B27",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 272 v",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-27",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the three indistinguishable features against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-27#edition-31-B-27-en-ai-reader-31-b-27",
+      "checks": [
+        "Checked the three indistinguishable features against Diels and Burnet.",
+        "The final nominative Σφαῖρος is the subject of ἐστήρικται. The image of enclosure belongs to Harmony.",
+        "The fourth line also closes B 28. No separate divine title is added."
+      ],
+      "originalSha256": "ef5fe9cbaa03c907ac3d1fecb690bddc2e412a33a5a1e722ce72875e14324099",
+      "translationSha256": "7b305ad661ef4994de6b35278c6c57418cd248e79ad13ec225be5d4608b6041a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἔνθ’ οὔτ’ Ἠελίοιο διείδεται ὠκέα γυῖα",
+          "finding": "Checked the three indistinguishable features against Diels and Burnet."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-28",
+      "edition": "en-ai-reader-31-b-28",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B28",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 272 v",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-28",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the description of the Sphere against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-28#edition-31-B-28-en-ai-reader-31-b-28",
+      "checks": [
+        "Checked the description of the Sphere against Diels and Burnet.",
+        "The masculine participle γαίων agrees with Σφαῖρος. The solitude is his.",
+        "Marked the supplied verb and kept the closing line identical to B 27."
+      ],
+      "originalSha256": "938b3e80e519532fdeb8eff659721e105f774c9d014e460040555b4a5264cc5b",
+      "translationSha256": "5ccfa70ded5345a3a0692cdb1e0786a6bb55adeddd4ef06909d22f80a9c1ad09",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἀλλ’ ὅ γε πάντοθεν ἶσος ⟨ἔην⟩ καὶ πάμπ",
+          "finding": "Checked the description of the Sphere against Diels and Burnet."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-29",
+      "edition": "en-ai-reader-31-b-29",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B29",
+      "witnesses": [
+        {
+          "citation": "Ammon. on Arist. de interpret. 199 b",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-29",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/238/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Diels and Burnet and checked the parallel wording of B 134.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-29#edition-31-B-29-en-ai-reader-31-b-29",
+      "checks": [
+        "Compared Diels and Burnet and checked the parallel wording of B 134.",
+        "γεννήεντα refers to procreation here, where B 134 has λαχνήεντα, “hairy”.",
+        "The supplied adverb is bracketed. The closing comparison retains ἑαυτῶι, “to himself”."
+      ],
+      "originalSha256": "4b1ab494691d56a4b9d597bbdebc8df463a8cbad6e743a4138d1fb1c4085bc7c",
+      "translationSha256": "780ff7e93e6a460cc4593cba1d8f1f8b538f2217c352c3eeb07dff4f151b9d34",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐ γὰρ ἀπὸ νώτοιο δύο κλάδοι ἀίσσονται",
+          "finding": "Compared Diels and Burnet and checked the parallel wording of B 134."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-35",
+      "edition": "en-ai-reader-31-b-35",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B35",
+      "witnesses": [
+        {
+          "citation": "Simpl. de caelo , Peyron p. 27",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-35",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/239/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the positions of Love and Strife and the movement to the rim against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-35#edition-31-B-35-en-ai-reader-31-b-35",
+      "checks": [
+        "Checked the positions of Love and Strife and the movement to the rim against Diels and Burnet.",
+        "The disputed ζωρά is read with both translations as “mixed”, in contrast to ἄκρητα.",
+        "Kept the image of channelled song and the repeated line on mortal races at lines 7 and 16."
+      ],
+      "originalSha256": "b7d21a8795889c8873215f1dae1f05d8cb9aa8f4ac5bbe2040c05e83de32a075",
+      "translationSha256": "0d2b56d61f8f707e5ea9220fe2cc7385956d9f9fd813e68bb9e09f6578162e8c",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "αὐτὰρ ἐγὼ παλίνορσος ἐλεύσομαι ἐς πόρο",
+          "finding": "Checked the positions of Love and Strife and the movement to the rim against Diels and Burnet."
+        },
+        {
+          "start": 189,
+          "incipit": "ἐν τῆι δὴ τάδε πάντα συνέρχεται ἓν μόν",
+          "finding": "The process of gathering is gradual. The poem does not claim that everything is already mixed."
+        },
+        {
+          "start": 380,
+          "incipit": "ὅσσ’ ἔτι Νεῖκος ἔρυκε μετάρσιον· οὐ γὰ",
+          "finding": "The portion held by Strife is distinguished from the things already united."
+        },
+        {
+          "start": 572,
+          "incipit": "ἠπιόφρων Φιλότητος ἀμεμφέος ἄμβροτος ὁ",
+          "finding": "The movement of Love is followed by the emergence of mortal forms."
+        }
+      ]
+    },
+    {
+      "passage": "31-B-134",
+      "edition": "en-ai-reader-31-b-134",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#31B134",
+      "witnesses": [
+        {
+          "citation": "Ammon. on Arist. de interpret. 199 b",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-31-b-134",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/274/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the contrast between bodily features and mind against Diels and Burnet.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/empedocles/?translation=en-ai-reader-31-b-134#edition-31-B-134-en-ai-reader-31-b-134",
+      "checks": [
+        "Checked the contrast between bodily features and mind against Diels and Burnet.",
+        "The feminine participle καταΐσσουσα describes φρήν. The mind itself darts through the world.",
+        "Kept the five lines distinct from B 29, including the changed epithet and the different conclusion."
+      ],
+      "originalSha256": "202b90b57b442af392797a4d65c5bc263b6fabd5f8dccc6a0ef7e78b6fb8c790",
+      "translationSha256": "fc2863e74b8c84dd002d1ffaf72072115086eeb111b5c374152f92f4af87b050",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐδὲ γὰρ ἀνδρομέηι κεφαλῆι κατὰ γυῖα κ",
+          "finding": "Checked the contrast between bodily features and mind against Diels and Burnet."
+        }
+      ]
+    },
+    {
+      "passage": "58-B-1a",
+      "edition": "en-ai-reader-58-b-1a",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/livesofeminentph02dioguoft/page/340/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, 8.24–33",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diogenes_Laertius/Lives_of_the_Eminent_Philosophers/8/Pythagoras*.html#24"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmenteder001/page/448/mode/1up",
+        "note": "Diels–Kranz, vol. I, pp. 448–451. This edition prints Diogenes Laertius 8.24–33 in Greek. Diels’s 1912 edition passes directly from B 1 to B 2 (pp. 345–346)."
+      },
+      "finding": "Compared the nine Greek paragraphs of the Memoirs report in Diogenes Laertius with Apelt and Hicks, including the final ritual prohibitions.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-b-1a#edition-58-B-1a-en-ai-reader-58-b-1a",
+      "checks": [
+        "Compared the nine Greek paragraphs of the Memoirs report in Diogenes Laertius with Apelt and Hicks, including the final ritual prohibitions.",
+        "Followed Apelt on the soul’s internal proportions (λόγους), then words in the pairing with deeds. Kept νοῦς and φρένες distinct.",
+        "Retained both breaks after νῦν δέ and before ῥόον, without borrowing the conjectural continuations in either translation."
+      ],
+      "originalSha256": "e48204f7b421d82836ccbaf91361ed9edfa7d8a848de5cbf46b7e62cb561eb6b",
+      "translationSha256": "ea1b7cd8b6fe5477f2cb7b825243ca7a0793edd6b57ba14b08ffe122d3db8241",
+      "contextOriginalSha256": "5b885d6c8d86517956ca5d5b2fb0ebffbef0ddb7ca0d5d78b4fde9ea929fd31b",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἀρχὴν μὲν ἁπάντων μονάδα, ἐκ δὲ τῆς μο",
+          "finding": "Compared the nine Greek paragraphs of the Memoirs report in Diogenes Laertius with Apelt and Hicks, including the final ritual prohibitions."
+        },
+        {
+          "start": 533,
+          "incipit": "εἶναι δὲ καὶ ἀντίποδας καὶ τὰ ἡμῖν κάτ",
+          "finding": "The description of the antipodes reverses up and down according to the observer."
+        },
+        {
+          "start": 1166,
+          "incipit": "ἥλιόν τε καὶ σελήνην καὶ τοὺς ἄλλους ἀ",
+          "finding": "Heat explains the divinity of the stars and the life-giving reach of sunlight."
+        },
+        {
+          "start": 1727,
+          "incipit": "καὶ ζῆν μὲν πάντα ὅσα μετέχει τοῦ θερμ",
+          "finding": "The report includes plants among living things and then distinguishes life from soul."
+        },
+        {
+          "start": 2396,
+          "incipit": "μορφοῦσθαι δὲ τὸ μὲν πρῶτον παγὲν ἐν ἡ",
+          "finding": "The time of formation precedes the account of gestation and the senses."
+        },
+        {
+          "start": 3097,
+          "incipit": "τὴν δ’ ἀνθρώπου ψυχὴν διαιρεῖσθαι τριχ",
+          "finding": "The parts of the soul are distinguished from the ratios that order it."
+        },
+        {
+          "start": 3647,
+          "incipit": "δεσμά τε εἶναι τῆς ψυχῆς τὰς φλέβας κα",
+          "finding": "The bodily bonds of the soul precede the account of its fate after separation."
+        },
+        {
+          "start": 4198,
+          "incipit": "εἶναί τε πάντα τὸν ἀέρα ψυχῶν ἔμπλεων·",
+          "finding": "The text distinguishes the souls in the air from the signs attributed to them. The gap remains visible."
+        },
+        {
+          "start": 4744,
+          "incipit": "ὅρκιόν τε εἶναι τὸ δίκαιον, καὶ διὰ το",
+          "finding": "The final sequence links justice and oaths, harmony and virtue, and the ritual rules."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-1",
+      "edition": "en-ai-reader-59-b-1",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_236",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 33 v 155, 26.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-1",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/399/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the opening in Fairbanks’s Greek with his English and Diels’s account of the whole mass.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-1#edition-59-B-1-en-ai-reader-59-b-1",
+      "checks": [
+        "Compared the opening in Fairbanks’s Greek with his English and Diels’s account of the whole mass.",
+        "Kept both respects in which things are ἄπειρα. The final μεγέθει means size, in contrast with the opening smallness.",
+        "Included the renewed claim about smallness and both final measures of air and aether."
+      ],
+      "originalSha256": "320fc8dfc343817fc8cc8136ce2e20f1c3ae0626bdb90ade71ebcd0f12424134",
+      "translationSha256": "0d7a56db9f1f97adc6275a925c4dcb3ce0c237a7c4e4e6aa01931fc9aff86963",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁμοῦ χρήματα πάντα ἦν ἄπειρα καὶ πλῆθο",
+          "finding": "Compared the opening in Fairbanks’s Greek with his English and Diels’s account of the whole mass."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-4",
+      "edition": "en-ai-reader-59-b-4",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://forage.com/presocratics/fragments/#59B4",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 8 r 34, 29. 33 v 156, 2. 33 v 157, 9.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        },
+        {
+          "citation": "Simpl. Phys. 33 v 156, 4.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        },
+        {
+          "citation": "Simpl. Phys. 8 r 35, 3. 33 v 157, 9",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-4",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/400/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the two extracts against Diels and Burnet, including the agricultural sense of ἔργα κατεσκευασμένα.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-4#edition-59-B-4-en-ai-reader-59-b-4",
+      "checks": [
+        "Checked the two extracts against Diels and Burnet, including the agricultural sense of ἔργα κατεσκευασμένα.",
+        "Carried χρὴ δοκεῖν through the series of infinitives. The potential ἂν … ἀποκριθείη leaves separation elsewhere as an inference.",
+        "Kept both excerpts. The bracketed πλῆθος is an alternative case ending for πλήθους, with no second phrase to translate."
+      ],
+      "originalSha256": "41d72e5092a3209239bc32b2d4b520ebcd4742a924763243093441c08189cd0e",
+      "translationSha256": "e1eafdb54dc97215042a787769be1a50d34295c4bb8ed528eebc84986f93b4d5",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τούτων δὲ οὕτως ἐχόντων χρὴ δοκεῖν ἐνε",
+          "finding": "Checked the two extracts against Diels and Burnet, including the agricultural sense of ἔργα κατεσκευασμένα."
+        },
+        {
+          "start": 611,
+          "incipit": "πρὶν δὲ ἀποκριθῆναι ταῦτα πάντων ὁμοῦ",
+          "finding": "The second movement goes back to the condition of things before separation."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-6",
+      "edition": "en-ai-reader-59-b-6",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 35 v 164, 24.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-6",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/402/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Fairbanks’s text and translation with Diels on the portions of large and small.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-6#edition-59-B-6-en-ai-reader-59-b-6",
+      "checks": [
+        "Compared Fairbanks’s text and translation with Diels on the portions of large and small.",
+        "Read πλῆθος with ἴσαι as equality in number and τοὐλάχιστον as an absolute minimum.",
+        "Kept the comparison of now with the beginning and the final return to equal numbers."
+      ],
+      "originalSha256": "62de0455e2d5ff47496b2b0060791ef7376eec6bfe1af6f756f6ec8c1df86c8a",
+      "translationSha256": "8ac9a044e64571a5977ccb6829619500e32c5797e9e2de11a94f51deeb2006a0",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καὶ ὅτε δὲ ἴσαι μοῖραί εἰσι τοῦ τε μεγ",
+          "finding": "Compared Fairbanks’s text and translation with Diels on the portions of large and small."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-8",
+      "edition": "en-ai-reader-59-b-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_242",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 37 r 175, 12",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-8",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/403/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked Fairbanks and Diels on the image of the axe and the single world.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-8#edition-59-B-8-en-ai-reader-59-b-8",
+      "checks": [
+        "Checked Fairbanks and Diels on the image of the axe and the single world.",
+        "Both perfect verbs describe the absence of a completed separation. πελέκει names the instrument.",
+        "Kept the two directions of the final contrast, including cold from hot."
+      ],
+      "originalSha256": "8ca59553ff2dda1e86c41e08740e8a2d32671c6ccf0dff057228b51b8886eb63",
+      "translationSha256": "e77d7ec45209abe1cc7abca8770f0701ef0dea2baa77f4f1529e0bea9ae9d6ae",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐ κεχώρισται ἀλλήλων τὰ ἐν τῷ ἑνὶ κόσ",
+          "finding": "Checked Fairbanks and Diels on the image of the axe and the single world."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-11",
+      "edition": "en-ai-reader-59-b-11",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_238",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 35 r 164, 23.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-11",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the two clauses in Fairbanks and Diels, including the exception for Mind.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-11#edition-59-B-11-en-ai-reader-59-b-11",
+      "checks": [
+        "Compared the two clauses in Fairbanks and Diels, including the exception for Mind.",
+        "Distinguished πλὴν νοῦ from the new subject νοῦς after ἔστιν οἷσι, in some things.",
+        "Ended with the qualification that some things also contain Mind, without adding the account of Mind from B12."
+      ],
+      "originalSha256": "424af6c7e186bdd89de2f85628a8ee0791a1c8fabd4a396ace000684d7726023",
+      "translationSha256": "b06c0dd929c910d0fe7afee81378d2f38e937f32da81f2b60a21ef144b1fdfea",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐν παντὶ παντὸς μοῖρα ἔνεστιν πλὴν νοῦ",
+          "finding": "Compared the two clauses in Fairbanks and Diels, including the exception for Mind."
+        }
+      ]
+    },
+    {
+      "passage": "59-B-12",
+      "edition": "en-ai-reader-59-b-12",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_238",
+      "witnesses": [
+        {
+          "citation": "Simpl. Phys. 35 v 164, 24",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-59-b-12",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-12#edition-59-B-12-en-ai-reader-59-b-12",
+      "checks": [
+        "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is.",
+        "Distinguished αὐτοκρατές, master of itself, from κρατεῖ, rules over others. Preserved the two verbs of separation and the force of παντάπασι.",
+        "Kept the repeated conditional, all four time clauses of the displayed Greek, the four pairs of opposites and the closing criterion of predominance."
+      ],
+      "originalSha256": "acaa2acdd6af25db3b4a2585802e74d26459ce5a553704f695a056f61858005a",
+      "translationSha256": "22b4be9d55000fb338d1a7333af33334a5fa7774f0bbe9e8e8e34c7a89e8f99d",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τὰ μὲν ἄλλα παντὸς μοῖραν μετέχει, νοῦ",
+          "finding": "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is."
+        }
+      ]
+    },
+    {
+      "passage": "64-B-2",
+      "edition": "en-ai-reader-64-b-2",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1319.tlg002.1st1K-grc1:2/",
+      "witnesses": [
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics pp. 151.31–152.7 Diels.",
+          "url": "https://archive.org/details/simpliciiinarist09simp/page/151/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-64-b-2",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/423/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the elemental list and argument from mutual action against Burnet and Diels.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/diogenes-of-apollonia/?translation=en-ai-reader-64-b-2#edition-64-B-2-en-ai-reader-64-b-2",
+      "checks": [
+        "Checked the elemental list and argument from mutual action against Burnet and Diels.",
+        "Kept both the derivation from the same thing and the claim of present identity. Rendered ἄλλοτε ἀλλοῖα as variation over time.",
+        "Marked the supplement in the clause about benefit and harm. Stopped at the return to the same thing, before Simplicius comments."
+      ],
+      "originalSha256": "c8d71356f41981e0cd4b402b1a1b22eab542b67af51f02ad3b583f343b605f4f",
+      "translationSha256": "5e5d5f29986372192aa7b52f0aae83fa592344fa85fbb83cc65d43c8f5951a06",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐμοὶ δὲ δοκεῖ τὸ μὲν ξύμπαν εἰπεῖν πάν",
+          "finding": "Checked the elemental list and argument from mutual action against Burnet and Diels."
+        }
+      ]
+    },
+    {
+      "passage": "64-B-5",
+      "edition": "en-ai-reader-64-b-5",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1319.tlg002.1st1K-grc1:5/",
+      "witnesses": [
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics pp. 152.22–153.13 Diels.",
+          "url": "https://archive.org/details/simpliciiinarist09simp/page/152/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-64-b-5",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/425/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared both extracts in Burnet with Diels and the continuous Greek. Diels preserves the reference to way of life.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/diogenes-of-apollonia/?translation=en-ai-reader-64-b-5#edition-64-B-5-en-ai-reader-64-b-5",
+      "checks": [
+        "Compared both extracts in Burnet with Diels and the continuous Greek. Diels preserves the reference to way of life.",
+        "Distinguished πάντας, all people steered by air, from πάντων, all that it rules. Preserved the difference between likeness and identity.",
+        "Kept the comparison with the sun, the parenthesis on human warmth, all three differences including δίαιταν and the final shared faculties."
+      ],
+      "originalSha256": "78557c69c0c2fe9614d43789b6ec74035cead82d239eb524ddab0a81378616ab",
+      "translationSha256": "7d1e4c886f3e6c2c4de14c0e8b5c15c290bbab8717d5740b0bf3509ab6b5649a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καί μοι δοκεῖ τὸ τὴν νόησιν ἔχον εἶναι",
+          "finding": "Compared both extracts in Burnet with Diels and the continuous Greek. Diels preserves the reference to way of life."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-4",
+      "edition": "en-ai-reader-44-b-4",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:4/",
+      "witnesses": [
+        {
+          "citation": "Stob. Ecl. I 21, 7b",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:4/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-4",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/310/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the Doric wording against Diels and Guthrie on the relation of number to knowledge.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-4#edition-44-B-4-en-ai-reader-44-b-4",
+      "checks": [
+        "Checked the Doric wording against Diels and Guthrie on the relation of number to knowledge.",
+        "Read ἔχοντι as plural and kept νοηθῆμεν and γνωσθῆμεν distinct, grasping in thought and knowing.",
+        "Included both the claim about known things and its explanation. The division into odd and even belongs to B5."
+      ],
+      "originalSha256": "ba35bb45696637350c1acc1f855efb04d3b304f2b232657fdaa49412451515d9",
+      "translationSha256": "e7882529f920bdd4e7a3c2560ca6307f069c3ac62f0b653fb0d5e499d2b48736",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καὶ πάντα γα μὰν τὰ γιγνωσκόμενα ἀριθμ",
+          "finding": "Checked the Doric wording against Diels and Guthrie on the relation of number to knowledge."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-6",
+      "edition": "en-ai-reader-44-b-6",
+      "language": "en",
+      "sourceLanguage": "mixed",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:6/",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 1.21.7d (Wachsmuth, vol. 1, p. 188.14).",
+          "url": "https://archive.org/details/joannisstobaeian01stovuoft/page/188/mode/1up"
+        },
+        {
+          "citation": "Nicomachus of Gerasa, Manual of Harmonics 9 (Jan, p. 252.17). Nicomachus quotes the passage about musical intervals.",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0358.tlg002.1st1K-grc1:9/"
+        },
+        {
+          "citation": "Boethius, De institutione musica 3.8 (Friedlein, p. 278.11). The Latin passage defines four intervals and is appended as a parallel by Diels.",
+          "url": "https://la.wikisource.org/wiki/De_musica_(Boethius,_ed._Migne)#:~:text=Philolaus%20igitur%20haec"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-6",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/310/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-6#edition-44-B-6-en-ai-reader-44-b-6",
+      "checks": [
+        "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius.",
+        "Distinguished limiters from things without limit. Checked the fourth and fifth against the named notes and the whole tone as nine to eight.",
+        "Retained the switch to third-person Latin testimony and its bracketed omission. Kept all three definitions without supplying the omitted one."
+      ],
+      "originalSha256": "77968adfe80e2683577cf7a12b065d512107c753a8f2d3c5b28c93afe0affdf2",
+      "translationSha256": "ecdfa4745654cc12609428fe03899f53badb880fae4aade3c9b756817fc70b55",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "περὶ δὲ φύσιος καὶ ἁρμονίας ὧδε ἔχει·",
+          "finding": "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius."
+        },
+        {
+          "start": 1132,
+          "incipit": "Philolaus igitur haec atque his minora",
+          "finding": "The Latin ending is translated separately and remains attributed by the reporting voice."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-17",
+      "edition": "en-ai-reader-44-b-17",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:17/",
+      "witnesses": [
+        {
+          "citation": "Stob. Ecl. Ⅰ 15, 7",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:17/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-17",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/316/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the opposed positions in Diels and Guthrie. Followed Diels on the viewpoint of things at the bottom.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-17#edition-44-B-17-en-ai-reader-44-b-17",
+      "checks": [
+        "Compared the opposed positions in Diels and Guthrie. Followed Diels on the viewpoint of things at the bottom.",
+        "Took διὰ τῶν αὐτῶν spatially and μετενήνεκται as a reversal of position relative to the centre.",
+        "Marked the supplied γάρ and retained the final qualification about the two sides."
+      ],
+      "originalSha256": "03f5c1b1056403f5b5f5c7956149bf224fc5bec0f2208024a96bbdd6dae3df03",
+      "translationSha256": "b89ce7536dcc5538e8e7773b6b0226dd4fc66dfc58a005edc706b31bb99aac15",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁ κόσμος εἶς ἐστιν, ἤρξατο δὲ γίγνεσθα",
+          "finding": "Compared the opposed positions in Diels and Guthrie. Followed Diels on the viewpoint of things at the bottom."
+        }
+      ]
+    },
+    {
+      "passage": "58-B-5",
+      "edition": "en-ai-reader-58-b-5",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/271/mode/1up",
+      "witnesses": [
+        {
+          "citation": "ARISTOT. Metaph. Α 5. 986a 15",
+          "url": "https://archive.org/details/diefragmentederv01dieluoft/page/271/mode/1up"
+        }
+      ],
+      "diels": {
+        "status": "no-parallel-translation",
+        "sourceUrl": "https://archive.org/details/diefragmentederv01diel_0/page/347/mode/1up",
+        "note": "Hermann Diels, 4th ed. (1922), vol. I, p. 347. Diels collects ancient reports about Pythagorean teaching without a parallel German rendering."
+      },
+      "finding": "Checked the ten pairs of the Greek table in Aristotle against Taylor and Fairbanks, including the final contrast of square and oblong.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/?translation=en-ai-reader-58-b-5#edition-58-B-5-en-ai-reader-58-b-5",
+      "checks": [
+        "Checked the ten pairs of the Greek table in Aristotle against Taylor and Fairbanks, including the final contrast of square and oblong.",
+        "Kept περιττόν before ἄρτιον, unlike Fairbanks, and rendered both participles of rest and motion as states.",
+        "Preserved ten lines, one for each pair, without bringing in Aristotle’s introductory sentence."
+      ],
+      "originalSha256": "a9de329a9d88b86b7da70074f252e993feef201274ff7d090333c43403d65572",
+      "translationSha256": "4427f66a712e1308a02bf873c4b12c08cbb1b9cb5fe8a4d8bac9474558d6ccdb",
+      "contextOriginalSha256": "66cb607dcf4b18e37f84c6c6ea302fc39f29ed90ace1aa0b0c7cebaf0feafd92",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "πέρας καὶ ἄπειρον",
+          "finding": "Checked the ten pairs of the Greek table in Aristotle against Taylor and Fairbanks, including the final contrast of square and oblong."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-8",
+      "edition": "en-ai-reader-44-b-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:8/",
+      "witnesses": [
+        {
+          "citation": "Iambl. in Nia. p. 77, 9",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:8/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-8",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
+          }
+        ]
+      },
+      "finding": "Checked the brief dictum in Iamblichus against Diels and Guthrie.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-8#edition-44-B-8-en-ai-reader-44-b-8",
+      "checks": [
+        "Checked the brief dictum in Iamblichus against Diels and Guthrie.",
+        "Read Doric ἀρχά as the predicate of ἕν with the copula understood and πάντων dependent on ἀρχά.",
+        "Translated the three quoted words alone, excluding the surrounding attribution."
+      ],
+      "originalSha256": "fd607efa021351ea9e25d5ffccd5de66e41a2a843fbc16e5b0aff00d3dd440b8",
+      "translationSha256": "1e23f10813b3b6bd5209f6feac163c65700a3763be1113a3ae79fe5c26087bbd",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἕν ἀρχὰ πάντων",
+          "finding": "Checked the brief dictum in Iamblichus against Diels and Guthrie."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-11",
+      "edition": "en-ai-reader-44-b-11",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:11/",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology, 1, proem 3 (Wachsmuth, vol. 1, p. 16.20)",
+          "url": "https://archive.org/details/joannisstobaeian01stovuoft/page/16/mode/1up"
+        },
+        {
+          "citation": "Theo Smyrn. 106,10",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:11/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-11",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/313/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared Diels and Guthrie on the decad and gnomon. The Greek ψεῦδος … οὐδὲν δέχεται excludes falsehood where Guthrie prints “numberless”.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-11#edition-44-B-11-en-ai-reader-44-b-11",
+      "checks": [
+        "Compared Diels and Guthrie on the decad and gnomon. The Greek ψεῦδος … οὐδὲν δέχεται excludes falsehood where Guthrie prints “numberless”.",
+        "Distinguished the ratios of things from human words, both λόγοι. Kept the breath image in ἐπιπνεῖ and the closing kinship of truth and number.",
+        "Marked the gap after κοινωνοῦσα and retained the subsequent argument through the final statement about truth."
+      ],
+      "originalSha256": "7c3dfe1e311ff9aac4125b24f2fd51aed9760db345c19589b5c8ad50ee4cb483",
+      "translationSha256": "a701b7acf8548fa2778a2eb66f7985880a55d07cdb6eb3f6a04470366ae2d46b",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "θεωρεῖν δεῖ τὰ ἔργα καὶ τὴν οὐσίαν τῶ",
+          "finding": "Compared Diels and Guthrie on the decad and gnomon. The Greek ψεῦδος … οὐδὲν δέχεται excludes falsehood where Guthrie prints “numberless”."
+        }
+      ]
+    },
+    {
+      "passage": "44-B-20",
+      "edition": "en-ai-reader-44-b-20",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:20/",
+      "witnesses": [
+        {
+          "citation": "Philo of Alexandria, On the Creation, 100",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/318/mode/1up"
+        },
+        {
+          "citation": "Lydus de mens. Ⅱ 12",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:20/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-44-b-20",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/318/mode/1up"
+          }
+        ]
+      },
+      "finding": "Compared the dictum preserved in Philo with Diels and Guthrie, without assuming the attribution to Philolaus is secure.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-20#edition-44-B-20-en-ai-reader-44-b-20",
+      "checks": [
+        "Compared the dictum preserved in Philo with Diels and Guthrie, without assuming the attribution to Philolaus is secure.",
+        "Kept μόνιμος distinct from ἀκίνητος and rendered ὅμοιος as likeness to himself.",
+        "Began with the connective γάρ and ended at the contrast with all else, excluding Philo’s discussion of seven."
+      ],
+      "originalSha256": "354330d5863da9f0e37f0907dcedbaf2c785ba6f7329d5b5e8c6283bf0c0d439",
+      "translationSha256": "7158312855a554763d4ea096f6f2923e5dcbcc6acc5b1691f916fa61658ac4c7",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἔστι γὰρ ἡγεμὼν καὶ ἄρχων ἁπάντων, θεό",
+          "finding": "Compared the dictum preserved in Philo with Diels and Guthrie, without assuming the attribution to Philolaus is secure."
+        }
+      ]
+    },
+    {
+      "passage": "21-B-23",
+      "edition": "en-ai-reader-21-b-23",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_66",
+      "witnesses": [
+        {
+          "citation": "Clem. Alex. Strom. v. p. 714.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_76"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-21-b-23",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/62/mode/1up"
+          }
+        ]
+      },
+      "finding": "The first word is the numeral εἷς, as in Diels. The plural θεοῖσι remains in the same line.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-b-23#edition-21-B-23-en-ai-reader-21-b-23",
+      "checks": [
+        "The first word is the numeral εἷς, as in Diels. The plural θεοῖσι remains in the same line.",
+        "The two accusatives δέμας and νόημα specify the respects in which the god differs.",
+        "The comparison ends with thought. The three activities of B24 remain separate."
+      ],
+      "originalSha256": "68ffef776f67a5cb26378db301563082497ad2864509850c2dfb06173161e3ca",
+      "translationSha256": "6d4a378263d83b207033e136b34495eb4dbf72a0f58183493de1408b798f065b",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἷς θεὸς ἔν τε θεοῖσι καὶ ἀνθρώποισι μ",
+          "finding": "The first word is the numeral εἷς, as in Diels. The plural θεοῖσι remains in the same line."
+        }
+      ]
+    },
+    {
+      "passage": "21-B-24",
+      "edition": "en-ai-reader-21-b-24",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_66",
+      "witnesses": [
+        {
+          "citation": "Sext. Emp. Math. ix. 144.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_76"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-21-b-24",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/62/mode/1up"
+          }
+        ]
+      },
+      "finding": "Each οὖλος applies to the whole subject. It does not delimit an organ of perception.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-b-24#edition-21-B-24-en-ai-reader-21-b-24",
+      "checks": [
+        "Each οὖλος applies to the whole subject. It does not delimit an organ of perception.",
+        "Diels uses three nouns. The Greek gives three active verbs in the same person.",
+        "Each clause begins with the same phrase and the order is sight, thought, hearing."
+      ],
+      "originalSha256": "b465e015cd7ea8f91b35686acfab6e9f134be45e5d40f1ea3c02c44dda89d15b",
+      "translationSha256": "f986a8855ec0a41d8f81747e7a9160abdd09437049a3a3669de996e5e44c128f",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὖλος ὁρᾷ, οὖλος δὲ νοεῖ, οὖλος δέ τ’",
+          "finding": "Each οὖλος applies to the whole subject. It does not delimit an organ of perception."
+        }
+      ]
+    },
+    {
+      "passage": "21-B-25",
+      "edition": "en-ai-reader-21-b-25",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_66",
+      "witnesses": [
+        {
+          "citation": "Simplic. Phys. 6 r 23, 20",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_76"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-21-b-25",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/63/mode/1up"
+          }
+        ]
+      },
+      "finding": "The adversative ἀλλά belongs to the line.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-b-25#edition-21-B-25-en-ai-reader-21-b-25",
+      "checks": [
+        "The adversative ἀλλά belongs to the line.",
+        "ἀπάνευθε πόνοιο excludes toil. The dative φρενί gives the means of acting.",
+        "The rendering of κραδαίνει follows the motion in Diels’s schwingt. No act of creation is implied."
+      ],
+      "originalSha256": "507cf6b19810e2e572f08775825a2d638d4d1bb08773fc3b5dc2f546711ccabe",
+      "translationSha256": "e8fbe1c80ae4630684aad6e72ce030d9d8c4de8fb2d60deba14c773d055e2f9a",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἀλλ’ ἀπάνευθε πόνοιο νόου φρενὶ πάντα",
+          "finding": "The adversative ἀλλά belongs to the line."
+        }
+      ]
+    },
+    {
+      "passage": "21-B-26",
+      "edition": "en-ai-reader-21-b-26",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_66",
+      "witnesses": [
+        {
+          "citation": "Simplic. Phys. 6 r 23, 11",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_76"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-21-b-26",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/63/mode/1up"
+          }
+        ]
+      },
+      "finding": "The repeated time expressions link permanence in the first line to alternation in the second.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/xenophanes/?translation=en-ai-reader-21-b-26#edition-21-B-26-en-ai-reader-21-b-26",
+      "checks": [
+        "The repeated time expressions link permanence in the first line to alternation in the second.",
+        "The participle with οὐδέν denies motion. The impersonal ἐπιπρέπει governs the idea of travel.",
+        "Diels also distinguishes remaining still from the judgment of what befits him."
+      ],
+      "originalSha256": "d81084c2b82acc15ae739c8494e93ffd21e28ff602820ea3f7cb7023eb0c3d5f",
+      "translationSha256": "ddfdf7d8ae14a6f5ddaaf272565c5be76e13e9ae15106e7e9192966c8f4ea2e1",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "αἰεὶ δ’ ἐν ταὐτῷ μίμνει κινούμενον οὐδ",
+          "finding": "The repeated time expressions link permanence in the first line to alternation in the second."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-10",
+      "edition": "en-ai-reader-22-b-10",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:10/",
+      "witnesses": [
+        {
+          "citation": "[Arist.] de mundo 5. 396b 7",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:10/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-10",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/80/mode/1up"
+          }
+        ]
+      },
+      "finding": "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-10#edition-22-B-10-en-ai-reader-22-b-10",
+      "checks": [
+        "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved.",
+        "The middle pair describes convergence and divergence. The next pair uses the language of singing.",
+        "Diels keeps both directions of the final reversal. Neither clause supplies a verb of creation."
+      ],
+      "originalSha256": "340a8eb4681c132758e90fec897c3fae8e18887a72a0fc2ed13ab0228ab8235a",
+      "translationSha256": "3bd6e7bb38c8ad0b34e6e6c16182aca02b912f9d688111184a7798cc5de0c996",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "συνάψιες ὅλα καὶ οὐχ ὅλα, συμφερόμενον",
+          "finding": "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-50",
+      "edition": "en-ai-reader-22-b-50",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:50/",
+      "witnesses": [
+        {
+          "citation": "Hippol. refut. IX 9",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:50/"
+        },
+        {
+          "citation": "Hipp. Ref. haer. ix. 9 (cf. Philo, Leg. all. iii. 3, p. 88).",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-50",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/87/mode/1up"
+          }
+        ]
+      },
+      "finding": "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-50#edition-22-B-50-en-ai-reader-22-b-50",
+      "checks": [
+        "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss.",
+        "ἀκούσαντας refers to those who are to agree. The aorist places hearing before assent.",
+        "The closing infinitive states the content of agreement, including both ἕν and πάντα."
+      ],
+      "originalSha256": "fa3e16ec0dcd0e0d715299826a3ca93cab496e7f94467ed4ee199fbef3693d58",
+      "translationSha256": "5eeba0e58b46c4786f956c31c0d0e0a6af9f4bf0d536c120f9cf6a356b0b9dc2",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐκ ἐμοῦ, ἀλλὰ τοῦ λόγου ἀκούσαντας ὁμ",
+          "finding": "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-8",
+      "edition": "en-ai-reader-22-b-8",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:8/",
+      "witnesses": [
+        {
+          "citation": "— eth. Nic. Θ 2. 1155b 4",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:8/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-8",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/79/mode/1up"
+          }
+        ]
+      },
+      "finding": "The opening pairs opposition and convergence. The text gives no explicit string or musical instrument.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-8#edition-22-B-8-en-ai-reader-22-b-8",
+      "checks": [
+        "The opening pairs opposition and convergence. The text gives no explicit string or musical instrument.",
+        "καλλίστην is a superlative. Diels supplies tones for the things that differ.",
+        "The last coordinated clause includes πάντα and the phrase κατ’ ἔριν."
+      ],
+      "originalSha256": "ec9a02862b5ed088ddfb20d18333fa06127d068140f1cba6ea2c824338d086d0",
+      "translationSha256": "d45b3ff35c6709db5d86dacf9eaae448f587436d428395eab4ed5f686bc85e86",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τὸ ἀντίξουν συμφέρον καὶ ἐκ τῶν διαφερ",
+          "finding": "The opening pairs opposition and convergence. The text gives no explicit string or musical instrument."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-51",
+      "edition": "en-ai-reader-22-b-51",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:51/",
+      "witnesses": [
+        {
+          "citation": "Hippolytus, Refutation of All Heresies IX.9",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:51/"
+        },
+        {
+          "citation": "Hipp. Ref. haer. ix. 9. Cf. Plato, Symp. 187 A, Soph. 242 D; Plut. de anim. procr. 27, p. 1026 B.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-51",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/87/mode/1up"
+          }
+        ]
+      },
+      "finding": "The subject of the central participle is left open. Diels’s parenthetic das Eine interprets it.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-51#edition-22-B-51-en-ai-reader-22-b-51",
+      "checks": [
+        "The subject of the central participle is left open. Diels’s parenthetic das Eine interprets it.",
+        "The reflexive ἑωυτῶι belongs with the verb of agreement. The text reads παλίντονος, stressing tension.",
+        "The two genitives give the bow and lyre equal weight as examples."
+      ],
+      "originalSha256": "908d085b844e12904e127a7e2daed74ce36307fbbcca009890e33cfa03b2b0e9",
+      "translationSha256": "724bc24c758d868c1ebd92c959a780b9be3887f6fcb42e13afb6ab8fbed94903",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "οὐ ξυνιᾶσιν ὅκως διαφερόμενον ἑωυτῶι ὁ",
+          "finding": "The subject of the central participle is left open. Diels’s parenthetic das Eine interprets it."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-57",
+      "edition": "en-ai-reader-22-b-57",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:57/",
+      "witnesses": [
+        {
+          "citation": "Hippolytus, Refutation of All Heresies 9.10.2.",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg2115.tlg060.opp-grc1:9.10.2/"
+        },
+        {
+          "citation": "Hipp. Ref. haer. ix. 10. MSS. εὐφροσύνην, corr. Miller.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-57",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/88/mode/1up"
+          }
+        ]
+      },
+      "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-57#edition-22-B-57-en-ai-reader-22-b-57",
+      "checks": [
+        "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known.",
+        "The relative clause turns the praise against Hesiod. The negation belongs to his knowledge.",
+        "The last assertion unites day and night as in Diels. No explanation of the unity is added."
+      ],
+      "originalSha256": "0f0ac28db0b77c5edc0b27ff45d563659f2e473c045fb40a466298881c56d2d7",
+      "translationSha256": "57da42f88515779602b410382a0c8cad71892e79d395f7fa0ae588deee1df8ec",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "διδάσκαλος δὲ πλείστων Ἡσίοδος· τοῦτον",
+          "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-59",
+      "edition": "en-ai-reader-22-b-59",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:59/",
+      "witnesses": [
+        {
+          "citation": "Hippolytus, Refutation of All Heresies 9.10.4.",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg2115.tlg060.opp-grc1:9.10.4/"
+        },
+        {
+          "citation": "Hipp. Ref. haer. ix. 10. MSS. γραφέων, corr. Duncker. The MSS. reading may be a participle introducing the quotation, and wrongly included in the excerpt, as Tannery suggests (Science hellèn. pp. 198 ff.).",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-59",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/89/mode/1up"
+          }
+        ]
+      },
+      "finding": "The reading γναφείωι admits a reference to the fuller’s work. Diels specifies a screw, an interpretation of the setting.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-59#edition-22-B-59-en-ai-reader-22-b-59",
+      "checks": [
+        "The reading γναφείωι admits a reference to the fuller’s work. Diels specifies a screw, an interpretation of the setting.",
+        "The two adjectives modify one occurrence of ὁδός.",
+        "The closing expression echoes B60. The precise implement is left open."
+      ],
+      "originalSha256": "e0873252dce1d9c90e5dc6aeaa46a45e561a9ebf861175abc6fe5084f225c30f",
+      "translationSha256": "5ae659c0a108d26e4cfa2bbdee59fc94ed5ecd10f2ba7cb2188a132519fb54dd",
+      "contextOriginalSha256": "133030ff2fb3f40d4a0ba657e60837bca192f5e3747909d268d548cf95a0e799",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "γναφείωι ὁδὸς εὐθεῖα καὶ σκολιὴ μία ἐσ",
+          "finding": "The reading γναφείωι admits a reference to the fuller’s work. Diels specifies a screw, an interpretation of the setting."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-60",
+      "edition": "en-ai-reader-22-b-60",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:60/",
+      "witnesses": [
+        {
+          "citation": "Hipp. Ref. haer. ix. 10. Cf. Plato, Phileb. 43 A; Kleomed. π. μετεώρων i. p. 75 Bak.; Maximus Tyr. xli. 4, p. 489; Tertull. adv. Marc. ii. 28; Diog. Laer. ix. 8; Plotin. Enn. iv. 8, p. 468; Iambl. Stob. Ecl. i. 41; Hippokr. π. τροφῆς 45; Philo, de incorr. mun. 21, p. 508; and de somn. i. 24, p. 644; and de vit. Moys. i. 6, p. 85; Muson. Stob. Flor. cviii. 60; M. Antonin. vi. 17.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-60",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/89/mode/1up"
+          }
+        ]
+      },
+      "finding": "The two adverbs point in opposite directions along ὁδός.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-60#edition-22-B-60-en-ai-reader-22-b-60",
+      "checks": [
+        "The two adverbs point in opposite directions along ὁδός.",
+        "English repeats the noun to distinguish the directions. The Greek predicate insists that the road is one.",
+        "Diels keeps both unity and identity at the close. No destination is supplied."
+      ],
+      "originalSha256": "1d4f6125daf1eb8cca6106453d491188481f53f8326c834fe874663698c299cb",
+      "translationSha256": "2c46ac1a873e3c6ae11c3ebad72a4dac4bedc65be1a2ec5c92085c99c76a8533",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁδὸς ἄνω κάτω μία καὶ ὡυτή.",
+          "finding": "The two adverbs point in opposite directions along ὁδός."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-67",
+      "edition": "en-ai-reader-22-b-67",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:67/",
+      "witnesses": [
+        {
+          "citation": "Hippolytus, Refutation of All Heresies 9.10.8. Diels supplies “fire” in the simile.",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg2115.tlg060.opp-grc1:9.10.8/"
+        },
+        {
+          "citation": "Hipp. Ref. haer. ix. 10 (cf. v. 21).",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-67",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/90/mode/1up"
+          }
+        ]
+      },
+      "finding": "The four pairs keep their order and the brackets mark πῦρ as supplied.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-67#edition-22-B-67-en-ai-reader-22-b-67",
+      "checks": [
+        "The four pairs keep their order and the brackets mark πῦρ as supplied.",
+        "The temporal clause describes the mixing. The passive ὀνομάζεται concerns the name the fire receives.",
+        "Diels takes the pleasure of each kind as its fragrance. The comparison ends with that sensory difference."
+      ],
+      "originalSha256": "f225562c9d194da1f503941ed934d1d02b812484731db60dedbbc1b43e6cf962",
+      "translationSha256": "0fcdccffaec2ba287dc2ca3a144103afdb30040f972d0f8539b8e20f669c1d71",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁ θεὸς ἡμέρη εὐφρόνη, χειμὼν θέρος, πό",
+          "finding": "The four pairs keep their order and the brackets mark πῦρ as supplied."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-103",
+      "edition": "en-ai-reader-22-b-103",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:103/",
+      "witnesses": [
+        {
+          "citation": "Porphyry, Homeric Questions, on Iliad 14.200 (I, p. 190 Schrader)",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:103/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-103",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/98/mode/1up"
+          }
+        ]
+      },
+      "finding": "The γάρ belongs to the quoted words. The English keeps the link to a preceding thought.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-103#edition-22-B-103-en-ai-reader-22-b-103",
+      "checks": [
+        "The γάρ belongs to the quoted words. The English keeps the link to a preceding thought.",
+        "The common predicate ξυνόν belongs to both ἀρχή and πέρας.",
+        "Like Diels the clause is limited to the circumference. It makes no claim about time."
+      ],
+      "originalSha256": "253d288548d03eb865a50e2434ffad11b93ace38456c61870a37f5ff3b10f4d9",
+      "translationSha256": "73b4b70dc9e537b85bfe61ad3b1e458f73d919e89d2addc763ce6ead4b86fef1",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ξυνὸν γὰρ ἀρχὴ καὶ πέρας ἐπὶ κύκλου πε",
+          "finding": "The γάρ belongs to the quoted words. The English keeps the link to a preceding thought."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-90",
+      "edition": "en-ai-reader-22-b-90",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:90/",
+      "witnesses": [
+        {
+          "citation": "Plutarch, On the E at Delphi 8, 388e.",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0007.tlg090.perseus-grc2:8/"
+        },
+        {
+          "citation": "Plut. de EI 8, p. 388 E; cf. Philo, de incor. mun. 21, p. 508; Diog. Laer. ix. 8; Herakl. alleg. Hom. 43; Euseb. P. E. xiv. 3, p. 720 &c. Probably only the word ἀμείβομαι comes from Herakleitos; cf. the two forms of Fr. 31 in Plutarch.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-90",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/95/mode/1up"
+          }
+        ]
+      },
+      "finding": "The text begins with the genitive πυρός, the term of exchange. τὰ πάντα supplies the subject.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-90#edition-22-B-90-en-ai-reader-22-b-90",
+      "checks": [
+        "The text begins with the genitive πυρός, the term of exchange. τὰ πάντα supplies the subject.",
+        "The single ἀνταμοιβή serves both directions, as in Diels’s reciprocal exchange.",
+        "The analogy repeats the reversal in the order goods, gold, gold, goods."
+      ],
+      "originalSha256": "de4ce08de1066e88b631da9b023ddd74e9c7ccab7acdc9cf644c26251b683f79",
+      "translationSha256": "24de19cadf2ba183eb0f588f78d8db23d6e92fe7951090a46b132745d7fc082c",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "πυρός τε ἀνταμοιβὴ τὰ πάντα καὶ πῦρ ἁπ",
+          "finding": "The text begins with the genitive πυρός, the term of exchange. τὰ πάντα supplies the subject."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-2",
+      "edition": "en-ai-reader-22-b-2",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:2/",
+      "witnesses": [
+        {
+          "citation": "Sext. VII 133",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:2/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-2",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/77/mode/1up"
+          }
+        ]
+      },
+      "finding": "The displayed Greek starts with διό and moves directly from ξυνῷ to ζώουσιν.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-2#edition-22-B-2-en-ai-reader-22-b-2",
+      "checks": [
+        "The displayed Greek starts with διό and moves directly from ξυνῷ to ζώουσιν.",
+        "The dative depends on ἕπεσθαι. The participle with ὡς expresses how people act, without affirming their possession.",
+        "The longer wording in Diels about the common law has no separate clause in the selected original."
+      ],
+      "originalSha256": "2a22511b57e1b34a336cc6dc9e52f6a9cb26e06da84c8f720b88f0400c226ead",
+      "translationSha256": "ad475a36510d7e391ddda6a5536067829a764c980b74bfb36bf925b1a074d1cc",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "διὸ δεῖ ἕπεσθαι τῷ ξυνῷ. ζώουσιν οἱ πο",
+          "finding": "The displayed Greek starts with διό and moves directly from ξυνῷ to ζώουσιν."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-89",
+      "edition": "en-ai-reader-22-b-89",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:89/",
+      "witnesses": [
+        {
+          "citation": "Plutarch, On Superstition, 3, 166c",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:89/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-89",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/95/mode/1up"
+          }
+        ]
+      },
+      "finding": "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-89#edition-22-B-89-en-ai-reader-22-b-89",
+      "checks": [
+        "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English.",
+        "The partitive genitive singles out each sleeper. The last adjective implies the noun world.",
+        "Diels preserves the turn away from the shared world. Dream imagery is left unstated."
+      ],
+      "originalSha256": "a9c459473a214e49de71cc8f110a79cc023a21acb3e48516b2b7a908a4d2d141",
+      "translationSha256": "a150c2a354cce9e8bc07cf6ae65b949651464a34079b040d59149ccee49ecd03",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τοῖς ἐγρηγορόσιν ἕνα καὶ κοινόν κόσμον",
+          "finding": "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-114",
+      "edition": "en-ai-reader-22-b-114",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:114/",
+      "witnesses": [
+        {
+          "citation": "— — 179",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:114/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-114",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/99/mode/1up"
+          }
+        ]
+      },
+      "finding": "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-114#edition-22-B-114-en-ai-reader-22-b-114",
+      "checks": [
+        "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy.",
+        "The genitive τοῦ θείου supplies the divine counterpart of νόμοι. Diels also reads the singular law here.",
+        "The final three verbs express power, sufficiency and surplus. None is omitted."
+      ],
+      "originalSha256": "10ade566c1263a8e2e85314ce80af8ce835b7b9634515cde3f68b4e7ad8a8298",
+      "translationSha256": "5295934c544caa37d7a6f311b7b53abcda4390f3faad48c9283c7debd24c974d",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ξὺν νόωι λέγοντας ἰσχυρίζεσθαι χρὴ τῶι",
+          "finding": "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-41",
+      "edition": "en-ai-reader-22-b-41",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://archive.org/details/diefragmentederv01dieluoft/page/68/mode/1up",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers IX.1",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:41/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-41",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/86/mode/1up"
+          }
+        ]
+      },
+      "finding": "The article makes σοφόν a substantive and the infinitive explains what wisdom involves.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-41#edition-22-B-41-en-ai-reader-22-b-41",
+      "checks": [
+        "The article makes σοφόν a substantive and the infinitive explains what wisdom involves.",
+        "The feminine relative refers back to γνώμην. The active aorist of steering is retained.",
+        "Diels understands a guiding intelligence. The repetition of πάντα and πάντων is left audible."
+      ],
+      "originalSha256": "5f131e50d0331c383c1407969d2f1f442afe2a02269d3a538825d9db5fbc316c",
+      "translationSha256": "ba2905ec2200795a73f045c1617208830fca8520de0826b0bcbe18ad624182f9",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἶναι γὰρ ἓν τὸ σοφόν, ἐπίστασθαι γνώμ",
+          "finding": "The article makes σοφόν a substantive and the infinitive explains what wisdom involves."
+        }
+      ]
+    },
+    {
+      "passage": "22-B-32",
+      "edition": "en-ai-reader-22-b-32",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:32/",
+      "witnesses": [
+        {
+          "citation": "—— 116",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:32/"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-22-b-32",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/85/mode/1up"
+          }
+        ]
+      },
+      "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-32#edition-22-B-32-en-ai-reader-22-b-32",
+      "checks": [
+        "The opening keeps ἕν and μοῦνον distinct as in Diels.",
+        "The same infinitive depends on both opposed verbs of willingness.",
+        "The negation comes first. The ending retains the explicit reference to the name of Zeus."
+      ],
+      "originalSha256": "f5d72a695a2a0ca950687c61c6d397f2ceeaf5f743add1c7c9f5323548d3633e",
+      "translationSha256": "ddcbd44a4a9bc99c73669c07063a66534ad14741a662e5350296d32da19dfeff",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἕν τὸ σοφὸν μοῦνον λέγεσθαι οὐκ ἐθέλει",
+          "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels."
+        }
+      ]
+    },
+    {
+      "passage": "23-B-2",
+      "edition": "en-ai-reader-23-b-2",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0521.tlg008.1st1K-grc1:2/",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius 3.11",
+          "url": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html"
+        }
+      ],
+      "diels": {
+        "status": "transcribed",
+        "editions": [
+          {
+            "edition": "de-hermann-diels-23-b-2",
+            "url": "https://archive.org/details/diefragmentederv12diel/page/118/mode/1up"
+          }
+        ]
+      },
+      "finding": "The selected Greek begins with odd and then gives even. Diels and the historical English reverse these examples. The pebble and cubit are kept distinct.",
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/epicharmus/?translation=en-ai-reader-23-b-2#edition-23-B-2-en-ai-reader-23-b-2",
+      "checks": [
+        "The selected Greek begins with odd and then gives even. Diels and the historical English reverse these examples. The pebble and cubit are kept distinct.",
+        "The counters and lengths are added or removed. The potential questions are answered by a second voice before the application to human change.",
+        "The dashes follow the dialogue. Supplied words remain bracketed and the final argument applies to both speaker and listener."
+      ],
+      "originalSha256": "834e02f26671c8dd72261b9d5b4a1c85d76670ccf75852252dd230b7ad63a590",
+      "translationSha256": "585cd6b149358623a0d3c739e3dd8606f2a8b387cc270c38f879895e7e5d4d8b",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "〈αἰ〉 πὸτ ἀριθμόν τις περισσόν, αἰ δὲ λ",
+          "finding": "The selected Greek begins with odd and then gives even. Diels and the historical English reverse these examples. The pebble and cubit are kept distinct."
         }
       ]
     }

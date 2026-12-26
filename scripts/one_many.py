@@ -7,15 +7,22 @@ import re
 SITE = Path(__file__).resolve().parents[1] / 'site'
 # Contemporary writers overlap. Within one voice the sequence is argumentative.
 STOPS = [
-    (21, 'Late 6th c. BCE', [23, 24, 25]),
-    (22, 'c. 500 BCE', [10, 50, 8, 51, 60, 67, 90, 41, 32]),
+    (21, 'Late 6th c. BCE', [23, 24, 25, 26]),
+    (22, 'c. 500 BCE', [10, 50, 8, 51, 57, 59, 60, 62, 67, 103, 90, 2, 89, 114, 41, 32]),
+    (23, 'Early 5th c. BCE', [2]),
     (28, 'Early 5th c. BCE', [8]),
-    (29, 'Mid-5th c. BCE', [3]),
-    (30, 'Mid-5th c. BCE', [6, 8, 9]),
-    (31, 'Mid-5th c. BCE', [17, 20, 26, 27, 35]),
-    (59, 'Mid-5th c. BCE', [1, 6, 11, 12]),
+    (29, 'Mid-5th c. BCE', [1, 2, 3]),
+    (30, 'Mid-5th c. BCE', [5, 6, 7, 8, 9]),
+    (31, 'Mid-5th c. BCE', [17, 20, 23, 26, 27, 28, 29, 35, 134]),
+    (59, 'Mid-5th c. BCE', [1, 4, 6, 8, 11, 12]),
+    (36, '5th c. BCE', [1]),
     (64, 'Late 5th c. BCE', [2, 5]),
-    (44, 'Late 5th c. BCE', [1, 6, 7, 17]),
+    (44, 'Late 5th c. BCE', [1, 2, 4, 5, 6, 7, 17]),
+    (82, 'Late 5th c. BCE · Sextus’ account', [3]),
+    (68, 'c. 400 BCE · attributed', [124, '302a']),
+    (58, 'Table in Aristotle · 4th c. BCE', [5]),
+    (44, 'Disputed · date uncertain', [8, 10, 11, 20]),
+    (58, 'Alexander Polyhistor · 1st c. BCE', ['1a']),
 ]
 
 
@@ -48,14 +55,34 @@ def early_card(page, address, key, title):
 def later_card(row, first):
     key, label = row['id'], escape(row['short'])
     title = heading(row['name'], row['date'], first)
-    greek, english = [escape(row[field]).replace(' …', '&nbsp;…').replace('… ', '…&nbsp;').replace('\n', '<br>') for field in ('original', 'english')]
-    return f'''<article class="fragment thread-later" id="{key}" aria-label="{escape(row['name'])} · {label}">
+    def lines(text):
+        return escape(text).replace(' …', '&nbsp;…').replace('… ', '…&nbsp;').replace('\n', '<br>')
+
+    greek = lines(row['original'])
+    versions = row.get('humans', []) + [dict(key='ai', translator='AI translation', text=row['english'])]
+    first, *others = versions
+    option = f'en-{first["key"]}-{key}'
+    english = lines(first['text'])
+
+    def credit(h):
+        if h['key'] == 'ai':
+            return 'AI translation · from Greek'
+        if not re.fullmatch('[a-z0-9-]+', h['key']) or not h['url'].startswith('https://'):
+            raise ValueError(f'Invalid historical edition for {key}')
+        return f'<a href="{escape(h["url"])}">{escape(h["translator"])} · {escape(h["edition"])}</a>'
+
+    if len(set(row['checks'])) != 3 or not all(row['checks']):
+        raise ValueError(f'Incomplete review for {key}')
+    review = ''.join(f'<li>{escape(note)}</li>' for note in row['checks'])
+    alternatives = ''.join(f'<details><summary>{credit(h)}</summary><p>{lines(h["text"])}</p></details>'
+                           for h in others)
+    return f'''<article class="fragment thread-later" id="{key}" data-default-translation-id="{option}" aria-label="{escape(row['name'])} · {label}">
 {title}
 <div class="fragment-top"><a class="fragment-ref" href="#{key}">{label}</a><div class="fragment-edition"></div></div>
 <div class="parallel-text"><div class="original-text" lang="grc"><p>{greek}</p></div>
-<div class="translation-text" lang="en"><p>{english}</p><span class="source-label">AI translation · from Greek</span></div></div>
+<div class="translation-text" lang="en"><p>{english}</p><span class="source-label">{credit(first)}</span></div></div>
 <div class="fragment-details"><details class="fragment-notes"><summary>Notes &amp; source</summary>
-<p>{escape(row['note'])}</p><p><a class="text-link" href="{escape(row['url'])}" rel="noreferrer">{escape(row['ref'])} ↗</a></p></details>
+{alternatives}<details><summary>Three AI translation checks</summary><ol>{review}</ol></details><p>{escape(row['note'])}</p><p><a class="text-link" href="{escape(row['url'])}" rel="noreferrer">{escape(row['ref'])} ↗</a></p></details>
 <div class="fragment-tools"></div></div></article>'''
 
 
@@ -67,7 +94,7 @@ def render(root=SITE, prefix='/'):
     top = top.replace('The Presocratic Reader · Originals &amp; Translations',
                       'The One and the Many · The Presocratic Reader')
     top = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]+',
-                 r'\1The One and the Many, from Xenophanes to Synesius. Read in Greek and translation.', top)
+                 r'\1The One and the Many, from Xenophanes to Sallustius. Read in Greek and translation.', top)
     top = re.sub(r'(<(?:link rel="canonical" href|meta property="og:url" content)="[^"]+/)"', r'\1one-and-many/"', top)
     top = top.replace('</head>', '  <link rel="stylesheet" href="./thread.css">\n</head>')
     bottom = template[template.index('  <div id="site-footer"'):]
@@ -77,9 +104,26 @@ def render(root=SITE, prefix='/'):
     if len(set(ids)) != len(ids):
         raise ValueError('Duplicate reading in The One and the Many')
     links, cards = [], []
-    for dk, date, numbers in STOPS:
+    # Keep the first thirteen groups in editorial order. Interleave the other
+    # witnesses by period. The sort keys are not proposed dates.
+    positions = {(58, 5): -340, (44, 8): -330, (58, '1a'): -60}
+    groups = [(positions.get((dk, numbers[0]), -400), (dk, date, numbers))
+              for dk, date, numbers in STOPS]
+    groups.extend((row['year'], row) for row in later)
+    for _, group in sorted(groups, key=lambda pair: pair[0]):
+        if isinstance(group, dict):
+            first = not links or links[-1][0] != group['name']
+            if first:
+                links.append((group['name'], group['date'], group['id']))
+            cards.append(later_card(group, first))
+            continue
+        dk, date, numbers = group
         author = authors[dk]
         name, slug = author['name'], author['slug']
+        if dk == 44 and numbers[0] == 8:
+            name = 'Attributed to Philolaus'
+        if dk == 58 and numbers[0] == '1a':
+            name = 'Pythagorean Memoirs'
         page = (root / 'read' / slug / 'index.html').read_text()
         address = f'{prefix}read/{slug}/'
         for i, n in enumerate(numbers):
@@ -88,11 +132,6 @@ def render(root=SITE, prefix='/'):
                 links.append((name, date, key))
             title = heading(name, date, not i, address + '#' + key)
             cards.append(early_card(page, address, key, title))
-    for row in later:
-        first = links[-1][0] != row['name']
-        if first:
-            links.append((row['name'], row['date'], row['id']))
-        cards.append(later_card(row, first))
     timeline = '\n'.join(f'<a href="#{key}">{escape(name)}<small>{escape(date)}</small></a>'
                          for name, date, key in links)
     readings = '\n'.join(line.rstrip() for card in cards for line in card.split('\n'))
@@ -105,7 +144,7 @@ def render(root=SITE, prefix='/'):
 <figcaption>Thomas McEvilley, <a href="https://www.themathesontrust.org/publications-files/MTexcerpt-PhilosophyRebirth.pdf#page=51" rel="noreferrer" title="Philosophy as a Rite of Rebirth, p. 31, note 42">quoted by Algis Uždavinys</a></figcaption>
 </figure>
 <details class="thread-index"><summary>Contents</summary>
-<p>Dates are approximate. Contemporary authors overlap.</p>
+<p>{len(ids)} passages · Dates are approximate. Disputed texts are marked.</p>
 <nav aria-label="Chronology">{timeline}</nav></details>
 </header>
 <div class="fragments">{readings}</div>

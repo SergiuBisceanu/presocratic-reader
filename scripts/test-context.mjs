@@ -374,7 +374,7 @@ test('Vocabulary preserves distinct occurrences and can still read older cards',
   assert.deepEqual(saved.map(c=>c.anchor?.index),[undefined,9,13]);
 });
 
-test('The later readings have a contextual note and dictionary lemma at every Greek word', () => {
+test('The later readings have a note at each word and LSJ matches outside two proper names', () => {
   for (const {id} of read('../site/one-and-many/later.json')) {
     const {words} = data.passages[id];
     assert.ok(words.length,id);
@@ -382,6 +382,12 @@ test('The later readings have a contextual note and dictionary lemma at every Gr
       const fit = at(id,index);
       const label = [id,index,word].join(' ');
       assert.ok(fit?.reason && fit.parse && fit.headword, label);
+      // Do not assign an unrelated dictionary entry to a personal or cult name.
+      if (['one-isidorus 2 Θιοῦιν','one-nicomachus 4 Νικόμαχος'].includes(label)) {
+        assert.match(fit.parse,/proper name/);
+        assert.equal(fit.entryId,null);
+        continue;
+      }
       const entries = entriesFor(lookupWord(dictionary,word).entries || [],fit);
       assert.ok(entries.some(entry => fit.entryId ? entry.entryId === fit.entryId :
         entry.headword.normalize('NFC') === fit.headword), label);

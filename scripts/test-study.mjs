@@ -134,7 +134,7 @@ test('Review follows just the saved occurrence and cannot restore a word removed
   let json='[]';
   const open=()=>vocabulary(logeionUrl,()=>({getItem:()=>json,setItem:(_,s)=>{json=s}}),()=>undefined);
   const a=open(),b=open();
-  const word={form:'θεός',printed:'θεός',contextBefore:'',contextAfter:'',anchor:{id:'one-philo',index:1}};
+  const word={form:'θεός',printed:'θεός',contextBefore:'',contextAfter:'',anchor:{id:'one-numenius',index:1}};
   const other={...word,anchor:{...word.anchor,index:8}};
   await a.set(word,true);
   await a.set(other,true);
@@ -145,5 +145,5 @@ test('Review follows just the saved occurrence and cannot restore a word removed
   await b.set(word,false);
   await a.grade(word,false);
   assert.deepEqual(a.items,[other]);
-  assert.match(sourceLink({title:'Philo',path:'one-and-many',hash:'#one-philo'}),/one-and-many\/\?show=original#one-philo/);
+  assert.match(sourceLink({title:'Numenius',path:'one-and-many',hash:'#one-numenius'}),/one-and-many\/\?show=original#one-numenius/);
 });

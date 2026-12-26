@@ -4,7 +4,7 @@ import {readingQuotation} from './reading-quotations.js';
 // turns with letters, Ortiz with numerals. Keep the credited transcripts intact.
 const markedExchanges = new Set([
   'en-cbcd8616f204b8c2', 'de-hermann-diels-23-b-1', 'es-2c5d48686827e',
-  'en-f892364522e83c3f', 'de-hermann-diels-23-b-2', 'es-1f913b7400fa6',
+  'en-ai-reader-23-b-2', 'en-f892364522e83c3f', 'de-hermann-diels-23-b-2', 'es-1f913b7400fa6',
   'en-237415f7d8e77dba', 'de-hermann-diels-23-b-3', 'es-414e3f337a144',
   'de-hermann-diels-ogl-23-3'
 ]);
