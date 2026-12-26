@@ -8,7 +8,31 @@
     "url": "https://www.tha.de/~harsch/graeca/Chronologia/S_ante04/Platon/pla_pa04.html",
     "note": "Plato gives the question to Parmenides and the reply to the young Aristoteles.",
     "id": "one-plato-137c",
-    "short": "Parmenides 137c"
+    "short": "Parmenides 137c",
+    "year": -375,
+    "humans": [
+      {
+        "translator": "Harold North Fowler",
+        "key": "fowler-1926",
+        "edition": "1926",
+        "text": "… if the one exists, the one cannot be many, can it?\nNo, of course not.",
+        "url": "https://moderntranslationproject.com/plato/parmenides/fowler/text/#s137c",
+        "note": "Opening ellipsis marks the cut after the preceding speaker cue."
+      },
+      {
+        "translator": "George Burges",
+        "key": "burges-1850",
+        "edition": "1850",
+        "text": "If “one” is, is it not that “the one” will not be many?\nFor how can it be?",
+        "url": "https://moderntranslationproject.com/plato/parmenides/burges/text/",
+        "note": "The preceding speaker cue is omitted to match the selected Greek."
+      }
+    ],
+    "checks": [
+      "Parmenides’ question and the reply are both included.",
+      "The optative εἴη with ἄν asks what could follow from the hypothesis.",
+      "The negative question expects assent. The reply retains the question form of πῶς."
+    ]
   },
   {
     "name": "Plato",
@@ -19,51 +43,302 @@
     "url": "https://www.tha.de/~harsch/graeca/Chronologia/S_ante04/Platon/pla_pa05.html",
     "note": "Parmenides tries again. If the One has being, we can distinguish its oneness from its being.",
     "id": "one-plato-143a",
-    "short": "Parmenides 143a"
+    "short": "Parmenides 143a",
+    "year": -375,
+    "humans": [
+      {
+        "translator": "Harold North Fowler",
+        "key": "fowler-1926",
+        "edition": "1926",
+        "text": "Then it results that the existent one would be infinite in number?\nApparently.",
+        "url": "https://moderntranslationproject.com/plato/parmenides/fowler/text/#s143a",
+        "note": ""
+      },
+      {
+        "translator": "Benjamin Jowett",
+        "key": "jowett-1892",
+        "edition": "1892",
+        "text": "And so the one, if it is, must be infinite in multiplicity?\nClearly.",
+        "url": "https://www.gutenberg.org/cache/epub/1687/pg1687-images.html",
+        "note": ""
+      }
+    ],
+    "checks": [
+      "The conclusion belongs to the second deduction.",
+      "ἄπειρον construes the multitude as unlimited.",
+      "The participle ὄν qualifies the One. The brief ἔοικεν remains a separate reply."
+    ]
+  },
+  {
+    "id": "one-philebus",
+    "name": "Plato",
+    "year": -360,
+    "date": "4th c. BCE",
+    "ref": "Philebus 16c",
+    "short": "Philebus 16c",
+    "original": "… ὡς ἐξ ἑνὸς μὲν καὶ πολλῶν ὄντων τῶν ἀεὶ λεγομένων εἶναι, πέρας δὲ καὶ ἀπειρίαν ἐν αὑτοῖς σύμφυτον ἐχόντων.",
+    "english": "… that what we always say exists is made up of one and many, with limit and the unlimited inherent in it.",
+    "note": "Socrates reports a teaching handed down by the ancients. The position of ἀεί also allows “things said always to be”.",
+    "url": "https://moderntranslationproject.com/plato/philebus/greek/text/",
+    "humans": [
+      {
+        "key": "jowett-1892",
+        "translator": "Benjamin Jowett",
+        "edition": "1892",
+        "text": "… that whatever things are said to be are composed of one and many, and have the finite and infinite implanted in them …",
+        "url": "https://www.gutenberg.org/files/1744/1744-h/1744-h.htm"
+      }
+    ],
+    "checks": [
+      "The excerpt begins with the content of the traditional teaching.",
+      "One and many depend on ἐξ. Limit and the unlimited are objects of ἐχόντων.",
+      "The second half describes an inherent pair. It does not introduce two external causes."
+    ]
+  },
+  {
+    "id": "one-aristotle",
+    "name": "Aristotle",
+    "year": -335,
+    "date": "4th c. BCE",
+    "ref": "Metaphysics Γ 2, 1003b22–24",
+    "short": "Metaphysics Γ 2, 1003b22–24",
+    "original": "εἰ δὴ τὸ ὂν καὶ τὸ ἓν ταὐτὸν καὶ μία φύσις τῷ ἀκολουθεῖν ἀλλήλοις ὥσπερ ἀρχὴ καὶ αἴτιον …",
+    "english": "If, then, being and the one are the same and have a single nature because each implies the other, as principle and cause do …",
+    "note": "The opening condition. Aristotle immediately distinguishes this mutual implication from identity of definition.",
+    "url": "https://adfonteslibrary.org/aristotle-metaphysics",
+    "humans": [
+      {
+        "key": "mcmahon-1857",
+        "translator": "John H. McMahon",
+        "edition": "1857",
+        "text": "If, therefore, entity and unity are the same thing, and one nature, from the fact of their following each other as first principle and cause …",
+        "url": "https://moderntranslationproject.com/aristotle/metaphysics/mcmahon/book-4/"
+      }
+    ],
+    "checks": [
+      "The extract is an unfinished conditional clause.",
+      "τῷ ἀκολουθεῖν explains the respect in which the two are one.",
+      "The comparison of principle and cause ends the excerpt. The qualification that follows is in the note."
+    ]
+  },
+  {
+    "id": "one-cleanthes",
+    "name": "Cleanthes of Assos",
+    "year": -260,
+    "date": "3rd c. BCE",
+    "ref": "Hymn to Zeus · Stobaeus, Eclogues I.1.12",
+    "short": "Hymn to Zeus",
+    "original": "ὧδε γὰρ εἰς ἓν πάντα συνήρμοκας ἐσθλὰ κακοῖσιν,\nὥσθ’ ἕνα γίγνεσθαι πάντων λόγον αἰὲν ἐόντα …",
+    "english": "For you have fitted all things into one, the good with the bad,\nso that there is one everlasting reason for all things …",
+    "note": "Cleanthes addresses Zeus. The next verse turns to those who flee this common reason.",
+    "url": "https://www.diotimos.com/books/sources/stobaeus-volume-i.pdf#page=40",
+    "humans": [
+      {
+        "key": "blakeney-1921",
+        "translator": "E. H. Blakeney",
+        "edition": "1921",
+        "text": "… for so Thou hast fitted things\nTogether, good and evil, that there reigns\nOne everlasting Reason in them all.",
+        "url": "https://stoicprayers.org/prayers/cleanthes-hymn-to-zeus"
+      }
+    ],
+    "checks": [
+      "The address to Zeus continues from the preceding lines. The result clause answers ὧδε.",
+      "The perfect συνήρμοκας expresses a completed joining. The good is joined to the bad.",
+      "The result is a single enduring λόγος. The infinitive γίγνεσθαι does not itself mean “rule”."
+    ]
+  },
+  {
+    "name": "Isidorus of Medinet Madi",
+    "date": "Early 1st c. BCE",
+    "ref": "Hymn to Isis I.23–24 · Bernand, Inscriptions métriques 175",
+    "original": "Αἰγύπτιοι δὲ Θιοῦιν, ὅτι μούνη εἶ σὺ ἅπασαι\nαἱ ὑπὸ τῶν ἐθνῶν ὀνομαζόμεναι θεαὶ ἄλλαι.",
+    "english": "The Egyptians call you Thiouis, for you alone are all\nthe other goddesses the nations name.",
+    "url": "https://eulogikon.org/works/isidorus-hymns-isis-wks-aa",
+    "note": "Inscribed at the temple of Isis at Medinet Madi in Egypt. The preceding verses list Syrian, Lycian, Thracian and Greek names for the goddess.",
+    "id": "one-isidorus",
+    "short": "Hymn to Isis I",
+    "year": -80,
+    "checks": [
+      "The first half-line continues a list of divine names.",
+      "The verb of naming must be understood with the accusative Θιοῦιν.",
+      "μούνη and ἅπασαι contrast one goddess with all the others. Both refer to the addressee."
+    ]
   },
   {
     "name": "Eudorus of Alexandria",
     "date": "1st c. BCE",
-    "ref": "Fragment 5 Mazzarelli · Simplicius, On the Physics 181.27–30",
+    "ref": "Fragment 5 Mazzarelli · Simplicius, On the Physics 181.28–30",
     "original": "Καὶ δῆλον ὅτι ἄλλο μέν ἐστιν ἓν ἡ ἀρχὴ τῶν πάντων, ἄλλο δὲ ἓν τὸ τῇ δυάδι ἀντικείμενον, ὃ καὶ μονάδα καλοῦσιν.",
     "english": "Clearly, the One that is the source of all things is distinct from the one opposed to the dyad, which they also call the monad.",
     "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=40",
     "note": "Simplicius quotes Eudorus explaining how the Pythagoreans used the word ‘one’.",
     "id": "one-eudorus",
-    "short": "Fragment 5"
+    "short": "Fragment 5",
+    "year": -30,
+    "checks": [
+      "The excerpt starts at Simplicius 181.28.",
+      "The repeated ἄλλο distinguishes two uses of one.",
+      "The name monad applies to the member opposed to the dyad. It is not applied here to the ultimate source."
+    ]
   },
   {
-    "name": "Philo of Alexandria",
-    "date": "Early 1st c. CE",
-    "ref": "Allegorical Interpretation II.2",
-    "original": "Ὁ θεὸς μόνος ἐστὶ καὶ ἕν, οὐ σύγκριμα, φύσις ἁπλῆ, ἡμῶν δ’ ἕκαστος καὶ τῶν ἄλλων ὅσα γέγονε πολλά.",
-    "english": "God is alone and one, a simple, uncompounded nature. Each of us is many, as is everything else that has come into being.",
-    "url": "https://plato-scroll.netlify.app/s/philo-allegorical-interpretation-ii-e/",
-    "note": "Philo is reading the word ‘alone’ in Genesis 2.18. His first example of plurality is his own body and soul.",
-    "id": "one-philo",
-    "short": "Allegorical Interpretation II.2"
+    "name": "Arius Didymus",
+    "date": "Late 1st c. BCE",
+    "ref": "On Plato’s Doctrines, fragment 1 · Eusebius, Preparation for the Gospel XI.23.4",
+    "original": "Ὃν τρόπον δὲ σφραγῖδος μιᾶς ἐκμαγεῖα γίνεσθαι πολλὰ καὶ συχνὰς εἰκόνας ἑνὸς ἀνδρός, οὕτως ἐκ μιᾶς ἑκάστης ἰδέας αἰσθητῶν σωμάτων φύσεις παμπληθεῖς …",
+    "english": "As one seal leaves many impressions and one man has many portraits, so from each single Form come countless instances of its nature in perceptible bodies …",
+    "url": "https://www.greekdoc.com/DOCUMENTS/eusebius/evangelica/book-11.html",
+    "note": "Eusebius names Didymus, usually identified as Arius Didymus. The example that follows is the one Form of humanity and all human beings.",
+    "id": "one-didymus",
+    "short": "On Plato’s Doctrines 1",
+    "year": -25,
+    "humans": [
+      {
+        "translator": "Edwin Hamilton Gifford",
+        "key": "gifford-1903",
+        "edition": "1903",
+        "text": "And in the same way as many impressions are made of one seal, and many images of one man, so from each single idea of the objects of sense a multitude of individual natures are formed …",
+        "url": "https://www.tertullian.org/fathers/eusebius_pe_11_book11.htm",
+        "note": "The excerpt ends before the example of humanity."
+      }
+    ],
+    "checks": [
+      "The comparisons with a seal and with portraits both precede the conclusion.",
+      "The genitives μιᾶς and ἑνός each give the single model.",
+      "The conclusion concerns many sensible bodies for each Form, without collapsing all Forms into one."
+    ]
   },
   {
     "name": "Apollonius of Tyana",
     "date": "1st c. CE",
     "ref": "On Sacrifices · Eusebius, Preparation for the Gospel IV.13.1",
     "original": "… εἰ θεῷ μὲν, ὃν δὴ πρῶτον ἔφαμεν, ἑνί τε ὄντι κεχωρισμένῳ πάντων, μεθ’ ὃν γνωρίζεσθαι τοὺς λοιποὺς ἀναγκαῖον, μὴ θύοι τι τὴν ἀρχὴν …",
-    "english": "… if one were to offer no sacrifice at all to the god we called first, one and separate from all, who must be acknowledged before the other gods …",
+    "english": "… if one were to offer no sacrifice at all to the god we called first, who is one and separate from all and after whom the other gods must be acknowledged …",
     "url": "https://www.greekdoc.com/DOCUMENTS/eusebius/evangelica/book-4.html",
     "note": "Eusebius attributes this passage on the right way to honour the first god to Apollonius.",
     "id": "one-apollonius",
-    "short": "On Sacrifices"
+    "short": "On Sacrifices",
+    "year": 60,
+    "humans": [
+      {
+        "translator": "Edwin Hamilton Gifford",
+        "key": "gifford-1903",
+        "edition": "1903",
+        "text": "… if to Him whom we called the First God, and who is One and separate from all others, and to whom the rest must be acknowledged inferior, he should sacrifice nothing at all …",
+        "url": "https://www.tertullian.org/fathers/eusebius_pe_04_book4.htm",
+        "note": "Gifford interprets the order of the gods as a hierarchy of rank."
+      }
+    ],
+    "checks": [
+      "This is part of an extended condition. The ellipses mark both cuts.",
+      "The optative θύοι governs the act of sacrifice. The infinitive γνωρίζεσθαι is passive.",
+      "τὴν ἀρχήν strengthens the negative to “at all”. It does not limit the prohibition to a first offering."
+    ]
+  },
+  {
+    "name": "Moderatus of Gades",
+    "date": "1st c. CE",
+    "ref": "Simplicius, On the Physics 230.36–231.2",
+    "original": "Οὗτος γὰρ κατὰ τοὺς Πυθαγορείους τὸ μὲν πρῶτον ἓν ὑπὲρ τὸ εἶναι καὶ πᾶσαν οὐσίαν ἀποφαίνεται, τὸ δὲ δεύτερον ἕν, ὅπερ ἐστὶ τὸ ὄντως ὂν καὶ νοητὸν, τὰ εἴδη φησὶν εἶναι, τὸ δὲ τρίτον, ὅπερ ἐστὶ τὸ ψυχικόν, μετέχειν τοῦ ἑνὸς καὶ τῶν εἰδῶν …",
+    "english": "Following the Pythagoreans, he places the first One above being and all essence. The second One, what truly is and can be grasped by thought, he identifies with the Forms. The third, the realm of soul, shares in the One and the Forms …",
+    "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=47",
+    "note": "Simplicius reports the teaching of Moderatus in a discussion of matter. How much of this formulation goes back to Moderatus is disputed.",
+    "id": "one-moderatus",
+    "short": "The three Ones",
+    "year": 65,
+    "checks": [
+      "The reporting voice is retained in the third person.",
+      "The first One is beyond being. The second is identified with what truly is.",
+      "The three levels remain distinct. The passage is transmitted in a later account."
+    ]
+  },
+  {
+    "name": "Ammonius of Athens",
+    "date": "Late 1st c. CE",
+    "ref": "Plutarch, On the E at Delphi 20, 393B",
+    "original": "Ἀλλʼ ἓν εἶναι δεῖ τὸ ὄν, ὥσπερ ὂν τὸ ἕν.",
+    "english": "But what is must be one, just as what is one must be.",
+    "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg090.perseus-grc2%3A20/",
+    "note": "The speaker in Plutarch’s dialogue is his teacher Ammonius of Athens, a different man from Ammonius Saccas. The god at Delphi is Apollo.",
+    "id": "one-ammonius-athens",
+    "short": "On the E 20",
+    "year": 95,
+    "humans": [
+      {
+        "translator": "R. Kippax, revised by William W. Goodwin",
+        "key": "goodwin-1870",
+        "edition": "1870",
+        "text": "But that which is must be one, as one must have a being.",
+        "url": "https://moderntranslationproject.com/plutarch/on-the-e-at-delphi/goodwin/text/",
+        "note": "The linked text reproduces the 1874 printing."
+      }
+    ],
+    "checks": [
+      "The single sentence is spoken by Ammonius in Plutarch.",
+      "δεῖ governs both halves, with the infinitive understood in the second.",
+      "The two occurrences of the article reverse subject and predicate."
+    ]
+  },
+  {
+    "name": "Plutarch of Chaeronea",
+    "date": "Early 2nd c. CE",
+    "ref": "Isis and Osiris 77, 382C–D",
+    "original": "Ἡ δʼ Ὀσίριδος οὐκ ἔχει σκιὰν οὐδὲ ποικιλμόν, ἀλλʼ ἓν ἁπλοῦν τὸ φωτοειδές· ἄκρατον γὰρ ἡ ἀρχὴ καὶ ἀμιγὲς τὸ πρῶτον καὶ νοητόν.",
+    "english": "The robe of Osiris has neither shading nor a play of colours, only the single, simple brilliance of light. For the first principle is pure, and what is first and intelligible admits no mixture.",
+    "url": "https://eulogikon.org/works/plutarch-chaeronea-isis-osiris-okg-cv",
+    "note": "Isis wears many colours. Plutarch reads the two robes as images of the variety of matter and the simplicity of its principle.",
+    "id": "one-plutarch",
+    "short": "Isis and Osiris 77",
+    "year": 103,
+    "humans": [
+      {
+        "translator": "William Baxter, revised by William W. Goodwin",
+        "key": "goodwin-1870",
+        "edition": "1870",
+        "text": "But that of Osiris has no shade, no variety of colors, but one only simple one, resembling light. For the first principle is untempered, and that which is first and of an intelligible nature is unmixed …",
+        "url": "https://moderntranslationproject.com/plutarch/on-isis-and-osiris/goodwin/text/",
+        "note": "The preceding sentence identifies the garment. The linked text reproduces the 1874 printing."
+      }
+    ],
+    "checks": [
+      "The robe is understood from the preceding comparison.",
+      "The two negatives exclude shade and variation of colour.",
+      "The second clause moves from the visual image to the unmixed first principle."
+    ]
   },
   {
     "name": "Theon of Smyrna",
     "date": "Early 2nd c. CE",
-    "ref": "Mathematics Useful for Reading Plato · On the monad",
+    "ref": "Mathematics Useful for Reading Plato · On the monad, p. 19 Hiller",
     "original": "Ὁσάκις γὰρ ἂν ἐφʼ ἑαυτὴν πολλαπλασιάσωμεν τὴν μονάδα, μένει μονάς· καὶ γὰρ ἅπαξ ἓν ἕν, καὶ μέχρις ἀπείρου ἐὰν πολλαπλασιάζωμεν τὴν μονάδα, μένει μονάς.",
     "english": "However often we multiply the unit by itself, it remains a unit. One times one is one, and even if we go on multiplying the unit forever, it remains a unit.",
     "url": "https://eulogikon.org/works/theon-smyrna-mathematics-usefulness-pic-aa",
     "note": "Theon plays on the resemblance between μονάς, ‘unit’, and μένει, ‘remains’.",
     "id": "one-theon",
-    "short": "On the monad"
+    "short": "On the monad",
+    "year": 115,
+    "checks": [
+      "Both the claim and the numerical illustration are included.",
+      "The reflexive ἑαυτήν makes the unit its own multiplier.",
+      "The repeated μένει μονάς gives the same answer for one step and unlimited repetition."
+    ]
+  },
+  {
+    "name": "Nicomachus of Gerasa",
+    "date": "Early 2nd c. CE",
+    "ref": "Pseudo-Iamblichus, Theology of Arithmetic 3.1–3 de Falco",
+    "original": "… τὸν θεόν φησιν ὁ Νικόμαχος τῇ μονάδι ἐφαρμόζειν, σπερματικῶς ὑπάρχοντα πάντα τὰ ἐν τῇ φύσει ὄντα ὡς αὐτὴν ἐν ἀριθμῷ …",
+    "english": "… Nicomachus says that god corresponds to the monad. In him all things in nature are present as in a seed, just as all numbers are in the monad …",
+    "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=71",
+    "note": "An anonymous compiler reports Nicomachus. The image of a seed explains how what is one can already hold the many in potential.",
+    "id": "one-nicomachus",
+    "short": "Theology of Arithmetic",
+    "year": 120,
+    "checks": [
+      "The attribution φησιν ὁ Νικόμαχος is part of the transmitted wording.",
+      "The accusative τὸν θεόν supplies the subject of the infinitive.",
+      "σπερματικῶς introduces the image of a seed. The last words compare the unit in number."
+    ]
   },
   {
     "name": "Numenius of Apamea",
@@ -74,7 +349,147 @@
     "url": "https://www.greekdoc.com/DOCUMENTS/eusebius/evangelica/book-11.html",
     "note": "In this quotation preserved by Eusebius, Numenius uses the singular for the second and third god.",
     "id": "one-numenius",
-    "short": "On the Good 11"
+    "short": "On the Good 11",
+    "year": 155,
+    "humans": [
+      {
+        "translator": "Edwin Hamilton Gifford",
+        "key": "gifford-1903",
+        "edition": "1903",
+        "text": "God however the Second and Third is one: but by being associated with matter which is duality, He makes it one, but is Himself divided by it …",
+        "url": "https://www.tertullian.org/fathers/eusebius_pe_11_book11.htm",
+        "note": "Ellipsis marks the cut before the explanatory clause."
+      }
+    ],
+    "checks": [
+      "The singular θεός is qualified by both ordinals.",
+      "The dative phrase describes matter itself as a dyad.",
+      "The change from active ἑνοῖ to passive σχίζεται reverses the direction of action."
+    ]
+  },
+  {
+    "name": "Alcinous",
+    "date": "2nd c. CE",
+    "ref": "Handbook of Platonism 10.7, 165.35–37 Hermann",
+    "original": "Ἀμερῆ τε διὰ τὸ μὴ εἶναι πρότερόν τι αὐτοῦ· τὸ γὰρ μέρος καὶ τὸ ἐξ οὗ, πρότερον ὑπάρχει τούτου οὗ μέρος …",
+    "english": "And he has no parts because nothing is prior to him. A part, a constituent, is prior to that of which it is a part …",
+    "url": "https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/academic/1415/1067/1461/Platonist_Philosophy_Texts.pdf#page=68",
+    "note": "Alcinous argues for the simplicity of the first god. He gives two examples, the priority of a plane to a solid and of a line to a plane.",
+    "id": "one-alcinous",
+    "short": "Handbook 10.7",
+    "year": 155,
+    "humans": [
+      {
+        "translator": "George Burges",
+        "key": "burges-1865",
+        "edition": "1865",
+        "text": "… and that he is without parts, through there being nothing prior to him; for a part, and that, from which (any thing is composed), is prior to that, of which it is a part …",
+        "url": "https://plato-scroll.netlify.app/s/alcinous-handbook/",
+        "note": "The electronic text places this within 10e. Burges joins it to the preceding thought."
+      }
+    ],
+    "checks": [
+      "The excerpt ends before the geometric illustrations.",
+      "The first infinitive gives the reason for the absence of parts.",
+      "The comparative πρότερον states the priority of a component to its whole."
+    ]
+  },
+  {
+    "name": "Chaldaean Oracles",
+    "date": "2nd c. CE",
+    "ref": "Chaldaean Oracles, fragment 27 des Places",
+    "original": "Παντὶ γὰρ ἐν κόσμῳ λάμπει τριάς, ἧς μονὰς ἄρχει.",
+    "english": "For in every world a triad shines, and a monad rules it.",
+    "url": "https://ldysinger.com/@texts/0150_chaldean_orac/02_chaldean_oracles.htm",
+    "note": "A single hexameter from the Greek oracles. The triad appears in each world, with a monad at its head.",
+    "id": "one-oracle-triad",
+    "short": "Fragment 27",
+    "year": 160,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1821",
+        "edition": "1821",
+        "text": "In every world a triad shines forth, of which a monad is the ruling principle.",
+        "url": "https://theosophylib.com/tt/iamblichus-on-the-mysteries/",
+        "note": "Taylor gives the Greek alongside his rendering."
+      }
+    ],
+    "checks": [
+      "The two clauses belong to the same verse.",
+      "The opening dative distributes the claim over every world.",
+      "The feminine relative refers to the triad. The monad is the subject of ἄρχει."
+    ]
+  },
+  {
+    "id": "one-marcus",
+    "name": "Marcus Aurelius",
+    "year": 175,
+    "date": "Late 2nd c. CE",
+    "ref": "Meditations VII.9",
+    "short": "Meditations VII.9",
+    "original": "κόσμος τε γὰρ εἷς ἐξ ἁπάντων καὶ θεὸς εἷς δι’ ἁπάντων καὶ οὐσία μία καὶ νόμος εἷς …",
+    "english": "For there is one cosmos made of all things, one god pervading all things, one substance and one law …",
+    "note": "The sequence goes on to speak of the reason shared by rational beings and of the unity of truth.",
+    "url": "https://verbaipsa.org/antike/selbstbetrachtungen/7.9/?fassung=marc-aurel-leopold-grc%2Cmarc-aurel-long-en",
+    "humans": [
+      {
+        "key": "long-1862",
+        "translator": "George Long",
+        "edition": "1862",
+        "text": "For there is one universe made up of all things, and one god who pervades all things, and one substance, and one law …",
+        "url": "https://verbaipsa.org/antike/selbstbetrachtungen/7.9/?fassung=marc-aurel-leopold-grc%2Cmarc-aurel-long-en"
+      }
+    ],
+    "checks": [
+      "The selection ends after the fourth use of the numeral.",
+      "The prepositions ἐξ and διά mark composition and pervasion respectively.",
+      "The same claim of unity applies to cosmos, god, substance and law."
+    ]
+  },
+  {
+    "name": "Maximus of Tyre",
+    "date": "Late 2nd c. CE",
+    "ref": "Oration 11.5a",
+    "original": "… θεὸς εἷς πάντων βασιλεύς, καὶ πατήρ, καὶ θεοὶ πολλοί, θεοῦ παῖδες, συνάρχοντες θεοῦ.",
+    "english": "… one god is king and father of all, and many gods, children of god, share his rule.",
+    "url": "https://cts.perseids.org/read/greekLit/tlg0563/tlg001/1st1K-grc1/11.5.a-11.5.f",
+    "note": "Maximus presents this as a belief shared across cultures. The many divine rulers remain distinct from their father.",
+    "id": "one-maximus",
+    "short": "Oration 11.5",
+    "year": 180,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1804",
+        "edition": "1804",
+        "text": "… there is one God, the king and father of all things, and many gods, sons of God, ruling together with him.",
+        "url": "https://plato-scroll.netlify.app/s/maximus-dissertations/",
+        "note": ""
+      }
+    ],
+    "checks": [
+      "This is the content of a reported agreement.",
+      "The singular king and father is distinguished from the plural gods.",
+      "The final participle gives the many gods a share in rule."
+    ]
+  },
+  {
+    "name": "Sextus Empiricus",
+    "date": "Late 2nd–early 3rd c. CE",
+    "ref": "Against the Mathematicians X.260–261",
+    "original": "… καὶ γὰρ ἡ δυὰς μία τις ἐστὶ δυάς, καὶ ἡ τριὰς ἕν τι ἐστί, τριάς, καὶ ἡ δεκὰς ἓν ἀριθμοῦ κεφάλαιον …",
+    "english": "… for a pair is a single pair, a triad is one thing — a triad — and ten is a single numerical sum …",
+    "url": "https://eulogikon.org/works/sextus-empiricus-against-mathematicians-book-10-qou-aad",
+    "note": "Sextus is explaining why the Pythagoreans trace all numbers to one. He reports their argument as a sceptic.",
+    "id": "one-sextus",
+    "short": "Against the Mathematicians X",
+    "year": 200,
+    "checks": [
+      "The passage takes three numbers in sequence.",
+      "The singular expressions qualify each collection as one in its own right.",
+      "The last phrase concerns ten as a single numerical total."
+    ]
   },
   {
     "name": "Hermes Trismegistus",
@@ -85,7 +500,94 @@
     "url": "https://archangelraziel.com/library/hermetic/corpus-hermeticum/4/",
     "note": "Hermes speaks to Tat in an anonymous Greek dialogue. Its exact date is uncertain.",
     "id": "one-hermes",
-    "short": "Hermetica IV.10"
+    "short": "Hermetica IV.10",
+    "year": 200,
+    "humans": [
+      {
+        "translator": "G. R. S. Mead",
+        "key": "mead-1906",
+        "edition": "1906",
+        "text": "The Oneness then being Source, containeth every number, but is contained by none; engendereth every number, but is engendered by no other one.",
+        "url": "https://theemeraldtablet.com/books/mead-thrice-greatest-hermes-1906/vol-2-sermon-5/",
+        "note": ""
+      }
+    ],
+    "checks": [
+      "The two halves concern containment and generation.",
+      "The oppositions turn on active and passive participles.",
+      "The final denial concerns generation by another number."
+    ]
+  },
+  {
+    "name": "Hermes Trismegistus",
+    "date": "1st–3rd c. CE",
+    "ref": "Corpus Hermeticum XI.8 · Mind to Hermes",
+    "original": "Ταῦτα δὲ εἰς ἓν συνελθεῖν ἀδύνατον χωρὶς τοῦ συνάγοντος· δεῖ οὖν τινα εἶναι τοῦτον καὶ πάντως ἕνα.",
+    "english": "These things cannot come together as one unless someone brings them together. There must, then, be someone who does so, and he must be one.",
+    "url": "https://apoliteia.ru/corpus-hermeticum",
+    "note": "Mind speaks to Hermes. The argument begins from the different motions of bodies in the heavens and around the earth.",
+    "id": "one-hermes-mind",
+    "short": "Corpus Hermeticum XI.8",
+    "year": 200,
+    "humans": [
+      {
+        "translator": "G. R. S. Mead",
+        "key": "mead-1906",
+        "edition": "1906",
+        "text": "But ’tis impossible for them to come together into one without some one to bring them [all] together. It must, then, be that such a one as this must be some one who’s wholly One.",
+        "url": "https://theemeraldtablet.com/books/mead-thrice-greatest-hermes-1906/vol-2-sermon-12/",
+        "note": "Square brackets are Mead’s."
+      }
+    ],
+    "checks": [
+      "The two sentences give an impossibility and its consequence.",
+      "The verb of gathering is active in the phrase describing the agent.",
+      "The final masculine ἕνα specifies the unity of the agent."
+    ]
+  },
+  {
+    "name": "Asclepius in the Hermetica",
+    "date": "1st–3rd c. CE",
+    "ref": "Corpus Hermeticum XVI.3 · Definitions of Asclepius to King Ammon",
+    "original": "Τῶν πάντων γὰρ τὸ πλήρωμα ἕν ἐστι καὶ ἐν ἑνί, οὐ δευτεροῦντος τοῦ ἑνός, ἀλλ’ ἀμφοτέρων ἑνὸς ὄντος.",
+    "english": "For the fullness of all things is one and is in one. This does not make the One two, for both are one.",
+    "url": "https://apoliteia.ru/corpus-hermeticum",
+    "note": "Asclepius opens his address by invoking the god who is both One and All. He asks the king to keep this idea in mind throughout.",
+    "id": "one-asclepius",
+    "short": "Corpus Hermeticum XVI.3",
+    "year": 200,
+    "humans": [
+      {
+        "translator": "G. R. S. Mead",
+        "key": "mead-1906",
+        "edition": "1906",
+        "text": "… for that the Fullness of all things is One, and [is] in One, this latter One not coming as a second [One], but both being One.",
+        "url": "https://theemeraldtablet.com/books/mead-thrice-greatest-hermes-1906/vol-2-sermon-16/",
+        "note": "Mead joins this passage to the preceding invocation. Square brackets are his."
+      }
+    ],
+    "checks": [
+      "The opening makes two assertions about fullness.",
+      "The construction distinguishes being one from being in one.",
+      "The two final genitive clauses explain why the distinction does not double the One."
+    ]
+  },
+  {
+    "name": "Porphyry",
+    "date": "Late 3rd c. CE",
+    "ref": "Life of Pythagoras 49",
+    "original": "Καὶ γὰρ τὸ ἐν τοῖς κατὰ μέρος ἓν τοιοῦτο ὑπάρχει ἡνωμένον τοῖς μέρεσι καὶ σύμπνουν κατὰ μετουσίαν τοῦ πρώτου αἰτίου.",
+    "english": "For in particular things too, the one is united with the parts and breathes in harmony with them through its share in the first cause.",
+    "url": "https://plato-scroll.netlify.app/s/porph-lifepyth-e/",
+    "note": "Porphyry is explaining Pythagorean number symbolism in a passage that names Moderatus as a source. The image of shared breath recalls the harmony of the universe.",
+    "id": "one-porphyry",
+    "short": "Life of Pythagoras 49",
+    "year": 280,
+    "checks": [
+      "The one in particular things is the grammatical subject.",
+      "The participle expresses union with the parts and σύμπνουν evokes breathing together.",
+      "The prepositional phrase attributes this accord to participation in the first cause."
+    ]
   },
   {
     "name": "Iamblichus",
@@ -96,17 +598,84 @@
     "url": "https://plato-scroll.netlify.app/s/iamb-mysteries-e/",
     "note": "Writing as the Egyptian priest Abammon, Iamblichus describes the self-sufficient god who shines forth from the One.",
     "id": "one-iamblichus",
-    "short": "Mysteries VIII.2"
+    "short": "Mysteries VIII.2",
+    "year": 300,
+    "humans": [
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1821",
+        "edition": "1821",
+        "text": "For this divinity, also, is the principle and God of Gods, a monad from the one, prior to essence, and the principle of essence.",
+        "url": "https://www.gutenberg.org/cache/epub/72815/pg72815-images.html#Page_301",
+        "note": "The linked edition is the 1895 reprint."
+      }
+    ],
+    "checks": [
+      "The explanatory γάρ connects this sentence to what precedes.",
+      "ἐκ τοῦ ἑνός gives the origin of the monad.",
+      "The final terms distinguish priority to being from being its principle."
+    ]
   },
   {
-    "name": "Synesius of Cyrene",
-    "date": "c. 400 CE",
-    "ref": "Hymn III · §18 in Fitzgerald",
-    "original": "Ἓν καὶ πάντα,\nἓν διὰ πάντων,\nἕν τε πρὸ πάντων …",
-    "english": "One and all,\none through all,\nand one before all …",
-    "url": "https://www.sophiascriptura.com/fathers/synesius-hymni/1-1/",
-    "note": "The language of the One becomes a prayer. The numbering of the hymns varies between editions.",
-    "id": "one-synesius",
-    "short": "Hymn III"
+    "name": "Julian",
+    "date": "362 CE",
+    "ref": "Hymn to King Helios · Oration IV.132D",
+    "original": "… ἐπειδὴ πάντων τὸ ἓν δοκεῖ πως πρεσβύτατον …",
+    "english": "… since the One seems in a sense to come before everything else …",
+    "url": "https://alb-lang.org/library/read/48664",
+    "note": "Julian considers several names for the cause of the whole, including the One and what Plato calls the Good.",
+    "id": "one-julian",
+    "short": "Hymn to King Helios",
+    "year": 362,
+    "humans": [
+      {
+        "translator": "Wilmer Cave Wright",
+        "key": "wright-1913",
+        "edition": "1913",
+        "text": "… since the One seems somehow to be prior to all the rest …",
+        "url": "https://en.wikisource.org/wiki/Hymn_to_King_Helios",
+        "note": "Wright renders πρεσβύτατον in terms of priority."
+      }
+    ],
+    "checks": [
+      "The words are part of a causal clause.",
+      "The superlative πρεσβύτατον expresses priority in this argument.",
+      "Both δοκεῖ and πως qualify the claim. The translation retains both qualifications."
+    ]
+  },
+  {
+    "name": "Sallustius",
+    "date": "4th c. CE",
+    "ref": "On the Gods and the World V",
+    "original": "Τὴν πρώτην αἰτίαν μίαν τε εἶναι προσήκει· παντὸς γὰρ πλήθους ἡγεῖται μονάς, δυνάμει τε καὶ ἀγαθότητι πάντα νικᾷ, καὶ διὰ τοῦτο πάντα μετέχειν ἐκείνης ἀνάγκη.",
+    "english": "The first cause must be one, for a unit stands at the head of every multitude. It surpasses all things in power and goodness, and so all things must partake of it.",
+    "url": "https://plato-scroll.netlify.app/s/sallustius-on-the-gods-e/",
+    "note": "Sallustius argues from the unity of the first cause to the way everything shares in it.",
+    "id": "one-sallustius",
+    "short": "On the Gods V",
+    "year": 362,
+    "humans": [
+      {
+        "translator": "Gilbert Murray",
+        "key": "murray-1912",
+        "edition": "1912",
+        "text": "It is proper to the First Cause to be One—for unity precedes multitude—and to surpass all things in power and goodness. Consequently all things must partake of it.",
+        "url": "https://www.gutenberg.org/cache/epub/30250/pg30250-images.html",
+        "note": "Murray dates his translation to 1907. The linked text is from a later edition."
+      },
+      {
+        "translator": "Thomas Taylor",
+        "key": "taylor-1793",
+        "edition": "1793",
+        "text": "It is necessary, then, that the first cause should be one; for the monad presides over all multitude, excelling all things in power and goodness, and on this account it is necessary that all things should participate of its nature …",
+        "url": "https://en.wikisource.org/wiki/Sallust_On_the_Gods_and_the_World/Sallust_on_the_Gods_and_the_World",
+        "note": "The excerpt ends before Taylor’s continuation on divine power."
+      }
+    ],
+    "checks": [
+      "The necessity of a single first cause opens the argument.",
+      "The datives specify power and goodness as the respects in which it surpasses all.",
+      "The last inference concerns participation by all things."
+    ]
   }
 ]

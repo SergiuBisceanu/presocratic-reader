@@ -71,5 +71,5 @@ test('Short philosophical glosses do not pick up a contrast or an unrelated firs
   assert.equal(meaning('one-theon','ὁσάκις')[0], 'as often as');
   assert.equal(meaning('one-numenius','ὕλη')[0], 'matter, material');
   assert.equal(meaning('one-numenius','θεός')[0], 'god, deity');
-  assert.equal(meaning('one-philo','ἁπλόος')[0], 'single, simple');
+  assert.equal(meaning('one-plutarch','ἁπλόος')[0], 'single, simple');
 });
