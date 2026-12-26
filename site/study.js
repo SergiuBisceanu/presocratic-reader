@@ -3,6 +3,7 @@ import {openWordList} from './word-list.js';
 import {startPractice} from './practice.js';
 import {grammarHelp} from './grammar.js';
 import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, entriesFor, sensesOf} from './context.js';
+import {clearMatch, revealMatch} from './text-search.js';
 
 const key = 'presocratic.vocabulary';
 const word = '.greek-word[data-greek-word]';
@@ -43,14 +44,63 @@ export function sourceLink(source,card) {
       !/^#[\w%.-]+$/.test(source.hash) || typeof source.title !== 'string') return '';
   const url = new URL(source.path==='one-and-many'?'./one-and-many/':'./read/' + source.path,import.meta.url);
   url.searchParams.set('show','original');
+  // The poem's context records distinguish poem-b8 from the printed heading #b8.
+  const passage = (source.path.endsWith('/poem/') ? 'poem-' : '') + source.hash.slice(1);
   const anchor=card?.anchor;
-  if(anchor && '#'+anchor.id===source.hash && Number.isInteger(anchor.index) &&
+  if(anchor && anchor.id===passage && Number.isInteger(anchor.index) &&
       anchor.index>=0 && anchor.index<10000 && typeof card.form==='string'){
     url.searchParams.set('word',anchor.index+1);
     url.searchParams.set('match',card.form);
   }
   url.hash = source.hash;
   return `<a class="study-source" data-close-dialog href="${esc(url.href)}">${esc(source.title)} →</a>`;
+}
+
+// The poem and papyri use native fragment navigation, without the chapter
+// router. A saved occurrence may be many screens below the poem heading.
+function restoreStandaloneWord(main, tools) {
+  const {hash, searchParams} = new URL(location.href);
+  if (searchParams.get('show') !== 'original') return;
+  const poem = main.querySelector('#show-originals');
+  if (poem) poem.checked = true;
+  else if (main.querySelector('#view-en:checked')) main.querySelector('#view-both').checked = true;
+  const number = searchParams.get('word'), form = searchParams.get('match');
+  if (!hash || !/^[1-9]\d{0,4}$/.test(number) || !form || form.length > 200) return;
+  // Bare section links inherit the query. Only mark an explicit study link.
+  const savedHashes = new Set([hash]);
+  const reveal = () => {
+    clearMatch();
+    if (!savedHashes.has(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const scope = poem ? target?.closest('.poem-passage')?.querySelector('.poem-original')
+      : target?.matches('.papyrus-line') && target.querySelector('.papyrus-greek');
+    if (!scope || !main.contains(scope)) return;
+    // An off-screen passage may still be plain text. Do not substitute
+    // another occurrence or accept a change of accent in a revised text.
+    if (!scope.querySelector(word)) tools.enhance(scope);
+    const button = scope.querySelectorAll(word)[Number(number)-1];
+    if (button?.dataset.greekWord.normalize('NFC') !== form.normalize('NFC')) return;
+    tools.setWordTabStop(button);
+    revealMatch(scope, form, number);
+    return button;
+  };
+  window.addEventListener('hashchange', reveal);
+  // Two lines may have the same form at the same position. Moving between
+  // them changes only the hash. Revisiting one fires no hashchange at all.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.study-source');
+    if (!link || link.pathname !== location.pathname || link.search !== location.search ||
+        event.defaultPrevented || event.button || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    link.closest('dialog')?.close();
+    savedHashes.add(link.hash);
+    if (link.hash === location.hash) {
+      event.preventDefault();
+      reveal()?.focus({preventScroll:true});
+    }
+  });
+  // Wait for the browser to position the heading and lay out the Greek font.
+  document.fonts.ready.then(() => requestAnimationFrame(reveal));
 }
 
 function occurrence(button, scopes) {
@@ -361,10 +411,7 @@ export function bindStudy(tools) {
   const {main,dialog,scopes,logeionUrl,setWordTabStop} = tools;
   const saved = vocabulary(logeionUrl);
   let updateDictionary;
-  if (new URL(location.href).searchParams.get('show') === 'original') {
-    const toggle = main.querySelector('#show-originals');
-    if (toggle) toggle.checked = true;
-  }
+  if (main.querySelector('.poem-controls,.text-view')) restoreStandaloneWord(main, tools);
   const chosen = new Set();
   let active = false;
   let highlighted = [];

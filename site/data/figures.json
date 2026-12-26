@@ -114,6 +114,56 @@
       "label": "Wentworth",
       "year": 1898,
       "credit": "George A. Wentworth, A Text-Book of Geometry, rev. ed. (Boston, Ginn & Company, 1898)"
+    },
+    "loudon": {
+      "label": "Loudon",
+      "year": 1867,
+      "credit": "Mrs. Loudon’s Entertaining Naturalist, rev. W. S. Dallas (London, Bell & Daldy, 1867)"
+    },
+    "koehler": {
+      "label": "Köhler",
+      "year": 1890,
+      "credit": "Köhler’s Medizinal-Pflanzen, vol. II (1890), “Olea europaea”, Biodiversity Heritage Library"
+    },
+    "rich": {
+      "label": "Rich",
+      "year": 1849,
+      "credit": "Anthony Rich, The Illustrated Companion to the Latin Dictionary, and Greek Lexicon (London, Longman, Brown, Green, and Longmans, 1849)"
+    },
+    "brewster": {
+      "label": "Brewster",
+      "year": 1856,
+      "credit": "David Brewster, The Stereoscope, Its History, Theory, and Construction (London, John Murray, 1856)"
+    },
+    "bmLife": {
+      "label": "British Museum",
+      "year": 1920,
+      "credit": "British Museum, Department of Greek and Roman Antiquities, A Guide to the Exhibition Illustrating Greek and Roman Life, 2nd ed. (London, Trustees of the British Museum, 1920)"
+    },
+    "youngCeramic": {
+      "label": "Young",
+      "year": 1878,
+      "credit": "Jennie J. Young, The Ceramic Art (New York, Harper & Brothers, 1878)"
+    },
+    "harrison": {
+      "label": "Harrison",
+      "year": 1903,
+      "credit": "Jane Ellen Harrison, Prolegomena to the Study of Greek Religion (Cambridge University Press, 1903)"
+    },
+    "walters": {
+      "label": "Walters",
+      "year": 1905,
+      "credit": "H. B. Walters, History of Ancient Pottery, Greek, Etruscan, and Roman, vol. II (New York, Charles Scribner’s Sons, 1905)"
+    },
+    "agricola": {
+      "label": "Agricola",
+      "year": 1912,
+      "credit": "Georgius Agricola, De re metallica, trans. Herbert Clark Hoover and Lou Henry Hoover (London, The Mining Magazine, 1912, reprinted 1950)"
+    },
+    "frey": {
+      "label": "Frey",
+      "year": "18th c.",
+      "credit": "Hercules at the crossroads of vice and virtue, print published by Johann Jakob Frey the Elder (Rome, 18th century)"
     }
   },
   "figures": [
@@ -608,6 +658,404 @@
           "url": "https://commons.wikimedia.org/wiki/File:Descartes_Rainbow.png",
           "alt": "A ray of sunlight enters a drop at B, reflects at C and leaves at D towards an observer at E. Two arcs of the rainbow rise above the horizon.",
           "sha256": "d0011980bff410ab98be9a2fe8ea536b8c12576282d4a2bc9578562ac3dcd92f"
+        }
+      ]
+    },
+    {
+      "topic": "Plants and animals",
+      "passage": "31-B-76",
+      "title": "Earth on the outside",
+      "caption": "The opening of this sea snail’s shell shows where the soft body lies. Empedocles finds earth in the hard layer that encloses it.",
+      "plates": [
+        {
+          "file": "loudon-shell-532.jpg",
+          "edition": "loudon",
+          "page": "p. 532",
+          "url": "https://www.gutenberg.org/files/51166/51166-h/51166-h.htm#Illustration_THE_SNIPE_SHELL_Murex_haustellus_or_cornutus",
+          "alt": "A spiral shell lies on its side. Its rounded opening narrows into a long channel on the right.",
+          "width": 1000,
+          "height": 530,
+          "sha256": "599c1c14bbbe6a1040107ec4f14868b19266872a60841832e84e94cf714e5a51"
+        }
+      ]
+    },
+    {
+      "topic": "Plants and animals",
+      "passage": "31-B-79",
+      "title": "The olive tree’s eggs",
+      "caption": "Empedocles uses the verb for laying eggs. At lower right, figures 9 and 10 show a whole olive and a lengthwise cut through its stone and seed.",
+      "plates": [
+        {
+          "file": "koehler-olive-109.jpg",
+          "edition": "koehler",
+          "page": "plate 109",
+          "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_109%29_%288232783218%29.jpg",
+          "alt": "A flowering olive branch surrounded by enlarged details of flowers and seeds. A dark olive and a lengthwise section appear side by side.",
+          "width": 1426,
+          "height": 1981,
+          "sha256": "e0524d51c24cd633cfd43f72d1625c06af7f7af9b26caafecf49fa5d4be1198c"
+        }
+      ]
+    },
+    {
+      "topic": "Plants and animals",
+      "passage": "31-B-83",
+      "title": "The hedgehog’s bristles",
+      "caption": "Fine hair gives way to sharp spines along the back. For these bristles Empedocles uses a word that can also mean a lion’s mane.",
+      "plates": [
+        {
+          "file": "loudon-hedgehog-74.jpg",
+          "edition": "loudon",
+          "page": "p. 74",
+          "url": "https://www.gutenberg.org/files/51166/51166-h/51166-h.htm#Illustration_THE_HEDGEHOG_Erinaceus_Europaeus",
+          "alt": "A hedgehog seen from the side in grass. Short pointed spines stand up along its arched back.",
+          "width": 1000,
+          "height": 653,
+          "sha256": "b3698babd551149f4d5befe851cd6466d94c12eb9071ac0d5bcfafc9bd6b8090"
+        }
+      ]
+    },
+    {
+      "topic": "Air and light",
+      "passage": "31-B-84",
+      "title": "The lantern and the eye",
+      "caption": "The screen of this later Roman lantern shields the flame from wind while letting light through. In the poem, the eye’s membranes hold back water and let fire pass.",
+      "plates": [
+        {
+          "file": "rich-lantern-371.jpg",
+          "edition": "rich",
+          "page": "p. 371, Laterna",
+          "url": "https://commons.wikimedia.org/wiki/File:Laterna_1.1_-_Anthony_Rich%2C_Illustrated_Companion_to_the_Latin_Dictionary%2C_and_Greek_Lexicon%2C_p._371.jpg",
+          "alt": "A Roman lantern from Herculaneum hangs by chains. A cutaway shows the small lamp at the base inside the cylindrical frame.",
+          "width": 964,
+          "height": 1872,
+          "sha256": "88e94e94b11d9710ef4be19518bf5b89896285096575ce47aeaf44c747643150"
+        }
+      ]
+    },
+    {
+      "topic": "Air and light",
+      "passage": "31-B-88",
+      "title": "Two eyes, one sight",
+      "caption": "Both eyes turn towards D. Brewster marks a separate image on each retina, at d and d′, though the viewer sees a single point.",
+      "plates": [
+        {
+          "file": "brewster-eyes-7.jpg",
+          "edition": "brewster",
+          "page": "p. 49, fig. 7",
+          "url": "https://www.gutenberg.org/files/71483/71483-h/71483-h.htm#FIG_7",
+          "alt": "Lines from the two eyes R and L meet at D on an arrow. The lines extend through the eyes to d and d′ on the retinas.",
+          "width": 600,
+          "height": 296,
+          "sha256": "f4910513e128bec1b5cabcb3edd6a262b5d32d8098131c4db015728cc5c1fd75"
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "10-X-39",
+      "title": "A pair of boxers",
+      "caption": "Two boxers face each other on a vase fragment from Enkomi in Cyprus. Anacharsis wonders why a blow wins honours at the games.",
+      "plates": [
+        {
+          "file": "bm-life-47.png",
+          "edition": "bmLife",
+          "page": "fig. 47",
+          "url": "https://www.gutenberg.org/files/52081/52081-h/52081-h.htm#page58a",
+          "alt": "Two boxers with raised fists reach across a plant motif on a broken piece of pottery.",
+          "sha256": "7801ffdfde236cae7dd903fe939c4444e228f2e9aa7689c079b8e6291c08e394"
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "10-X-40",
+      "title": "A merchant ship",
+      "caption": "On a Greek cup of the late sixth century BCE, a wavy line marks the water against the ship’s high sides.",
+      "plates": [
+        {
+          "file": "bm-life-24.png",
+          "edition": "bmLife",
+          "page": "fig. 24",
+          "url": "https://www.gutenberg.org/files/52081/52081-h/52081-h.htm#page34",
+          "alt": "A helmsman sits at the stern. Lines of rigging connect the dark hull to a long, curved yard above it.",
+          "sha256": "9bce2a1062e030b2b417d64d1277579a9194041418a2e97660ad9c484c497304"
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "10-X-41",
+      "title": "After exercise",
+      "caption": "Athletes rubbed oil into their skin before a contest. This drawing from a fifth-century BCE vase shows the curved scraper, or strigil, used to remove oil and dust afterwards.",
+      "plates": [
+        {
+          "file": "bm-life-125.png",
+          "edition": "bmLife",
+          "page": "fig. 125",
+          "url": "https://www.gutenberg.org/files/52081/52081-h/52081-h.htm#page118",
+          "alt": "An athlete leans on a post and holds a curved strigil behind his back.",
+          "sha256": "47157da1da566c02286c0499244b3656c56c4ed56be43b6f38b199a4cfc3ccdb"
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "10-X-70",
+      "title": "The mixing bowl",
+      "caption": "A krater held the wine and water for the whole company. Anacharsis counts the rounds by the bowl.",
+      "plates": [
+        {
+          "file": "young-krater-173.jpg",
+          "edition": "youngCeramic",
+          "page": "p. 224, fig. 173",
+          "url": "https://www.gutenberg.org/files/43221/43221-h/43221-h.htm#fig_173",
+          "alt": "A wide-mouthed mixing bowl with two tall handles curling into spirals above the rim. Three figures decorate its body.",
+          "sha256": "e6692db2ecbd3f0bca3968a28dc78e5857a3f773352398e4763533ade88e3415",
+          "width": 784,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "21-B-2",
+      "title": "Three events in the pentathlon",
+      "caption": "A bronze discus carries two engravings, a javelin thrower on one face and a jumper holding weights on the other. The discus itself supplies the third event.",
+      "plates": [
+        {
+          "file": "bm-life-51.png",
+          "edition": "bmLife",
+          "page": "fig. 51",
+          "url": "https://www.gutenberg.org/files/52081/52081-h/52081-h.htm#page61",
+          "alt": "The two faces of a discus. At left an athlete extends both arms along the line of his javelin. At right a jumper swings two weights forward.",
+          "sha256": "8db871c6279f6cf6bc36b2db15ef319a950e10946a3fbbdfd967017da0a81bbd"
+        }
+      ]
+    },
+    {
+      "topic": "Myth and ritual",
+      "passage": "1-B-17",
+      "title": "The Petelia gold tablet",
+      "caption": "The copy shows where the gold breaks away. Compare the gaps along the lower edge with the letters supplied in angle brackets in the last two lines.",
+      "plates": [
+        {
+          "file": "harrison-petelia.jpg",
+          "edition": "harrison",
+          "page": "fig. 162",
+          "url": "https://www.gutenberg.org/files/78248/78248-h/78248-h.htm#figure162",
+          "alt": "Facsimile of closely spaced Greek capitals on a gold leaf. Two gaps cut into the lower lines. A short line runs up the right edge.",
+          "sha256": "caf7db6f9ac5664391cf93dd7ad6b62450126a3e6fd0b6e9bbc5587c8803e762",
+          "width": 600,
+          "height": 375
+        }
+      ]
+    },
+    {
+      "topic": "Myth and ritual",
+      "passage": "1-B-18",
+      "title": "The queen below",
+      "caption": "The speaker addresses the queen of the dead. On this Apulian vase Persephone stands beside the enthroned Hades. Orpheus approaches from the left with his lyre.",
+      "plates": [
+        {
+          "file": "harrison-persephone.jpg",
+          "edition": "harrison",
+          "page": "fig. 164",
+          "url": "https://www.gutenberg.org/files/78248/78248-h/78248-h.htm#figure164",
+          "alt": "Persephone and Hades occupy a columned palace at the centre of the underworld. Below them Heracles leads away the three-headed dog.",
+          "sha256": "64c8baa58420eefd12cd8f24bddfd3a54cd3dc6c756a2b1bf689a8a8d04738d8",
+          "width": 700,
+          "height": 550
+        }
+      ]
+    },
+    {
+      "topic": "Myth and ritual",
+      "passage": "2-B-10",
+      "title": "The winged car of Triptolemus",
+      "caption": "The verse names his parents. The cup shows a different part of his story, his departure from Eleusis to teach people how to grow grain.",
+      "plates": [
+        {
+          "file": "walters-triptolemus.jpg",
+          "edition": "walters",
+          "page": "plate LI",
+          "url": "https://www.gutenberg.org/files/48155/48155-h/48155-h.htm#pl51",
+          "alt": "Two drawings from a cup by Hieron. In the upper scene, Triptolemus sits in a wheeled chariot with a great feathered wing.",
+          "sha256": "84183aa83f5ac462de6ac52539c6de229a7e358383c389062569966b2c0cdbfd",
+          "width": 500,
+          "height": 411
+        }
+      ]
+    },
+    {
+      "topic": "Myth and ritual",
+      "passage": "84-B-2",
+      "title": "The choice of Heracles",
+      "caption": "Prodicus gives the two women competing speeches. In this later print their gestures point out the alternatives, the steep ascent on the left and the pleasures of the garden on the right.",
+      "plates": [
+        {
+          "file": "frey-heracles.jpg",
+          "edition": "frey",
+          "page": "Hercules at the crossroads",
+          "url": "https://commons.wikimedia.org/wiki/File:Giacomo_Frey_-_Hercules_at_the_crossroads.JPG",
+          "alt": "Heracles sits under a tree leaning on his club. One woman points uphill, the other towards a fountain.",
+          "sha256": "10ec301770343aff433ae19bf1f871c8d5118e415240806e7eb97e67eaf5a3d3",
+          "width": 771,
+          "height": 540
+        }
+      ]
+    },
+    {
+      "topic": "The cosmos and the stars",
+      "passage": "4-B-5",
+      "title": "The Hyades in Taurus",
+      "caption": "The poem names five nymphs. Look for the V of stars in the face of the bull, above Orion’s raised arm. The small cluster on the bull’s shoulder is the Pleiades.",
+      "plates": [
+        {
+          "file": "gillet-388.png",
+          "edition": "sky",
+          "page": "fig. 388",
+          "url": "https://www.gutenberg.org/files/58810/58810-h/58810-h.htm#Page_342",
+          "alt": "Orion faces a bull with long horns. The Hyades trace a V across its face.",
+          "sha256": "c7b9686288502a1e6b2e5bcc09babacbbbba275e100fc6f289519ba0654a5916"
+        }
+      ]
+    },
+    {
+      "topic": "The cosmos and the stars",
+      "passage": "28-B-11",
+      "title": "The Milky Way",
+      "caption": "The two halves of the sky fit together. Follow the pale band from the edge of one chart to the other to see how it circles the heavens.",
+      "plates": [
+        {
+          "file": "gillet-367.png",
+          "edition": "sky",
+          "page": "fig. 367",
+          "url": "https://www.gutenberg.org/files/58810/58810-h/58810-h.htm#Page_326",
+          "alt": "Two circular charts show the Milky Way winding among the stars. A dark rift divides part of the band on the left.",
+          "sha256": "f0c03c57a107bd9c7fa492454b7a20cce54bcfa0fd897fca97c2370d0a2f528c"
+        }
+      ]
+    },
+    {
+      "topic": "The cosmos and the stars",
+      "passage": "59-B-20",
+      "title": "Finding the Dog Star",
+      "caption": "Follow the three stars of Orion’s belt down towards Sirius, marked at the lower right of the first chart. On the second it shines in the head of the Great Dog.",
+      "plates": [
+        {
+          "file": "gillet-386.png",
+          "edition": "sky",
+          "page": "fig. 386",
+          "url": "https://www.gutenberg.org/files/58810/58810-h/58810-h.htm#Page_340",
+          "alt": "A map of the winter sky with Sirius labelled below and to the right of Orion’s belt.",
+          "sha256": "754472b98d9cc957dfb8eba1c3ba1a02f6920099f0be351625ebd4399675027b"
+        },
+        {
+          "file": "gillet-387.png",
+          "edition": "sky",
+          "page": "fig. 387",
+          "url": "https://www.gutenberg.org/files/58810/58810-h/58810-h.htm#Page_342",
+          "alt": "The Great Dog at lower left follows Orion. A bright star marked α appears just behind the dog’s muzzle.",
+          "sha256": "574e24cf3d681ebf9a90be78b18b15bcb78873e33820c0171208599f63c9cad5"
+        }
+      ]
+    },
+    {
+      "topic": "Sun and Moon",
+      "passage": "87-B-27",
+      "title": "What darkens the Moon?",
+      "caption": "Antiphon holds that sunlight overwhelms the Moon’s own light. This later diagram shows the reverse. The bright crescent is the part of the sunlit half that we see from Earth.",
+      "plates": [
+        {
+          "file": "gillet-112.png",
+          "edition": "sky",
+          "page": "fig. 112",
+          "url": "https://www.gutenberg.org/files/58810/58810-h/58810-h.htm#Page_95",
+          "alt": "At eight points in the orbit, the inner discs show which side faces the Sun. The outer discs show the phase visible from Earth.",
+          "sha256": "8cbfd1f72007b05c9c042b3ba7dba676da83a865cd4e92863967c237d9dc29b1"
+        }
+      ]
+    },
+    {
+      "topic": "Air and light",
+      "passage": "12-B-4",
+      "title": "The nozzle of the bellows",
+      "caption": "Burnet and Diels read the two Greek words as a comparison with a pair of bellows. In this much later woodcut, the narrow nozzle C directs a blast of air into pipe B.",
+      "plates": [
+        {
+          "file": "agricola-bellows.jpg",
+          "edition": "agricola",
+          "page": "p. 209",
+          "url": "https://www.gutenberg.org/files/38015/38015-h/38015-h.htm#Page_209",
+          "alt": "A worker moves a long lever to pump air through the nozzle of a double bellows into a mine.",
+          "sha256": "bdf094a9d4d97b9d1c1f6aaa8cdef08b6ea9b5b157857bde71ed24db11aa491c",
+          "width": 900,
+          "height": 907
+        }
+      ]
+    },
+    {
+      "topic": "Plants and animals",
+      "passage": "68-B-154",
+      "title": "Learning to weave",
+      "caption": "Democritus counts the spider among our first teachers. The long spokes support a second thread that winds around them in a spiral.",
+      "plates": [
+        {
+          "file": "loudon-spider.jpg",
+          "edition": "loudon",
+          "page": "p. 548",
+          "url": "https://www.gutenberg.org/files/51166/51166-h/51166-h.htm#Illustration_THE_GARDEN_SPIDER_Epeira_diadema",
+          "alt": "A garden spider hangs at the hub of a web stretched between long leaves.",
+          "sha256": "7902ea5e2812aa47d6029d13a664dc120ce31ce57016465537b9bb281359d46c",
+          "width": 1000,
+          "height": 856
+        }
+      ]
+    },
+    {
+      "topic": "Plants and animals",
+      "passage": "68-B-227",
+      "title": "The labour of bees",
+      "caption": "The smallest of the three is the worker. She builds the comb and stores the honey that will feed the colony through winter.",
+      "plates": [
+        {
+          "file": "loudon-bees.jpg",
+          "edition": "loudon",
+          "page": "p. 579",
+          "url": "https://www.gutenberg.org/files/51166/51166-h/51166-h.htm#page_579",
+          "alt": "A long-bodied queen on the left, a broad drone in the middle and a smaller worker on the right, all drawn from above.",
+          "sha256": "b160ccd804179d10326aca02f8d8a9baaa66efc7901edb7b5ecc50862bbcb2ce",
+          "width": 1000,
+          "height": 291
+        }
+      ]
+    },
+    {
+      "topic": "Greek life and games",
+      "passage": "88-B-2",
+      "title": "How to play kottabos",
+      "caption": "On the cup, a player hooks one finger through the handle to flick the last drops of wine. The second vase shows Eros at the target, a disc balanced on a tall stand.",
+      "plates": [
+        {
+          "file": "walters-kottabos.jpg",
+          "edition": "walters",
+          "page": "fig. 138",
+          "url": "https://www.gutenberg.org/files/48155/48155-h/48155-h.htm#fig138",
+          "alt": "Two reclining guests and a flute player inside a circular border. The guest on the right extends a shallow cup on one finger.",
+          "sha256": "d9c937213656b63cf111e633e7c8e5eda6a8f8eb4987656cc2bd310a0f69e3af",
+          "width": 500,
+          "height": 479
+        },
+        {
+          "file": "walters-stand.jpg",
+          "edition": "walters",
+          "page": "fig. 118",
+          "url": "https://www.gutenberg.org/files/48155/48155-h/48155-h.htm#fig118",
+          "alt": "Winged Eros reaches towards a disc on the slender shaft of a kottabos stand.",
+          "sha256": "14bab25f8005c4f337ebb4347858a93c1ef97beb1064571e7cd9efbd523407bf",
+          "width": 200,
+          "height": 467
         }
       ]
     }

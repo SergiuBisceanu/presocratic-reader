@@ -88,7 +88,11 @@ def chapter_with_parallels(markup):
         if not passage_links:
             return match[0]
         note = '<p class="papyrus-parallels">Parallel on papyrus · ' + links(passage_links) + '</p>'
-        return match[0].replace('<div class="parallel-text">', note + '<div class="parallel-text">', 1)
+        # Match the interactive reader. The plate stays beside the text
+        # even when this passage also has a parallel on papyrus.
+        figure = '<figure class="argument-figure">'
+        anchor = figure if figure in match[0] else '<div class="parallel-text">'
+        return match[0].replace(anchor, note + anchor, 1)
 
     markup = re.sub(r'<article [^>]*? id="([^"]+)"[^>]*>.*?</article>', annotate, markup, flags=re.S)
     if refs:

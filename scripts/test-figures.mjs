@@ -61,3 +61,9 @@ test('Both sets of letters in the Pythagorean proof have their own diagram', () 
   assert.match(proof.plates[0].alt, /ΑΒΓ.*ΔΕ/);
   assert.match(proof.plates[1].alt, /ABC.*DE/);
 });
+
+test('Empedocles B76 retains its papyrus link alongside the shell illustration', () => {
+  const card = read('read/empedocles/index.html').split(' id="31-B-76"')[1].split('</article>')[0];
+  assert.match(card, /class="papyrus-parallels"[^]*?class="argument-figure"[^]*?class="parallel-text"/);
+  assert.equal(card.match(/class="papyrus-parallels"/g).length, 1);
+});

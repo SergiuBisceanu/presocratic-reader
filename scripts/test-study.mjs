@@ -53,6 +53,29 @@ test('A damaged saved list never becomes a lookup URL', () => {
   assert.doesNotMatch(sourceLink({...source,hash:'#22-B-2'},saved),/word=/);
 });
 
+test('Saved poem and papyrus words link to their occurrence in the printed passage', () => {
+  for (const [path, hash, id, index, form] of [
+    ['parmenides/poem/', '#b8', 'poem-b8', 392, 'γὰρ'],
+    ['parmenides/poem/', '#b8-50', 'poem-b8-50', 86, 'τίς'],
+    ['empedocles/papyri/', '#strasbourg-a-ii-23', 'strasbourg-a-ii-23', 1, 'καὶ'],
+    ['empedocles/papyri/', '#cairo-i-1', 'cairo-i-1', 1, 'καὶ']
+  ]) {
+    const source = {path, hash, title:'Greek text'};
+    const link = (passage, index) => {
+      const markup = sourceLink(source,{form,anchor:{id:passage,index}});
+      return new URL(markup.match(/href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+    };
+    const saved = link(id, index);
+    assert.ok(saved.pathname.endsWith('/read/' + path));
+    assert.equal(saved.hash,hash);
+    assert.deepEqual(Object.fromEntries(saved.searchParams), {show:'original', word:String(index+1), match:form});
+    assert.equal(link(id, 0).searchParams.get('word'),'1');
+    for (const stale of [link(id+'-other',index),link(id,-1),link(id,1.5),link(id,10000)]) {
+      assert.deepEqual(Object.fromEntries(stale.searchParams), {show:'original'});
+    }
+  }
+});
+
 test('Saving and removing an occurrence from stale tabs is idempotent and preserves other words', async () => {
   let json = '[]';
   const storage = () => ({ getItem: () => json, setItem: (_,value) => { json = value; } });

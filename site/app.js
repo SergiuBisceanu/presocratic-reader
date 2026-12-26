@@ -165,7 +165,7 @@ function auditFor(ch){return state.coverage?.chapters.find(c=>c.chapter===ch)}
 function chapterSize(ch){return state.chapterSizes?.[ch]||getFragments(ch).length||getOriginals(ch).length}
 function avail(a){return chapterSize(a.dk)>0}
 function availableLabel(a){const n=translatedCount(a.dk);return n?n+' translated passages':avail(a)?'Original text':'Index entry'}
-function footer(){return `<footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/">Texts & licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer>`}
+function footer(){return `<footer class="site-footer"><nav><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/attribution/#mathematical-figures">Figures</a><a class="text-link" href="/attribution/">Texts & licences</a><a class="text-link" href="/coverage/">Corpus coverage</a><a class="text-link" href="/concordance/">Greek concordance</a><a class="text-link" href="/sources/">Ancient sources</a><button class="text-link" data-action="dictionary">Greek dictionary</button><button class="text-link" data-action="help">Reading guide</button></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me" aria-label="GitHub profile of Sergiu Alexandru Bîsceanu">GitHub</a></span></footer>`}
 
 function listedThinkers(){return state.authors.filter(avail).sort((a,b)=>a.dk-b.dk)}
 function contributorNames(a,name){return [name,...(a.contributorAliases?.[name]||[])]}
@@ -546,7 +546,7 @@ function textForCopy(markup) {
 function originalTextForCopy(f) { return f.greekHtml ? textForCopy(textMarkup(f, 'greek')) : f.greek || ''; }
 function copyReadingText(f){
  if(f.threadVoice)return [f.threadVoice+' — '+f.sourceCitation,f.greek,modernText(f),['English',f.translator,f.translationEdition].filter(Boolean).join(' · '),f.sourceUrl,f.translationSourceUrl].filter(Boolean).join('\n\n');
- const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${authorFor(f.chapter).name} — ${passageReference(f)}`,originalTextForCopy(f)||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)?textForCopy(translationMarkup(f)):'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
+ const t=!f.english&&f.fallbackTranslation,language=t?.language||'en';const credit=t?[t.translator,t.edition].filter(Boolean).join(' · '):[f.translator,f.translationEdition].filter(Boolean).join(' · ')||f.englishCredit;const parts=[`${voiceName(f)} — ${passageReference(f)}`,originalTextForCopy(f)||(f.originalFacsimile?'Printed witness · '+(f.originalFacsimile.credit||f.originalFacsimile.sourceUrl):f.originalNotice)||'',partialLabel(f)?partialLabel(f)+(f.translationScope?' · '+f.translationScope:''):'',modernText(f)?textForCopy(translationMarkup(f)):'No translation included',f.editionScopeNote||'',f.sourceUrl?'Original source: '+f.sourceUrl:''];if(modernText(f)){parts.push(languageName(language)+': '+(credit||'Published translation'));const source=t?.sourceUrl||f.translationSourceUrl;if(source)parts.push(source);parts.push(languageName(language)+' rights: '+(t?.license||f.translationLicense||'See the credited source for rights'));const licenseUrl=t?.licenseUrl||f.translationLicenseUrl;if(licenseUrl)parts.push(licenseUrl);if(t?.copyrightNotice)parts.push(t.copyrightNotice)}parts.push('Ancient-text dataset: CC BY-SA 4.0 except where separately licensed; public-domain sources retain that status.');if(f.translationReview){const r=f.translationReview;parts.push((r.basis==='source edition'?'Source edition: ':'Historical comparison: ')+[r.translator,r.edition,r.url].filter(Boolean).join(' · '));if(r.basis!=='paired text'&&r.basis!=='source edition')parts.push('Translation basis: '+r.basis);parts.push(...(f.translationNotes||[]))}if(f.originalLicense)parts.push('Original edition: '+f.originalLicense);if(f.originalLicenseUrl)parts.push(f.originalLicenseUrl);if(f.copyrightNotice)parts.push(f.copyrightNotice);return parts.filter(Boolean).join('\n\n')}
 function partialLabel(f){return f.english&&f.partialTranslation?'PARTIAL ENGLISH':!f.english&&f.fallbackTranslation?.partial?'PARTIAL '+languageName(f.fallbackTranslation.language).toUpperCase():''}
 function translationMarkup(f) {
  const t = !f.english && f.fallbackTranslation;
@@ -757,8 +757,8 @@ function threadRoute(){
  }));
 }
 function voiceName(f){
- if(threadPage && f.chapter===44 && ['44-B-8','44-B-10','44-B-11','44-B-20'].includes(f.id))return 'Attributed to Philolaus';
- if(threadPage && f.id==='58-B-1a')return 'Pythagorean Memoirs';
+ if(f.chapter===44 && ['44-B-8','44-B-10','44-B-11','44-B-20'].includes(f.id))return 'Attributed to Philolaus';
+ if(f.id==='58-B-1a')return 'Pythagorean Memoirs';
  return f.threadVoice||authorFor(f.chapter)?.name||'';
 }
 function jumpLabel(f){
@@ -981,14 +981,15 @@ function showChapterFigures(){
  openInfo(state.currentAuthor.name+' · Figures','<nav class="chapter-figures" aria-label="Illustrated passages">'+
    links.join('')+'</nav><a class="all-figures" href="/attribution/#mathematical-figures">Browse all figures</a>');
 }
-function enlargeFigure(link){
+function enlargeFigure(link, refocus=false){
  const figure=link.closest('figure');
  const caption=figure.querySelector('figcaption').cloneNode(true);
  const heading=caption.querySelector('strong');
  const title=heading.textContent;
  heading.remove();
  // When two editions draw the same proof, credit only the selected scan here.
- const index=Array.from(figure.querySelectorAll('.figure-zoom')).indexOf(link);
+ const scans=Array.from(figure.querySelectorAll('.figure-zoom'));
+ const index=scans.indexOf(link);
  caption.querySelectorAll('.figure-sources a').forEach((a,i)=>{if(i!==index)a.remove()});
  const full=document.createElement('a');
  full.href=link.href;
@@ -999,6 +1000,22 @@ function enlargeFigure(link){
  img.loading='eager';
  full.append(img);
  openInfo(title,'<figure class="enlarged-figure">'+full.outerHTML+caption.outerHTML+'</figure>');
+ if(scans.length>1){
+  const nav=document.createElement('div');
+  nav.className='figure-switch';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Illustrations for this passage');
+  scans.forEach((scan,i)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-pressed',String(i===index));
+   button.textContent='Figure '+(i+1);
+   if(i!==index)button.addEventListener('click',()=>enlargeFigure(scan,true));
+   nav.append(button);
+  });
+  $('#info-content .enlarged-figure').before(nav);
+  if(refocus)nav.children[index].focus({preventScroll:true});
+ }
 }
 function comparisonPanel(base,side){
  const option=selectedTranslation(base,state.comparison[side]),reading=readingForOption(base,option);
@@ -1020,7 +1037,7 @@ function renderComparison(focusSide){
  }
  const language=markupLanguage(base.originalLanguage) || 'grc';
  const original=originalMarkup(base);
- $('#info-content').innerHTML='<details class="comparison-original"><summary>View original</summary><div class="original-text" lang="'+esc(language)+'">'+original+'</div></details><div class="comparison-grid">'+comparisonPanel(base,'left')+comparisonPanel(base,'right')+'</div>';
+ $('#info-content').innerHTML='<details class="comparison-original" data-passage-id="'+esc(base.id)+'"><summary>View original</summary><div class="original-text" lang="'+esc(language)+'">'+original+'</div></details><div class="comparison-grid">'+comparisonPanel(base,'left')+comparisonPanel(base,'right')+'</div>';
 }
 function openComparison(base){
  const options=translationOptions(base);if(options.length<2)return;
