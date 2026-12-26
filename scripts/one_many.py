@@ -9,13 +9,13 @@ SITE = Path(__file__).resolve().parents[1] / 'site'
 STOPS = [
     (21, 'Late 6th c. BCE', [23, 24, 25, 26]),
     (22, 'c. 500 BCE', [10, 50, 8, 51, 57, 59, 60, 62, 67, 103, 90, 2, 89, 114, 41, 32]),
-    (23, 'Early 5th c. BCE', [2]),
+    (23, 'Early 5th c. BCE · disputed', [2]),
     (28, 'Early 5th c. BCE', [8]),
     (29, 'Mid-5th c. BCE', [1, 2, 3]),
     (30, 'Mid-5th c. BCE', [5, 6, 7, 8, 9]),
     (31, 'Mid-5th c. BCE', [17, 20, 23, 26, 27, 28, 29, 35, 134]),
     (59, 'Mid-5th c. BCE', [1, 4, 6, 8, 11, 12]),
-    (36, '5th c. BCE', [1]),
+    (36, '5th c. BCE · disputed', [1]),
     (64, 'Late 5th c. BCE', [2, 5]),
     (44, 'Late 5th c. BCE', [1, 2, 4, 5, 6, 7, 17]),
     (82, 'Late 5th c. BCE · Sextus’ account', [3]),
@@ -120,7 +120,7 @@ def render(root=SITE, prefix='/'):
         if isinstance(group, dict):
             first = not links or links[-1][0] != group['name']
             if first:
-                links.append((group['name'], group['date'], group['id']))
+                links.append((group['name'], group['date'], group['id'], len(cards) + 1))
             cards.append(later_card(group, first))
             continue
         dk, date, numbers = group
@@ -135,11 +135,16 @@ def render(root=SITE, prefix='/'):
         for i, n in enumerate(numbers):
             key = f'{dk}-B-{n}'
             if not i:
-                links.append((name, date, key))
+                links.append((name, date, key, len(cards) + 1))
             title = heading(name, date, not i, address + '#' + key)
             cards.append(early_card(page, address, key, title))
-    timeline = '\n'.join(f'<a href="#{key}">{escape(name)}<small>{escape(date)}</small></a>'
-                         for name, date, key in links)
+    entries = []
+    for i, (name, date, key, start) in enumerate(links):
+        end = links[i+1][3] - 1 if i+1 < len(links) else len(cards)
+        span = str(start) if start == end else f'{start}–{end}'
+        entries.append(f'<a href="#{key}"><span class="thread-range">{span}</span>'
+                       f'<span>{escape(name)}</span><small>{escape(date)}</small></a>')
+    timeline = '\n'.join(entries)
     readings = '\n'.join(line.rstrip() for card in cards for line in card.split('\n'))
     return top + f'''  <main id="main" tabindex="-1">
 <div class="reader-layout"><div class="reader-body view-both">
@@ -150,7 +155,7 @@ def render(root=SITE, prefix='/'):
 <figcaption>Thomas McEvilley, <a href="https://www.themathesontrust.org/publications-files/MTexcerpt-PhilosophyRebirth.pdf#page=51" rel="noreferrer" title="Philosophy as a Rite of Rebirth, p. 31, note 42">quoted by Algis Uždavinys</a></figcaption>
 </figure>
 <details class="thread-index"><summary>Contents</summary>
-<p>{len(ids)} passages · Dates are approximate. Disputed texts are marked.</p>
+<p>{len(ids)} passages · Dates are approximate.</p>
 <nav aria-label="Chronology">{timeline}</nav></details>
 </header>
 <div class="fragments">{readings}</div>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58">
+  <title>The One and the Many</title>
+  <path d="M32 1C23 10 30 23 32 36C34 23 41 10 32 1Z"/>
+  <g id="half">
+    <path d="M28.7 36C26 22 26 10 14 6C11 18 23 25 28.7 36Z
+             M25.4 37C17 24 11 17 2 19C4 30 17 30 25.4 37Z
+             M22.5 39C12 34 6 31 1 36C5 43 14 38 22.5 39Z"/>
+    <path d="M33 44C26 39 15 38 12 45C9 53 21 55 21 48C21 45 17 45 17 48"
+          fill="none" stroke="black" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <use href="#half" transform="translate(64 0) scale(-1 1)"/>
+  <path d="M32 43Q24 48 32 57Q40 48 32 43Z"/>
+</svg>
