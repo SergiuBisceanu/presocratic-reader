@@ -156,8 +156,8 @@ def render(root=SITE, prefix='/'):
 <header class="thread-intro">
 <h1>The One and the Many</h1>
 <figure>
-<blockquote>“What would emerge from the dissolution of myth was the birth of philosophy—and its first great topic was Oneness.”</blockquote>
-<figcaption>Thomas McEvilley, <a href="https://www.themathesontrust.org/publications-files/MTexcerpt-PhilosophyRebirth.pdf#page=51" rel="noreferrer" title="Philosophy as a Rite of Rebirth, p. 31, note 42">quoted by Algis Uždavinys</a></figcaption>
+<blockquote cite="https://www.themathesontrust.org/publications-files/MTexcerpt-PhilosophyRebirth.pdf#page=51">“What would emerge from the dissolution of myth was the birth of philosophy—and its first great topic was Oneness.”</blockquote>
+<figcaption>Thomas McEvilley, quoted by Algis Uždavinys</figcaption>
 </figure>
 <details class="thread-index"><summary>Contents</summary>
 <p>{len(ids)} passages · Dates are approximate.</p>

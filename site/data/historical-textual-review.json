@@ -19233,7 +19233,7 @@
           "edition": "de-hermann-diels-31-b-30",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/238/mode/1up",
-          "translationSha256": "929323a2fab1630d4aa5ae379a21124f700c301903f85285e07ae7ab967d1951"
+          "translationSha256": "c56a04cadebc9165df0e1ccea4b1309697264c190e45bd2eda2e99aa70c19d08"
         },
         {
           "edition": "en-1375f817e4544",
@@ -20144,7 +20144,7 @@
           "edition": "fr-0662c51085271",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#247",
-          "translationSha256": "df175849d68790b4aecf298370ee199b44f9dbbe027f1aaa4bbb6b194b20faa9"
+          "translationSha256": "87b0108f168e490e1f3686a6f264dc7d68541568dae1b14a1e5124c00baf2761"
         },
         {
           "edition": "it-db85502367c52",
@@ -22616,7 +22616,7 @@
           "edition": "fr-3b6d15c20e313",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#249",
-          "translationSha256": "10f40b0b8c3a4f4067a493bbc2ac2675ae151d862f305129a9da92808622e359"
+          "translationSha256": "a5e7aa23a6d1488b8d7cc48cdc5696eee2a508c65e6e6d5b4d3737d945e42aae"
         },
         {
           "edition": "it-be7a36c9c79c2",
@@ -29029,7 +29029,7 @@
           "edition": "fr-152075596830b",
           "language": "fr",
           "source": "https://fr.wikisource.org/wiki/Fragments_(Emp%C3%A9docle)#256",
-          "translationSha256": "dc1adf49a1adf7c3026fb6f027193967938a11b2a0b1fffc18118db10e71da59"
+          "translationSha256": "e1b06d5b3de825283185ff88a2493dbe612a61c85386dd8f914db01c87b925e9"
         },
         {
           "edition": "it-8218bfc5d0cb5",
@@ -32634,7 +32634,7 @@
           "edition": "fr-9746bef878994",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n287/mode/1up",
-          "translationSha256": "8246e0953379879bfaa15797e645d46c09f0f80e0e2908836e6898f87a3f8bff",
+          "translationSha256": "3273fa67b7dfb2f6c87af3a3f5e9b97ab18f12ad5076a8aceed7d5ec5dc86421",
           "lineReviewFinding": "The attribution naming Philolaus and On Nature has been set apart from the four principles. "
         }
       ],
@@ -33056,7 +33056,7 @@
           "edition": "en-dea5568ff7ddba2e",
           "language": "en",
           "source": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=198",
-          "translationSha256": "4b67144f10ebea9105302edeffec63cf05697b93d6d2865c7f370beaf978edd3",
+          "translationSha256": "452727632e1c08e29ce7c6ed2938bd0c838bdc25056c56a03ebc6938945c80b7",
           "lineReviewFinding": "Guthrie’s printed p. 23 repeats “to the moon.” The Greek gives one boundary at the moon, between the unchanging region and the region extending down to earth.",
           "lineReview": [
             {
@@ -33136,7 +33136,7 @@
           "edition": "fr-dbff31e71b151",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n288/mode/1up",
-          "translationSha256": "e7f3439ee85624d5e48e35d757a25cbc46929368faf612c8fa8a0e709884895e"
+          "translationSha256": "11752203c3a2701d909109294afefa6e166aaecc0a421b3ef99e171fd5a69d3b"
         }
       ],
       "contextOriginalSha256": "badabed9926f7d2cc69e254191eac80ccc036625e914484b7c79ecd9f4ca6c95"
@@ -33269,7 +33269,7 @@
           "edition": "en-b27c5f5247fc57f8",
           "language": "en",
           "source": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=213",
-          "translationSha256": "f087ffc1347f098679ef125c1a78b4ed0671779db2b42cd8f17a6e43ec10c0d0",
+          "translationSha256": "8f0fa47b48064a312eaf6176cbf7ef089105538e263a44069cd8ca916d3dcc51",
           "lineReviewFinding": "The mathematics opening and the acoustical examples retain the ancient argument’s sequence. Guthrie omits the supplied adjective for the reed’s low sound; the contrast resumes at the higher note.",
           "lineReview": [
             {
@@ -33399,7 +33399,8 @@
           "edition": "fr-1ca8d203a6b23",
           "language": "fr",
           "source": "https://archive.org/details/pythagoreetlaph00philgoog/page/n318/mode/1up",
-          "translationSha256": "8e343a331ee529b985a08ef1a94e40f30c562fbeb0fa9849cf76e06f5c9e4104"
+          "translationSha256": "9c1fa3af685f2332da7f183607ff09acaa5faf527a5f27d1a001a99e6f9ef7f2",
+          "extent": "excerpt"
         }
       ],
       "contextOriginalSha256": "f07455936e45331d0304621734a363246bad99b045a32ec60332920e3610b1ee"
@@ -52299,7 +52300,7 @@
       "passage": "22-B-30",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-B-30",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:30/",
-      "originalSha256": "6f11cc945d86cf2a470a0e836025bfd95d3f28d4e1254e3a27e26101aa65a5dd",
+      "originalSha256": "03cbc4404ec1ad5f1b17877eb80afe93a4673b817dd0be3c3afc0692431936dc",
       "finding": "The denial of creation leads into three tenses of being, then two changes of the ever-living fire, each in measure.",
       "witnesses": [
         {

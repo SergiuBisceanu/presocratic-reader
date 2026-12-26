@@ -91,9 +91,9 @@ const lineStarts = {
   'en-2a26a850dae79c63': ['and yet we believe that what is warm', 'It is clear, then,'],
   'de-hermann-diels-30-b-8': ['(3) Und doch scheint', '(5) Es liegt also'],
   'fr-7611da075b1a4': ['le chaud nous semble', 'Il est donc clair'],
-  'en-b27c5f5247fc57f8': ['the shrill sounds are the result'],
+  'en-b27c5f5247fc57f8': ['The shrill sounds are the result'],
   'de-hermann-diels-47-b-1': ['Daß nun also die hohen Töne'],
-  'fr-1ca8d203a6b23': ['que les sons aigus soient le résultat'],
+  'fr-1ca8d203a6b23': ['Que les sons aigus soient le résultat'],
   'en-b9c72e4d6de65c61': ['But before they were separated'],
   'de-hermann-diels-59-b-4': ['Vor dieser Ausscheidung nun'],
   'fr-004a7f16a4d6e': ['Avant la distinction']
