@@ -154,6 +154,7 @@ function englishYear({translator, translationEdition = ''}) {
 // Keep them selectable, but prefer a closer human reading when one is available.
 const variantEnglish = new Set([
   'en-hicks-1925-10-x-36', // Anacharsis. Yonge keeps the three clusters (βότρυς).
+  'en-anthon-1854-10-x-71', // Casserly’s alternative in n. 6 avoids “what they do who are intoxicated”.
   'en-270ab930da245c10', // Empedocles B105. Leonard retains the nourishment of the heart.
   'en-7ef03fc9cf403d7e', // B111. Fairbanks keeps both the ruined crops and the single dead man.
   'en-leonard-1908-31-b-111',

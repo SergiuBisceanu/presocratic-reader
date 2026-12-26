@@ -43,7 +43,7 @@ test('Anacharsis keeps the reported sayings apart from the speeches Plutarch com
   const contexts = data('greek-context').passages;
   const witnesses = data('transmission').entries;
   for (const f of entries) {
-    const human = f.translations.some(t => t.language === 'en' && t.reading.translationKind !== 'ai');
+    const human = f.translations.some(t => t.language === 'en' && !t.reading.partialTranslation && t.reading.translationKind !== 'ai');
     assert.equal(preferredEdition(f).reading.translationKind === 'ai', !human, f.id);
     assert.equal(preferredEdition(f).id, f.defaultTranslationId, f.id);
     assert.ok(contexts[f.id].picks.every(pick => typeof pick?.[2] === 'string'), f.id);
@@ -62,6 +62,28 @@ test('Anacharsis keeps the reported sayings apart from the speeches Plutarch com
   assert.match(byId.get('10-X-47').translations.find(t => t.language === 'de').reading.editionScopeNote, /πλέοντας/);
   assert.match(byId.get('10-X-53').editionScopeNote, /dismisses/);
   assert.match(byId.get('10-X-72').editionScopeNote, /Thales/);
+});
+
+test('Anacharsis opens with complete English and identifies the parallel and the shorter witness', () => {
+  const entries = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const [number, translator] of [
+    [60, 'C. H. Oldfather'], [61, 'C. H. Oldfather'], [62, 'C. H. Oldfather'], [63, 'C. H. Oldfather'],
+    [69, 'R. G. Bury'], [70, 'AI translation'], [71, 'Patrick S. Casserly'], [72, 'R. D. Hicks'],
+    [73, 'Charles Anthon'], [74, 'Thomas Benfield Harbottle']
+  ]) {
+    const f = entries.get('10-X-' + number);
+    const preferred = preferredEdition(f).reading;
+    assert.equal(preferred.translator, translator, f.id);
+    assert.ok(!preferred.partialTranslation, f.id);
+    assert.ok(f.translations.some(t => t.id === 'en-ai-reader-' + f.id.toLowerCase() && t.reading.translationKind === 'ai'), f.id);
+  }
+  const cups = entries.get('10-X-70').translations.find(t => t.reading.translator === 'Thomas Benfield Harbottle');
+  assert.ok(cups.reading.partialTranslation);
+  assert.match(cups.reading.translationScope, /mixing wine at home/);
+  for (const {reading} of entries.get('10-X-72').translations.filter(t => t.reading.translationKind !== 'ai')) {
+    assert.match(reading.editionScopeNote, /Thales in Diogenes Laertius 1\.26/);
+    assert.match(reading.sourceDescription, /Stobaeus/);
+  }
 });
 
 test('Lycophron’s separate examples stay paired across editions', () => {
