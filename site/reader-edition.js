@@ -153,6 +153,7 @@ function englishYear({translator, translationEdition = ''}) {
 // Some older readings are closer to the displayed text or clearer in English.
 // Keep them selectable, but prefer a closer human reading when one is available.
 const variantEnglish = new Set([
+  'en-hicks-1925-10-x-36', // Anacharsis. Yonge keeps the three clusters (βότρυς).
   'en-270ab930da245c10', // Empedocles B105. Leonard retains the nourishment of the heart.
   'en-7ef03fc9cf403d7e', // B111. Fairbanks keeps both the ruined crops and the single dead man.
   'en-leonard-1908-31-b-111',
@@ -263,10 +264,16 @@ export function chapterSections(passages, evidence = new Map()) {
     {key:'words', label:'Words and expressions', members:[]},
     {key:'testimony', label:'Indirect and disputed evidence', members:[]},
     {key:'quotations', label:'Additional quotations', members:[]},
-    {key:'sayings', label:'Attributed sayings', members:[]}
+    {key:'sayings', label:'Attributed sayings', members:[]},
+    {key:'anacharsis', label:'Anacharsis the Scythian', members:[],
+      intro:'Ἀνάχαρσις · Sixth century BCE. Some lists include him among the Seven Sages. His writings are lost. These sayings and anecdotes come from later authors.'},
+    {key:'banquet', label:'Anacharsis in Plutarch’s dialogue', members:[],
+      intro:'In the Dinner of the Seven Wise Men, Plutarch imagines Anacharsis in conversation with the sages, Aesop and their hosts.'}
   ];
   for (const passage of passages) {
-    const key = passage.supplement || evidence.get(passage.id)?.group;
+    const key = passage.speaker === 'Anacharsis'
+      ? (passage.literaryDialogue ? 'banquet' : 'anacharsis')
+      : passage.supplement || evidence.get(passage.id)?.group;
     const section = sections.find(item => item.key === key) || sections[0];
     section.members.push(passage);
   }

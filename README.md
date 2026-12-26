@@ -26,6 +26,8 @@ The homepage cycles through 53 historical artworks across visits. Choose **View 
 
 **X numbers** identify additional quotations and attributed sayings within a chapter. Try [Thales X1](https://sergiubisceanu.github.io/presocratic-reader/read/thales/#11-X-1) or [Heraclitus X1](https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/#22-X-1). The source and context accompany each quotation. These numbers are local to the reader and excluded from DK counts.
 
+[Anacharsis the Scythian](https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/#10-X-33) appears under the Seven Sages. The [source guide](ANACHARSIS.md) distinguishes 42 reported sayings and anecdotes from eight speeches in Plutarch’s dialogue.
+
 [Athenaeus](https://sergiubisceanu.github.io/presocratic-reader/sources/athenaeus/) preserves verses from Epicharmus, Ion of Chios and poems attributed to Hesiod. Read each passage with the Greek words that introduce it, or follow its link to compare translations.
 
 [Browse the historical figures](https://sergiubisceanu.github.io/presocratic-reader/attribution/#mathematical-figures) by subject or choose **Figures** in the chapter’s reading tools. Compare the [Greek and English diagrams of the triangle proof](https://sergiubisceanu.github.io/presocratic-reader/read/the-pythagorean-school/#58-B-21) or follow [Earth around the central fire](https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/#44-B-7). Each caption links to its printed source.

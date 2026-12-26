@@ -2,13 +2,13 @@
   "reviewedOn": "2026-12-26",
   "scope": "English AI translations in the DK collection, additional quotations and sayings, and the Diels selection. Each record identifies the ancient witness, the status of Diels’s German, and the wording and extent reviewed. Syriac and Arabic witnesses retain their named intermediaries. A qualification records an uncertainty in the evidence or its interpretation. For passages outside the historical review, parallelEditions records the sources and checksums of the accompanying historical texts.",
   "summary": {
-    "editionPlacements": 787,
-    "distinctEditions": 773,
+    "editionPlacements": 812,
+    "distinctEditions": 798,
     "distinctEditionsByLanguage": {
-      "en": 773
+      "en": 798
     },
     "placementsByLanguage": {
-      "en": 787
+      "en": 812
     },
     "parallelEditionPlacements": 174
   },
@@ -43142,6 +43142,981 @@
           "start": 0,
           "incipit": "〈αἰ〉 πὸτ ἀριθμόν τις περισσόν, αἰ δὲ λ",
           "finding": "The selected Greek begins with odd and then gives even. Diels and the historical English reverse these examples. The pebble and cubit are kept distinct."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-34",
+      "edition": "en-ai-reader-10-x-34",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L728-L729",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.102",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L728-L729"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-34#edition-10-X-34-en-ai-reader-10-x-34",
+      "qualification": "Diogenes gives the exchange in indirect speech. Hicks takes Anacharsis as the guest claiming hospitality. In Plutarch, Anacharsis asks Solon to offer it.",
+      "checks": [
+        "ξένους ποιεῖσθαι repeats Solon’s words about making guest-friends. Anacharsis points out that Solon is already at home.",
+        "In Plutarch, Solon 5.1, the host is explicitly Solon. This is one way of resolving the pronouns in Diogenes.",
+        "ἑλών picks up the previous remark. The guest’s retort ends before the account of the friendship."
+      ],
+      "finding": "ξένους ποιεῖσθαι repeats Solon’s words about making guest-friends. Anacharsis points out that Solon is already at home.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "c2b3b94c0a2ed5d77800765670682f5db11ae5b56b603f8772bce64e97e3943d",
+      "translationSha256": "7e20944dc0e8f6dfcc41e92442bd479b35bbea50c9c4b4c7b8be536c319c7ba2",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἔνθεν ὁ Ἀνάχαρσις",
+          "finding": "ξένους ποιεῖσθαι repeats Solon’s words about making guest-friends. Anacharsis points out that Solon is already at home."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-35",
+      "edition": "en-ai-reader-10-x-35",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L729-L730",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.102",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L729-L730"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-35#edition-10-X-35-en-ai-reader-10-x-35",
+      "qualification": "Last words attributed to Anacharsis in the hunting story. Herodotus 4.76 gives a different account of his death.",
+      "checks": [
+        "σωθῆναι and ἀπολέσθαι are reported speech. Hicks turns the two infinitives into a first-person reply.",
+        "The preposition ἐκ marks the departure from Greece. Apelt likewise takes λόγον as skill in speaking.",
+        "The two clauses give the dying man’s reported words. An alternative account of the killing follows them."
+      ],
+      "finding": "σωθῆναι and ἀπολέσθαι are reported speech. Hicks turns the two infinitives into a first-person reply.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "d907d1c639095bbfdbe177c452a2e3732dc8859978469aba53be559f5be1db79",
+      "translationSha256": "f23a2a32c54e6cc04e0e0bd916d092556f86b5cd81774910ecca62ea7d319ac4",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "διὰ μὲν τὸν",
+          "finding": "σωθῆναι and ἀπολέσθαι are reported speech. Hicks turns the two infinitives into a first-person reply."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-36",
+      "edition": "en-ai-reader-10-x-36",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-36#edition-10-X-36-en-ai-reader-10-x-36",
+      "qualification": "The Greek counts three clusters of grapes on the vine.",
+      "checks": [
+        "The three genitives qualify successive clusters of grapes, βότρυς. Yonge keeps the image where Hicks has “kinds”.",
+        "The ordinals count three clusters on one vine. Apelt also keeps the concrete Trauben.",
+        "The last term is ἀηδία, revulsion. Zévort interprets the reaction as regret."
+      ],
+      "finding": "The three genitives qualify successive clusters of grapes, βότρυς. Yonge keeps the image where Hicks has “kinds”.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "6a9cb0ed27b61a2ba282b683e7e8a0fe4396e27927ec660f991578d21019e66c",
+      "translationSha256": "78c5f1f77159ebe2f8e1a3b9245438be1f8627607937bd944dfcf393c933de3c",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Οὗτος τὴν ἄμπελον",
+          "finding": "The three genitives qualify successive clusters of grapes, βότρυς. Yonge keeps the image where Hicks has “kinds”."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-37",
+      "edition": "en-ai-reader-10-x-37",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-37#edition-10-X-37-en-ai-reader-10-x-37",
+      "qualification": "The contest is unspecified. Plutarch tells a similar story about the Athenian assembly.",
+      "checks": [
+        "The repetition of τεχνῖται contrasts those competing with those judging. The Greek leaves the kind of contest open.",
+        "The two present verbs assign the contest and the verdict to different groups.",
+        "The remark ends at the second τεχνῖται. The assembly in Plutarch is a separate setting."
+      ],
+      "finding": "The repetition of τεχνῖται contrasts those competing with those judging. The Greek leaves the kind of contest open.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "bb62b7d058c78b7b5dbd50460be3a29cff513e272c4e9606d79c4047d48492f8",
+      "translationSha256": "da0b586b116985868c18e7c0847456840d39dd2564c9a6213ba69378b002c542",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "θαυμάζειν δὲ ἔφη",
+          "finding": "The repetition of τεχνῖται contrasts those competing with those judging. The Greek leaves the kind of contest open."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-38",
+      "edition": "en-ai-reader-10-x-38",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-38#edition-10-X-38-en-ai-reader-10-x-38",
+      "qualification": "Stobaeus records a shorter version of this reply.",
+      "checks": [
+        "The answer keeps the conditional εἰ … ἔχοι. The ugly behaviour belongs to the drinkers.",
+        "φιλοπότης describes fondness for drink. The question concerns the habit.",
+        "The plural ἀσχημοσύνας points to the actions a spectator can see. The reply stops there."
+      ],
+      "finding": "The answer keeps the conditional εἰ … ἔχοι. The ugly behaviour belongs to the drinkers.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "789697c433156c1d11c49134dc26e2fc4751b003ed477d3341ac0e352834eb60",
+      "translationSha256": "d91291017d7b3fd11377f07e109ca7075a759b1fe332b270f44550226887e996",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐρωτηθεὶς πῶς οὐκ",
+          "finding": "The answer keeps the conditional εἰ … ἔχοι. The ugly behaviour belongs to the drinkers."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-41",
+      "edition": "en-ai-reader-10-x-41",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-41#edition-10-X-41-en-ai-reader-10-x-41",
+      "qualification": "Greek athletes rubbed themselves with oil before competing.",
+      "checks": [
+        "The cause follows διὰ τό. The athletes become furious with each other after oiling themselves.",
+        "The causal explanation fixes the sense of φάρμακον as something that induces the condition.",
+        "The middle participle describes the athletes oiling themselves. The remark ends with their mutual frenzy."
+      ],
+      "finding": "The cause follows διὰ τό. The athletes become furious with each other after oiling themselves.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "f10bc502f0b75e71eea5a9facf1a292f91f3d3fc268637de2abb92a8eb0bc833",
+      "translationSha256": "e147bcbf05a13e3b8710ed0438b40012747c1ab44c0c19507a962e1b2ea259fa",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Τὸ ἔλαιον μανίας",
+          "finding": "The cause follows διὰ τό. The athletes become furious with each other after oiling themselves."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-42",
+      "edition": "en-ai-reader-10-x-42",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-42#edition-10-X-42-en-ai-reader-10-x-42",
+      "qualification": "καπηλείαις can refer to retail dealings or, more specifically, to taverns.",
+      "checks": [
+        "The same people forbid lying and lie openly. The repeated ψεύδεσθαι and ψεύδονται frame the point.",
+        "The range of καπηλεία extends from retail selling to the wine trade. Apelt selects the tavern sense.",
+        "φανερῶς modifies the finite verb. The habitual question includes the reporting verb ἔλεγεν."
+      ],
+      "finding": "The same people forbid lying and lie openly. The repeated ψεύδεσθαι and ψεύδονται frame the point.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "1fbd6ed90c99957e42c211efe1dc3362854125a933428ab8da30f97267db9d57",
+      "translationSha256": "f31452abb343f64146127af25e851247c37161d9fa7969c69a4a3677e32b80a9",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "“πῶς,” ἔλεγεν, “ἀπαγορεύοντες",
+          "finding": "The same people forbid lying and lie openly. The repeated ψεύδεσθαι and ψεύδονται frame the point."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-43",
+      "edition": "en-ai-reader-10-x-43",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-43#edition-10-X-43-en-ai-reader-10-x-43",
+      "qualification": "The sizes refer to drinking cups.",
+      "checks": [
+        "The vessels are implied by the two neuter plurals. The sequence runs from starting to drink to being full.",
+        "The implied noun is supplied once in English and understood after “large”.",
+        "πλησθέντες describes the drinkers. The concluding contrast concerns the size of their cups."
+      ],
+      "finding": "The vessels are implied by the two neuter plurals. The sequence runs from starting to drink to being full.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "df6f09f4048a8a5b76e8f80b1a4838405fc14501909598ea227b884783a56a15",
+      "translationSha256": "6e6eab73ecd25cd4f6d946ac6efaaad855105fb9dcc3d82b0347f0e520e8bdb6",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καὶ θαυμάζειν φησὶ",
+          "finding": "The vessels are implied by the two neuter plurals. The sequence runs from starting to drink to being full."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-44",
+      "edition": "en-ai-reader-10-x-44",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-44#edition-10-X-44-en-ai-reader-10-x-44",
+      "qualification": "In Plutarch’s dialogue the exchange continues with a question about the gods.",
+      "checks": [
+        "Both nouns are plural. The answer about vines follows a question about pipes.",
+        "αὐλοί are the wind instruments. The plural ἄμπελοι names vines.",
+        "οὐδέ adds a second negative to the implied first. Plutarch develops a longer exchange from this joke."
+      ],
+      "finding": "Both nouns are plural. The answer about vines follows a question about pipes.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "c5854d54d72f3525dd2c3a0f49302b6c0709e7299928ff1ded7dd1c8fdc3092c",
+      "translationSha256": "e4a2d743a38fb5232cb41ecbb9c51e1749c0c3bb06e102e1b418743a78b47911",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐρωτηθεὶς εἰ εἰσὶν",
+          "finding": "Both nouns are plural. The answer about vines follows a question about pipes."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-45",
+      "edition": "en-ai-reader-10-x-45",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-45#edition-10-X-45-en-ai-reader-10-x-45",
+      "qualification": "The Greek describes vessels drawn up on land.",
+      "checks": [
+        "The perfect participle describes ships already hauled ashore. Both the question and its reply are plural.",
+        "The context fixes the participle as a form of νεωλκέω, hauling a ship out of the water.",
+        "Apelt’s Strand keeps the joke about ships on land. Several other versions put them in port."
+      ],
+      "finding": "The perfect participle describes ships already hauled ashore. Both the question and its reply are plural.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "7674859dd62bb6e7b0348eb5db15bfb5b14e6a4179b7c9f81d2ac599e1d09f5d",
+      "translationSha256": "3216cf2b82dea90710dffc4c98af6927d7435e96c36c9c79909fee7f1711a0b8",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐρωτηθεὶς τίνα τῶν",
+          "finding": "The perfect participle describes ships already hauled ashore. Both the question and its reply are plural."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-46",
+      "edition": "en-ai-reader-10-x-46",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-46#edition-10-X-46-en-ai-reader-10-x-46",
+      "qualification": "Plutarch explains the remark as praise for charcoal burning.",
+      "checks": [
+        "The sentence contrasts smoke left in the mountains with wood carried into town.",
+        "θαυμασιώτατον is a superlative. The two locations are mountains and a single city.",
+        "The other account in Plutarch mentions fire. The object of κομίζουσιν here is wood."
+      ],
+      "finding": "The sentence contrasts smoke left in the mountains with wood carried into town.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "44b9572a70f1f36e9c913e60ad1f2056a69e1a23ae96d01059821ee3f4a4baa5",
+      "translationSha256": "b9f1b904406ca0178c387b2d208a93a5049c7d7abdbccdcededac76d7c763d84",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "καὶ τοῦτο ἔφη",
+          "finding": "The sentence contrasts smoke left in the mountains with wood carried into town."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-47",
+      "edition": "en-ai-reader-10-x-47",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-47#edition-10-X-47-en-ai-reader-10-x-47",
+      "qualification": "The answer asks where to count people at sea.",
+      "checks": [
+        "The reply is a question about a third group, people at sea.",
+        "The comparative πλείους belongs to the question. πλέοντας in the answer is the participle of πλέω.",
+        "The question ends with τίθης. It leaves the classification to the listener."
+      ],
+      "finding": "The reply is a question about a third group, people at sea.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "0579d640c2f6148eea36a54a41dfeef6482964e4b0b9485382ae9f2bed637c26",
+      "translationSha256": "02b84ac5505d075b400f2a88034a7427ee566f5a9273a9e85bd4052e7f016cd0",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ἐρωτηθεὶς πότεροι πλείους",
+          "finding": "The reply is a question about a third group, people at sea."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-52",
+      "edition": "en-ai-reader-10-x-52",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L743-L744",
+      "witnesses": [
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.105",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L743-L744"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-52#edition-10-X-52-en-ai-reader-10-x-52",
+      "qualification": "The same verb means both to hold one’s drink and to carry a load.",
+      "checks": [
+        "The future οἴσεις belongs to φέρω. The joke turns on bearing wine in youth and carrying water in old age.",
+        "The taunt is addressed to the youth in the second person. νέος and γέρων describe him at two ages.",
+        "The same English verb renders φέρῃς and οἴσεις. The retort ends at the future verb."
+      ],
+      "finding": "The future οἴσεις belongs to φέρω. The joke turns on bearing wine in youth and carrying water in old age.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "bcc9334274e965166c7846db66ec575afc751dadcaf33d0f71f892a77e5f2632",
+      "translationSha256": "2315cdbea1b7d471c92fc2d9e27ca6f5fd9b52aa2533cc6425b62912e83677bd",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὑπὸ μειρακίου παρὰ",
+          "finding": "The future οἴσεις belongs to φέρω. The joke turns on bearing wine in youth and carrying water in old age."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-53",
+      "edition": "en-ai-reader-10-x-53",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0016.tlg001.perseus-grc2%3A4.77/",
+      "witnesses": [
+        {
+          "citation": "Herodotus, Histories 4.77.1–2",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0016.tlg001.perseus-grc2%3A4.77/"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-53#edition-10-X-53-en-ai-reader-10-x-53",
+      "qualification": "A Peloponnesian story says Anacharsis returned to tell the Scythian king the following. Herodotus explicitly dismisses the story as a Greek invention.",
+      "checks": [
+        "The infinitives give the report indirectly. Godley takes ἀσχόλους as absorbed in study. The paired verbs δοῦναι and δέξασθαι share λόγον and σωφρόνως.",
+        "The echo μούνοισι singles out the Spartans. The connective δέ introduces their particular distinction.",
+        "The reported verdict stops at λόγον. Herodotus’s rejection of the tale belongs to the surrounding narrative."
+      ],
+      "finding": "The infinitives give the report indirectly. Godley takes ἀσχόλους as absorbed in study. The paired verbs δοῦναι and δέξασθαι share λόγον and σωφρόνως.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "0780ed7ed88f34ab37c037968d803f2c8b23f458925f31c4aebb97671bcf10ca",
+      "translationSha256": "168dee06869c53ac129f6f7783697c2ebd99057825d2050e61a3822665f22977",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "Ἕλληνας πάντας ἀσχόλους",
+          "finding": "The infinitives give the report indirectly. Godley takes ἀσχόλους as absorbed in study. The paired verbs δοῦναι and δέξασθαι share λόγον and σωφρόνως."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-55",
+      "edition": "en-ai-reader-10-x-55",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/",
+      "witnesses": [
+        {
+          "citation": "Plutarch, Solon 5.3",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-55#edition-10-X-55-en-ai-reader-10-x-55",
+      "qualification": "Plutarch places Anacharsis at an assembly. In Diogenes Laertius 1.103 he makes a related observation about contests.",
+      "checks": [
+        "The Greek sets speaking against deciding, each in the present tense. Perrin narrows λέγουσι to pleading causes. The introductory expression of surprise stays outside the saying.",
+        "The two articles mark distinct groups. ἀμαθεῖς describes lack of learning.",
+        "The remark ends at ἀμαθεῖς. Plutarch supplies the assembly setting before the quotation."
+      ],
+      "finding": "The Greek sets speaking against deciding, each in the present tense. Perrin narrows λέγουσι to pleading causes. The introductory expression of surprise stays outside the saying.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "a771ce713bbf65946cdc78bf76faea6b35f9028c22809b47c9853f166d4ddc53",
+      "translationSha256": "9d0eb403c5a8bcfcf1f36c4bb361d7bce220899f9682439718b0277cffeea2fc",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "λέγουσι μὲν οἱ",
+          "finding": "The Greek sets speaking against deciding, each in the present tense. Perrin narrows λέγουσι to pleading causes. The introductory expression of surprise stays outside the saying."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-60",
+      "edition": "en-ai-reader-10-x-60",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#6",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.6",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#6"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-60#10-X-60",
+      "qualification": "Diodorus reports Anacharsis’s question in the third person. The oracle names Myson.",
+      "checks": [
+        "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle.",
+        "The third person belongs to Diodorus’s indirect account. The pronoun refers to Anacharsis.",
+        "σοφώτερος asks for someone wiser. The oracle’s reply is outside this question."
+      ],
+      "finding": "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "62bf3af113b8ae025cc50bc31e763978203e65af85d604a50bee9f6b92952236",
+      "translationSha256": "6221576555a817f7e8a11fa34adeffbbd66b73aa5536f017a5ae3be3ac23790c",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τίς ἐστιν αὐτοῦ",
+          "finding": "The comparative takes αὐτοῦ as its standard. The partitive τῶν Ἑλλήνων restricts the question to the Greeks. The verse response belongs to the oracle."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-61",
+      "edition": "en-ai-reader-10-x-61",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.3",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.3",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.3"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-61#10-X-61",
+      "qualification": "In Diodorus’s story, Croesus asks Anacharsis which creatures are the bravest.",
+      "checks": [
+        "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals.",
+        "τὰ ἀγριώτατα is a superlative applied to animals. The selection is limited again by μόνα.",
+        "ὑπέρ with the genitive gives freedom as the cause for which they die. The question of justice follows separately."
+      ],
+      "finding": "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "2eabcdd359cd5ffd6d88ddef3c52a0e607c41847c6cb09e0033311d929946bba",
+      "translationSha256": "3335f5c21cd8e3430dcec9f25ab401a4e5743d8422ed022d88b634fa5684d4b9",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁ δὲ τὰ",
+          "finding": "The superlative ἀγριώτατα answers the king’s question. The infinitive reports the reason, with μόνα restricting it to these animals."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-62",
+      "edition": "en-ai-reader-10-x-62",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.4",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.4",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.4"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-62#10-X-62",
+      "qualification": "Croesus now asks which creatures are the most just. Diodorus gives the answer in indirect speech.",
+      "checks": [
+        "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα.",
+        "κατὰ φύσιν and κατὰ νόμους qualify the animals’ way of life. The two infinitive clauses are parts of one reply.",
+        "The closing comparison returns to divine and human inventions in the plural. Croesus’s next question lies outside the reply."
+      ],
+      "finding": "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "b4e6479a13458395b2729bc92ae7e1cff252590ffb4cad500db635b7912d446a",
+      "translationSha256": "966d88ab5eb1f1b03ab57aed45ebd5cba2c9bb3d28b9224b5b8169fc7c304a64",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁ δὲ πάλιν",
+          "finding": "The parallel ποίησιν and θέσιν distinguish creation from enactment. The comparative δικαιότερον governs the two groups of εὑρήματα."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-63",
+      "edition": "en-ai-reader-10-x-63",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.5",
+      "witnesses": [
+        {
+          "citation": "Diodorus Siculus, Library 9.26.5",
+          "url": "https://penelope.uchicago.edu/Thayer/H/Roman/Texts/Diodorus_Siculus/9%2A.html#26.5"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-63#10-X-63",
+      "qualification": "Croesus asks mockingly whether wild beasts are also the wisest.",
+      "checks": [
+        "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom.",
+        "ἀλήθειαν is the object of προτιμᾶν. The contrast is between nature’s truth and the convention established by law.",
+        "The sentence ends at σοφίας, completing the explanation of assent. The narrator’s account of the king’s reaction is separate."
+      ],
+      "finding": "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "621d5d408f3e91a4541a51444005bb5ec686f2f96bd7df9e55b86800ca09185b",
+      "translationSha256": "0649f2254f06a8949c1700b6ac7265d5b774db2197a3ee8840a731c84ef53dfc",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "ὁ δὲ συγκαταθέμενος",
+          "finding": "The participle records agreement. The genitive after προτιμᾶν names what is ranked lower, and ἰδιώτατον marks the distinctive feature of wisdom."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-69",
+      "edition": "en-ai-reader-10-x-69",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/sextus-empiricus-against-mathematicians-qou-aa.grc.md?plain=1#L192",
+      "witnesses": [
+        {
+          "citation": "Sextus Empiricus, Against the Logicians 1.55",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/sextus-empiricus-against-mathematicians-qou-aa.grc.md?plain=1#L192"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-69#10-X-69",
+      "qualification": "Sextus marks the attribution as hearsay. He develops the argument against a criterion of judgement in Against the Mathematicians 7.55–59.",
+      "checks": [
+        "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument.",
+        "ἰδιώτης is someone outside a craft. The opposition with τεχνίτης excludes the modern derogatory sense.",
+        "Only the two initial questions are excerpted. The subsequent division into cases belongs to Sextus’s exposition."
+      ],
+      "finding": "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "d0869ae8937a1e336edad372ff61c519c1eb4e31f182377117cb79c00da8b069",
+      "translationSha256": "f63d5444cd209e50bb092957a4d075df6d3d372247a7e8514ee2464878ac66f4",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τίς γάρ ἐστι,",
+          "finding": "The interruption φησίν identifies the reported questions. Τεχνικῶς qualifies the judging. The disjunction sets up the two branches of the later argument."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-70",
+      "edition": "en-ai-reader-10-x-70",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-70#10-X-70",
+      "qualification": "Stobaeus attributes this progression to Anacharsis.",
+      "checks": [
+        "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”.",
+        "The four genitives give the effect or purpose of each successive cup. ὕβρις marks the turn to misconduct.",
+        "The series ends in μανία. Diogenes has three clusters and a different conclusion."
+      ],
+      "finding": "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "d692eacb42aa6148c9ee6d7341b1b6ea29ab28525eb1c2f47cd1575b4fda4270",
+      "translationSha256": "456e2097d1c9d9719c6541f66e1da7b3d4beabf2beae7514d5295abe44bc5e4c",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "κιρναμένου κρατῆρος ἐφεστίου,",
+          "finding": "Κιρναμένου κρατῆρος sets the scene. The repeated articles refer back to the bowl. The fourth term is literally “last”."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-71",
+      "edition": "en-ai-reader-10-x-71",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-71#10-X-71",
+      "qualification": "Asked how someone might avoid getting drunk. Stobaeus places a similar answer under Pythagoras immediately before this one.",
+      "checks": [
+        "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+        "ὁρῴη is singular and its object τοὺς μεθύοντας is plural. The drinkers are observed in action.",
+        "The reply retains εἰ and depends on the question supplied in the note. The preceding attribution to Pythagoras is separate."
+      ],
+      "finding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "4b4e37dd2be930d82196d61f36a1c5f067b801173854e1ff77a8bf297fa6d06a",
+      "translationSha256": "9482215c81ce8412c19c31cd106db1cf3439007c8b2b60c051953d05a9e5ae8f",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "εἰ ὁρῴη τοὺς",
+          "finding": "The optative continues the hypothetical question. The people observed are also the subject of ποιοῦσιν. The parenthetic φησίν is omitted."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-72",
+      "edition": "en-ai-reader-10-x-72",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17134",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 4.26",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17134"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-72#10-X-72",
+      "qualification": "Asked why he has no children. Diogenes Laertius 1.26 gives the same answer to Thales.",
+      "checks": [
+        "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+        "The compound φιλοτεκνία names affection for children. There is no expressed possessive.",
+        "The two words form a complete reply to the question preserved immediately before them. The question is given in the note."
+      ],
+      "finding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "b47ff83616efdee101a86fcbe7c7c18333f8e27da7c44f6015fadd8706e4b23a",
+      "translationSha256": "235ef6b783bb36191d0a9882f860caa9b90acf3df4e64245edd0546cf04a9af2",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "διὰ φιλοτεκνίαν.",
+          "finding": "The accusative after διά gives the reason. The attribution is shared, so the two-word answer cannot be assigned securely to either sage."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-73",
+      "edition": "en-ai-reader-10-x-73",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 4.28",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-73#10-X-73",
+      "qualification": "Someone reproaches him for being a Scythian. Diogenes Laertius 1.104 gives a different reply to the same taunt.",
+      "checks": [
+        "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+        "γένει refers to descent. τρόπῳ refers to a person’s character or way of life.",
+        "The single negation belongs with the second dative. The taunt is supplied separately as context."
+      ],
+      "finding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "ece22e2623c0e39317ccb9bc9f5a6dc304004efea80085fdd0c2661ac2b39872",
+      "translationSha256": "a91d7b71e47c4c803957242a21122a681c7da1488d7b832e59a927fd45f112ca",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "τῷ γένει, ἀλλ’",
+          "finding": "The two datives specify the respects in which he accepts and rejects the description. Neither contains a verb."
+        }
+      ]
+    },
+    {
+      "passage": "10-X-74",
+      "edition": "en-ai-reader-10-x-74",
+      "language": "en",
+      "sourceLanguage": "grc",
+      "sourceEdition": "https://dcc.dickinson.edu/greek-reader/pronouns",
+      "witnesses": [
+        {
+          "citation": "Stobaeus, Anthology 3.2",
+          "url": "https://dcc.dickinson.edu/greek-reader/pronouns"
+        }
+      ],
+      "diels": {
+        "status": "outside-dk",
+        "note": "Supplement to the Seven Sages. No corresponding German by Diels identified."
+      },
+      "changes": [
+        "new translation",
+        "source comparison"
+      ],
+      "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/the-seven-sages/?translation=en-ai-reader-10-x-74#10-X-74",
+      "qualification": "Asked what is hostile to human beings. The reply consists of just two pronouns.",
+      "checks": [
+        "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+        "The two pronouns refer to the same people. The nominative supplies the subject and the dative names those affected.",
+        "The reply supplies no noun. English recovers “enemies” from the preceding question."
+      ],
+      "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted.",
+      "reviewedOn": "2026-12-26",
+      "originalSha256": "ce3e6fc7a6001c38a80c863c54d8837933d6250409469bd211b2d4d1f54782e8",
+      "translationSha256": "62ae8a08b47a1cd9f223d856b3554dbd1d24f4e6940644475e6e8a4a6ea2f5b6",
+      "lineReview": [
+        {
+          "start": 0,
+          "incipit": "αὐτοὶ ἑαυτοῖς.",
+          "finding": "The emphatic nominative αὐτοί refers to people themselves. The reflexive dative ἑαυτοῖς replaces ἀνθρώποις in the question. The reporting verb ἔφη is omitted."
         }
       ]
     }
