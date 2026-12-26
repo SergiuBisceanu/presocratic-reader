@@ -82,7 +82,9 @@ async function surface(page,path,interactive,anchor='') {
       duplicates:ids.length-new Set(ids).size,
       cards:[...document.querySelectorAll('article.fragment')].map(el=>{
         const column=el.querySelector('.parallel-text > .original-text');
-        return [el.id,el.dataset.translation||el.dataset.defaultTranslationId,column?.textContent];
+        const translation=el.querySelector('.parallel-text > .translation-text')?.cloneNode(true);
+        translation?.querySelectorAll('.source-label,.edition-scope-note').forEach(el=>el.remove());
+        return [el.id,el.dataset.translation||el.dataset.defaultTranslationId,column?.textContent,translation?.textContent];
       })};
   });
   const label=path+(interactive?' interactive':' static');
@@ -90,7 +92,7 @@ async function surface(page,path,interactive,anchor='') {
   assert.equal(result.duplicates,0,label+' duplicate IDs');
   assert.ok(result.width<=page.viewportSize().width+2,label+' width '+result.width);
   if (interactive && !anchor) await accessibility(page,path);
-  return new Map(result.cards.map(([id,edition,text])=>[id,{edition,text}]));
+  return new Map(result.cards.map(([id,edition,text,translation])=>[id,{edition,text,translation}]));
 }
 
 async function checkEditions(page,rows,staticCards,liveCards) {
@@ -102,6 +104,7 @@ async function checkEditions(page,rows,staticCards,liveCards) {
     assert.equal(live.edition,first.id,f.id+' interactive default');
     const norm=s=>s.replace(/\s/gu,'').normalize('NFC');
     assert.equal(norm(live.text),norm(stat.text),f.id+' original differs on load');
+    assert.equal(norm(live.translation),norm(stat.translation),f.id+' translation differs on load');
     return {id:f.id,links:f.crossReferences||[],options:f.translations.map(o=>{
       const r=readingForOption(f,o);
       return {id:o.id,text:translationReadingText(r),note:r.editionScopeNote};
@@ -483,7 +486,17 @@ async function oneAndMany(){
   await chapter.locator('#fragment-jump').selectOption('22-B-50');
   await home.locator('[data-continue][href$="#22-B-50"]').waitFor();
   assert.equal(await home.locator('[data-continue] span').count(),1);
-  assert.equal(await chapter.locator('[data-thread-entry]').evaluate(a=>a.href),mode+'#22-B-50');
+  const entry=chapter.locator('[data-thread-entry]');
+  const selected=await chapter.locator('[data-translation-select="22-B-50"]').inputValue();
+  assert.equal(await entry.evaluate(a=>a.href),mode+'?translation='+selected+'#22-B-50');
+  const diels='?translation=de-hermann-diels-22-b-50#22-B-50';
+  await chapter.goto(base+'read/heraclitus/'+diels);
+  await chapter.locator('[id="22-B-50"].target').waitFor();
+  const shared=await entry.evaluate(a=>a.href);
+  assert.equal(shared,mode+diels);
+  await chapter.goto(shared);
+  await chapter.locator('[id="22-B-50"].target .parallel-text>.translation-text[lang=de]').waitFor();
+  assert.equal(await chapter.locator('[id="22-B-50"] .thread-heading a').evaluate(a=>a.href),base+'read/heraclitus/'+diels);
   await chapter.close();
   const ornament=el=>getComputedStyle(el,'::before').maskImage;
   assert.match(await home.locator('.thread-link').evaluate(ornament),/one-and-many\/palmette\.svg/);
@@ -512,6 +525,24 @@ async function oneAndMany(){
   const current=p.locator('.thread-toc a[aria-current=location]');
   const results=p.locator('.thread-toc nav[aria-label="Matching passages"] a');
   assert.match(await current.textContent(),/Xenophanes/);
+  // Work titles such as Plato's Parmenides must survive DK shorthand parsing.
+  const missing=await field.evaluate(input=>{
+    const list=document.querySelector('.thread-toc nav[aria-label="Matching passages"]');
+    const missed=[];
+    for(const card of document.querySelectorAll('article.fragment')){
+      input.value=card.getAttribute('aria-label');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      if(![...list.querySelectorAll('a')].some(a=>a.hash==='#'+card.id))missed.push(input.value);
+    }
+    return missed;
+  });
+  assert.deepEqual(missing,[],'Every displayed citation should find its own passage');
+  await field.fill('unus mihi pro populo');
+  assert.equal(await results.locator('small[lang=la] mark').count(),1);
+  assert.equal(await results.locator('.thread-credit').textContent(),'Latin');
+  await field.fill('dimidium commatis');
+  assert.equal(await results.locator('small[lang=mul] mark').count(),1);
+  assert.equal(await results.locator('.thread-credit').textContent(),'Greek and Latin');
   await field.fill('Heraclitus B50');
   assert.equal(await results.count(),1);
   assert.ok((await results.getAttribute('href')).endsWith('#22-B-50'));
