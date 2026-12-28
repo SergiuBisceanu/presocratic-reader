@@ -281,28 +281,38 @@ export function chapterSections(passages, evidence = new Map()) {
   return sections.filter(section => section.members.length);
 }
 
+const foldReference = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+  .replace(/ς/g,'σ').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
+
 export function supplementQuery(value) {
-  const parts = value.match(/^(?:(\d+)[\s.·-]*)?x[\s.·-]*(\d+)$/i);
+  const parts = value.match(/^(?:(\d+)[\s.·-]*)?x[\s.·-]*(\d+)(?:\s*·\s*(.+))?$/i);
   if (!parts) return null;
-  return {chapter:parts[1] ? Number(parts[1]) : null, section:'X', number:String(Number(parts[2]))};
+  const ref = {chapter:parts[1] ? Number(parts[1]) : null, section:'X', number:String(Number(parts[2]))};
+  // X numbers repeat across chapters. Keep the rest of a pasted card label.
+  if (parts[3]) ref.label = foldReference(parts[3]);
+  return ref;
 }
 
 // Both search surfaces accept a printed DK citation or a thinker's name.
 // Bare numbers are also common in book and line references. Treat those
 // as wording searches unless the reader supplies a name or the DK prefix.
 export function parseReference(query, authors=[], greekName=()=>null) {
-  const fold = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
-    .replace(/ς/g,'σ').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
-  let value = fold(query);
+  let value = foldReference(query);
   let explicit = /^dk\s*/.test(value);
   if (explicit) value = value.replace(/^dk\s*/,'');
   if (/^\p{L}/u.test(value)) {
-    let author, prefix='';
+    let author, speaker, prefix='';
     for (const a of authors) {
-      for (const name of [a.name,...(a.aliases||[]),greekName(a)].filter(Boolean)) {
-        const key=fold(name);
+      const names = [a.name,...(a.aliases||[]),greekName(a)].filter(Boolean).map(name=>[name]);
+      for (const person of Object.keys(a.contributors || {})) {
+        for (const name of [person,...(a.contributorAliases?.[person] || [])]) names.push([name,person]);
+      }
+      for (const [name,person] of names) {
+        const key=foldReference(name);
+        if (person && a.contributorAliases?.[person] && value===key && !explicit) return {chapter:a.dk,speaker:person};
         if (key.length>prefix.length && value.startsWith(key) && /^[\s,:·]/.test(value.slice(key.length))) {
           author=a;
+          speaker=person;
           prefix=key;
         }
       }
@@ -315,6 +325,12 @@ export function parseReference(query, authors=[], greekName=()=>null) {
       if (chapter && Number(chapter[1])!==author.dk) return null;
       if (chapter) tail=tail.slice(chapter[0].length);
       if (!tail) return null;
+      if (speaker) {
+        // The Sages share a chapter. A number identifies a saying only
+        // when its speaker agrees, and X is never a DK section.
+        const extra=!explicit && supplementQuery(/^\d+$/.test(tail) ? 'x'+tail : tail);
+        return extra && !extra.chapter ? {...extra,chapter:author.dk,speaker} : null;
+      }
       if (/^\d/.test(tail)) tail=(author.dk>=89?'s ':'b ')+tail;
       value=author.dk+' '+tail;
     }
@@ -340,7 +356,12 @@ export function parseReference(query, authors=[], greekName=()=>null) {
 
 export function matchesReference(base, ref) {
   if (!ref || base.originalEdition) return false;
-  if (ref.speaker && base.speaker !== ref.speaker) return false;
+  if (ref.speaker || ref.label) {
+    // The source register keeps the printed label instead of a speaker field.
+    const label=(base.reference || passageReference(base)).replace(/^X\d+ · /,'');
+    if (ref.speaker && (base.speaker || label.split(' · ')[0]) !== ref.speaker) return false;
+    if (ref.label && !foldReference(label).startsWith(ref.label)) return false;
+  }
   return [base.id, ...(base.aliases || [])].some(id => {
     const m = id.match(/^(\d+)-([BSX])-(\d+[a-z]?)$/i);
     if (!m || (ref.chapter != null && Number(m[1]) !== ref.chapter)) return false;

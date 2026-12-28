@@ -5,6 +5,18 @@ import {logeionUrl, lookupWord, formatAnalysis} from '../site/lsj.js';
 import {readingMarkup, readVocabulary, sourceLink, vocabulary, studyDay, nextReview, dueCards} from '../site/study.js';
 import {grammarHelp} from '../site/grammar.js';
 
+test('A saved Democritus B225 word and its neighbour follow the printed diaeresis', () => {
+  const form='λώ\u0308ιον', id='68-B-225';
+  const item={form,printed:form,contextBefore:'πολὺ ',contextAfter:'.',anchor:{id,index:4},review:{level:2,due:123}};
+  const neighbour={form:'πολὺ',printed:'πολὺ',contextBefore:'ὃ ',contextAfter:' '+form+'.',anchor:{id,index:3,after:form}};
+  const cards=[...readVocabulary(JSON.stringify([item,neighbour]),logeionUrl).values()];
+  assert.equal(cards[0].form,'λώϊον');
+  assert.equal(cards[0].printed,'λώϊον');
+  assert.deepEqual(cards[0].review,item.review);
+  assert.equal(cards[1].anchor.after,'λώϊον');
+  assert.equal(cards[1].contextAfter,' λώϊον.');
+});
+
 test('Study hints follow only the grammatical terms in the selection', () => {
   const help = grammarHelp(['masculine/neuter · genitive · singular','genitive · singular','present · participle · middle/passive']);
   assert.equal((help.match(/>Genitive ↗/g) || []).length,1);

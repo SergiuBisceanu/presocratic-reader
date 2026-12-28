@@ -30,7 +30,7 @@
 .poem-passage { border-top: 1px solid var(--rule); padding: 1.35rem 0; }
 .poem-passage h3 { margin: 0 0 .55rem; font-variant-numeric: tabular-nums; color: var(--accent); }
 .poem-passage h3 a { display: inline-block; }
-.poem-english, .poem-german, .poem-original { font-size: clamp(1.28rem, 2.4vw, 1.48rem); line-height: 1.52; overflow-wrap: break-word; }
+.poem-english, .poem-german, .poem-original { font-size: calc(clamp(1.28rem, 2.4vw, 1.48rem) * var(--reading-scale,1)); line-height: 1.52; overflow-wrap: break-word; }
 .poem-english p, .poem-german p, .poem-original p { margin: 0 0 .78em; }
 .poem-german, .credit-de { display: none; }
 .poem-controls:has(#poem-de:checked) ~ #poem-text :is(.poem-english, .credit-en) { display: none; }

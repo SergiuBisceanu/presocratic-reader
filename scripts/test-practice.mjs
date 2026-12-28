@@ -28,6 +28,17 @@ test('Latin input covers ordinary Greek letters without merging short and long v
   assert.equal(checkGap('λόγος.', 'λόγος'), 'different');
 });
 
+test('Transliteration distinguishes kappa + eta from chi and accepts rough rho', () => {
+  assert.equal(checkGap('dikh','δίκη'),'latin');
+  assert.equal(checkGap('dikē','δίκη'),'latin');
+  assert.equal(checkGap('dich','δίκη'),'different');
+  assert.equal(checkGap('khalkhn','χαλκῆν'),'latin');
+  assert.equal(checkGap('chalkēn','χαλκῆν'),'latin');
+  assert.equal(checkGap('rhei','ῥεῖ'),'latin');
+  assert.equal(checkGap('rei','ῥεῖ'),'latin');
+  assert.equal(checkGap('hrei','ῥεῖ'),'different');
+});
+
 test('Again moves only that occurrence behind the remaining cards', () => {
   const cards = Object.freeze([{form: 'λόγου'}, {form: 'λόγου'}, {form: 'θεοῦ'}]);
   const round = practiceRound(cards);

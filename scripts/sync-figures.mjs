@@ -54,7 +54,8 @@ for (const {topic, passage, title, caption, plates} of figures) {
     images.add(plate.file);
     const name = label + ' (' + year + '), ' + plate.page;
     const enlarge = 'Enlarge ' + title + ' · ' + name;
-    scans.push('<a class="figure-zoom" href="/' + src + '" title="' + e(enlarge) + '"><span class="visually-hidden">' + e(enlarge) + '. </span><img src="/' + src + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" alt="' + e(plate.alt) + '"></a>');
+    const ratio = width + ' / ' + height;
+    scans.push('<a class="figure-zoom" href="/' + src + '" title="' + e(enlarge) + '" style="--plate-ratio:' + ratio + '"><span class="visually-hidden">' + e(enlarge) + '. </span><img src="/' + src + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" alt="' + e(plate.alt) + '"></a>');
     links.push(sourceLink(plate, name));
     // Paired views may occupy a single printed page. List that edition once.
     if (!sources.has(plate.url)) sources.set(plate.url, {plate, credit, pages: []});

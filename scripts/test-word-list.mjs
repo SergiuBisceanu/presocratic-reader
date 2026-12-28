@@ -32,6 +32,18 @@ test('A repeated headword keeps the exact forms and occurrences, including suppl
   assert.equal(matchesWord(be[0],'θεός'),false);
 });
 
+test('Filtering prefers the printed form even when the query matches a lemma or just the accent differs', () => {
+  for (const [id,lemma,first,target,query] of [
+    ['21-B-2','πόλις','πόλεως','πόλις','ΠΟΛΙΣ'],
+    ['1-B-17','εἰμί','ἔασιν','εἰμι','εἰμι'],
+    ['2-B-5','ὡς','ὡς','ὣς','ὣς'.normalize('NFD')]
+  ]) {
+    const group = list(id).groups.find(row => row.headword === lemma);
+    assert.equal(quickStudy([group])[0].dataset.greekWord,first);
+    assert.equal(quickStudy([group],query)[0].dataset.greekWord,target);
+  }
+});
+
 test('Homonyms stay separate and an uncertain, stale or unmatched reading never donates a sense', () => {
   const forms = ['ἄπειρος','ἄπειρος','ἄπειρος','ἄπειρος'];
   const local = {tags:['adjective'],passages:{example:{

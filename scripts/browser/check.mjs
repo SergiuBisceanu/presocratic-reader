@@ -306,6 +306,11 @@ async function journeys() {
   await negative.click();
   await p.locator('#lsj-content[aria-busy=false]').waitFor();
   assert.match(await p.locator('#lsj-content .word-fit').innerText(),/οὐ.*adverb.*ἀλλὰ/s);
+  const keep=p.locator('#lsj-dialog [data-keep]');
+  await keep.click();
+  await p.locator('#lsj-dialog [data-keep][aria-pressed=true]').waitFor();
+  await keep.click();
+  await p.locator('#lsj-dialog [data-keep][aria-pressed=false]').waitFor();
   await p.keyboard.press('Escape');
   await negative.waitFor();
   await p.keyboard.press('Escape');
@@ -498,6 +503,7 @@ async function oneAndMany(){
   assert.ok(await home.locator('.thinker-list .thinker').count()>=53);
   await chapter.goto(base+'read/heraclitus/#22-B-46');
   await chapter.locator('[id="22-B-46"].target').waitFor();
+  assert.equal(await chapter.locator('.reading-location span').innerText(),'Heraclitus');
   await home.locator('[data-continue][href$="#22-B-46"]').waitFor();
   await chapter.locator('#edition-select').selectOption('original');
   await chapter.locator('[id="ogl-22-46"].target').waitFor();
@@ -720,6 +726,76 @@ async function greekLearning(){
 }
 
 
+async function continuousTexts() {
+  const ctx=await session(true,360);
+  const p=await ctx.newPage(), chapter=await ctx.newPage();
+  await chapter.goto(base+'read/parmenides/#28-B-8');
+  await chapter.locator('[id="28-B-8"].target').waitFor();
+  const width=selector=>p.locator(selector).first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+  await p.goto(base+'read/parmenides/poem/');
+  await p.locator('#poem-de').check();
+  await p.locator('#show-originals').check();
+  const greek=await width('.poem-original');
+  await p.locator('[data-action=larger]').click();
+  await p.locator('[data-action=theme]').click();
+  assert.ok(await width('.poem-original')>greek);
+  await chapter.locator('html[data-theme=paper]').waitFor();
+  assert.equal(await chapter.locator('#fragment-jump').inputValue(),'28-B-8');
+  await p.reload();
+  await p.locator('.poem-german').first().waitFor();
+  assert.ok(await p.locator('#show-originals').isChecked());
+  assert.ok(await width('.poem-original')>greek);
+  await p.goto(base+'read/empedocles/papyri/');
+  assert.equal(await p.locator('html').getAttribute('data-theme'),'paper');
+  const prior=await width('.papyrus-english');
+  await p.locator('[data-action=smaller]').click();
+  assert.ok(await width('.papyrus-english')<prior);
+  await p.locator('#view-en').check();
+  await p.reload();
+  assert.ok(await p.locator('#view-en').isChecked());
+  await p.goto(base+'read/empedocles/papyri/?show=original#cairo-i-1');
+  await p.locator('#cairo-i-1 .papyrus-greek').waitFor();
+  await p.goto(base+'read/empedocles/papyri/');
+  assert.ok(await p.locator('#view-en').isChecked(),'Word link replaced the chosen view');
+  await ctx.close();
+}
+
+async function linkedPosition(){
+  const ctx=await session(true,861), page=await ctx.newPage();
+  // Hold back the preceding diagrams until the requested card is in view.
+  let release;
+  const ready=new Promise(resolve=>{ release=resolve; });
+  await page.route('**/art/figures/*',async route=>{
+    await ready;
+    await route.fallback();
+  });
+  await page.goto(base+'read/the-pythagorean-school/#58-B-1a');
+  await page.locator('[id="58-B-1a"].target .original-text .greek-word').first().waitFor();
+  const top=()=>page.locator('.fragment.target').evaluate(el=>el.getBoundingClientRect().top);
+  const before=await top();
+  const images=page.locator('.fragments > article .figure-zoom img');
+  const reserved=await images.evaluateAll(nodes=>nodes.map(img=>[img.width,img.height]));
+  release();
+  assert.ok(reserved.length>=4 && reserved.every(([w,h])=>w>0 && h>0));
+  const loaded=await images.evaluateAll(async nodes=>Promise.all(nodes.map(async img=>{
+    img.loading='eager';
+    await img.decode();
+    return [img.width,img.height];
+  })));
+  assert.deepEqual(loaded,reserved);
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  });
+  assert.equal(await page.locator('#fragment-jump').inputValue(),'58-B-1a');
+  assert.ok(Math.abs((await top())-before)<2,'Diagrams moved the linked passage');
+  const name=page.locator('.reading-location span');
+  assert.equal(await name.innerText(),'Pythagorean Memoirs');
+  assert.ok(await name.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage['presocratic.last']).id),'58-B-1a');
+  await ctx.close();
+}
+
 async function anacharsis() {
   const ctx=await session(true,390);
   const p=await ctx.newPage();
@@ -742,6 +818,14 @@ async function anacharsis() {
   await jump.selectOption('10-X-75');
   await p.locator('[data-group="banquet"][open] [id="10-X-75"].target').waitFor();
   assert.equal(await jump.inputValue(),'10-X-75');
+  assert.equal(await p.locator('.reading-location span').innerText(),'Anacharsis');
+  assert.match(await p.locator('.reading-location').innerText(),/X75 · \d+ \/ 82/);
+  await p.goto(base);
+  const resume=p.locator('[data-continue][href$="#10-X-75"]');
+  await resume.waitFor();
+  assert.equal(await resume.locator('span').textContent(),'Anacharsis · X75');
+  await resume.click();
+  await p.locator('[id="10-X-75"].target').waitFor();
   await p.goto(base+'read/anaxarchus/');
   await jump.waitFor();
   await p.locator('.coverage-line a[href$="#10-X-33"]').click();
@@ -769,6 +853,8 @@ async function anacharsis() {
 }
 
 try {
+  await linkedPosition();
+  await continuousTexts();
   await anacharsis();
   await greekLearning();
   await oneAndMany();

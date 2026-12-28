@@ -221,7 +221,7 @@ def render():
 </aside>
 </main>
 {dictionary_dialog(SITE)}
-<footer class="site-footer"><nav aria-label="Reader resources"><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me">GitHub</a></span></footer>
+<footer class="site-footer"><nav aria-label="Reader resources"><a class="text-link" href="/catalogue/">Thinkers</a><a class="text-link" href="/sources/">Ancient sources</a><a class="text-link" href="/attribution/#mathematical-figures">Figures</a><a class="text-link" href="/attribution/">Texts &amp; licences</a><a class="text-link" href="/coverage/">Corpus coverage</a></nav><span class="site-credit">Site by Sergiu Alexandru Bîsceanu · <a class="text-link" href="https://github.com/SergiuBisceanu" rel="me">GitHub</a></span></footer>
 </body>
 </html>
 '''

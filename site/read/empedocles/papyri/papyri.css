@@ -25,7 +25,7 @@
 .papyrus-lines { margin: .35rem 0; padding: 0; list-style: none; }
 .papyrus-line { display: grid; grid-template-columns: 2.4rem minmax(0,1fr) minmax(0,1fr); gap: .2rem clamp(.8rem,2vw,2rem); align-items: baseline; padding-block: .48rem; }
 .verse-number { text-align: end; font: .76rem/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
-.papyrus-greek, .papyrus-english { min-width: 0; font: clamp(1.13rem,1.9vw,1.36rem)/1.52 var(--serif); overflow-wrap: anywhere; }
+.papyrus-greek, .papyrus-english { min-width: 0; font: calc(clamp(1.13rem,1.9vw,1.36rem) * var(--reading-scale,1))/1.52 var(--serif); overflow-wrap: anywhere; }
 .papyrus-greek { font-family: Cardo, Georgia, serif; }
 .papyrus-page main :is(h2,h3,li,details):target { scroll-margin-block-start: 1.25rem; }
 .papyrus-line:target { background: var(--hover); border-radius: .2rem; }

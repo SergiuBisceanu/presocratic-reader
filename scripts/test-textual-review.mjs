@@ -10,6 +10,25 @@ function data(name) {
 
 const digest = text => createHash('sha256').update(text, 'utf8').digest('hex');
 
+test('Printed diacritics, gaps and the omitted middle term match the cited witnesses', () => {
+  const {fragments}=data('corpus');
+  const byId=id=>fragments.find(f=>f.id===id);
+  const diels=id=>byId(id).translations.find(o=>o.language==='de'&&o.id.includes('hermann-diels')).reading.fallbackTranslation.text;
+  assert.match(byId('68-B-225').greek,/πολὺ λώϊον\.$/u);
+  assert.match(diels('31-B-71'),/entstanden sind, \. \. \.$/);
+  assert.match(diels('31-B-75'),/Schwammigkeit erhalten haben \. \. \.$/);
+  assert.match(byId('64-B-5').greek,/ἰδέαν .*οὔτε δίαιταν οὔτε νόησιν/u);
+  assert.match(diels('64-B-5'),/Gestalt .*Lebensart .*Geisteskraft/);
+  const notes=byId('64-B-5').translations.filter(o=>o.reading.editionScopeNote);
+  assert.deepEqual(notes.map(o=>o.language).sort(),['en','fr']);
+  for(const o of notes) assert.match(o.reading.editionScopeNote,/δίαιταν .*between appearance and intelligence/u);
+  for(const [id,translator] of [['64-B-5','John Burnet'],['68-B-225','Thomas Stanley']]){
+    const printed=byId(id).translations.find(o=>o.reading.translator===translator).reading;
+    assert.ok(printed.editionScopeNote.includes('Based on '+translator+'’s translation (AI-assisted correction)'));
+    assert.doesNotMatch(printed.english,/AI-assisted/);
+  }
+});
+
 test('The Sages have individual reading links without changing the DK inventory', () => {
   const {fragments} = data('corpus');
   const {contributors} = data('catalogue').entries.find(a => a.dk === 10);
