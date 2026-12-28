@@ -12,7 +12,7 @@ Search six languages by wording, find an English paraphrase, compare editions or
 
 ## Studying Greek
 
-The [Greek concordance](https://sergiubisceanu.github.io/presocratic-reader/concordance/) searches possible dictionary analyses by default. Choose **In context** to filter by the AI reading for each occurrence. A case or tense filter counts a reading only when the note identifies that feature. Follow the word number to locate a particular occurrence. The contextual index covers the Greek in the reading collection, excluding supplied or disputed text.
+The [Greek concordance](https://sergiubisceanu.github.io/presocratic-reader/concordance/) searches possible dictionary analyses by default. Choose **In context** to filter by the reading for each occurrence. A case or tense filter counts a reading only when the note identifies that feature. Follow the word number to locate a particular occurrence. The contextual index covers the Greek in the reading collection, excluding supplied or disputed text.
 
 Greek word lookups run locally. In the dictionary and the Greek concordance, choose a headword under **Logeion** to compare dictionaries or the selected form under **Morpho** to check its grammar. These links open the University of Chicago’s site in a new tab. Select a word in a Latin passage to send its printed form to either service.
 
@@ -24,7 +24,7 @@ Choose **Practice** from a selection or the saved list. Recall the headword and 
 
 Saved words return for review after 1, 3, 7, 14, 30, 60 and 120 days. A miss resets that word. **Review due** includes new words and scheduled reviews. **Practice** is always available. **Export to Anki** downloads a tab-separated text file of eligible readings for import as Basic notes. It omits damaged text and readings without a specific, unambiguous parse and note.
 
-**In context** explains one occurrence. Follow underlined Greek to inspect a related word, then use the back arrow to return. **Uncertain text** explains why a damaged or disputed sequence cannot be parsed securely. These notes are AI-generated. Practice skips unresolved sequences. Free searches retain the dictionary order.
+**In context** explains one occurrence. Follow underlined Greek to inspect a related word, then use the back arrow to return. **Uncertain text** explains why a damaged or disputed sequence cannot be parsed securely. Practice skips unresolved sequences. Free searches retain the dictionary order.
 
 ## Sources and illustrations
 
@@ -55,7 +55,7 @@ node --test scripts/test-context.mjs
 
 The builder checks three analyses against local Morpheus forms. A [second pass](scripts/review-greek.mjs) tests the same models with selected elisions expanded before vowels, acute accents in place of graves and subscript iota on two forms of the article. The lookup and the text retain the printed form. Each pass uses the same word positions. The [syntax rules](scripts/greek-syntax.mjs) use agreement, government and nearby words. Some relations require two matching attachments, some all three. Unstable suggestions may lose the explanation or be withheld entirely. Neuter endings can leave both nominative and accusative open. Models share training material and can make the same mistake.
 
-The [AI notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate. When one explanation covers a construction, give its consecutive words the same explanation and their own individual parses. The dictionary links these words under **Read together** for groups of two to six. Keep separate explanations across gaps and sentence boundaries. Check spelling, local syntax and the parallel translations before choosing a reading. Record material alternatives in the note when the evidence is inconclusive.
+The [grammar notes](scripts/greek-notes.json) take priority and are keyed by passage, zero-based position and exact spelling. Recheck adjacent words and agreement when editing a passage. Keep variant editions separate. When one explanation covers a construction, give its consecutive words the same explanation and their own individual parses. The dictionary links these words under **Read together** for groups of two to six. Keep separate explanations across gaps and sentence boundaries. Check spelling, local syntax and the parallel translations before choosing a reading. Record material alternatives in the note when the evidence is inconclusive.
 
 [Textual cautions](scripts/greek-cautions.json) use the same positions and spelling. Reserve these for disputed readings or damaged sequences without a secure parse. A caution and an analysis cannot share a position. The reader shows the caution and Practice omits it.
 
