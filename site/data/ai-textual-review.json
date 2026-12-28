@@ -12691,7 +12691,7 @@
           }
         ]
       },
-      "originalSha256": "450bbad36b9c6ba577119d7f788d1c4e44f95df7338ff0958f7579b7d4d8f990",
+      "originalSha256": "8b4a4cb5a0cc037b4289bef04ac1608ee85051b1add15c3c7e9e72104464994e",
       "translationSha256": "5d0fccc9efb40b030436228ab911e99a1beb02ba5c8a24157b9ab0f5f7a02013",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-225#68-B-225",
       "checks": [
@@ -12703,7 +12703,7 @@
       "lineReview": [
         {
           "start": 0,
-          "incipit": "ἀληθομυθέειν χρεών, ὃ πολὺ λώ̈ιον.",
+          "incipit": "ἀληθομυθέειν χρεών, ὃ πολὺ λώϊον.",
           "finding": "The final comparison gives the advantage of telling the truth, as in Diels’s viel vorteilhafter. The duty is unconditional."
         }
       ]

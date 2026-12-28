@@ -60,8 +60,22 @@ export function sourceLink(source,card) {
 // router. A saved occurrence may be many screens below the poem heading.
 function restoreStandaloneWord(main, tools) {
   const {hash, searchParams} = new URL(location.href);
-  if (searchParams.get('show') !== 'original') return;
   const poem = main.querySelector('#show-originals');
+  // An explicit choice survives a return visit. A link from Saved words
+  // can show the Greek for this visit without changing that preference.
+  const controls = main.querySelector('.poem-controls,.text-view');
+  for (const input of controls.querySelectorAll('input')) {
+    const key = 'presocratic.' + (input.name || input.id);
+    try {
+      const selected = localStorage.getItem(key);
+      if (selected === input.id) input.checked = true;
+      if (input.type === 'checkbox' && selected === 'off') input.checked = false;
+    } catch {}
+    input.addEventListener('change', () => {
+      try { localStorage.setItem(key, input.checked ? input.id : 'off'); } catch {}
+    });
+  }
+  if (searchParams.get('show') !== 'original') return;
   if (poem) poem.checked = true;
   else if (main.querySelector('#view-en:checked')) main.querySelector('#view-both').checked = true;
   const number = searchParams.get('word'), form = searchParams.get('match');
@@ -128,6 +142,15 @@ export function readVocabulary(json, logeionUrl) {
   const records = new Map();
   try {
     for (const item of JSON.parse(json)) {
+      // Earlier cards for Democritus B225 put the diaeresis on omega.
+      // The form is also a neighbour in the preceding word's anchor.
+      if (item?.anchor?.id === '68-B-225') {
+        for (const [object,fields] of [[item,['form','printed','contextAfter']],[item.anchor,['after']]]) {
+          for (const key of fields) if (typeof object[key] === 'string') {
+            object[key] = object[key].replace('λώ\u0308ιον','λώϊον');
+          }
+        }
+      }
       if (typeof item?.form !== 'string' || !logeionUrl(item.form, true)) continue;
       if (!['printed','contextBefore','contextAfter'].every(k => typeof item[k] === 'string')) continue;
       records.set(wordKey(item), item);
@@ -464,6 +487,22 @@ export function bindStudy(tools) {
   }
   syncSaved();
   setup();
+  // Compare renders a second copy of the Greek outside the reader. A saved
+  // word or a selection must point back to the same occurrence in the chapter.
+  function matchingOriginal(button) {
+    const anchor=positionOf(button);
+    if (!anchor) return;
+    const card=document.getElementById(anchor.id);
+    const scope=card && main.contains(card) && card.querySelector('.parallel-text > .original-text');
+    if (!scope) return;
+    if (!scope.querySelector(word)) tools.enhance(scope);
+    const replacement=scope.querySelectorAll(word)[anchor.index];
+    const at=replacement && positionOf(replacement);
+    if (at && at.id===anchor.id && at.count===anchor.count &&
+        at.before===anchor.before && at.after===anchor.after &&
+        replacement.dataset.greekWord.normalize('NFC')===button.dataset.greekWord.normalize('NFC') &&
+        uncertainForm(button)===uncertainForm(replacement)) return replacement;
+  }
   // Readers can select the printed Greek before the chapter download
   // finishes. The interactive chapter replaces those buttons. A translation
   // change can do the same for just one fragment. Restore by occurrence,
@@ -473,18 +512,8 @@ export function bindStudy(tools) {
     const next=[];
     for (const button of previous) {
       if (main.contains(button)) { next.push(button); continue; }
-      const anchor=positionOf(button);
-      if (!anchor || button.closest('.witness-text')) return stop();
-      const card=document.getElementById(anchor.id);
-      const scope=card && main.contains(card) && card.querySelector('.parallel-text > .original-text');
-      if (!scope) return stop();
-      if (!scope.querySelector(word)) tools.enhance(scope);
-      const replacement=scope.querySelectorAll(word)[anchor.index];
-      const at=replacement && positionOf(replacement);
-      if (!at || at.id!==anchor.id || at.count!==anchor.count ||
-          at.before!==anchor.before || at.after!==anchor.after ||
-          replacement.dataset.greekWord.normalize('NFC')!==button.dataset.greekWord.normalize('NFC') ||
-          uncertainForm(button)!==uncertainForm(replacement)) return stop();
+      const replacement=matchingOriginal(button);
+      if (!replacement) return stop();
       next.push(replacement);
     }
     if (next.length>limit) return stop();
@@ -554,11 +583,14 @@ export function bindStudy(tools) {
     updateTray();
     return true;
   }
-  function dictionaryActions(nav, button) {
+  function dictionaryActions(nav, origin) {
     updateDictionary = null;
     nav.querySelector('.study-dictionary')?.remove();
     nav.querySelector('.word-excerpt')?.remove();
-    if (!button?.matches(word) || !main.contains(button)) return;
+    if (!origin?.matches(word)) return;
+    const comparison = origin.closest('.comparison-original')?.closest('dialog');
+    const button = comparison ? matchingOriginal(origin) : origin;
+    if (!button || !main.contains(button)) return;
     const controls = document.createElement('div');
     controls.className = 'study-dictionary';
     controls.innerHTML = '<button type="button" data-add>Select more words</button><button type="button" data-keep></button>';
@@ -583,9 +615,15 @@ export function bindStudy(tools) {
     keep.onclick = () => saved.set(item, keep.getAttribute('aria-pressed') !== 'true');
     controls.querySelector('[data-add]').onclick = () => {
       dialog.close();
+      if (comparison) {
+        comparison.close();
+        // The reader can be in translation-only view behind Compare.
+        if (!active) main.querySelector('[data-study-toggle]')?.click();
+        button.scrollIntoView({block:'center',behavior:'instant'});
+      }
       button.focus({preventScroll:true});
-      begin(button);
-      pick(button);
+      if (!active) begin(button);
+      if (!chosen.has(button)) pick(button);
     };
   }
   function open(practice) {

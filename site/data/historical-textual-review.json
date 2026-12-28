@@ -22905,7 +22905,7 @@
           "edition": "de-hermann-diels-31-b-71",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/249/mode/1up",
-          "translationSha256": "b1f7750a6e7f3a60581ddf564f5d6c499193c58a7d31439ad28fb600249f5927"
+          "translationSha256": "3a4f9fd202229cf811fbcd594d2dbb5ce9454666aaaac36e3be4ff3848f2c0e9"
         },
         {
           "edition": "en-a94196bb78d09",
@@ -23245,7 +23245,7 @@
           "edition": "de-hermann-diels-31-b-75",
           "language": "de",
           "source": "https://archive.org/details/diefragmentederv12diel/page/250/mode/1up",
-          "translationSha256": "595bbaf49c50e4a73971d5e28d6d3c72bd9cd0c85518e8aeb181a2944cfdbde2"
+          "translationSha256": "141224b81e5502a137a2d343875fa906d35236d063b0a84b641cf2a29d749faf"
         },
         {
           "edition": "en-75a677f221b58",
@@ -40636,7 +40636,7 @@
       "passage": "68-B-225",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/#68-B-225",
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:225/",
-      "originalSha256": "450bbad36b9c6ba577119d7f788d1c4e44f95df7338ff0958f7579b7d4d8f990",
+      "originalSha256": "8b4a4cb5a0cc037b4289bef04ac1608ee85051b1add15c3c7e9e72104464994e",
       "finding": "The Greek relative ὃ calls truth-telling itself better. Stanley’s “where it is best” introduces a conditional sense absent from Diels.",
       "witnesses": [
         {
@@ -40662,7 +40662,7 @@
           "lineReview": [
             {
               "start": 0,
-              "incipit": "ἀληθομυθέειν χρεών, ὃ πολὺ λώ̈ιον.",
+              "incipit": "ἀληθομυθέειν χρεών, ὃ πολὺ λώϊον.",
               "finding": "Stanley’s “where it is best” introduces a condition. The Greek relative ὃ refers back to telling the truth and calls that action much better."
             }
           ],

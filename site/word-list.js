@@ -60,9 +60,15 @@ export function quickStudy(groups, query = '') {
 // when the same lemma appeared in a different case earlier in the text.
 function preferredUse(group, query) {
   const text = foldGreek(query);
-  if (!text || text === foldGreek(group.headword)) return 0;
-  const exact = group.uses.findIndex(use => foldGreek(use.word) === text);
+  if (!text) return 0;
+  // A printed form can itself be the lemma (πόλις after πόλεως), or
+  // differ from an earlier use only in accent (ὡς and ὣς).
+  const printed = query.trim().normalize('NFC');
+  const exact = group.uses.findIndex(use => use.word === printed);
   if (exact >= 0) return exact;
+  const folded = group.uses.findIndex(use => foldGreek(use.word) === text);
+  if (folded >= 0) return folded;
+  if (text === foldGreek(group.headword)) return 0;
   return Math.max(0,group.uses.findIndex(use => foldGreek(use.word).includes(text)));
 }
 

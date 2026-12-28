@@ -39,10 +39,24 @@ export function checkGap(input, form) {
   const word = letters(target);
   if (letters(typed) === word) return 'marks';
   if (![...word].every(letter => roman.has(letter))) return 'different';
-  const latin = [...word].map(letter => roman.get(letter)).join('');
   const keys = typed.normalize('NFC').replace(/'$/,'').replace(/ē/g,'h').replace(/ō/g,'w')
-    .replace(/kh/g,'ch').replace(/y/g,'u');
-  if (keys === latin || (target.includes('\u0314') && keys === 'h'+latin)) return 'latin';
+    .replace(/y/g,'u');
+  // Read kh as an alternative to ch only at a chi. In δίκη the same
+  // keys stand for two separate letters, kappa and eta.
+  function matches(input) {
+    let at = 0;
+    for (const letter of word) {
+      const key = roman.get(letter);
+      if (!input.startsWith(key,at) && !(letter === 'χ' && input.startsWith('kh',at))) return false;
+      at += key.length;
+    }
+    return at === input.length;
+  }
+  if (matches(keys)) return 'latin';
+  if (target.includes('\u0314')) {
+    const aspirate = word.startsWith('ρ') ? keys.replace(/^rh/,'r') : keys.replace(/^h/,'');
+    if (matches(aspirate)) return 'latin';
+  }
   return 'different';
 }
 

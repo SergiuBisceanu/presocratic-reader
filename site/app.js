@@ -95,17 +95,24 @@ if((state.prefs.typographyVersion||0)<3){if([18,20,23].includes(state.prefs.size
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyPreferences());
 
 function savePrefs(){writeStore('preferences',state.prefs)}
+function syncAppearance(){
+ const prefs=readStore('preferences',{});
+ const theme=['night','paper'].includes(prefs.theme)?prefs.theme:null;
+ const size=Number.isFinite(prefs.size)?Math.min(32,Math.max(17,prefs.size)):22;
+ if(theme===state.prefs.theme&&size===state.prefs.size)return;
+ state.prefs.theme=theme;
+ state.prefs.size=size;
+ if(state.currentId)preserveReadingLayout(applyPreferences);
+ else applyPreferences();
+}
+window.addEventListener('storage',event=>{
+ if(event.key==='presocratic.preferences'||event.key===null)syncAppearance();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)syncAppearance()});
 function applyPreferences(){
- const theme = window.applyReaderTheme(state.prefs.theme);
+ window.applyReaderTheme(state.prefs.theme);
  document.documentElement.style.setProperty('--text-size', Math.min(32, Math.max(17, state.prefs.size || 22)) + 'px');
  document.body.classList.toggle('focus-mode', !!state.prefs.focus && !!state.currentAuthor);
- const toggle = $('.masthead [data-action=theme]');
- if (toggle) {
-   toggle.setAttribute('aria-label', theme === 'night' ? 'Switch to light theme' : 'Switch to dark theme');
-   toggle.innerHTML = theme === 'night'
-     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>'
-     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z"/></svg>';
- }
 }
 function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('visible');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('visible'),2500)}
 const threadPage=document.body.classList.contains('thread-page');
@@ -277,8 +284,8 @@ function bindCatalogue(){
    }
    resume.href=routeFor(author,last.id,last.translation);
    title.textContent='Continue reading';
-   const ref=last.id.match(/^\d+-B-(\w+)$/);
-   byline.textContent=author.name+(ref?' · B '+ref[1]:'');
+   const speaker=Object.hasOwn(author.contributors||{},last.speaker)?last.speaker:author.name;
+   byline.textContent=[speaker,shortReference(last.id)].filter(Boolean).join(' · ');
    title.after(byline);
   }
   showLast();
@@ -764,6 +771,28 @@ function voiceName(f){
 function jumpLabel(f){
  return threadPage?voiceName(f)+' · '+passageReference(f):passageReference(f);
 }
+// A supplement's full title belongs in the list. Keep the speaker and
+// reference visible even on a narrow phone, far below the chapter title.
+function shortReference(id){
+ const parts=id.match(/^\d+-([BSX])-([\da-z-]+)$/i);
+ if(!parts)return id.startsWith('ogl-')?'Diels 1922 · '+id.split('-').slice(2).join('-'):'';
+ const [,section,number]=parts;
+ if(section==='X')return 'X'+number;
+ if(section==='S')return '§ '+number;
+ return id==='31-B-77'||id==='31-B-78'?'B 77–78':'B '+number;
+}
+function showLocation(f,index,total){
+ const label=$('.reading-location');
+ if(!label||label.dataset.current===f.id)return;
+ label.dataset.current=f.id;
+ const name=f.speaker||voiceName(f);
+ const reference=f.threadVoice?'':f.supplement||f.originalEdition?shortReference(f.id):passageReference(f);
+ const heading=document.createElement('span');
+ heading.textContent=name;
+ label.replaceChildren(heading, [reference,(index+1)+' / '+total].filter(Boolean).join(' · '));
+ const jump=$('#fragment-jump');
+ jump.setAttribute('aria-description',name+' · '+(index+1)+' of '+total);
+}
 function modeControl(){
  if(threadPage)return `<button class="icon mobile-contents" data-action="chronology" aria-label="Contents in chronological order" title="Chronological contents" aria-haspopup="dialog" aria-controls="info-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg><span>Contents</span></button>`;
  return `<button class="icon mobile-contents" data-action="contents" aria-label="Open contents" aria-haspopup="dialog" aria-controls="contents-dialog">${icons.menu}</button>`;
@@ -866,7 +895,9 @@ function observeFragments(){
 }
 function setReadingPosition(id,remember=true){
  const f=state.byId.get(id);if(!f||!state.currentAuthor)return;const i=state.currentFragments.findIndex(x=>x.id===id),n=state.currentFragments.length;if(i<0||!n)return;
- state.currentId=id;const bar=$('.progress span');if(bar)bar.style.width=((i+1)/n*100)+'%';const label=$('.reading-location');if(label)label.textContent=(threadPage?voiceName(f):passageReference(f))+' · '+(i+1)+' / '+n;
+ state.currentId=id;
+ const bar=$('.progress span');if(bar)bar.style.width=((i+1)/n*100)+'%';
+ showLocation(f,i,n);
  if(state.thread?.length){
   const entry=$('[data-thread-entry]');
   if(entry){
@@ -891,7 +922,7 @@ function setReadingPosition(id,remember=true){
  }
  if(threadPage)return;
  if (state.lastSavedId !== id || state.lastSavedEdition !== translation) {
-  writeStore('last',{chapter:chapter.dk, id, translation});
+  writeStore('last',{chapter:chapter.dk, id, translation, speaker:f.speaker});
   state.lastSavedId = id;
   state.lastSavedEdition = translation;
  }
