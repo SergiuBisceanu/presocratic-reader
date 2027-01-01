@@ -36,6 +36,13 @@
   .lsj-word-nav .study-dictionary button { border: 0; color: var(--accent); background: transparent; padding: 3px 6px; min-height: 34px; }
   dialog.study-dialog { width: min(94vw,660px); max-height: min(88dvh,880px); border-radius: 10px; overflow: hidden; }
   dialog.study-dialog[open] { display: flex; flex-direction: column; }
+  .study-dialog:has(.study-filter:not([hidden])) { height: min(88dvh,880px); }
+  .study-filter {
+    flex: none; min-width: 0; margin: 12px 24px 2px; padding: 8px 11px;
+    background: var(--paper); color: var(--ink); border: 1px solid var(--rule);
+    border-radius: 6px; font: 16px/1.5 var(--sans);
+  }
+  .study-filter::placeholder { color: var(--muted); opacity: 1; }
   .study-header, .study-intro, .study-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .study-header { padding: 11px 14px 11px 24px; border-bottom: 1px solid var(--rule); }
   .study-header h2 { margin: 0; font: 500 28px/1.12 var(--serif); letter-spacing: -.025em; }
@@ -66,6 +73,7 @@
   .study-tray span { padding: 0 5px; }
   .study-tray button:not([data-stop]) { padding-inline: 9px; }
   .study-header, .study-intro, .study-list > li { padding-inline: 15px; }
+  .study-filter { margin-inline: 15px; }
   dialog.study-dialog { max-height: calc(100dvh - 24px); }
   .study-header h2 { font-size: 24px; }
 }

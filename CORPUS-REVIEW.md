@@ -20,6 +20,14 @@ The [historical register](site/data/historical-textual-review.json) and [AI regi
 
 Eight AI readings changed in the main corpus. Nine historical readings received transcription, punctuation or quotation-boundary repairs. Of 136 new or revised edition notes, 16 offer a separately attributed, AI-assisted correction. The printed wording remains available. The six default changes below apply when the reader has no saved choice or direct link to another edition.
 
+### Additional edition notes
+
+Twelve further notes preserve the historical wording. They make comparisons available beside the edition concerned and in downloaded citations.
+
+- **Heraclitus B53.** [Fairbanks, fragment 44](https://www.gutenberg.org/cache/epub/78670/pg78670-images.html#Page_35), Diels and Tannery each use one verb for both pairs. Heraclitus moves from showing (ἄδειξε) to making (ἐποίησε).
+- **Empedocles B60.** [Fairbanks, line 261](https://www.gutenberg.org/cache/epub/78670/pg78670-images.html#Page_191) gives the creatures undivided hoofs. Burnet, Leonard and Diels read ἀκριτόχειρα as referring to countless hands. The note records the disagreement.
+- **Democritus.** Seven notes compare Lévesque’s French with the Greek and Diels at B79, B83, B85, B86, B92, B94 and B99. In B94 Lévesque illustrates the value of a timely favour by imagining that it saves someone’s honour or life. At B104 the note on Bridgman explains the reference to speaking in earnest (σπουδαιόμυθος).
+
 ### The original and the extent of the quotation
 
 - **Democritus B225.** In [Diels, vol. II, p. 106](https://archive.org/details/diefragmentederv02dieluoft/page/106/mode/1up), λώϊον has the acute on omega and the diaeresis on iota. The digital text had both on omega. The note beside [Stanley](https://archive.org/details/b30450494/page/n510/mode/1up) gives a separate rendering in which ὃ refers to the act of telling the truth.

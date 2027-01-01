@@ -39,6 +39,23 @@ test('Transliteration distinguishes kappa + eta from chi and accepts rough rho',
   assert.equal(checkGap('hrei','ῥεῖ'),'different');
 });
 
+test('Printed iota subscripts accept an adscript in Greek or Latin and flag omissions', () => {
+  assert.equal(checkGap('τῷ','τῷ'),'exact');
+  assert.equal(checkGap('ΤΩΙ','τῷ'),'marks');
+  assert.equal(checkGap('τῶ','τῷ'),'iota');
+  assert.equal(checkGap('τῷ','τῶ'),'iota');
+  assert.equal(checkGap('tōi','τῷ'),'latin');
+  assert.equal(checkGap('twi','τῷ'),'latin');
+  assert.equal(checkGap('tō','τῷ'),'iota');
+  assert.equal(checkGap('toi','τῷ'),'different');
+  assert.equal(checkGap('tēi','τῇ'),'latin');
+  assert.equal(checkGap('hēi','ᾗ'),'latin');
+  assert.equal(checkGap('agorai','ἀγορᾷ'),'latin');
+  assert.equal(checkGap('apothnēiskei','ἀποθνῄσκει'),'latin');
+  assert.equal(checkGap('apothnēskei','ἀποθνῄσκει'),'iota');
+  assert.equal(checkGap('tōi','τῶ'),'different');
+});
+
 test('Again moves only that occurrence behind the remaining cards', () => {
   const cards = Object.freeze([{form: 'λόγου'}, {form: 'λόγου'}, {form: 'θεοῦ'}]);
   const round = practiceRound(cards);

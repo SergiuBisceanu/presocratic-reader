@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {createResearchIndex, grammarOptions, repeatedPhrases, searchResearch, suggestLemmas, tokenizeGreek} from '../site/research-core.js';
-import {catalogueUrl, greekPassageCounts, researchExcerpt} from '../site/research.js';
+import {catalogueUrl, greekPassageCounts, occurrenceLinks, researchExcerpt} from '../site/research.js';
 import {meaningCredit, usableMeaningQuery} from '../site/meaning-core.js';
 import {greekSearchLink, meaningLink, meaningResults} from '../site/meaning.js';
 
@@ -54,6 +54,41 @@ test('word and phrase searches preserve restorations and stop at omissions or ch
   for(const query of ['καὶ […] τὸ','τὸ. δίκαιον']){
     assert.ok(searchResearch(example,{mode:'phrase',query}).error);
     assert.ok(repeatedPhrases(example,{query}).error);
+  }
+});
+
+test('Exact inflections take precedence over unrelated accent-insensitive headwords',()=>{
+  const search=query=>searchResearch(index,{query,chapter:22});
+  const lemmas=query=>search(query).queryCandidates.map(l=>l.lemma);
+  for(const query of ['ἕν','ἓν','ἝΝ','ἕν'.normalize('NFD')]){
+    assert.ok(lemmas(query).includes('εἷς'));
+    assert.ok(!lemmas(query).includes('ἐν'));
+    assert.ok(search(query).results.some(hit=>hit.id==='22-B-50'&&hit.matches.some(m=>m.form==='ἓν')));
+  }
+  assert.deepEqual(lemmas('ἐν'),['ἐν']);
+  assert.deepEqual(lemmas('τὰ'),['ὁ']);
+  assert.deepEqual(lemmas('εἰσι'),['εἰμί']);
+  assert.ok(lemmas('εν').includes('εἷς')&&lemmas('εν').includes('ἐν'));
+});
+
+test('Each repeated word and phrase opens its own position in the original text',()=>{
+  for (const [mode,query] of [['lemma','λόγος'],['surface','καί'],['phrase','καὶ τὸ']]) {
+    const hits=searchResearch(index,{mode,query,chapter:82}).results.filter(hit=>hit.occurrences>1);
+    assert.ok(hits.length,mode);
+    for (const hit of hits) {
+      const links=[...occurrenceLinks(hit,base+'research.js').matchAll(/href="([^"]+)"[^>]*>.*?<mark>(.*?)<\/mark>/gsu)];
+      assert.equal(links.length,hit.matches.length);
+      for (const [i,[,url,text]] of links.entries()) {
+        const href=new URL(url.replaceAll('&amp;','&')), match=hit.matches[i];
+        assert.equal(href.pathname, '/presocratic-reader/read/gorgias/');
+        assert.equal(href.hash,'#'+hit.id);
+        assert.equal(href.searchParams.get('show'),'original');
+        assert.equal(href.searchParams.get('word'),[match.position,match.last].filter(Boolean).join('-'));
+        assert.equal(href.searchParams.get('match'),match.first||match.form);
+        assert.equal(href.searchParams.has('translation'),false);
+        assert.equal(text,hit.text.slice(match.start,match.end));
+      }
+    }
   }
 });
 

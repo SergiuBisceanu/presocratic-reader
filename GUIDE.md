@@ -10,7 +10,13 @@ Read the early Greek philosophers in Diels–Kranz order. Choose an edition besi
 
 Search six languages by wording, find an English paraphrase, compare editions or select a Greek word for its LSJ entry. Search ranks whole words first. Use quotes for whole words only, or enter a range such as **Heraclitus B50–B52**. The ancient-source directory links each passage to the work that preserves it.
 
+In longer readings such as [Gorgias on the power of speech](https://sergiubisceanu.github.io/presocratic-reader/read/gorgias/?paragraph=8#82-B-11), corresponding paragraphs start together on wide screens. On phones each translation follows its original. Use **Reading tools** to jump to a paragraph or copy its link. **Continue reading** remembers the paragraph. These numbers refer to the displayed divisions in this reader. Excerpts and editions that combine sections retain their own layout.
+
+**Saved fragments** keeps the edition you bookmark in this browser. Search the originals, saved translations, credits or references. **Download texts & citations** saves the matching passages in a plain text file with their credits and links.
+
 ## Studying Greek
+
+In the concordance, choose a match count to open individual occurrences of a word or phrase. Greek accents and breathings help distinguish forms such as ἕν and ἐν. In **Saved words**, filter by headword, sense, grammar or source to narrow practice, due reviews and Anki export.
 
 The [Greek concordance](https://sergiubisceanu.github.io/presocratic-reader/concordance/) searches possible dictionary analyses by default. Choose **In context** to filter by the reading for each occurrence. A case or tense filter counts a reading only when the note identifies that feature. Follow the word number to locate a particular occurrence. The contextual index covers the Greek in the reading collection, excluding supplied or disputed text.
 

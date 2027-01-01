@@ -440,6 +440,16 @@ async function journeys() {
       && range.toString()==='foremost among the foremost';
   });
   assert.ok(visible,'A match in a long speech should open at the highlighted words');
+  await p.goto(base+'concordance/?mode=surface&chapter=82&q='+encodeURIComponent('καί'));
+  const speech=p.locator('.research-hit').filter({has:p.locator('.research-ref[href$="#82-B-11"]')});
+  await speech.locator('.research-toggle').click();
+  const occurrences=speech.locator('.research-positions a');
+  assert.ok(await occurrences.count()>10);
+  const position=Number(new URL(await occurrences.last().getAttribute('href')).searchParams.get('word'));
+  await occurrences.last().click();
+  const finalOccurrence=p.locator('[id="82-B-11"] .parallel-text .matched-word');
+  await finalOccurrence.waitFor();
+  assert.ok(await finalOccurrence.evaluate((el,i)=>el===el.closest('.original-text').querySelectorAll('[data-greek-word]')[i-1],position));
   await p.goto(base+'concordance/?context=1&chapter=22&q='+encodeURIComponent('λόγος'));
   const firstHit=p.locator('.research-hit').first();
   await firstHit.locator('.occurrence-notes').waitFor();
@@ -701,6 +711,10 @@ async function greekLearning(){
   await p.keyboard.press('Escape');
   await p.goto(base);
   await q('[data-vocabulary]').click();
+  await q('.study-filter').fill('θεος');
+  assert.equal(await q('.study-list > li').count(),1);
+  assert.equal(await q('[data-due]').count(),0);
+  await q('.study-filter').fill('');
   await q('[data-due]').click();
   assert.equal(await q('.practice-prompt mark').innerText(),'σχίζεται');
   await q('[data-practice=reveal]').click();
@@ -852,7 +866,102 @@ async function anacharsis() {
   await ctx.close();
 }
 
+async function pairedReadings(width){
+  const ctx=await session(true,width), p=await ctx.newPage();
+  const tap=async selector=>{
+    const r=await p.locator(selector).first().boundingBox();
+    await p.mouse.click(r.x+r.width/2,r.y+r.height/2);
+  };
+  const card=p.locator('[id="82-B-11"]');
+  const checkPlace=async n=>{
+    await card.locator('[data-pairs="21"]').waitFor();
+    await p.waitForFunction(()=>document.querySelector('[data-pairs="21"] .greek-word') && document.fonts.status==='loaded');
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await p.waitForFunction(n=>JSON.parse(localStorage['presocratic.last']||'{}').paragraph===n,n);
+    const result=await card.evaluate((card,n)=>{
+      const [a,b]=card.querySelector('[data-pairs]').children;
+      const top=el=>el.getBoundingClientRect().top;
+      const target=document.querySelector('.reader-toolbar').getBoundingClientRect().bottom+12;
+      return [top(a.children[n-1]),top(b.children[n-1])].some(y=>Math.abs(y-target)<3);
+    },n);
+    assert.ok(result,'Paragraph '+n+' should be directly below the toolbar');
+  };
+  await p.goto(base+'read/gorgias/?paragraph=8#82-B-11');
+  await card.locator('[data-pairs="21"] .greek-word').first().waitFor();
+  await checkPlace(8);
+  assert.ok(await card.evaluate(card=>{
+    const [a,b]=card.querySelector('[data-pairs]').children;
+    return [...a.children].every((para,i)=>{
+      const left=para.getBoundingClientRect(),right=b.children[i].getBoundingClientRect();
+      if(innerWidth>520)return Math.abs(left.top-right.top)<1;
+      return left.bottom<right.top&&(!a.children[i+1]||right.bottom<a.children[i+1].getBoundingClientRect().top);
+    });
+  }));
+  await tap('.reader-tools-menu summary');
+  const select=p.locator('.paragraph-tools select');
+  assert.equal(await select.inputValue(),'8');
+  await select.selectOption('15');
+  await checkPlace(15);
+  await tap('[data-view=english]');
+  await p.locator('.view-english').waitFor();
+  await checkPlace(15);
+  await tap('[data-view=both]');
+  await p.locator('.view-both').waitFor();
+  await checkPlace(15);
+  await p.goto(base);
+  await p.locator('[data-continue][href*="paragraph=15"]').click();
+  await checkPlace(15);
+  await p.goto(base+'read/gorgias/#82-B-11');
+  await card.locator('.fragment-ref').waitFor();
+  await p.waitForFunction(()=>!JSON.parse(localStorage['presocratic.last']).paragraph);
+  await p.goto(base+'read/parmenides/?translation=it-679ccf13f50b3#28-B-8');
+  const short=p.locator('[id="28-B-8"][data-translation="it-679ccf13f50b3"]');
+  await short.waitFor();
+  assert.equal(await short.locator('[data-pairs]').count(),0,'An excerpt cannot stand for a full paragraph sequence');
+  await ctx.close();
+}
+
+async function savedReadings(){
+  const ctx=await session(true,320);
+  const chapter=await ctx.newPage();
+  await chapter.goto(base+'read/heraclitus/?translation=de-hermann-diels-22-b-50#22-B-50');
+  const card=chapter.locator('[id="22-B-50"].target');
+  await card.locator('[data-action="save"]').click();
+  await card.locator('[data-action="save"][aria-pressed=true]').waitFor();
+  const other=await card.locator('[data-translation-select] option').evaluateAll(items=>items.find(o=>!o.selected).value);
+  await card.locator('[data-translation-select]').selectOption(other);
+  await chapter.close();
+  const p=await ctx.newPage();
+  await p.goto(base);
+  await p.evaluate(()=>localStorage['presocratic.bookmarks']=JSON.stringify(['22-B-50','one-numenius']));
+  await p.locator('.masthead [data-action=bookmarks]').click();
+  const field=p.locator('#bookmark-search');
+  await field.fill('Heraclitus B50');
+  const saved=p.locator('.bookmark-item a');
+  assert.equal(await saved.count(),1);
+  assert.match(await saved.getAttribute('href'),/translation=de-hermann-diels-22-b-50/);
+  const download=p.waitForEvent('download');
+  await p.locator('[data-download-readings]').click();
+  const text=readFileSync(await (await download).path(),'utf8');
+  for(const s of ['λόγου','Hermann Diels','German rights','translation=de-hermann-diels-22-b-50#22-B-50'])assert.ok(text.normalize('NFC').includes(s),s);
+  assert.doesNotMatch(text,/Numenius|undefined/);
+  await field.fill('missing word xyz');
+  assert.ok(await p.locator('[data-download-readings]').isDisabled());
+  await field.fill('λογου');
+  await saved.locator('mark').first().waitFor();
+  await accessibility(p,'Saved fragments');
+  await p.locator('.bookmark-item [data-id="22-B-50"]').click();
+  await p.locator('.bookmark-item [data-id="22-B-50"]').waitFor({state:'detached'});
+  assert.equal(await field.inputValue(),'λογου');
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage['presocratic.bookmarks'])),['one-numenius']);
+  await ctx.close();
+}
+
 try {
+  await pairedReadings(390);
+  await pairedReadings(1280);
+  await savedReadings();
+  console.log('Long parallel readings, paragraph links, resume, saved editions and citation downloads passed');
   await linkedPosition();
   await continuousTexts();
   await anacharsis();

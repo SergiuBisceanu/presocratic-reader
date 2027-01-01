@@ -10,6 +10,30 @@ function data(name) {
 
 const digest = text => createHash('sha256').update(text, 'utf8').digest('hex');
 
+test('Historical alternatives retain their wording and explain divergent readings locally', () => {
+  const {fragments}=data('corpus');
+  for(const [id,edition,wording,lemma] of [
+    ['22-B-53','en-cae111da68d48383','he made gods','ἄδειξε'],
+    ['22-B-53','de-hermann-diels-22-b-53','macht er zu Göttern','ἐποίησε'],
+    ['22-B-53','fr-8c193b97d2ae1','a désigné','ἐποίησε'],
+    ['31-B-60','en-8089693d29976','undivided hoofs','ἀκριτόχειρα'],
+    ['68-B-79','fr-ed0e707b445c3','de risée','μηδὲ ἐθέλειν'],
+    ['68-B-83','fr-0c48cb0c38b81','du bien','τοῦ κρέσσονος'],
+    ['68-B-85','fr-847d7e834d6f8','tout savoir','λεσχηνευόμενος'],
+    ['68-B-86','fr-3c618d812f933','présomption','πλεονεξίη'],
+    ['68-B-92','fr-43759a8b90d4a','reconnoissance','κρέσσονας'],
+    ['68-B-94','fr-da0a7dda13a98','l’honneur ou la vie','Lévesque'],
+    ['68-B-99','fr-9445f0b70641a','un seul ami','χρηστὸς φίλος'],
+    ['68-B-104','en-180fe6b177cacd6c','interesting anecdote','σπουδαιόμυθος']
+  ]) {
+    const f=fragments.find(f=>f.id===id);
+    const r=f.translations.find(t=>t.id===edition).reading;
+    assert.ok((r.english||r.fallbackTranslation.text).includes(wording),edition);
+    assert.ok(r.editionScopeNote.includes(lemma),edition);
+    assert.notEqual(f.editionScopeNote,r.editionScopeNote);
+  }
+});
+
 test('Printed diacritics, gaps and the omitted middle term match the cited witnesses', () => {
   const {fragments}=data('corpus');
   const byId=id=>fragments.find(f=>f.id===id);

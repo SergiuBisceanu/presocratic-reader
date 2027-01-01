@@ -43,6 +43,15 @@ test('Source links support the static directory and every edition-specific readi
   }
 });
 
+test('The source directory recognises catalogue spellings with and without a number', () => {
+  for(const tail of ['', ' B50', ' Hippolytus']){
+    // Exclude the separate Homeric commentator also named Heraclitus.
+    const groups = sourceGroups(register, authors, {query:'Heraclitus'+tail,chapter:22});
+    assert.ok(groups.length);
+    assert.deepEqual(sourceGroups(register, authors, {query:'Heracleitus'+tail}),groups);
+  }
+});
+
 test('A padded DK citation selects the same sources as its unpadded form', () => {
   const unpadded = sourceGroups(register, authors, {query:'6B1'});
   assert.ok(unpadded.length);
