@@ -112,6 +112,16 @@ test('Attribution warnings and supplemented words follow the surviving text', ()
   assert.match(entries['68-B-297'].comparison, /IV\.52\.40.*“some”.*IV\.34\.62.*“all”/);
 });
 
+test('Both Pausanias quotations link to section 61 in the bilingual edition', () => {
+  const {entries} = data('transmission');
+  for (const id of ['31-B-1', '31-B-156']) {
+    for (const option of Object.values(entries[id].options)) {
+      const diogenes = option.witnesses.find(w => w.authorId === 'diogenes-laertius' && w.scope === 'selected-reading');
+      assert.match(diogenes.parallelUrl, /perseus-grc2:8\.2\.61\/\?right=perseus-eng2$/);
+    }
+  }
+});
+
 test('A single quotation filed under two names has links in both directions', () => {
   const {entries} = data('transmission');
   const byId = new Map(data('corpus').fragments.map(f => [f.id, f]));

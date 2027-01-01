@@ -15529,6 +15529,10 @@
       "finding": "Pausanias is addressed as the son of wise Anchites. The spellings of the father’s name differ by edition.",
       "witnesses": [
         {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, 8.61",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5809-L5811"
+        },
+        {
           "citation": "Diog. Laer. viii. 60.",
           "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
         }
