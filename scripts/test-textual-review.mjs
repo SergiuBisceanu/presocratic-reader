@@ -22,6 +22,10 @@ test('Parallel verses keep their own witnesses in every translation and in the s
     ['28-B-1', ['sextus-empiricus', 'simplicius'], ['proclus']],
     ['58-B-15', ['aetius-doxography'], ['golden-verses']],
     ['58-X-2', ['diogenes-laertius'], ['golden-verses']],
+    ['24-B-4', ['aetius-doxography'], ['pseudo-plutarch', 'stobaeus']],
+    ['30-B-8', ['simplicius'], ['eusebius-of-caesarea']],
+    ['31-B-156', ['diogenes-laertius'], ['greek-anthology']],
+    ['72-X-3', ['diogenes-laertius'], ['plutarch', 'athenaeus']],
     ['64-B-6', ['aristotle'], ['simplicius', 'vindicianus']]
   ]) {
     const entry = entries[id];
@@ -41,6 +45,8 @@ test('Separate quotations from one author keep both locations but only one direc
   for (const [id, author, direct, parallel] of [
     ['59-B-8', 'simplicius', ['176.28', '175.11'], []],
     ['59-B-12', 'simplicius', ['156.13 ff.', '164.24'], ['177.5']],
+    ['30-B-9', 'simplicius', ['109.34–110.2', '87.6–7'], []],
+    ['68-B-297', 'stobaeus', ['IV.52.40'], ['IV.34.62']],
     ['68-B-232', 'stobaeus', ['III.17.37'], ['III.6.59']],
     ['68-B-233', 'stobaeus', ['III.17.38'], ['III.6.60']]
   ]) {
@@ -70,6 +76,65 @@ test('The translation follows the displayed Greek even when a historical edition
   assert.match(reading('68-B-187').english, /excellence of soul remedies bodily weakness/);
   for (const t of fragments.find(f => f.id === '22-B-115').translations) {
     assert.match(t.reading.editionScopeNote, /attribution to Heraclitus is disputed/);
+  }
+});
+
+test('A translation of the Hymn remains distinct from the papyrus in the source directory', () => {
+  const {entries, sources} = data('transmission');
+  const id = '1-B-15a';
+  const hymn = sources.find(s => s.id === 'homeric-hymns');
+  const key = 'en-hugh-g-evelyn-white-1914-1-b-15a';
+  assert.ok(entries[id].options[key]);
+  for (const [edition, option] of Object.entries(entries[id].options)) {
+    const scope = edition === key ? 'selected-reading' : 'supporting-source-record';
+    assert.equal(option.witnesses.find(w => w.authorId === 'berlin-papyri').scope, 'selected-reading');
+    assert.equal(option.witnesses.find(w => w.authorId === hymn.id).scope, scope);
+    assert.equal(hymn.passages.find(p => p.id === id && p.translationId === edition).scope, scope);
+  }
+});
+
+test('Attribution warnings and supplemented words follow the surviving text', () => {
+  const byId = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  const {entries} = data('transmission');
+  for (const [id, status, comparison] of [
+    ['31-B-156', 'spurious', /ἔθρεψε.*ἔθαψε/u],
+    ['28-B-22', 'reassigned', /Plato.*135a/],
+    ['72-B-2', 'doubtful', /Anaxagoras.*Anaxarchus/],
+    ['88-B-25', 'doubtful', /Critias.*Euripides/]
+  ]) {
+    assert.equal(byId.get(id).authenticity, status);
+    assert.ok(byId.get(id).authenticityNote);
+    assert.match(entries[id].comparison, comparison);
+  }
+  const melissus = byId.get('30-B-9').translations.find(t => t.id === 'en-ai-reader-30-b-9').reading;
+  assert.match(melissus.greek, /⟨εἰ δὲ ἔχοι πάχος,.*ἓν εἴη⟩/u);
+  assert.match(melissus.english, /⟨If it had thickness,.*no longer be one⟩/u);
+  assert.match(entries['68-B-297'].comparison, /IV\.52\.40.*“some”.*IV\.34\.62.*“all”/);
+});
+
+test('Both Pausanias quotations link to section 61 in the bilingual edition', () => {
+  const {entries} = data('transmission');
+  for (const id of ['31-B-1', '31-B-156']) {
+    for (const option of Object.values(entries[id].options)) {
+      const diogenes = option.witnesses.find(w => w.authorId === 'diogenes-laertius' && w.scope === 'selected-reading');
+      assert.match(diogenes.parallelUrl, /perseus-grc2:8\.2\.61\/\?right=perseus-eng2$/);
+    }
+  }
+});
+
+test('A single quotation filed under two names has links in both directions', () => {
+  const {entries} = data('transmission');
+  const byId = new Map(data('corpus').fragments.map(f => [f.id, f]));
+  for (const [a, b] of [['59-B-24','72-B-2'], ['28-B-20','31-B-154d']]) {
+    assert.equal(byId.get(a).greek, byId.get(b).greek);
+    for (const [id, other] of [[a,b], [b,a]]) {
+      assert.equal(byId.get(id).authenticity, 'doubtful');
+      for (const text of [byId.get(id), ...byId.get(id).translations.map(t => t.reading)]) {
+        assert.notEqual(text.originalLabel, 'Disputed attribution', 'avoid two attribution labels on ' + id);
+      }
+      assert.ok(byId.get(id).crossReferences.includes(other));
+      assert.ok(entries[id].comparison);
+    }
   }
 });
 
