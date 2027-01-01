@@ -5427,6 +5427,10 @@
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:53/"
         },
         {
+          "citation": "Plutarch, On Isis and Osiris, 48, 370D",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Heracliti_Ephesii_Reliquiae_%28IA_b29004159%29.pdf#page=38"
+        },
+        {
           "citation": "Hipp. Ref. haer. ix. 9. First part: Plut. de Iside 48, p. 370 D; Prok on Tim. 54 A (cf. 24. B); Lucian, quomodo hist. consc. 2; Icar. 8.",
           "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
         }
@@ -7613,12 +7617,12 @@
       "finding": "The desire buys what it wills at the cost of the soul. The various renderings of θυμός range from heart’s desire to anger.",
       "witnesses": [
         {
-          "citation": "Plut. Coriol 22",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:85/"
+          "citation": "Plutarch, Coriolanus, 22",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/94/mode/1up"
         },
         {
-          "citation": "Arist. Eth. Nic. ii. 2, p. 1105 a 8; and Eth. Eud. ii. 7, p. 1223 b 22; and Pol. v. 11, p. 1315 a 29; Plut. de cohib. ira 9, p. 457 D; and Erot. 11, p. 755 D; Iambl. Protrep. p. 140 Arc.; and Coriol. 22.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+          "citation": "Aristotle, Eudemian Ethics, II.7, 1223b22",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/main/grc/aristotle-eudemian-ethics-hgw-ba.grc.md"
         }
       ],
       "diels": {
@@ -8365,12 +8369,12 @@
       "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
-          "citation": "Plut. Sympos. III pr. 1 p. 644 F",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:95/"
+          "citation": "Plutarch, Table Talk, III, preface 1, 644F",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/97/mode/1up"
         },
         {
-          "citation": "— — 175",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:109/"
+          "citation": "Stobaeus, Anthology, III.1.175",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/99/mode/1up"
         }
       ],
       "diels": {
@@ -9278,8 +9282,12 @@
       "finding": "complete displayed ancient text",
       "witnesses": [
         {
-          "citation": "— — 175",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:109/"
+          "citation": "Stobaeus, Anthology, III.1.175",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/99/mode/1up"
+        },
+        {
+          "citation": "Plutarch, Table Talk, III, preface 1, 644F",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/97/mode/1up"
         }
       ],
       "diels": {
@@ -9547,8 +9555,8 @@
       "finding": "The city’s law illustrates the common principle, and the common divine law nourishes all human laws. Both parts are present in the full versions.",
       "witnesses": [
         {
-          "citation": "— — 179",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:114/"
+          "citation": "Stobaeus, Anthology, III.1.179",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/99/mode/1up"
         }
       ],
       "diels": {
@@ -9728,8 +9736,12 @@
       "finding": "The selected Greek has dry soul. Diels’s ‘dry gleam’ and Italian raggio secco reflect an additional word in their source form.",
       "witnesses": [
         {
-          "citation": "— — 8",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:118/"
+          "citation": "Stobaeus, Anthology, III.5.8",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/100/mode/1up"
+        },
+        {
+          "citation": "Porphyry, On the Cave of the Nymphs, 11",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/100/mode/1up"
         }
       ],
       "diels": {
@@ -16332,6 +16344,10 @@
         {
           "citation": "885 D",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0094.tlg003.perseus-grc2/"
+        },
+        {
+          "citation": "Aristotle, Metaphysics, V.4, 1014b36–1015a",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/226/mode/1up"
         }
       ],
       "diels": {
@@ -32311,8 +32327,8 @@
       "finding": "The speaker’s reporting verb interrupts the three-word dictum on unity as the principle of all. English gives the dictum alone.",
       "witnesses": [
         {
-          "citation": "Iambl. in Nia. p. 77, 9",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:8/"
+          "citation": "Iamblichus, On Nicomachus’s Introduction to Arithmetic, 77.9 Pistelli",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
         }
       ],
       "diels": {
@@ -32415,8 +32431,12 @@
       "finding": "“Harmony” is explained as union of disparate elements and agreement of what disagrees.",
       "witnesses": [
         {
-          "citation": "Nicom. arithm. Ⅱ 19 p. 115,2",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:10/"
+          "citation": "Nicomachus of Gerasa, Introduction to Arithmetic, II.19, 115.2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
+        },
+        {
+          "citation": "Theon of Smyrna, Mathematics Useful for Understanding Plato, 12.10 Hiller",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
         }
       ],
       "diels": {
@@ -32471,7 +32491,7 @@
         },
         {
           "citation": "Theo Smyrn. 106,10",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:11/"
+          "url": 313
         }
       ],
       "diels": {
@@ -32743,6 +32763,10 @@
       "witnesses": [
         {
           "citation": "Athenagoras, A Plea for the Christians, 6.1 (Schwartz, p. 6.13)",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/316/mode/1up"
+        },
+        {
+          "citation": "Plato, Phaedo, 61d–62b",
           "url": "https://archive.org/details/diefragmentederv12diel/page/316/mode/1up"
         }
       ],
@@ -34186,6 +34210,10 @@
         {
           "citation": "AËT. I 3, 8",
           "url": "https://archive.org/details/diefragmentederv01dieluoft/page/273/mode/1up"
+        },
+        {
+          "citation": "Golden Verses (anonymous), Pythagorean oath, 47–48",
+          "url": "https://www.gutenberg.org/files/69174/old/69174-h/69174-h.htm"
         }
       ],
       "diels": {
@@ -34669,16 +34697,12 @@
       "finding": "The reading follows the surviving wording in the cited source.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 8 r 34, 29. 33 v 156, 2. 33 v 157, 9.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 34.28 and 157.9",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/400/mode/1up"
         },
         {
-          "citation": "Simpl. Phys. 33 v 156, 4.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
-        },
-        {
-          "citation": "Simpl. Phys. 8 r 35, 3. 33 v 157, 9",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 34.21 and 156.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/400/mode/1up"
         }
       ],
       "diels": {
@@ -34827,8 +34851,8 @@
       "finding": "Equal portions of the great and the small lead to the presence of all in all. The conclusion restates equality in number.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 35 v 164, 24.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 164.25",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/402/mode/1up"
         }
       ],
       "diels": {
@@ -34981,8 +35005,12 @@
       "finding": "The axe image denies separation between hot and cold in either direction.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 37 r 175, 12",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 176.28",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/403/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 175.11",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/402/mode/1up"
         }
       ],
       "diels": {
@@ -35237,8 +35265,16 @@
       "finding": "Mind is unlimited, unmixed and in control of the rotation. The final distinction concerns each thing taking the character of its predominant constituents.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 35 v 164, 24",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 156.13 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 164.24",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 177.5",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/405/mode/1up"
         }
       ],
       "diels": {
@@ -35495,8 +35531,8 @@
       "finding": "Mind’s presence in the surrounding mass and in things separated or separating is maintained, although editions vary their ordering.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 33 r 157, 7.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 157.5 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/406/mode/1up"
         }
       ],
       "diels": {
@@ -35559,8 +35595,12 @@
       "finding": "The dense and cold cluster where the earth is, the rare and warm outward in the aether. “Bright” belongs to a textual supplement.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 38 r; 179, 3.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 179.3",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/406/mode/1up"
+        },
+        {
+          "citation": "Hippolytus, Refutation of All Heresies, I.8.2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/384/mode/1up"
         }
       ],
       "diels": {
@@ -35951,8 +35991,8 @@
       "finding": "What appears affords sight into the unseen. The terse identity is preserved, rather than developed into an argument.",
       "witnesses": [
         {
-          "citation": "Sext. vii. 140",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/6/7/0/9/67097/67097-h/67097-h.htm#f984"
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.140",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/409/mode/1up"
         }
       ],
       "diels": {
@@ -36541,8 +36581,16 @@
       "finding": "Aristotle transmits a sustained vascular description, from the two main vessels to thin, warm, frothy blood. The historical anatomical account is translated as transmitted.",
       "witnesses": [
         {
-          "citation": "Simpl. phys. 153, 13",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1319.tlg002.1st1K-grc1:6/"
+          "citation": "Aristotle, History of Animals, III.2, 511b30–512b11",
+          "url": "https://remacle.org/bloodwolf/philosophes/diogeneappo/diels.htm"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 153.13",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/426/mode/1up"
+        },
+        {
+          "citation": "Vindicianus, Quoted in Wellmann, Fragmente der griechischen Ärzte, I, p. 208.2, §3",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/426/mode/1up"
         }
       ],
       "diels": {
@@ -40816,8 +40864,12 @@
       "finding": "The superlative places the greatest pleasure in things that occur most rarely.",
       "witnesses": [
         {
-          "citation": "— — 37",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:232/"
+          "citation": "Stobaeus, Anthology, III.17.37",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/107/mode/1up"
+        },
+        {
+          "citation": "Stobaeus, Anthology, III.6.59",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/104/mode/1up"
         }
       ],
       "diels": {
@@ -40860,8 +40912,12 @@
       "finding": "Exceeding the measure turns what is most pleasant into what is most unpleasant. Stanley casts the contrast as sweetness and bitterness.",
       "witnesses": [
         {
-          "citation": "— — 38",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:233/"
+          "citation": "Stobaeus, Anthology, III.17.38",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/107/mode/1up"
+        },
+        {
+          "citation": "Stobaeus, Anthology, III.6.60",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/104/mode/1up"
         }
       ],
       "diels": {
@@ -43453,6 +43509,10 @@
         {
           "citation": "Sextus Empiricus, Against the Mathematicians, 7.60",
           "url": "https://eulogikon.org/works/protagoras-abdera-truth-measure-coy-ab"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, IX.51",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0004.tlg001.perseus-grc2:9.8.51/?right=perseus-eng2"
         }
       ],
       "diels": {
@@ -54925,8 +54985,8 @@
       "finding": "The first list includes all five senses. The English second list passes over seeing, and prints the reconstructed final clause as continuous text.",
       "witnesses": [
         {
-          "citation": "SEXT. VII 138",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:11/"
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.138–139",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/61/mode/1up"
         }
       ],
       "diels": {
@@ -55218,7 +55278,7 @@
       "witnesses": [
         {
           "citation": "— — 94",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:32/"
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/71/mode/1up"
         },
         {
           "citation": "Stobaeus, Anthology, 3.6.28",
@@ -55317,6 +55377,10 @@
         {
           "citation": "— 2",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:36/"
+        },
+        {
+          "citation": "Stobaeus, Anthology, III.1.27",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/99/mode/1up"
         }
       ],
       "diels": {
@@ -64869,6 +64933,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.22",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5591-L5594"
+        },
+        {
+          "citation": "Golden Verses (anonymous), Evening examination, 40–42",
+          "url": "https://www.gutenberg.org/files/69174/old/69174-h/69174-h.htm"
         }
       ],
       "diels": {
@@ -71907,6 +71975,10 @@
         {
           "citation": "Pseudo-Plutarch, On the Education of Children 10D",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-education-children-okg-by.grc.md?plain=1#L246-L248"
+        },
+        {
+          "citation": "Cicero, On the Republic, I.38.59",
+          "url": "https://www.lateinlex.de/?call=Puc&permalink=Cic_philos_rep_1_38"
         }
       ],
       "diels": {
@@ -76439,6 +76511,10 @@
         {
           "citation": "Stobaeus, Anthology 3.1.27",
           "url": "https://archive.org/details/diefragmentederv02dieluoft/page/99/mode/1up"
+        },
+        {
+          "citation": "Democrates (maxim collection), Golden Sayings, 2",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/72/mode/1up"
         }
       ],
       "diels": {

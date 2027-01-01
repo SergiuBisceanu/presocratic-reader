@@ -19,7 +19,10 @@ test('Parallel verses keep their own witnesses in every translation and in the s
     ['31-B-29', ['hippolytus'], ['simplicius']],
     ['31-B-134', ['ammonius'], []],
     ['31-B-36', ['stobaeus'], ['aristotle']],
-    ['28-B-1', ['sextus-empiricus', 'simplicius'], ['proclus']]
+    ['28-B-1', ['sextus-empiricus', 'simplicius'], ['proclus']],
+    ['58-B-15', ['aetius-doxography'], ['golden-verses']],
+    ['58-X-2', ['diogenes-laertius'], ['golden-verses']],
+    ['64-B-6', ['aristotle'], ['simplicius', 'vindicianus']]
   ]) {
     const entry = entries[id];
     for (const [key, option] of Object.entries(entry.options)) {
@@ -29,6 +32,44 @@ test('Parallel verses keep their own witnesses in every translation and in the s
       const indexed = sources.filter(s => s.passages.some(p => p.id === id && p.translationId === key));
       assert.deepEqual(new Set(indexed.map(s => s.id)), new Set([...direct, ...parallel]), key);
     }
+  }
+});
+
+test('Separate quotations from one author keep both locations but only one directory entry per edition', () => {
+  const {entries, summary, sources} = data('transmission');
+  assert.equal(summary.sourceAuthors, sources.length);
+  for (const [id, author, direct, parallel] of [
+    ['59-B-8', 'simplicius', ['176.28', '175.11'], []],
+    ['59-B-12', 'simplicius', ['156.13 ff.', '164.24'], ['177.5']],
+    ['68-B-232', 'stobaeus', ['III.17.37'], ['III.6.59']],
+    ['68-B-233', 'stobaeus', ['III.17.38'], ['III.6.60']]
+  ]) {
+    const source = sources.find(s => s.id === author);
+    for (const [key, option] of Object.entries(entries[id].options)) {
+      const locations = scope => option.witnesses.filter(w => w.authorId === author && w.scope === scope).map(w => w.locator);
+      assert.deepEqual(locations('selected-reading'), direct, key);
+      assert.deepEqual(locations('supporting-source-record'), parallel, key);
+      const indexed = source.passages.filter(p => p.id === id && p.translationId === key);
+      assert.equal(indexed.length, 1, key);
+      assert.equal(indexed[0].scope, 'selected-reading', key);
+    }
+  }
+  for (const id of ['68-B-232','68-B-233']) assert.match(entries[id].comparison, /Democritus.*Epictetus/);
+  assert.match(entries['22-B-115'].comparison, /Socrates.*Heraclitus/);
+});
+
+test('The translation follows the displayed Greek even when a historical edition follows another reading', () => {
+  const {fragments} = data('corpus');
+  const reading = (id, key = 'en-ai-reader-' + id.toLowerCase()) =>
+    fragments.find(f => f.id === id).translations.find(t => t.id === key).reading;
+  const mind = reading('59-B-12');
+  assert.match(mind.greek, /ὅσα νῦν ἐστι καὶ ὁποῖα ἔσται/u);
+  assert.match(mind.english, /Mind is alike in every instance/);
+  assert.match(reading('59-B-12', 'de-hermann-diels-59-b-12').editionScopeNote, /ἔστι.*ἔσται/u);
+  assert.match(reading('44-B-6').english, /octave spans a fourth and a fifth[\s\S]*octave comprises five whole tones/);
+  assert.match(reading('68-B-187').english, /excellence of soul remedies bodily weakness/);
+  for (const t of fragments.find(f => f.id === '22-B-115').translations) {
+    assert.match(t.reading.editionScopeNote, /attribution to Heraclitus is disputed/);
   }
 });
 
