@@ -2,11 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lookupWord} from '../site/lsj.js';
-import {passageWords, matchesWord, quickStudy} from '../site/word-list.js';
+import {filterSavedWords, passageWords, matchesWord, quickStudy} from '../site/word-list.js';
 
 const read = path => JSON.parse(readFileSync(new URL('../site/data/' + path,import.meta.url)));
 const contexts = read('greek-context.json');
 const dictionary = read('lsj.json');
+test('Saved word filtering follows the exact occurrence and its contextual analysis', () => {
+  const first = {form:'λόγου',fit:{headword:'λόγος',parse:'masculine · genitive · singular'},
+    glosses:['word','speech'],source:{title:'Heraclitus · DK 22 B 1'},analyses:['imperative']};
+  const second = {...first,source:{title:'Gorgias · DK 82 B 11'}};
+  const other = {form:'τοῦ',contextAfter:' λόγου',fit:{headword:'ὁ',parse:'article · genitive'}};
+  const cards = [first,other,second];
+  assert.equal(filterSavedWords(cards,'  '),cards);
+  assert.deepEqual(filterSavedWords(cards,'ΛΟΓΟΣ'),[first,second]);
+  assert.deepEqual(filterSavedWords(cards,'λόγου'.normalize('NFD')),[first,second]);
+  assert.deepEqual(filterSavedWords(cards,'  Heraclitus   B1 λογου '),[first]);
+  assert.deepEqual(filterSavedWords(cards,'gorgias speech'),[second]);
+  assert.deepEqual(filterSavedWords(cards,'genitive singular'),[first,second]);
+  assert.deepEqual(filterSavedWords(cards,'article'),[other]);
+  assert.deepEqual(filterSavedWords(cards,'imperative'),[]);
+});
+
 function words(forms) {
   return forms.map(greekWord => ({
     dataset:{greekWord}, querySelector:() => null, hasAttribute:() => false

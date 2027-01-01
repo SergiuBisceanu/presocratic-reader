@@ -20,10 +20,10 @@ export function catalogueUrl(base=import.meta.url){
   return new URL('./catalogue/',base).href;
 }
 
-export function researchExcerpt(text, matches, radius = 100) {
+export function researchExcerpt(text, matches, radius = 100, extra = 80) {
   const first = matches[0];
   let start = Math.max(0, (first?.start || 0) - radius);
-  let end = Math.min(text.length, Math.max(start + 2*radius+80, first?.end || 0));
+  let end = Math.min(text.length, Math.max(start + 2*radius+extra, first?.end || 0));
   // Avoid clipping a restored spelling, a word or a combining accent.
   while(start>0 && !/\s/u.test(text[start-1]))start--;
   while(end<text.length && !/\s/u.test(text[end]))end++;
@@ -36,6 +36,25 @@ export function researchExcerpt(text, matches, radius = 100) {
     cursor = right;
   }
   return html + esc(text.slice(cursor,end)) + (end < text.length ? '…' : '');
+}
+
+function passageUrl(hit,match=hit.matches[0],base=import.meta.url) {
+  const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',base);
+  // The Greek is common to every edition. Keep the reader’s chosen translation.
+  url.searchParams.set('show','original');
+  if (match?.position){
+    url.searchParams.set('word',match.last ? match.position+'-'+match.last : match.position);
+    url.searchParams.set('match',match.first||match.form);
+  }
+  url.hash=hit.id;
+  return url.href;
+}
+
+export function occurrenceLinks(hit,base=import.meta.url) {
+  return hit.matches.map(match=>{
+    const label=match.last>match.position ? `Words ${match.position}–${match.last}` : `Word ${match.position}`;
+    return `<li><a href="${esc(passageUrl(hit,match,base))}"><span>${label} ↗</span><span lang="grc">${researchExcerpt(hit.text,[match],34,16)}</span></a></li>`;
+  }).join('');
 }
 
 if (typeof document !== 'undefined' && document.querySelector('[data-research-page]')) {
@@ -132,17 +151,6 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     if(offset)url.searchParams.set('page',String(Math.floor(offset/pageSize)+1));
     if(url.href!==location.href)history.pushState(null,'',url.href);
   }
-  function passageUrl(hit,match=hit.matches[0]) {
-    const url=new URL('./read/'+encodeURIComponent(hit.slug)+'/',import.meta.url);
-    // The Greek is common to every edition. Keep the reader’s chosen translation.
-    url.searchParams.set('show','original');
-    if (match?.position){
-      url.searchParams.set('word',match.last ? match.position+'-'+match.last : match.position);
-      url.searchParams.set('match',match.first||match.form);
-    }
-    url.hash=hit.id;
-    return url.href;
-  }
   function pagination(total) {
     const nav=$('#research-pagination');nav.hidden=total<=pageSize;
     nav.innerHTML=total>pageSize?`<button type="button" data-research-page="${Math.max(0,offset-pageSize)}" ${offset===0?'disabled':''}>← Previous</button><span>${offset+1}–${Math.min(offset+pageSize,total)} of ${total}</span><button type="button" data-research-page="${offset+pageSize}" ${offset+pageSize>=total?'disabled':''}>Next →</button>`:'';
@@ -171,10 +179,28 @@ if (typeof document !== 'undefined' && document.querySelector('[data-research-pa
     $('#research-suggestions').innerHTML=found.error && found.mode!=='phrase' && words>1 && words<=12
       ? '<button type="button" data-research-as-phrase>Search as a phrase →</button>'
       : suggestions.length?'<p>'+ (found.queryCandidates.length>1?'Choose a headword to narrow the results.':'Headwords in this collection')+'</p>'+suggestions.map(l=>`<button type="button" data-research-lemma="${esc(l.entryId)}" data-headword="${esc(l.lemma)}"><span lang="grc">${esc(l.lemma)}</span> · ${l.passages} passage${l.passages===1?'':'s'}</button>`).join(''):'';
-    results.innerHTML=found.results.map(hit=>{
+    results.innerHTML=found.results.map((hit,i)=>{
+      const multiple=!index.contextual && hit.occurrences>1;
+      const count=multiple
+        ? `<button type="button" class="research-toggle" aria-expanded="false" aria-controls="occurrences-${i}">${hit.occurrences} matches</button>`
+        : `<span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span>`;
+      const list=multiple ? `<ul class="research-positions" id="occurrences-${i}" hidden></ul>` : '';
       const forms=[...new Map(hit.matches.map(m=>[m.form+'|'+m.lemmas.join(','),m])).values()];
-      return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a><span>${hit.occurrences} match${hit.occurrences===1?'':'es'}</span></header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches,index.contextual?42:100)}</p>${index.contextual?contextNotes(hit):forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(multiple possible dictionary entries)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
+      return `<article class="research-hit"><header><a class="research-ref" href="${esc(passageUrl(hit))}">${esc(hit.author)} · ${esc(hit.reference)} →</a>${count}</header><p class="research-excerpt" lang="grc">${researchExcerpt(hit.text,hit.matches,index.contextual?42:100)}</p>${list}${index.contextual?contextNotes(hit):forms.some(m=>m.lemmas.length)?`<details><summary>Matched forms &amp; possible analyses</summary><ul>${forms.map(m=>`<li><span lang="grc">${esc(m.form)}</span>${m.lemmas.length?' → <span lang="grc">'+esc(m.lemmas.join(' / '))+'</span>':''}${m.ambiguous?' <span class="research-match-note">(multiple possible dictionary entries)</span>':''}${m.match==='folded'?' <span class="research-match-note">(accent fallback)</span>':''}${m.analyses.length?'<p>'+esc([...new Set(m.analyses.map(formatAnalysis).filter(Boolean))].join('; '))+'</p>':''}</li>`).join('')}</ul></details>`:''}</article>`;
     }).join('') || (found.error?'':'<p class="research-empty">No matching passages. Try another form, remove a grammatical filter, or search the word as written.</p>');
+    // Common words can have hundreds of hits on a page. Build their links
+    // only when the reader opens a specific passage.
+    for (const [i,article] of results.querySelectorAll('.research-hit').entries()) {
+      const toggle=article.querySelector('.research-toggle');
+      if (!toggle) continue;
+      toggle.addEventListener('click',()=>{
+        const list=article.querySelector('.research-positions'), opening=list.hidden;
+        if (opening && !list.childElementCount) list.innerHTML=occurrenceLinks(found.results[i]);
+        article.querySelector('.research-excerpt').hidden=opening;
+        list.hidden=!opening;
+        toggle.setAttribute('aria-expanded',String(opening));
+      });
+    }
     pagination(found.totalPassages);
   }
   function renderPhrases(found) {

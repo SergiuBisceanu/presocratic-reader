@@ -77,6 +77,19 @@ export function matchesWord(group, query) {
   return [group.headword,...group.forms,...group.senses].some(value => foldGreek(value).includes(text));
 }
 
+// Keep each occurrence intact. Alternative dictionary parses and the Greek
+// words around it do not describe the card the reader actually saved.
+export function filterSavedWords(cards, query) {
+  const terms = foldGreek(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return cards;
+  return cards.filter(({form,fit,glosses,source}) => {
+    const title = typeof source?.title === 'string' ? source.title : '';
+    const text = foldGreek([form,fit?.headword,fit?.parse,...(glosses || []),title,
+      title.replace(/\s+/g,'')].join(' '));
+    return terms.every(term => text.includes(term));
+  });
+}
+
 export function openWordList(passage, {load,lookupWord}, onStudy) {
   const scope = passage.querySelector('.parallel-text > .original-text');
   const buttons = [...(scope?.querySelectorAll('.greek-word[data-greek-word]') || [])];

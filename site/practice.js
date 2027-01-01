@@ -30,7 +30,9 @@ const roman = new Map([
   ['τ','t'], ['υ','u'], ['φ','ph'], ['χ','ch'], ['ψ','ps'], ['ω','w']
 ]);
 const normal = text => text.trim().normalize('NFD').toLowerCase().replace(/ς/g,'σ').replace(/[’᾽᾿ʼ]/g,"'");
-const letters = text => text.replace(/\p{M}/gu,'').replace(/'$/,'');
+// An iota subscript decomposes to a combining mark. Retain the letter
+// before removing accents so that τῷ accepts ΤΩΙ and tōi.
+const letters = text => text.replace(/\u0345/g,'ι').replace(/\p{M}/gu,'').replace(/'$/,'');
 
 export function checkGap(input, form) {
   const typed = normal(input), target = normal(form);
@@ -38,25 +40,26 @@ export function checkGap(input, form) {
   if (typed === target) return 'exact';
   const word = letters(target);
   if (letters(typed) === word) return 'marks';
+  const withoutIota = letters(target.replace(/\u0345/g,''));
+  if (letters(typed.replace(/\u0345/g,'')) === withoutIota) return 'iota';
   if (![...word].every(letter => roman.has(letter))) return 'different';
   const keys = typed.normalize('NFC').replace(/'$/,'').replace(/ē/g,'h').replace(/ō/g,'w')
     .replace(/y/g,'u');
   // Read kh as an alternative to ch only at a chi. In δίκη the same
   // keys stand for two separate letters, kappa and eta.
-  function matches(input) {
+  function matches(input, spelling) {
     let at = 0;
-    for (const letter of word) {
+    for (const letter of spelling) {
       const key = roman.get(letter);
       if (!input.startsWith(key,at) && !(letter === 'χ' && input.startsWith('kh',at))) return false;
       at += key.length;
     }
     return at === input.length;
   }
-  if (matches(keys)) return 'latin';
-  if (target.includes('\u0314')) {
-    const aspirate = word.startsWith('ρ') ? keys.replace(/^rh/,'r') : keys.replace(/^h/,'');
-    if (matches(aspirate)) return 'latin';
-  }
+  const options = [keys];
+  if (target.includes('\u0314')) options.push(word.startsWith('ρ') ? keys.replace(/^rh/,'r') : keys.replace(/^h/,''));
+  if (options.some(input => matches(input,word))) return 'latin';
+  if (withoutIota !== word && options.some(input => matches(input,withoutIota))) return 'iota';
   return 'different';
 }
 
@@ -67,7 +70,8 @@ function gapPrompt(question, reveal) {
       aria-describedby="practice-context practice-hint">
     <span id="practice-hint">Accents optional · Greek or Latin letters</span>
     <details><summary>Latin keys</summary>
-      η h · θ th · κ k · ξ x · υ u · φ ph · χ ch · ψ ps · ω w
+      η h or ē · θ th · κ k · ξ x · υ u or y · φ ph · χ ch or kh · ψ ps · ω w or ō
+      <br>For ᾳ, ῃ, ῳ use ai, ēi, ōi.
     </details>`;
   const field = question.querySelector('input');
   field.oninput = () => { reveal.textContent = field.value.trim() ? 'Check answer' : 'Reveal answer'; };
@@ -85,6 +89,7 @@ function gapFeedback(answer, typed, form) {
   const message = {
     exact: 'Correct.',
     marks: 'Right letters. Compare the accents and other marks.',
+    iota: 'Check the iota subscript (ᾳ, ῃ, ῳ) against the printed word.',
     latin: 'Correct in transliteration.',
     different: 'Compare your answer with the highlighted word.'
   };

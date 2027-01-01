@@ -1,5 +1,5 @@
 import {canExportAnki, downloadAnki} from './anki.js';
-import {openWordList} from './word-list.js';
+import {filterSavedWords, openWordList} from './word-list.js';
 import {startPractice} from './practice.js';
 import {grammarHelp} from './grammar.js';
 import {positionOf, uncertainForm, loadContext, contextFor, contextMarkup, entriesFor, sensesOf} from './context.js';
@@ -285,6 +285,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   dialog.innerHTML = `<div class="study-header">
     <h2 id="study-title">${notebook ? 'Saved words' : 'Greek word study'}</h2>
     <button type="button" aria-label="Close word study" autofocus>×</button></div>
+    <input type="search" class="study-filter" placeholder="Word, sense, case or source"
+      aria-label="Filter saved words by word, sense, grammar or source" spellcheck="false" hidden>
     <div class="study-content"><p role="status">Opening LSJ…</p></div>`;
   document.body.append(dialog);
   const stopWatching = saved.observe(refreshList);
@@ -297,27 +299,35 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
   };
   dialog.showModal();
   const content = dialog.querySelector('.study-content');
+  const search = dialog.querySelector('.study-filter');
+  const rows = new WeakMap();
+  search.oninput = () => renderList(!data);
   let data, contexts, updateButtons = [];
-  const run = (dueOnly=false) => {
-    const ready=dueOnly ? dueCards(cards) : cards.filter(card=>card.ready);
+  const run = (group=cards,dueOnly=false) => {
+    search.hidden = true;
+    const ready=dueOnly ? dueCards(group) : group.filter(card=>card.ready);
     startPractice(content,ready,()=>{
       if (notebook) {
         cards = prepare(saved.items);
         if (!cards.length) return dialog.close();
       }
       renderList(!data);
-      content.querySelector('[data-practise]').focus();
-    },dueOnly?0:cards.length-ready.length,saved.grade);
+      (content.querySelector('[data-practise]:not([hidden])') || search).focus();
+    },dueOnly?0:group.length-ready.length,saved.grade);
   };
   function renderList(failed = false) {
     content.scrollTop = 0;
+    search.hidden = !notebook || (cards.length < 2 && !search.value);
+    const group = search.hidden ? cards : filterSavedWords(cards,search.value);
+    const count = search.value.trim() ? group.length + ' of ' + cards.length + (cards.length === 1 ? ' word' : ' words')
+      : cards.length + (cards.length === 1 ? ' word' : ' words') + ' · Grammar & senses';
     updateButtons = [];
     content.innerHTML = `<div class="study-intro">
-      <span>${failed ? 'Dictionary unavailable' : cards.length + (cards.length === 1 ? ' word' : ' words') + ' · Grammar & senses'}</span>
+      <span role="status">${failed ? 'Dictionary unavailable' : count}</span>
       <button type="button" data-practise>${failed ? 'Try again' : 'Practice'}</button>
-      </div>${grammarHelp(cards.flatMap(card => card.analyses))}<ol class="study-list"></ol>`;
+      </div>${grammarHelp(group.flatMap(card => card.analyses))}<ol class="study-list"></ol>`;
     const action=content.querySelector('[data-practise]');
-    action.onclick = failed ? () => analyse(practice) : () => run();
+    action.onclick = failed ? () => analyse(practice) : () => run(group);
     if (!failed) {
       const tools = document.createElement('div');
       tools.className='study-actions';
@@ -331,9 +341,9 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
         return button;
       }
       if (notebook) {
-        const due=dueCards(cards);
-        const scheduled=cards.filter(card=>card.ready && validReview(card.review));
-        if (scheduled.length && due.length) tool('Review due ('+due.length+')','due',()=>run(true));
+        const due=dueCards(group);
+        const scheduled=group.filter(card=>card.ready && validReview(card.review));
+        if (scheduled.length && due.length) tool('Review due ('+due.length+')','due',()=>run(group,true));
         if (scheduled.length && !due.length) {
           const days=Math.min(...scheduled.map(card=>card.review.due))-studyDay();
           const info=document.createElement('span');
@@ -350,21 +360,29 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
           saveAll.disabled=complete;
         });
       }
-      const available=cards.filter(canExportAnki).length;
+      const available=group.filter(canExportAnki).length;
       if (available) {
-        const button=tool('Export to Anki'+(available<cards.length?' ('+available+')':''),'anki',()=>downloadAnki(cards));
+        const button=tool('Export to Anki'+(available<group.length?' ('+available+')':''),'anki',()=>downloadAnki(group));
         button.title='Download a tab-separated file with contextual readings for Anki';
       }
       if (tools.children.length) content.querySelector('.study-intro').after(tools);
     }
-    if (!failed && !cards.some(card=>card.ready)) {
+    if (!failed && !group.some(card=>card.ready)) {
       action.hidden=true;
-      content.querySelector('.study-intro span').textContent=cards.some(card=>card.caution)
+      content.querySelector('.study-intro span').textContent=!group.length ? 'No matching words.' : group.some(card=>card.caution)
         ? 'No secure readings to practise.' : 'No local answers for these words. Try Morpho.';
     }
     const list = content.querySelector('ol');
     updateButtons.forEach(update=>update());
-    cards.forEach((card, i) => {
+    group.forEach((card, i) => {
+      // Preserve open dictionary details and avoid parsing every answer
+      // again as a large saved list is narrowed one letter at a time.
+      if (rows.has(card)) {
+        const row = rows.get(card);
+        row.querySelector('[data-save]').dataset.save = i;
+        list.append(row);
+        return;
+      }
       const row = document.createElement('li');
       const context = notebook ? `${sourceLink(card.source,card)}<p class="study-context" lang="grc">${esc(card.contextBefore)}<b>${esc(card.printed)}</b>${esc(card.contextAfter)}</p>` : '';
       const heading = card.printed.replace(/^\[([^\]]+)$/u,'$1').replace(/^([^\[]+)\]$/u,'$1');
@@ -386,7 +404,8 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
         if (!notebook) button.setAttribute('aria-pressed', present);
       }
       list.append(row);
-      updateButtons.push(update);
+      if (notebook) rows.set(card,row);
+      else updateButtons.push(update);
       update();
     });
   }
@@ -402,7 +421,10 @@ function showStudy(cards, saved, {load, lookupWord, formatAnalysis, logeionUrl},
     cards = prepare(items);
     renderList(!data);
     content.scrollTop = offset;
-    if (index != null) content.querySelectorAll('[data-save]')[Math.min(index,cards.length-1)].focus();
+    if (index != null) {
+      const buttons = content.querySelectorAll('[data-save]');
+      (buttons[Math.min(index,buttons.length-1)] || search).focus();
+    }
   }
   function prepare(items) {
     return items.map(card => {

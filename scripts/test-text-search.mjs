@@ -53,6 +53,18 @@ test('Contextual concordance keeps interrogative and indefinite uses of one LSJ 
   assert.equal(link.searchParams.get('q'),'τίς');
 });
 
+test('Contextual concordance resolves inflected spellings before ignoring diacritics',()=>{
+  const lemmas=query=>find(query,22).queryCandidates.map(l=>l.lemma);
+  for(const form of ['ἕν','ἓν','ἝΝ']){
+    assert.deepEqual(lemmas(form),['εἷς']);
+    assert.ok(find(form,22).results.some(hit=>hit.id==='22-B-50'));
+  }
+  assert.deepEqual(lemmas('ἐν'),['ἐν']);
+  assert.deepEqual(new Set(lemmas('εν')),new Set(['εἷς','ἐν']));
+  assert.deepEqual(lemmas('τίνος'),['τίς']);
+  assert.deepEqual(lemmas('τινος'),['τις']);
+});
+
 test('Context filters distinguish a plural verb from a dative participle and link individual occurrences',()=>{
   assert.ok(find('ἔχω',44,{number:'pl',mood:'ind'}).results.some(h=>h.id==='44-B-4'));
   const empedocles=find('παμφανόωντι',31,{case:'dat',mood:'part'});

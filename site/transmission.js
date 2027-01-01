@@ -83,7 +83,7 @@ export function sourceGroups(data, authors, {query = '', chapter = '', source = 
    if (!e || !author || (chapter && Number(p.chapter) !== Number(chapter))) continue;
    if (ref && !matchesReference(p, ref)) continue;
    const locations = witnessLocations(e, p, s.id);
-   const fields = norm([s.name, author.name, reference(p, e), p.id, ...locations].join(' '));
+   const fields = norm([s.name, author.name, ...(author.aliases || []), reference(p, e), p.id, ...locations].join(' '));
    if (words.some(word => !fields.includes(word))) continue;
    const rank = (p.translationId === e.defaultTranslationId ? 2 : 0) + (p.scope === 'selected-reading' ? 1 : 0);
    // A single passage can have two DK numbers. Match either citation, but

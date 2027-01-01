@@ -152,17 +152,26 @@ export function suggestLemmas(index, query, limit = 12) {
 export function resolveLemmas(index, query, lemmaId = '') {
   const exact = exactGreek(query), folded = foldGreek(query);
   if (!tokenizeGreek(query).length) return [];
-  let found = [...index.lemmas.values()].filter(lemma => exactGreek(lemma.lemma) === exact);
-  if (!found.length) found = [...index.lemmas.values()].filter(lemma => foldGreek(lemma.lemma) === folded);
-  if (!found.length && index.contextual) {
-    // Resolve inflected and dialectal spellings only through attested uses.
-    const ids=new Set();
-    for(const passage of index.passages)for(const token of passage.tokens){
-      if(token.folded===folded)for(const candidate of token.candidates)ids.add(candidate.entryId);
+  const entries = [...index.lemmas.values()];
+  let found = entries.filter(lemma => exactGreek(lemma.lemma) === exact);
+  if (!found.length) {
+    // An exact inflection outranks a headword that merely looks the same
+    // without diacritics (ἕν belongs to εἷς, not to the preposition ἐν).
+    const forms = new Set(), fallback = new Set();
+    for (const lemma of entries) if (foldGreek(lemma.lemma) === folded) fallback.add(lemma.entryId);
+    for (const passage of index.passages) for (const token of passage.tokens) {
+      if (token.folded !== folded) continue;
+      const ids = exactGreek(token.form) === exact ? forms : fallback;
+      for (const candidate of token.candidates) ids.add(candidate.entryId);
     }
-    found=[...ids].map(id=>index.lemmas.get(id));
+    // Only dictionary search can resolve a form absent from the passages.
+    if (!index.contextual && !forms.size) {
+      const lookup = dictionaryCandidates(index.dictionary, query);
+      const ids = lookup.match === 'exact' ? forms : fallback;
+      for (const candidate of lookup.candidates) if (index.lemmas.has(candidate.entryId)) ids.add(candidate.entryId);
+    }
+    found = [...(forms.size ? forms : fallback)].map(id => index.lemmas.get(id));
   }
-  if (!found.length && !index.contextual) found = dictionaryCandidates(index.dictionary, query).candidates.map(candidate => index.lemmas.get(candidate.entryId)).filter(Boolean);
   // A chosen candidate may narrow the entered word, never replace it with an
   // unrelated headword supplied through a stale form or a shared URL.
   const selected=lemmaId && found.find(lemma=>lemma.entryId===lemmaId);

@@ -142,3 +142,57 @@ export function alignTranslationMarkup(reading, markup) {
   const hasLines = markup.includes('<br') || separatedPassages.has(reading.id);
   return markup.replace(paragraphBreak, hasLines ? '<br>' : ' ');
 }
+
+// Keep each language in its own continuous text tree for dictionary offsets,
+// copying and printing. Only full readings with corresponding divisions share
+// grid rows. An excerpt or a version joining sections keeps its own layout.
+export function pairParagraphs(article) {
+  const parallel = article.querySelector(':scope > .parallel-text');
+  if (!parallel || parallel.hasAttribute('data-pairs')) return;
+  const [original, translation] = parallel.children;
+  const count = original.children.length;
+  if (count < 3 || original.textContent.length < 500 ||
+      ![...original.children].every(node => node.matches('p'))) return;
+  // Set these once even when the first edition opened is an excerpt.
+  if (!original.firstElementChild.style.getPropertyValue('--paragraph')) {
+    [...original.children].forEach((p,i) => p.style.setProperty('--paragraph', i+1));
+  }
+  if (parallel.hasAttribute('data-excerpt')) return;
+  const text = [...translation.children].filter(node => !node.matches('.source-label,.edition-scope-note'));
+  if (text.length !== count || !text.every(node => node.matches('p'))) return;
+  text.forEach((p,i) => p.style.setProperty('--paragraph', i+1));
+  parallel.dataset.pairs = count;
+  parallel.style.setProperty('--pairs', count);
+  parallel.style.setProperty('--after-text', translation.children.length - count);
+}
+
+// Paragraph indices are local reading aids, never ancient section numbers.
+export function paragraphAt(article, line) {
+  const pair = article?.querySelector(':scope > [data-pairs]');
+  if (!pair) return;
+  let latest;
+  for (const column of pair.children) {
+    if (!column.getClientRects().length) continue;
+    let lo = 0, hi = Number(pair.dataset.pairs);
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (column.children[mid].getBoundingClientRect().top <= line+1) lo = mid+1;
+      else hi = mid;
+    }
+    if (!lo) continue;
+    const rect = column.children[lo-1].getBoundingClientRect();
+    if (latest && (latest.top > rect.top || (latest.top === rect.top && latest.bottom >= line))) continue;
+    latest = {paragraph:lo, side:column === pair.firstElementChild ? 'original' : 'translation',
+      top:rect.top, bottom:rect.bottom};
+  }
+  return latest && latest.bottom >= line-48 ? latest : undefined;
+}
+
+export function paragraphTarget(article, number, side) {
+  const pair = article?.querySelector(':scope > [data-pairs]');
+  if (!pair || !Number.isInteger(number) || number < 1 || number > Number(pair.dataset.pairs)) return;
+  const preferred = side === 'translation' ? pair.lastElementChild : pair.firstElementChild;
+  const column = preferred.getClientRects().length ? preferred :
+    [...pair.children].find(node => node.getClientRects().length);
+  return column?.children[number-1];
+}
