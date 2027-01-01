@@ -2703,8 +2703,8 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:115/",
       "witnesses": [
         {
-          "citation": "Stob. flor. I 180a",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:115/"
+          "citation": "Stobaeus, Anthology, III.1.180a",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/100/mode/1up"
         }
       ],
       "diels": {
@@ -6742,8 +6742,8 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:11/",
       "witnesses": [
         {
-          "citation": "SEXT. VII 138",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:11/"
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.138–139",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/61/mode/1up"
         }
       ],
       "diels": {
@@ -7701,7 +7701,7 @@
       "witnesses": [
         {
           "citation": "— — 94",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:32/"
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/71/mode/1up"
         },
         {
           "citation": "Stobaeus, Anthology, 3.6.28",
@@ -7721,14 +7721,15 @@
           }
         ]
       },
-      "finding": "The second sentence develops the image of the stroke through the words for bursting out and being torn away.",
+      "finding": "The explanation now distinguishes the finite verb of tearing away from the participle describing division.",
       "changes": [
         "translation wording",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "e59a712c0f87a0ee0da8a35a8c073e25bba755af96a13f79249d6400db78f591",
-      "translationSha256": "5db6b6bf16db273393998d65384a8b00f179a083dd5ab6f96457dde606299a5a",
+      "translationSha256": "bd66944937ebd4cf2a9fec7f3715e46b63847b96c523e916e0ae675d3ee94efc",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-32#68-B-32",
       "comparison": {
         "translator": "Hermann Diels",
@@ -7736,11 +7737,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/71/mode/1up"
       },
       "checks": [
-        "σμικρή qualifies the stroke; πληγῇ τινι is the instrumental phrase “by a kind of blow.”",
-        "Diels marks the repeated image of a stroke with Schlaganfall and Schlage.",
-        "The second clause compares a human emerging from a human and becoming detached."
+        "Σμικρή qualifies ἀποπληξίη. Clement’s parallel uses a different medical term.",
+        "Ἄνθρωπος ἐξ ἀνθρώπου names a human being twice. The second sentence explains the first with γάρ.",
+        "The verb ἀποσπᾶται and the participle μεριζόμενος share a subject. Πληγῇ echoes the stroke, as in Diels’s Schlaganfall and Schlage."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2027-01-01",
       "lineReview": [
         {
           "start": 0,
@@ -11143,6 +11144,10 @@
         {
           "citation": "Stobaeus, Anthology 3.1.27",
           "url": "https://archive.org/details/diefragmentederv02dieluoft/page/99/mode/1up"
+        },
+        {
+          "citation": "Democrates (maxim collection), Golden Sayings, 2",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/72/mode/1up"
         }
       ],
       "diels": {
@@ -11154,13 +11159,14 @@
           }
         ]
       },
-      "finding": "Removed the impersonal opening and made the two directions of influence easier to compare.",
+      "finding": "The reason for the advice is explicit and the verb no longer introduces a qualification absent from the Greek.",
       "changes": [
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "a71a66eae5191f838d77997f62e7c7057cb07841458f5913efe561fd679cec61",
-      "translationSha256": "df9ebeec9a3bc9706e230b87377934963f061309f8e85e220883431024d2a2e6",
+      "translationSha256": "275df9dbaf8f66ae330d4fcd15469b5cd49da917b4c98636330d9f1dd0506a31",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-187#68-B-187",
       "comparison": {
         "translator": "Hermann Diels",
@@ -11168,11 +11174,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/99/mode/1up"
       },
       "checks": [
-        "The opening ranks care of the soul above care of the body.",
-        "Diels also takes ὀρθοῖ as setting right a weakness of the body. The second half reverses soul and body.",
-        "ἄνευ λογισμοῦ qualifies bodily strength. The denial of improvement concerns the soul in the final clause."
+        "The opening ranks care for the soul above care for the body. The explanation begins with γάρ.",
+        "Both ὀρθοῖ and τίθησιν assert what happens. Diels likewise uses a direct present in both halves.",
+        "The repeated σκήνεος links bodily weakness and strength. Only the latter is qualified by ἄνευ λογισμοῦ."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2027-01-01",
       "lineReview": [
         {
           "start": 0,
@@ -12218,13 +12224,14 @@
           }
         ]
       },
-      "finding": "The English moves the doubt marker next to the word questioned in the Greek.",
+      "finding": "The English now makes the connection with frugality explicit while retaining the uncertainty of the text.",
       "changes": [
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "8bb980f246b7e3f4398a7d94c8ff557ba7383e982bb6b86c380e7d991dd8ce00",
-      "translationSha256": "b446eddea84c849107bdfa1d6094f59947a545fdf49610befa6be9ad41d92e91",
+      "translationSha256": "7f2627375bd0095901714bb80f23ba13352044e2be4595ec751774ff987e7542",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-209#68-B-209",
       "comparison": {
         "translator": "Hermann Diels",
@@ -12233,11 +12240,11 @@
       },
       "qualification": "The edition questions the phrase “short night.”",
       "checks": [
-        "οὐδέποτε denies that the night grows short for a person content with food.",
-        "Diels questions his rendering of the night, and the Greek edition places [?] immediately after νύξ.",
-        "The English moves the doubt marker next to the word questioned in the Greek."
+        "Αὐταρκείῃ τροφῆς expresses contentment with enough to eat. Diels likewise speaks of a genügsamen Magen.",
+        "Σμικρή agrees with νύξ. The English follows the reading “short” in Stobaeus, despite the variant “long”.",
+        "The negative οὐδέποτε remains absolute. The doubt marker belongs to “night”."
       ],
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2027-01-01",
       "lineReview": [
         {
           "start": 0,
@@ -13256,14 +13263,15 @@
           }
         ]
       },
-      "finding": "The law’s purpose and the willingness required of those it serves are distinguished.",
+      "finding": "The two subjects now share the verb of willing and the last sentence explains the condition.",
       "changes": [
         "translation wording",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "originalSha256": "fcdf5d4934048d8458ed0596a10a7d5d3642ff66fba56c75e172d068d6da47e1",
-      "translationSha256": "ec8e7c4024c065e88dc40207040f693760d899a3105d8713279e4fb7b11985f0",
+      "translationSha256": "faaef199fa9316ee9176c7a21630dbfdbbacec4818549dc6eb2e844141684434",
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/democritus/?translation=en-ai-reader-68-b-248#edition-68-B-248-en-ai-reader-68-b-248",
       "comparison": {
         "translator": "Hermann Diels",
@@ -13271,11 +13279,11 @@
         "url": "https://archive.org/details/diefragmentederv02dieluoft/page/110/mode/1up"
       },
       "checks": [
-        "The law is the subject of βούλεται and δύναται. It seeks to do good to human life.",
-        "αὐτοὶ βούλωνται turns from the will of the law to the willingness of the people. Diels likewise makes their willingness a condition.",
-        "πειθομένοισι refers to those who obey the law. What it reveals is its own excellence."
+        "Βούλεται and βούλωνται repeat one verb. First the law wills something, then people must will it themselves.",
+        "As in Diels, εὐεργετεῖν and πάσχειν εὖ correspond to giving and receiving a benefit.",
+        "The final γάρ explains the condition. The law reveals its own excellence to those who obey it."
       ],
-      "reviewedOn": "2026-12-15",
+      "reviewedOn": "2027-01-01",
       "lineReview": [
         {
           "start": 0,
@@ -29359,6 +29367,10 @@
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:53/"
         },
         {
+          "citation": "Plutarch, On Isis and Osiris, 48, 370D",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Heracliti_Ephesii_Reliquiae_%28IA_b29004159%29.pdf#page=38"
+        },
+        {
           "citation": "Hipp. Ref. haer. ix. 9. First part: Plut. de Iside 48, p. 370 D; Prok on Tim. 54 A (cf. 24. B); Lucian, quomodo hist. consc. 2; Icar. 8.",
           "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
         }
@@ -30366,8 +30378,12 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:10/",
       "witnesses": [
         {
-          "citation": "Nicom. arithm. Ⅱ 19 p. 115,2",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:10/"
+          "citation": "Nicomachus of Gerasa, Introduction to Arithmetic, II.19, 115.2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
+        },
+        {
+          "citation": "Theon of Smyrna, Mathematics Useful for Understanding Plato, 12.10 Hiller",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
         }
       ],
       "diels": {
@@ -30382,7 +30398,8 @@
       "changes": [
         "new translation",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-10#edition-44-B-10-en-ai-reader-44-b-10",
       "qualification": "The first sentence belongs to the displayed Greek even though the German extract begins with the definition.",
@@ -30392,14 +30409,14 @@
         "url": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=189"
       },
       "checks": [
-        "The adverb πάντως gives force to the account of harmony arising from opposites.",
-        "The phrase πολυμιγέων ἕνωσις concerns a union of diverse things, also present in Diels.",
-        "The repeated root in φρονεόντων and συμφρόνησις connects thinking differently with agreement."
+        "Nicomachus gives a definition of harmony. Theon’s parallel defines music instead.",
+        "Πολυμιγέων describes things mingled in many ways. Diels preserves the image with buntgemischter Dinge.",
+        "The closing συμφρόνησις answers δίχα φρονεόντων. The Greek includes an introductory assertion before the definition translated by Diels."
       ],
-      "finding": "The shared root of φρονεόντων and συμφρόνησις makes agreement a coming together of minds. Diels likewise brings discord and accord into close contact.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The last phrase brings out the verbal echo between agreement and disagreement.",
+      "reviewedOn": "2027-01-01",
       "originalSha256": "1ad21837a5d73394b84eeb800964176c1c37a8c4772c08b4a0268ec4ecfc9937",
-      "translationSha256": "4b584096d230d7bf2b705ed46d96060fe5596d91cd6636284c8ebf6f631b4615",
+      "translationSha256": "8e9f0165fc5130a89319e1abc8312f365fc349296cae8b9f3b4404d74e2dccd3",
       "lineReview": [
         {
           "start": 0,
@@ -30515,7 +30532,8 @@
       "changes": [
         "new translation",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/archytas/?translation=en-ai-reader-47-b-4#47-B-4",
       "qualification": "The last clause is fragmentary. The additional sentence conjectured in the German is left out of the gap.",
@@ -30525,14 +30543,14 @@
         "url": "https://iapsop.com/ssoc/1919__guthrie___pythagoras_source_book_and_library.pdf#page=229"
       },
       "checks": [
-        "The first comparison concerns the contribution of calculation to wisdom. The second concerns clarity in treating its chosen subject.",
-        "The verb ἐπιτελεῖ has the force of bringing a proof to completion. The intervening sentence conjectured in the German remains outside the English.",
-        "The word ὁμῶς extends the comparison to matters concerning forms. As in Diels, their study remains conditional and the sentence breaks off."
+        "Ποτὶ τὰν σοφίαν limits the first comparison to the pursuit of wisdom. The second concerns clarity.",
+        "Λογιστικά is calculation. Diels’s proposed sentence about what geometry can prove has no surviving counterpart in the gap.",
+        "The conditional εἰ and the broken ending remain visible. No conclusion to the argument is supplied."
       ],
-      "finding": "The surviving end of the argument now has a clear subject and verb. Both gaps and the condition on the study of forms remain visible.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The two comparisons are distinct and the damaged ending stays open.",
+      "reviewedOn": "2027-01-01",
       "originalSha256": "b13750d595b5bb679c74670854d5ca7f83760cc9779481347808cf1b0826be82",
-      "translationSha256": "f275a42bb0227eab568f35e2eed76db997aec35b397cf048acb2736836cdc9ac",
+      "translationSha256": "c2a259d66a103434015e6aac85f01acb089e0cfae2163e25551911f705c7ce1a",
       "lineReview": [
         {
           "start": 0,
@@ -32981,6 +32999,10 @@
         {
           "citation": "Sextus Empiricus, Against the Mathematicians, 7.60",
           "url": "https://eulogikon.org/works/protagoras-abdera-truth-measure-coy-ab"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, IX.51",
+          "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0004.tlg001.perseus-grc2:9.8.51/?right=perseus-eng2"
         }
       ],
       "diels": {
@@ -34714,6 +34736,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.22",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5591-L5594"
+        },
+        {
+          "citation": "Golden Verses (anonymous), Evening examination, 40–42",
+          "url": "https://www.gutenberg.org/files/69174/old/69174-h/69174-h.htm"
         }
       ],
       "diels": {
@@ -37497,6 +37523,10 @@
         {
           "citation": "Pseudo-Plutarch, On the Education of Children 10D",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-education-children-okg-by.grc.md?plain=1#L246-L248"
+        },
+        {
+          "citation": "Cicero, On the Republic, I.38.59",
+          "url": "https://www.lateinlex.de/?call=Puc&permalink=Cic_philos_rep_1_38"
         }
       ],
       "diels": {
@@ -40555,7 +40585,8 @@
       "changes": [
         "new translation",
         "source comparison",
-        "wording or typography"
+        "wording or typography",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/protagoras/?translation=en-ai-reader-80-b-9#edition-80-B-9-en-ai-reader-80-b-9",
       "qualification": null,
@@ -40566,14 +40597,14 @@
         "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Consolatio_ad_Apollonium*.html"
       },
       "checks": [
-        "The genitive absolute describes the sons. The words ἐν ὀκτὼ δὲ ταῖς πάσηισιν ἡμέρηισιν give the total span of eight days.",
-        "The metaphor εὐδίης describes calm. The three benefits are happiness, freedom from pain and reputation among the many.",
-        "πᾶς … τις governs the final judgement and εἰδώς. The observer knows his own helplessness, in contrast with the composure he sees."
+        "The opening gives eight days in all. Babbitt counts the interval between the deaths instead.",
+        "The calm of εὐδίη benefits the father in three ways, ending with public esteem.",
+        "The comparison ἑαυτοῦ κρείσσω is made by each observer. The following reference to helplessness belongs to the observers as well, as in Babbitt."
       ],
-      "finding": "The observer is the subject of both ἐδόκει and εἰδώς. It is his own helplessness that he knows.",
-      "reviewedOn": "2026-12-15",
+      "finding": "The comparison is now clearly between the bereaved father and the people observing him.",
+      "reviewedOn": "2027-01-01",
       "originalSha256": "efdf68fbb4e78656620bfaf2f2598c3fc76c73770f6a34b1c7ddadd142c02407",
-      "translationSha256": "229c7165c3495af7609a0b81dd7a8028ffb5a791af92993e68b3cbe93df5bcd8",
+      "translationSha256": "d1a3764ba42747b5e987101717215714324796d14a917d20f2e3b154d4518c8c",
       "lineReview": [
         {
           "start": 0,
@@ -40810,26 +40841,28 @@
           }
         ]
       },
-      "finding": "Compared Diels’s zero magnitude with the Greek and Fairbanks.",
+      "finding": "The argument repeats the same measure and explicitly connects the premise to its consequence.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/zeno/?translation=en-ai-reader-29-b-2#edition-29-B-2-en-ai-reader-29-b-2",
       "checks": [
-        "Compared Diels’s zero magnitude with the Greek and Fairbanks.",
-        "The lack of magnitude belongs to the proposed addition. The argument does not deny magnitude in general.",
-        "Retained the reporter’s φησί and the reverse test of subtraction."
+        "The conditional εἰ and the potential οὐδὲν ἂν … ποιήσειεν belong together. Φησί is Simplicius speaking.",
+        "Μέγεθος recurs in the reason introduced by γάρ. A thing of zero magnitude adds no magnitude, as Diels explains.",
+        "The second test reverses the operation by taking away. Both the added and the removed item appear at the end."
       ],
       "originalSha256": "74d13a9fbbc516a3bf10bfcae316531dccd777e898f5b720a984ca9cf6eaa8fb",
-      "translationSha256": "50fe548190364e3b6638f7a579cc4673a3fdd4311afeb5582b6be45f4c39e794",
+      "translationSha256": "116e5067787951bcd4b174efcb9f34ddffeb954543a13c375c3c699da07b0b09",
       "lineReview": [
         {
           "start": 0,
           "incipit": "εἰ γὰρ ἄλλωι ὄντι, φησί, προσγένοιτο,",
           "finding": "Compared Diels’s zero magnitude with the Greek and Fairbanks."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "29-B-3",
@@ -41697,16 +41730,12 @@
       "sourceEdition": "https://forage.com/presocratics/fragments/#59B4",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 8 r 34, 29. 33 v 156, 2. 33 v 157, 9.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 34.28 and 157.9",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/400/mode/1up"
         },
         {
-          "citation": "Simpl. Phys. 33 v 156, 4.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
-        },
-        {
-          "citation": "Simpl. Phys. 8 r 35, 3. 33 v 157, 9",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 34.21 and 156.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/400/mode/1up"
         }
       ],
       "diels": {
@@ -41718,19 +41747,20 @@
           }
         ]
       },
-      "finding": "Checked the two extracts against Diels and Burnet, including the agricultural sense of ἔργα κατεσκευασμένα.",
+      "finding": "The English distinguishes gathering from using and keeps the inference about separation conditional.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-4#edition-59-B-4-en-ai-reader-59-b-4",
       "checks": [
-        "Checked the two extracts against Diels and Burnet, including the agricultural sense of ἔργα κατεσκευασμένα.",
-        "Carried χρὴ δοκεῖν through the series of infinitives. The potential ἂν … ἀποκριθείη leaves separation elsewhere as an inference.",
-        "Kept both excerpts. The bracketed πλῆθος is an alternative case ending for πλήθους, with no second phrase to translate."
+        "Τὰ ὀνήιστα refers to the most useful things their land produces. The actions of gathering and using both remain.",
+        "The potential ἂν … ἀποκριθείη makes separation elsewhere an inference. Neither ἄλληι nor Diels’s anderswo specifies where.",
+        "Simplicius also quotes the account of the mixture before separation. The second extract remains separate."
       ],
       "originalSha256": "41d72e5092a3209239bc32b2d4b520ebcd4742a924763243093441c08189cd0e",
-      "translationSha256": "e1eafdb54dc97215042a787769be1a50d34295c4bb8ed528eebc84986f93b4d5",
+      "translationSha256": "c5e37d6a3e31d3c51848c9319cd3185e64c08c8c7663e8670f251c20885affce",
       "lineReview": [
         {
           "start": 0,
@@ -41742,7 +41772,8 @@
           "incipit": "πρὶν δὲ ἀποκριθῆναι ταῦτα πάντων ὁμοῦ",
           "finding": "The second movement goes back to the condition of things before separation."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "59-B-6",
@@ -41752,8 +41783,8 @@
       "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 35 v 164, 24.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 164.25",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/402/mode/1up"
         }
       ],
       "diels": {
@@ -41765,26 +41796,28 @@
           }
         ]
       },
-      "finding": "Compared Fairbanks’s text and translation with Diels on the portions of large and small.",
+      "finding": "The inference from equal numbers of portions now has its conditional force, and the contrast between possibility and necessity is explicit.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-6#edition-59-B-6-en-ai-reader-59-b-6",
       "checks": [
-        "Compared Fairbanks’s text and translation with Diels on the portions of large and small.",
-        "Read πλῆθος with ἴσαι as equality in number and τοὐλάχιστον as an absolute minimum.",
-        "Kept the comparison of now with the beginning and the final return to equal numbers."
+        "The first ὅτε introduces the premise of equal numbers of portions. The potential ἂν εἴη qualifies the conclusion.",
+        "The absence of a minimum rules out separate existence. Diels makes the necessity of remaining together explicit with muß.",
+        "The final comparison concerns number, ἴσα πλῆθος, in the larger and smaller things separating out."
       ],
       "originalSha256": "62de0455e2d5ff47496b2b0060791ef7376eec6bfe1af6f756f6ec8c1df86c8a",
-      "translationSha256": "8ac9a044e64571a5977ccb6829619500e32c5797e9e2de11a94f51deeb2006a0",
+      "translationSha256": "551bf02ccfc9c1a76c1aae538646d4a5e080dc47193dd3a831a39ed591c4dc56",
       "lineReview": [
         {
           "start": 0,
           "incipit": "καὶ ὅτε δὲ ἴσαι μοῖραί εἰσι τοῦ τε μεγ",
           "finding": "Compared Fairbanks’s text and translation with Diels on the portions of large and small."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "59-B-8",
@@ -41794,8 +41827,12 @@
       "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_242",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 37 r 175, 12",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 176.28",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/403/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 175.11",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/402/mode/1up"
         }
       ],
       "diels": {
@@ -41807,26 +41844,28 @@
           }
         ]
       },
-      "finding": "Checked Fairbanks and Diels on the image of the axe and the single world.",
+      "finding": "The two denials are distinguishable and the image of the axe now leads directly into the reversed pair.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-8#edition-59-B-8-en-ai-reader-59-b-8",
       "checks": [
-        "Checked Fairbanks and Diels on the image of the axe and the single world.",
-        "Both perfect verbs describe the absence of a completed separation. πελέκει names the instrument.",
-        "Kept the two directions of the final contrast, including cold from hot."
+        "The two perfect passives deny a completed division, as in Diels.",
+        "The dative πελέκει supplies the instrument. The quotation at Physics 176.28 ends here.",
+        "The extract at Physics 175.11 completes the contrast. It runs from hot to cold and back again."
       ],
       "originalSha256": "8ca59553ff2dda1e86c41e08740e8a2d32671c6ccf0dff057228b51b8886eb63",
-      "translationSha256": "e77d7ec45209abe1cc7abca8770f0701ef0dea2baa77f4f1529e0bea9ae9d6ae",
+      "translationSha256": "e733ce6e495f8a76619a86a7dc5c77f2deb52a49aece610106a208055787f38f",
       "lineReview": [
         {
           "start": 0,
           "incipit": "οὐ κεχώρισται ἀλλήλων τὰ ἐν τῷ ἑνὶ κόσ",
           "finding": "Checked Fairbanks and Diels on the image of the axe and the single world."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "59-B-11",
@@ -41878,8 +41917,16 @@
       "sourceEdition": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_238",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 35 v 164, 24",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_244"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 156.13 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 164.24",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/404/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 177.5",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/405/mode/1up"
         }
       ],
       "diels": {
@@ -41891,26 +41938,28 @@
           }
         ]
       },
-      "finding": "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is.",
+      "finding": "The claim concerns Mind in every instance, without introducing a spatial claim.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/anaxagoras/?translation=en-ai-reader-59-b-12#edition-59-B-12-en-ai-reader-59-b-12",
       "checks": [
-        "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is.",
-        "Distinguished αὐτοκρατές, master of itself, from κρατεῖ, rules over others. Preserved the two verbs of separation and the force of παντάπασι.",
-        "Kept the repeated conditional, all four time clauses of the displayed Greek, the four pairs of opposites and the closing criterion of predominance."
+        "Πᾶς qualifies νοῦς. Diels’s Jeder Geist likewise stresses uniformity and introduces no adverb of place.",
+        "Both the greater and the smaller are included in this assertion. The next sentence contrasts all other things with Mind.",
+        "The earlier list preserves the four temporal clauses of the displayed Greek, including what exists now and what will exist. Diels prints a different sequence."
       ],
       "originalSha256": "acaa2acdd6af25db3b4a2585802e74d26459ce5a553704f695a056f61858005a",
-      "translationSha256": "22b4be9d55000fb338d1a7333af33334a5fa7774f0bbe9e8e8e34c7a89e8f99d",
+      "translationSha256": "6b2901c8aae8b7d7e9553c40e04d8c459b18e88a9125b6c3226d48485920393f",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τὰ μὲν ἄλλα παντὸς μοῖραν μετέχει, νοῦ",
           "finding": "Compared Fairbanks and Diels on Mind’s independence, the widening rotation and the account of what each thing manifestly is."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "64-B-2",
@@ -41933,26 +41982,28 @@
           }
         ]
       },
-      "finding": "Checked the elemental list and argument from mutual action against Burnet and Diels.",
+      "finding": "The supplement governs both possibilities and the last sentence restores the movement from a common source back to it.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/diogenes-of-apollonia/?translation=en-ai-reader-64-b-2#edition-64-B-2-en-ai-reader-64-b-2",
       "checks": [
-        "Checked the elemental list and argument from mutual action against Burnet and Diels.",
-        "Kept both the derivation from the same thing and the claim of present identity. Rendered ἄλλοτε ἀλλοῖα as variation over time.",
-        "Marked the supplement in the clause about benefit and harm. Stopped at the return to the same thing, before Simplicius comments."
+        "The opening distinguishes a common origin from identity. Diels describes the underlying thing as Urstoff.",
+        "The supplement γενέσθαι ἀπὸ τοῦ ἑτέρου applies to benefit and harm alike. Only the supplied words are bracketed.",
+        "Ἄλλοτε ἀλλοῖα marks change over time. Ἐκ τοῦ αὐτοῦ and εἰς τὸ αὐτό frame it as departure and return."
       ],
       "originalSha256": "c8d71356f41981e0cd4b402b1a1b22eab542b67af51f02ad3b583f343b605f4f",
-      "translationSha256": "5e5d5f29986372192aa7b52f0aae83fa592344fa85fbb83cc65d43c8f5951a06",
+      "translationSha256": "9aa0192db3e8189d5e6cd7ab69582230f123aa1c0bd2c11b765e81a79b60c784",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ἐμοὶ δὲ δοκεῖ τὸ μὲν ξύμπαν εἰπεῖν πάν",
           "finding": "Checked the elemental list and argument from mutual action against Burnet and Diels."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "64-B-5",
@@ -42067,7 +42118,7 @@
           }
         ]
       },
-      "finding": "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius.",
+      "finding": "The musical sense of ἁρμονία is now consistent throughout the reckoning of intervals.",
       "changes": [
         "new translation",
         "source comparison",
@@ -42075,12 +42126,12 @@
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/philolaus/?translation=en-ai-reader-44-b-6#edition-44-B-6-en-ai-reader-44-b-6",
       "checks": [
-        "Compared the Greek with Diels and Guthrie, then checked the separate Latin definitions directly against the excerpt from Boethius.",
-        "Distinguished limiters from things without limit. Checked the fourth and fifth against the named notes and the whole tone as nine to eight.",
-        "Retained the switch to third-person Latin testimony and its bracketed omission. Kept all three definitions without supplying the omitted one."
+        "In the opening argument ἁρμονία is harmony in general. In the interval list Diels explicitly identifies it as the octave.",
+        "The fourth and fifth have ratios of four to three and three to two. Combined, they give the two-to-one ratio of the octave.",
+        "Nicomachus preserves the final count for the fourth. The definitions transmitted in Latin by Boethius remain a separate paragraph."
       ],
       "originalSha256": "77968adfe80e2683577cf7a12b065d512107c753a8f2d3c5b28c93afe0affdf2",
-      "translationSha256": "be1b2835f2575b448084ba70f64ab667a837645b2ea682ae75ca2cd5322ed233",
+      "translationSha256": "0a3c5aaa987c07e777aaa794acc8314429d7f49d9419bd0694bf498104c9d11e",
       "lineReview": [
         {
           "start": 0,
@@ -42093,7 +42144,7 @@
           "finding": "The Latin ending is translated separately and remains attributed by the reporting voice."
         }
       ],
-      "reviewedOn": "2026-12-26"
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "44-B-17",
@@ -42184,8 +42235,8 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:8/",
       "witnesses": [
         {
-          "citation": "Iambl. in Nia. p. 77, 9",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:8/"
+          "citation": "Iamblichus, On Nicomachus’s Introduction to Arithmetic, 77.9 Pistelli",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/312/mode/1up"
         }
       ],
       "diels": {
@@ -42231,7 +42282,7 @@
         },
         {
           "citation": "Theo Smyrn. 106,10",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1596.tlg002.1st1K-grc1:11/"
+          "url": 313
         }
       ],
       "diels": {
@@ -42507,26 +42558,28 @@
           }
         ]
       },
-      "finding": "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved.",
+      "finding": "The English now repeats the verb in the first pair and makes the musical image audible in the next.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-10#edition-22-B-10-en-ai-reader-22-b-10",
       "checks": [
-        "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved.",
-        "The middle pair describes convergence and divergence. The next pair uses the language of singing.",
-        "Diels keeps both directions of the final reversal. Neither clause supplies a verb of creation."
+        "Συνάψιες is a plural noun in the text of On the Cosmos printed here. Diels likewise opens with Verbindungen.",
+        "The pairs συμφερόμενον and διαφερόμενον, συνᾶιδον and διᾶιδον repeat a root while reversing its direction. The second pair evokes singing.",
+        "The two final phrases reverse one and all. Neither adds a verb of creation."
       ],
       "originalSha256": "340a8eb4681c132758e90fec897c3fae8e18887a72a0fc2ed13ab0228ab8235a",
-      "translationSha256": "3bd6e7bb38c8ad0b34e6e6c16182aca02b912f9d688111184a7798cc5de0c996",
+      "translationSha256": "8a3449c145ffe158ca67e81cdfe542dfef2c56a35cef6a00d00eb86f9d9ce082",
       "lineReview": [
         {
           "start": 0,
           "incipit": "συνάψιες ὅλα καὶ οὐχ ὅλα, συμφερόμενον",
           "finding": "The opening noun συνάψιες and the contrast with οὐχ ὅλα are both preserved."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-50",
@@ -42553,26 +42606,28 @@
           }
         ]
       },
-      "finding": "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss.",
+      "finding": "The listeners are the subject of both hearing and assenting.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-50#edition-22-B-50-en-ai-reader-22-b-50",
       "checks": [
-        "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss.",
-        "ἀκούσαντας refers to those who are to agree. The aorist places hearing before assent.",
-        "The closing infinitive states the content of agreement, including both ἕν and πάντα."
+        "The two genitives depend on ἀκούσαντας. The Greek contrasts the speaker with the account and does not make the account his possession.",
+        "The listeners are also the ones who agree. The aorist participle places listening before assent.",
+        "The text follows the reading εἶναι printed by Diels. The infinitive states what the listeners agree on."
       ],
       "originalSha256": "fa3e16ec0dcd0e0d715299826a3ca93cab496e7f94467ed4ee199fbef3693d58",
-      "translationSha256": "5eeba0e58b46c4786f956c31c0d0e0a6af9f4bf0d536c120f9cf6a356b0b9dc2",
+      "translationSha256": "c0f816b98796fb07f2531184b1cf70886c39e295e72a4a98ff4a8a6b117c78c1",
       "lineReview": [
         {
           "start": 0,
           "incipit": "οὐκ ἐμοῦ, ἀλλὰ τοῦ λόγου ἀκούσαντας ὁμ",
           "finding": "The two genitives distinguish the speaker from the λόγος. Diels adds Gesetz as a gloss."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-8",
@@ -42689,7 +42744,7 @@
           }
         ]
       },
-      "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known.",
+      "finding": "The English now sets the two senses of “most” beside the repeated verb of knowing.",
       "changes": [
         "new translation",
         "source comparison",
@@ -42697,12 +42752,12 @@
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-57#edition-22-B-57-en-ai-reader-22-b-57",
       "checks": [
-        "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known.",
-        "The relative clause turns the praise against Hesiod. The negation belongs to his knowledge.",
-        "The last assertion unites day and night as in Diels. No explanation of the unity is added."
+        "The echo of πλείστων and πλεῖστα moves from the number of people to the extent of Hesiod’s supposed knowledge.",
+        "The relative clause turns their confidence back on itself. The Greek plays knowing the most against failing to know day and night.",
+        "The text follows the correction εὐφρόνην printed by Diels, and ἕν closes the argument."
       ],
       "originalSha256": "0f0ac28db0b77c5edc0b27ff45d563659f2e473c045fb40a466298881c56d2d7",
-      "translationSha256": "a9efed9eab4f2bcacee25c8c96ec0bb404caac6d9bbba08309bf09f30378bdb8",
+      "translationSha256": "e5791a106cb77ccd8cd5c904e8ddd54c53ea9ff017eb498f218109d9f1030d0a",
       "lineReview": [
         {
           "start": 0,
@@ -42710,7 +42765,7 @@
           "finding": "The related superlatives πλείστων and πλεῖστα apply first to people and then to things known."
         }
       ],
-      "reviewedOn": "2026-12-26"
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-59",
@@ -43002,26 +43057,28 @@
           }
         ]
       },
-      "finding": "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English.",
+      "finding": "The turn from a shared world to a private one now falls directly on “each”.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-89#edition-22-B-89-en-ai-reader-22-b-89",
       "checks": [
-        "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English.",
-        "The partitive genitive singles out each sleeper. The last adjective implies the noun world.",
-        "Diels preserves the turn away from the shared world. Dream imagery is left unstated."
+        "Plutarch reports the saying in indirect speech. The two infinitives describe waking and sleeping respectively.",
+        "Ἕνα and κοινόν both modify κόσμον. Sharing a single world preserves the force of both words.",
+        "Ἕκαστον singles out each sleeper. The last phrase supplies “world” from the first clause, as Diels does."
       ],
       "originalSha256": "a9c459473a214e49de71cc8f110a79cc023a21acb3e48516b2b7a908a4d2d141",
-      "translationSha256": "a150c2a354cce9e8bc07cf6ae65b949651464a34079b040d59149ccee49ecd03",
+      "translationSha256": "ab166642d6a7a549b4fe1e46579e51d1d1e4b2d538c4f0e7cc217c57c7b42b61",
       "lineReview": [
         {
           "start": 0,
           "incipit": "τοῖς ἐγρηγορόσιν ἕνα καὶ κοινόν κόσμον",
           "finding": "Both ἕνα and κοινόν qualify κόσμον. The indirect infinitives become finite clauses in English."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-114",
@@ -43031,8 +43088,8 @@
       "sourceEdition": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:114/",
       "witnesses": [
         {
-          "citation": "— — 179",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:114/"
+          "citation": "Stobaeus, Anthology, III.1.179",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/99/mode/1up"
         }
       ],
       "diels": {
@@ -43044,26 +43101,28 @@
           }
         ]
       },
-      "finding": "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy.",
+      "finding": "The civic comparison leads directly into the contrast of many laws with one.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-114#edition-22-B-114-en-ai-reader-22-b-114",
       "checks": [
-        "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy.",
-        "The genitive τοῦ θείου supplies the divine counterpart of νόμοι. Diels also reads the singular law here.",
-        "The final three verbs express power, sufficiency and surplus. None is omitted."
+        "The echo of ξὺν νόωι and τῶι ξυνῶι joins understanding to what is common. The city is the point of comparison.",
+        "The genitive ἑνὸς τοῦ θείου supplies the single divine counterpart of the many human laws.",
+        "Περιγίνεται can suggest a surplus or prevailing. The English takes the former, where Diels’s siegt stresses the latter."
       ],
       "originalSha256": "10ade566c1263a8e2e85314ce80af8ce835b7b9634515cde3f68b4e7ad8a8298",
-      "translationSha256": "5295934c544caa37d7a6f311b7b53abcda4390f3faad48c9283c7debd24c974d",
+      "translationSha256": "8d4ae575a0f116d68f73c467b439755e1b2c3043ad55f0222b599a9b1eb24ba1",
       "lineReview": [
         {
           "start": 0,
           "incipit": "ξὺν νόωι λέγοντας ἰσχυρίζεσθαι χρὴ τῶι",
           "finding": "The opening links ξὺν νόωι with ξυνῷ. The stronger comparative extends the civic analogy."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-41",
@@ -43086,26 +43145,28 @@
           }
         ]
       },
-      "finding": "The article makes σοφόν a substantive and the infinitive explains what wisdom involves.",
+      "finding": "The English connects the act of knowing to the opening claim and retains the active verb of steering.",
       "changes": [
         "new translation",
-        "source comparison"
+        "source comparison",
+        "reading revised"
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-41#edition-22-B-41-en-ai-reader-22-b-41",
       "checks": [
-        "The article makes σοφόν a substantive and the infinitive explains what wisdom involves.",
-        "The feminine relative refers back to γνώμην. The active aorist of steering is retained.",
-        "Diels understands a guiding intelligence. The repetition of πάντα and πάντων is left audible."
+        "The second infinitive explains the one thing in which wisdom consists. Compare Diels’s In Einem besteht die Weisheit.",
+        "In the text printed here ὁτέη takes up γνώμην as the subject of ἐκυβέρνησε. The finite aorist differs from the infinitive in the manuscripts.",
+        "Both πάντα and διὰ πάντων belong to the steering image. The object and the means remain distinct."
       ],
       "originalSha256": "5f131e50d0331c383c1407969d2f1f442afe2a02269d3a538825d9db5fbc316c",
-      "translationSha256": "ba2905ec2200795a73f045c1617208830fca8520de0826b0bcbe18ad624182f9",
+      "translationSha256": "9c1bc996c277386244a7a3152b48783c5f30e3751c7fe45a5c5c9142931e4a48",
       "lineReview": [
         {
           "start": 0,
           "incipit": "εἶναι γὰρ ἓν τὸ σοφόν, ἐπίστασθαι γνώμ",
           "finding": "The article makes σοφόν a substantive and the infinitive explains what wisdom involves."
         }
-      ]
+      ],
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "22-B-32",
@@ -43128,7 +43189,7 @@
           }
         ]
       },
-      "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels.",
+      "finding": "The two opposed attitudes now govern the same act of naming.",
       "changes": [
         "new translation",
         "source comparison",
@@ -43136,12 +43197,12 @@
       ],
       "readerUrl": "https://sergiubisceanu.github.io/presocratic-reader/read/heraclitus/?translation=en-ai-reader-22-b-32#edition-22-B-32-en-ai-reader-22-b-32",
       "checks": [
-        "The opening keeps ἕν and μοῦνον distinct as in Diels.",
-        "The same infinitive depends on both opposed verbs of willingness.",
-        "The negation comes first. The ending retains the explicit reference to the name of Zeus."
+        "Ἕν and μοῦνον are distinct. Diels likewise distinguishes Eins from allein.",
+        "The negation comes first. The same subject both resists and accepts the name.",
+        "Λέγεσθαι is passive. The issue is the name Ζηνός, with no assertion of identity added."
       ],
       "originalSha256": "f5d72a695a2a0ca950687c61c6d397f2ceeaf5f743add1c7c9f5323548d3633e",
-      "translationSha256": "5b1497070ad4dac5d74cf839221c9dd4fdb18cfb90c74040840d8a0f7b33f24e",
+      "translationSha256": "3372e1ee81956ae9b802cb37424d9c8bcfc0461dcae9aa2987f061147c1a6d5f",
       "lineReview": [
         {
           "start": 0,
@@ -43149,7 +43210,7 @@
           "finding": "The opening keeps ἕν and μοῦνον distinct as in Diels."
         }
       ],
-      "reviewedOn": "2026-12-26"
+      "reviewedOn": "2027-01-01"
     },
     {
       "passage": "23-B-2",
