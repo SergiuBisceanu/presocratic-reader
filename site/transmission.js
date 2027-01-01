@@ -49,7 +49,11 @@ export function transmissionMarkup(entry, optionId, base = import.meta.url) {
  const option = entry?.options?.[optionId || entry?.defaultTranslationId];
  const witnesses = option?.witnesses || [];
  const witnessList = witnesses.length ? '<ul class="transmission-witnesses">' + witnesses.map(w => witnessMarkup(w, base)).join('') + '</ul>' : '<p class="transmission-note">Witness unidentified.</p>';
- const body = witnessList + (option?.note ? '<p>' + esc(option.note) + '</p>' : '');
+ // The comparison belongs to the passage, including when a reader changes editions.
+ const comparison = entry?.comparison
+  ? '<p class="witness-comparison" lang="en">' + esc(entry.comparison).replace(/[\p{Script=Greek}][\p{Script=Greek}\p{M}]*(?: [\p{Script=Greek}][\p{Script=Greek}\p{M}]*)*/gu, '<span lang="grc">$&</span>') + '</p>'
+  : '';
+ const body = comparison + witnessList + (option?.note ? '<p>' + esc(option.note) + '</p>' : '');
  if (!option?.edition) return body;
  const description = option.edition.description || 'Original-text edition';
  return body + `<details class="transmission-edition"><summary>Original-text edition</summary><p>${esc(description)}</p>${option.edition.url ? link(option.edition.url, 'Open edition') : ''}</details>`;

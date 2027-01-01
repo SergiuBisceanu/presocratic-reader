@@ -3,12 +3,68 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {chapterSections, matchesReference, preferredEdition} from '../site/reader-edition.js';
+import {transmissionMarkup} from '../site/transmission.js';
 
 function data(name) {
   return JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url)));
 }
 
 const digest = text => createHash('sha256').update(text, 'utf8').digest('hex');
+
+test('Parallel verses keep their own witnesses in every translation and in the source directory', () => {
+  const {entries, sources} = data('transmission');
+  for (const [id, direct, parallel] of [
+    ['31-B-27', ['simplicius', 'plutarch'], []],
+    ['31-B-28', ['stobaeus'], []],
+    ['31-B-29', ['hippolytus'], ['simplicius']],
+    ['31-B-134', ['ammonius'], []],
+    ['31-B-36', ['stobaeus'], ['aristotle']],
+    ['28-B-1', ['sextus-empiricus', 'simplicius'], ['proclus']]
+  ]) {
+    const entry = entries[id];
+    for (const [key, option] of Object.entries(entry.options)) {
+      const byScope = scope => option.witnesses.filter(w => w.scope === scope).map(w => w.authorId);
+      assert.deepEqual(new Set(byScope('selected-reading')), new Set(direct), key);
+      assert.deepEqual(new Set(byScope('supporting-source-record')), new Set(parallel), key);
+      const indexed = sources.filter(s => s.passages.some(p => p.id === id && p.translationId === key));
+      assert.deepEqual(new Set(indexed.map(s => s.id)), new Set([...direct, ...parallel]), key);
+    }
+  }
+});
+
+test('A witness comparison stays with its passage and identifies Greek across editions', () => {
+  const {entries} = data('transmission');
+  assert.match(entries['22-B-51'].comparison, /παλίντονος.*παλίντροπος/u);
+  assert.match(entries['28-B-1'].comparison, /εὐκυκλέος.*εὐπειθέος.*εὐφεγγέος/u);
+  assert.match(entries['31-B-35'].comparison, /B36/);
+  assert.match(entries['31-B-36'].comparison, /B35\.7/);
+  for (const e of Object.values(entries).filter(e => e.comparison)) {
+    for (const key of Object.keys(e.options)) {
+      const panel = transmissionMarkup(e, key);
+      const paragraphs = [...panel.matchAll(/<p class="witness-comparison" lang="en">(.*?)<\/p>/gs)];
+      assert.equal(paragraphs.length, 1, key);
+      const body = paragraphs[0][1];
+      if (/\p{Script=Greek}/u.test(e.comparison)) assert.match(body, /<span lang="grc">/);
+      assert.equal(body.replace(/<[^>]+>/g,''), e.comparison, key);
+    }
+  }
+});
+
+test('Empedocles keeps agency, corrections and verse boundaries distinct', () => {
+  const {fragments} = data('corpus');
+  const reading = (id, key = 'en-ai-reader-' + id.toLowerCase()) =>
+    fragments.find(f => f.id === id).translations.find(o => o.id === key).reading;
+  assert.match(reading('31-B-17').english.split('\n')[3], /union.*gives birth.*destroys/);
+  assert.match(reading('31-B-17', 'en-57b0b4e3641f56e3').editionScopeNote, /ἕκαστον.*ἁπάντηι/);
+  assert.match(reading('31-B-20').english, /boats that move on wings\.$/);
+  assert.match(reading('31-B-29').english, /sphere.*⟨on every side⟩/);
+  const lines = reading('31-B-35').english.split('\n');
+  assert.equal(lines.length, 17);
+  // The repeated verse runs into line 17 at its second occurrence.
+  assert.equal(lines[6].replace(/\.$/, ','), lines[15]);
+  assert.match(lines[8], /Strife, hovering aloft/);
+  assert.match(lines[9], /cleanly and completely/);
+});
 
 test('Historical alternatives retain their wording and explain divergent readings locally', () => {
   const {fragments}=data('corpus');
