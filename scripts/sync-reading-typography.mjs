@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {intermediaryTranslation, isScopeDetail, readingForOption, translationReadingMarkup} from '../site/reader-edition.js';
 import {readingQuotation} from '../site/reading-quotations.js';
+import {transmissionMarkup} from '../site/transmission.js';
 
 // Keep the checked-in, JavaScript-free edition in step with the interactive reader.
 // Refresh translated passages and full printed translations inside their own credit boundaries.
@@ -10,6 +11,8 @@ const data = name => JSON.parse(readFileSync(new URL('data/' + name + '.json', s
 const passages = new Map([...data('corpus').fragments, ...data('originals').fragments]
   .filter(f => !f.aliasOf).map(f => [f.id, f]));
 const chapters = new Set([...passages.values()].map(f => f.chapter));
+const sources = data('transmission').entries;
+const base = new URL('https://publication.invalid/');
 const write = process.argv.includes('--write');
 const seen = new Set();
 let changed = 0;
@@ -84,6 +87,19 @@ function syncCard(card, id) {
   if (!fragment) return card;
   assert.ok(!seen.has(id), 'Duplicate card ' + id);
   seen.add(id);
+  // Keep the witness comparison and its citations available without JavaScript.
+  const entry = sources[id];
+  if (entry?.comparison || card.includes('class="witness-comparison"')) {
+    const panel = /(<details class="transmission" data-transmission-id="([^"]+)" data-transmission-option="([^"]+)"><summary>Ancient sources<\/summary><div class="transmission-content">)([\s\S]*?)(?=<\/div>\s*<\/details>)/;
+    assert.ok(panel.test(card), 'Missing ancient sources in ' + id);
+    card = card.replace(panel, (match, opening, passage, edition, displayed) => {
+      assert.equal(passage, id);
+      assert.ok(entry.options[edition], 'Unknown witness edition in ' + id);
+      const body = transmissionMarkup(entry, edition, base).replaceAll(base.origin + '/', '/');
+      if (body !== displayed) changed++;
+      return opening + body;
+    });
+  }
   const editions = new Map(fragment.translations.map(option => [option.id, option]));
   // The static credit list is separate from the alternate reading panels.
   const credits = Array.from(card.matchAll(/<li data-translation-option-id="([^"]+)" data-translation-language="([^"]+)"/g));

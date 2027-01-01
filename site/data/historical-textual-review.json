@@ -3502,6 +3502,10 @@
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:1/"
         },
         {
+          "citation": "Aristotle, Rhetoric, III.5, 1407b",
+          "url": "https://classics.mit.edu/Aristotle/rhetoric.3.iii.html"
+        },
+        {
           "citation": "Sext. Emp. adv. math. vii. 132; (except last clause) Hipp. Ref. haer. ix. 9. In part: Arist. Rhet. iii. 5, 1407 b 14; Clem. Al. Strom. v. 14, p. 716 (= Euseb. P. E. xiii. 13, p. 680); Amelius in Euseb. P. E. xi. 19, p. 540. (and elsewhere). Cf. Philo, Quis rer. div. haer. 43, p. 505; Joh. Sic. in Walz, Rhett. Gr. vi. p. 95.",
           "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
         }
@@ -5268,12 +5272,12 @@
       "finding": "The contested reading παλίντονος yields opposite tension. The bow and lyre are the two examples; historical versions differ on order and interpretation.",
       "witnesses": [
         {
-          "citation": "Hippolytus, Refutation of All Heresies IX.9",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:51/"
+          "citation": "Hippolytus, Refutation of All Heresies, IX.9.2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/87/mode/1up"
         },
         {
-          "citation": "Hipp. Ref. haer. ix. 9. Cf. Plato, Symp. 187 A, Soph. 242 D; Plut. de anim. procr. 27, p. 1026 B.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
+          "citation": "Plutarch, On Isis and Osiris, 45, 369A–B",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/87/mode/1up"
         }
       ],
       "diels": {
@@ -6942,6 +6946,14 @@
         {
           "citation": "Maxim. Tyr. XII 4 p. 489",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:76/"
+        },
+        {
+          "citation": "Plutarch, On the E at Delphi, 18, 392C",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/93/mode/1up"
+        },
+        {
+          "citation": "Marcus Aurelius, Meditations, IV.46",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/93/mode/1up"
         }
       ],
       "diels": {
@@ -12740,8 +12752,16 @@
       "finding": "Chariot, gates, Dike and the goddess’s address constitute the proem. The displayed ‘through all cities’ differs from both English ‘through all things’ forms; the Italian translates the goddess’s greeting only.",
       "witnesses": [
         {
-          "citation": "Sext. VII 111 ff",
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.111 ff.",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:1/"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s On the Heavens, 557.25–558.2",
+          "url": "https://archive.org/details/inaristotelisdec07simp/page/557/mode/1up"
+        },
+        {
+          "citation": "Proclus, Commentary on Plato’s Timaeus, p. 248 Schn. (cited by Diels)",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/150/mode/1up"
         }
       ],
       "diels": {
@@ -17104,8 +17124,16 @@
       "finding": "The repeated twofold proclamation and the closing description of the same constituents running through one another belong to one long excerpt.",
       "witnesses": [
         {
-          "citation": "Simpl. in Arist. Phys. 34 r 158, 1 sq",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 157.25 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/229/mode/1up"
+        },
+        {
+          "citation": "Sextus Empiricus, Against the Mathematicians, IX.10, X.317",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/230/mode/1up"
+        },
+        {
+          "citation": "Plutarch, How to Tell a Flatterer from a Friend, 22, 63D",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/230/mode/1up"
         }
       ],
       "diels": {
@@ -17670,8 +17698,8 @@
       "finding": "Union and dispersion of bodily limbs are followed by parallel examples among plants, fish, beasts and birds.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 258 r.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 1124.9 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/232/mode/1up"
         }
       ],
       "diels": {
@@ -18892,8 +18920,12 @@
       "finding": "The closing line names the spherical Sphairos and its solitude, alongside the absence of distinct sun, earth and sea.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 272 v",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 1183.28 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
+        },
+        {
+          "citation": "Plutarch, On the Face in the Moon, 12, 926D–E",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/236/mode/1up"
         }
       ],
       "diels": {
@@ -19047,8 +19079,8 @@
       "finding": "Equal on all sides and without limit both qualify Sphairos, followed by the line about solitude also found in B27.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 272 v",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Stobaeus, Anthology, I.15.2 (Wachsmuth I, 144.20)",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
         }
       ],
       "diels": {
@@ -19117,8 +19149,12 @@
       "finding": "The list of excluded bodily parts ends with the sphere equal to itself on all sides.",
       "witnesses": [
         {
-          "citation": "Ammon. on Arist. de interpret. 199 b",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Hippolytus, Refutation of All Heresies, VII.29.13",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 1124.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/237/mode/1up"
         }
       ],
       "diels": {
@@ -19596,8 +19632,12 @@
       "finding": "The repeated line on countless mortal kinds belongs in both places. The conjecture after ἄκρητα is an editorial alternative. Nogueira covers only Aristotle’s two quoted verses.",
       "witnesses": [
         {
-          "citation": "Simpl. de caelo , Peyron p. 27",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Simplicius, Commentary on Aristotle’s On the Heavens, 528.30 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/239/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 32.11 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/239/mode/1up"
         }
       ],
       "diels": {
@@ -19929,8 +19969,12 @@
       "finding": "The joining up of the elements and the withdrawal of Strife to the outermost boundary share one line.",
       "witnesses": [
         {
-          "citation": "Simpl. de caelo , Peyron p. 27",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Stobaeus, Anthology, I.10.11 (Wachsmuth I, 121.14)",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/241/mode/1up"
+        },
+        {
+          "citation": "Aristotle, Metaphysics, III.4, 1000b1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/241/mode/1up"
         }
       ],
       "diels": {
@@ -29302,8 +29346,8 @@
       "finding": "The Greek’s final rapid thoughts through the whole cosmos are present in Diels’s printed p. 274. The truncated German can be completed directly from that page.",
       "witnesses": [
         {
-          "citation": "Ammon. on Arist. de interpret. 199 b",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_214"
+          "citation": "Ammonius, Commentary on Aristotle’s On Interpretation, 249.1 Busse",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/274/mode/1up"
         }
       ],
       "diels": {
@@ -36985,12 +37029,12 @@
       "finding": "The bodily condition, what enters and what resists remain the three qualifications on sense perception.",
       "witnesses": [
         {
-          "citation": "Sextus Empiricus, Against the Mathematicians VII 136",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:9/"
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.136",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/60/mode/1up"
         },
         {
-          "citation": "SEXT. adv. math. VII 135",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:9/"
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.135",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/60/mode/1up"
         }
       ],
       "diels": {
@@ -42828,6 +42872,10 @@
         {
           "citation": "Preparation for the Gospel XIV.20; Aristocles",
           "url": "https://www.tertullian.org/fathers/eusebius_pe_14_book14.htm"
+        },
+        {
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.88",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/143/mode/1up"
         }
       ],
       "diels": {
@@ -52306,6 +52354,14 @@
         {
           "citation": "Clem. Strom. V 105",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0626.tlg002.1st1K-grc1:30/"
+        },
+        {
+          "citation": "Plutarch, On the Generation of the Soul in the Timaeus, 5, 1014A",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/84/mode/1up"
+        },
+        {
+          "citation": "Clem. Al. Strom. v. 14, p. 711 (Euseb. P. E. xiii. 13, p. 676). First clause: Plut. de anim. procr. 5, p. 1014 A. Last clause: Sim. in Arist. de coelo, p. 132, Kars.; Olympiod. in Plat. Phaed. p. 201, Finc. Bywater traces the thought through writers of Stoical school.",
+          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_56"
         }
       ],
       "diels": {
@@ -57358,6 +57414,10 @@
         {
           "citation": "GALEN. de medic. empir. fr. ed. H. Schoene",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:125/"
+        },
+        {
+          "citation": "Sextus Empiricus, Against the Mathematicians, VII.135",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/60/mode/1up"
         }
       ],
       "diels": {

@@ -105,16 +105,13 @@ def passage_html(passage, transmission, part=None):
         work = witness['work'].replace('Commentary on On the Heavens', 'On Aristotle’s On the Heavens')
         citation = f"{witness['author']}, {work} {witness['locator']}"
         witnesses.append(link(witness['sourceUrl'], citation))
-    if number == '1':
-        witnesses.append(link('https://archive.org/details/inaristotelisdec07simp/page/557/mode/1up',
-                              'Simplicius, On Aristotle’s On the Heavens 557.25–558.2'))
     if number == '8':
         # Simplicius quotes B8.1–52 and B8.50–61 in different places.
         page, locator = ('38', '38.28–39.9') if part == 'opinions' else ('144', '144.29–146.25')
         witnesses = [link(f'https://archive.org/details/simpliciiinarist09simp/page/{page}/mode/1up',
                           f'Simplicius, On Aristotle’s Physics {locator}')]
     notice = {
-        '1': 'Sextus preserves lines 1–30. The final two lines survive in Simplicius.',
+        '1': 'Sextus preserves lines 1–30. The final two lines survive in Simplicius. In line 29 Truth is “well-rounded” in Simplicius, “persuasive” in Sextus and “radiant” in Proclus.',
         '15a': 'A scholiast on Basil says Parmenides applied this word to the earth. The rest of the verse is lost.',
         '18': 'Caelius Aurelianus preserves these six verses in Latin. The Greek is lost.',
     }.get(number)
