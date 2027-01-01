@@ -24,6 +24,10 @@
         {
           "citation": "PLAT. Phileb. 66 c",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:1/"
+        },
+        {
+          "citation": "Plutarch, On the E at Delphi, 15, 391D",
+          "url": "https://commons.warburg.sas.ac.uk/downloads/k3569434b?locale=zh#page=103"
         }
       ],
       "diels": {
@@ -995,6 +999,10 @@
         {
           "citation": "PLUT. Sol. 12",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1347.tlg004.1st1K-grc1:10/"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, I.114",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L798-L799"
         }
       ],
       "diels": {
@@ -1269,6 +1277,10 @@
         {
           "citation": "Clement of Alexandria, Stromata, 6.2.9",
           "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/3/0/2/73020/73020-h/73020-h.htm#FNanchor_926"
+        },
+        {
+          "citation": "Grenfell–Hunt wedding papyrus, The wedding of Zas and Chthonie, P.Grenf. II 11, cols. I–II",
+          "url": "https://remacle.org/bloodwolf/philosophes/pherecide/diels.htm"
         }
       ],
       "diels": {
@@ -1610,6 +1622,10 @@
         {
           "citation": "Hippolytus, Refutation of All Heresies, 1.6.1",
           "url": "https://eulogikon.org/works/anaximander-miletus-nature-infinite-aua-ab"
+        },
+        {
+          "citation": "Aristotle, Physics, III.4, 203b13–15",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/17/mode/1up"
         }
       ],
       "diels": {
@@ -1655,8 +1671,12 @@
       "finding": "Immortality and imperishability are separated by an editorial break. The three historical translations concur on those two predicates.",
       "witnesses": [
         {
-          "citation": "Arist. Phys. iii. 4; 203 b 13 ff.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_8"
+          "citation": "Aristotle, Physics, III.4, 203b13–15",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/17/mode/1up"
+        },
+        {
+          "citation": "Hippolytus, Refutation of All Heresies, 1.6.1",
+          "url": "https://eulogikon.org/works/anaximander-miletus-nature-infinite-aua-ab"
         }
       ],
       "diels": {
@@ -12284,6 +12304,10 @@
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
           "url": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt"
+        },
+        {
+          "citation": "Athenaeus, The Learned Banqueters, XIV, 648D",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/115/mode/1up"
         }
       ],
       "diels": {
@@ -12333,6 +12357,10 @@
         {
           "citation": "Clement, Stromata 5.14 (DK 5.119)",
           "url": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt"
+        },
+        {
+          "citation": "Athenaeus, The Learned Banqueters, XIV, 648D",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/115/mode/1up"
         }
       ],
       "diels": {
@@ -12410,8 +12438,8 @@
       "finding": "χλιαρόν means lukewarm, agreeing with Diels laues. Yonge’s ‘cool’ is already noted and remains historical text. Two heminas are specified.",
       "witnesses": [
         {
-          "citation": "Deipnosophists XIV.59, 640d",
-          "url": "https://www.gutenberg.org/cache/epub/66508/pg66508-images.html"
+          "citation": "Athenaeus, The Learned Banqueters, XIV, 648D",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/115/mode/1up"
         }
       ],
       "diels": {
@@ -12714,6 +12742,14 @@
         {
           "citation": "Aëtius (Diels’s reconstructed collection), Placita 5.30.1 (Diels, p. 442).",
           "url": "https://archive.org/details/doxographigraec00dielgoog/page/442/mode/1up"
+        },
+        {
+          "citation": "Pseudo-Plutarch, Opinions of the Philosophers, V.30.1, 911A",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/136/mode/1up"
+        },
+        {
+          "citation": "Stobaeus, Anthology, IV.37.2 and IV.36.29",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/136/mode/1up"
         }
       ],
       "diels": {
@@ -14805,8 +14841,12 @@
       "finding": "What was will always be; if it had become, nothing would have preceded it, and nothing arises from nothing. The repeated negations carry the reductio.",
       "witnesses": [
         {
-          "citation": "Phys. 34 v 162, 24.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_122"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 162.24",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/185/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 103.13",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/185/mode/1up"
         }
       ],
       "diels": {
@@ -14855,8 +14895,12 @@
       "finding": "No coming-to-be gives no beginning or end and hence no limit. The fuller passage tests and rejects the opposite temporal hypothesis explicitly.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 23 v 109, 20",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 109.20–25",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/186/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 29.22–26",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/186/mode/1up"
         }
       ],
       "diels": {
@@ -14925,8 +14969,8 @@
       "finding": "Magnitude is itself infinite, by analogy with continual existence. The repeated ἀεί qualifies both terms of the analogy.",
       "witnesses": [
         {
-          "citation": "l. 31. (Fr. 8.)",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 109.29–31",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/186/mode/1up"
         }
       ],
       "diels": {
@@ -14975,8 +15019,8 @@
       "finding": "Anything with beginning and end is neither eternal nor infinite. Burnet and the French say ‘or’ where the Greek joins beginning and end with τε καί.",
       "witnesses": [
         {
-          "citation": "l. 3. (Fr. 9.)",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 110.2–4",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
         }
       ],
       "diels": {
@@ -15025,8 +15069,8 @@
       "finding": "Non-unity would entail an external boundary. The short counterfactual is complete in all three selections.",
       "witnesses": [
         {
-          "citation": "l. 5. (Fr. 10.)",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 110.5",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
         }
       ],
       "diels": {
@@ -15125,8 +15169,12 @@
       "finding": "B7 argues successively against destruction, rearrangement, pain, void, motion and density differences, ending that the full cannot move. Burnet leaves μετακοσμέοιτο implicit in the opening list though the ensuing argument translates rearrangement.",
       "witnesses": [
         {
-          "citation": "Phys. 247 r 111, 19.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 111.18 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/187/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s On the Heavens, 113.21",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/188/mode/1up"
         }
       ],
       "diels": {
@@ -15261,8 +15309,12 @@
       "finding": "B8 tests alleged sensory plurality against the permanence required of each real thing, from hard/soft to changing colours and substances. The conclusion repeats the conditional each would be like the one.",
       "witnesses": [
         {
-          "citation": "Simpl. de Coelo , 137 r",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_123"
+          "citation": "Simplicius, Commentary on Aristotle’s On the Heavens, 558.19 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/190/mode/1up"
+        },
+        {
+          "citation": "Eusebius of Caesarea, Preparation for the Gospel, XIV.17.7 (Aristocles)",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/185/mode/1up"
         }
       ],
       "diels": {
@@ -15371,8 +15423,12 @@
       "finding": "The reconstructed clause denying thickness, parts and consequent unity is explicitly bracketed in Greek. Burnet paraphrases thickness as body in this inference.",
       "witnesses": [
         {
-          "citation": "Phys. 24 r 110, 1.",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 109.34–110.2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/192/mode/1up"
+        },
+        {
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 87.6–7",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/192/mode/1up"
         }
       ],
       "diels": {
@@ -15421,8 +15477,8 @@
       "finding": "Division entails motion and motion precludes being. The transmitter’s internal φησί is not a separate statement by Melissus.",
       "witnesses": [
         {
-          "citation": "l. 33. (Fr. 15.)",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_121"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 109.32–34",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/192/mode/1up"
         }
       ],
       "diels": {
@@ -31198,6 +31254,10 @@
         {
           "citation": "Diogenes Laertius 8.60",
           "url": "https://www.gutenberg.org/cache/epub/57342/pg57342-images.html"
+        },
+        {
+          "citation": "Greek Anthology, Palatine Anthology, VII.508",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/281/mode/1up"
         }
       ],
       "diels": {
@@ -31738,6 +31798,10 @@
         {
           "citation": "Clement, Exhortation to the Heathen 4.55",
           "url": "https://ccel.org/ccel/s/schaff/anf02/cache/anf02.txt"
+        },
+        {
+          "citation": "Alexander of Aphrodisias, Commentary on Aristotle’s Metaphysics, 27.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/292/mode/1up"
         }
       ],
       "diels": {
@@ -36159,12 +36223,8 @@
       "finding": "Aelian’s maxim makes safeguarding money harder than gathering it. Diels’s cross-reference to Anaxarchus correctly flags the instability of attribution.",
       "witnesses": [
         {
-          "citation": "Aelian, Various History (1665), IV.14",
-          "url": "https://topostext.org/work.php?work_id=220"
-        },
-        {
-          "citation": "AEL. V. Hist. IV 14",
-          "url": "https://archive.org/stream/diefragmenteder/Die%20fragmente%20der_djvu.txt"
+          "citation": "Aelian, Various History, IV.14",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/149/mode/1up"
         }
       ],
       "diels": {
@@ -37222,6 +37282,10 @@
         {
           "citation": "CLEM. Strom. VI 168",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:18/"
+        },
+        {
+          "citation": "Cicero, On Divination, 1.38.80",
+          "url": "https://latin.packhum.org/loc/474/53/18"
         }
       ],
       "diels": {
@@ -40064,8 +40128,20 @@
       "finding": "The old translation reads the expression about each day as “every new-spring day.” The longer English sentence is given in the source.",
       "witnesses": [
         {
-          "citation": "Whether ’Twere Rightly Said, Live Concealed 5 (1129B)",
+          "citation": "Whether ’Twere Rightly Said, Live Concealed 5 (1129E)",
           "url": "https://www.gutenberg.org/cache/epub/78851/pg78851-images.html"
+        },
+        {
+          "citation": "Plutarch, Table Talk, III.6.4, 655D",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/91/mode/1up"
+        },
+        {
+          "citation": "Plutarch, Table Talk, VIII.3.5, 722D",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/91/mode/1up"
+        },
+        {
+          "citation": "Whether ’Twere Rightly Said, Live Concealed 5 (1129E)",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:158/"
         }
       ],
       "diels": {
@@ -42634,12 +42710,16 @@
       "finding": "The nature of death, consciousness in life, fear and invention about the hereafter stay distinct. Diels reads bad conduct where the English reads misery.",
       "witnesses": [
         {
-          "citation": "— 52, 40 [IV 34, 62]",
+          "citation": "— 52, 40",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:297/"
         },
         {
-          "citation": "— 52, 40",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:297/"
+          "citation": "— 52, 40 [IV 34, 62]",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/121/mode/1up"
+        },
+        {
+          "citation": "Stobaeus, Anthology, IV.34.62",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/121/mode/1up"
         }
       ],
       "diels": {
@@ -43094,6 +43174,10 @@
         {
           "citation": "Stromata I.6.36",
           "url": "https://www.gutenberg.org/cache/epub/71937/pg71937-images.html"
+        },
+        {
+          "citation": "Stobaeus, Anthology, III.34.19",
+          "url": "https://remacle.org/bloodwolf/philosophes/anaxarque/diels.htm"
         }
       ],
       "diels": {
@@ -43179,8 +43263,8 @@
       "finding": "The second comparative makes keeping money harder than gathering it.",
       "witnesses": [
         {
-          "citation": "Aelian, Various History 4.14. Diels prints Anaxarchus here. Stanley’s translation names Anaxagoras.",
-          "url": "https://archive.org/details/diefragmentederv01dieluoft/page/458/mode/1up"
+          "citation": "Aelian, Various History, IV.14",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/149/mode/1up"
         }
       ],
       "diels": {
@@ -43471,6 +43555,14 @@
         {
           "citation": "Stromata II.21.130",
           "url": "https://www.gutenberg.org/cache/epub/73020/pg73020-images.html"
+        },
+        {
+          "citation": "Stobaeus, Anthology 3.7.31",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/104/mode/1up"
+        },
+        {
+          "citation": "Clement of Alexandria, Stromata 2.21.130",
+          "url": "https://catholiclibrary.org/library/view?chunk.id=00000103&docId=%2FSynchronized-EN%2Fanf.000055.ClementOfAlexandria.TheStromataorMiscellanies.html"
         }
       ],
       "diels": {
@@ -44630,10 +44722,6 @@
         {
           "citation": "XENOPH. Mem. II 1, 21—34",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:2/"
-        },
-        {
-          "citation": "XENOPH. Mem. II 1, 21-34",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1634.tlg002.1st1K-grc1:2/"
         }
       ],
       "diels": {
@@ -45324,7 +45412,7 @@
       "witnesses": [
         {
           "citation": "PLUT. Lyc. 23",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1434.tlg004.1st1K-grc1:11/"
+          "url": "https://lexundria.com/plut_lyc/23/prr"
         }
       ],
       "diels": {
@@ -45360,6 +45448,10 @@
         {
           "citation": "Eusebius of Caesarea, Preparation for the Gospel, 15.29, quoting Aëtius 2.28.4",
           "url": "https://www.ccel.org/ccel/pearse/morefathers/files/eusebius_pe_15_book15.htm"
+        },
+        {
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, II.28.4",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/296/mode/1up"
         }
       ],
       "diels": {
@@ -46097,6 +46189,10 @@
         {
           "citation": "STOB. II 8, 12",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:15/"
+        },
+        {
+          "citation": "Stobaeus, Anthology, IV.20.II.61",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/316/mode/1up"
         }
       ],
       "diels": {
@@ -46314,6 +46410,10 @@
         {
           "citation": "Clement of Alexandria, Stromata, 5.6.36.1",
           "url": "https://archive.org/details/diefragmentederv02dieluoft/page/318/mode/1up"
+        },
+        {
+          "citation": "Anonymous scholiasts on Aristophanes, Scholia on Birds, 179",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/318/mode/1up"
         }
       ],
       "diels": {
@@ -46347,7 +46447,15 @@
       "witnesses": [
         {
           "citation": "— — 115",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:19/"
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/318/mode/1up"
+        },
+        {
+          "citation": "Anonymous scholiasts on Apollonius, Scholia on the Argonautica, IV.143–144a",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg5012.tlg001.wendel1935g-com-grc1%3A4.143-44a.b4-cl0057/"
+        },
+        {
+          "citation": "Anonymous scholiasts on Euripides, Scholia on Orestes, 982",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/318/mode/1up"
         }
       ],
       "diels": {
@@ -46438,7 +46546,7 @@
       "witnesses": [
         {
           "citation": "STOB.. II 8, 4",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:21/"
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/319/mode/1up"
         }
       ],
       "diels": {
@@ -46506,7 +46614,7 @@
       "witnesses": [
         {
           "citation": "— IV 53, 3",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:23/"
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/319/mode/1up"
         }
       ],
       "diels": {
@@ -46541,6 +46649,14 @@
         {
           "citation": "SEXT. IX 54",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:25/"
+        },
+        {
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, I.7.2",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/320/mode/1up"
+        },
+        {
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, I.6.7",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/320/mode/1up"
         }
       ],
       "diels": {
@@ -46854,6 +46970,10 @@
         {
           "citation": "— —483 B",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0319.tlg004.1st1K-grc1:34/"
+        },
+        {
+          "citation": "Plutarch, Life of Lycurgus, 9.4–5",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg004.perseus-eng2%3A9/"
         }
       ],
       "diels": {
@@ -49643,6 +49763,10 @@
         {
           "citation": "Berlin papyri, Orphic account of the abduction of Persephone, P.Berol. inv. 13044 verso, cols. 6–7 (BKT V.1, I.2)",
           "url": "https://berlpap.smb.museum/00469/"
+        },
+        {
+          "citation": "Homeric Hymns (anonymous), Hymn to Demeter, 2.256–257",
+          "url": "https://fgh.perseids.org/read/greekLit/tlg0013/tlg002/perseus-grc2/239-258"
         }
       ],
       "diels": {
@@ -49685,6 +49809,10 @@
         {
           "citation": "Petelia gold tablet, Funerary inscription, IG XIV 638",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:17/"
+        },
+        {
+          "citation": "Eleutherna gold tablet, Funerary inscription, BCH 17, p. 121",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:17a/"
         }
       ],
       "diels": {
@@ -49745,6 +49873,10 @@
         {
           "citation": "Eleutherna gold tablet, Funerary inscription, BCH 17, p. 121",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:17a/"
+        },
+        {
+          "citation": "Petelia gold tablet, Funerary inscription, IG XIV 638",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:17/"
         }
       ],
       "diels": {
@@ -49780,6 +49912,10 @@
         {
           "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.1",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:18/"
+        },
+        {
+          "citation": "Thurii gold tablet, Funerary inscription, IG XIV 642",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:20/"
         }
       ],
       "diels": {
@@ -49841,6 +49977,10 @@
         {
           "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.2",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:19/"
+        },
+        {
+          "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.1",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:18/"
         }
       ],
       "diels": {
@@ -49903,6 +50043,14 @@
         {
           "citation": "Rome gold tablet, Funerary inscription of Caecilia Secundina, Text cited by Diels, Orpheus B 19a",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:19a/"
+        },
+        {
+          "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.1",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:18/"
+        },
+        {
+          "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.2",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:19/"
         }
       ],
       "diels": {
@@ -49949,6 +50097,10 @@
         {
           "citation": "Thurii gold tablet, Funerary inscription, IG XIV 642",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:20/"
+        },
+        {
+          "citation": "Thurii gold tablet, Funerary inscription, IG XIV 641.1",
+          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0579.tlg010.1st1K-grc1:18/"
         }
       ],
       "diels": {
@@ -50089,6 +50241,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.119",
           "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0004.tlg001.perseus-grc2:1.11.119/?right=perseus-eng2"
+        },
+        {
+          "citation": "Herodian, On Unique Diction, 6.14–16",
+          "url": "https://remacle.org/bloodwolf/philosophes/pherecide/diels.htm"
         }
       ],
       "diels": {
@@ -50203,8 +50359,8 @@
       "finding": "The English marks its chosen quotation boundary within the report. The payment is reciprocal and occurs according to the ordering of time.",
       "witnesses": [
         {
-          "citation": "Simpl. Phys. 6 r (24, 19)",
-          "url": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/7/8/6/7/78670/78670-h/78670-h.htm#Page_9"
+          "citation": "Simplicius, Commentary on Aristotle’s Physics, 24.13 ff.",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/15/mode/1up"
         }
       ],
       "diels": {
@@ -50255,8 +50411,16 @@
       "finding": "The tube is the nozzle of bellows. Both the historical English and Diels give the specific object.",
       "witnesses": [
         {
-          "citation": "Aëtius, Opinions of the Philosophers, 2.20.1",
-          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/anaximander-miletus-nature-infinite-aua-ab.grc.md?plain=1#L38"
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, II.20.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/19/mode/1up"
+        },
+        {
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, II.21.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/19/mode/1up"
+        },
+        {
+          "citation": "Aëtius (Diels’s reconstructed collection), Placita, II.25.1",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/19/mode/1up"
         }
       ],
       "diels": {
@@ -56286,6 +56450,10 @@
         {
           "citation": "— 21",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:55/"
+        },
+        {
+          "citation": "Stobaeus, Anthology, II.15.36",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/75/mode/1up"
         }
       ],
       "diels": {
@@ -56380,6 +56548,10 @@
         {
           "citation": "— 23",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:57/"
+        },
+        {
+          "citation": "Stobaeus, Anthology, IV.29.18",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/75/mode/1up"
         }
       ],
       "diels": {
@@ -56430,6 +56602,10 @@
         {
           "citation": "— 23a",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1304.tlg002.1st1K-grc1:58/"
+        },
+        {
+          "citation": "Stobaeus, Anthology, IV.46.18",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/75/mode/1up"
         }
       ],
       "diels": {
@@ -59201,6 +59377,10 @@
         {
           "citation": "Seneca, Moral Letters, 88.43",
           "url": "https://archive.org/details/diefragmentederv01dieluoft/page/465/mode/1up"
+        },
+        {
+          "citation": "Against Colotes 4 (1108F)",
+          "url": "https://www.gutenberg.org/cache/epub/78000/pg78000-images.html"
         }
       ],
       "diels": {
@@ -60279,11 +60459,11 @@
       "finding": "“Continuous” renders just the adjective ἀδιάστατον. The other witness also applies the adjective to a building that is undivided.",
       "witnesses": [
         {
-          "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἀδιάστατον",
-          "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:24/"
+          "citation": "Photius, Lexicon, p. 31.17 Reitzenstein, s.v. ἀδιάστατον",
+          "url": "https://www.matia.gr/pisth/pdf/pg_migne/Photius_of_Constantinople_PG_101-104/Lexicon.pdf#page=12"
         },
         {
-          "citation": "Photius, Lexicon, p. 31.17 Reitzenstein, s.v. ἀδιάστατον",
+          "citation": "Harpocration, Lexicon of the Ten Orators, s.v. ἀδιάστατον",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1147.tlg003.1st1K-grc1:24/"
         }
       ],
@@ -63012,6 +63192,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.35",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L276-L289"
+        },
+        {
+          "citation": "Plutarch, Dinner of the Seven Wise Men, 153C–D",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposium-seven-sages-okg-cb.grc.md?plain=1#L198-L204"
         }
       ],
       "diels": {
@@ -64293,6 +64477,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.83",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5950-L5953"
+        },
+        {
+          "citation": "Aristotle, Metaphysics, I.5, 986a31–b2",
+          "url": "https://archive.org/details/diefragmentederv12diel/page/132/mode/1up"
         }
       ],
       "diels": {
@@ -65853,6 +66041,14 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.58",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6425-L6426"
+        },
+        {
+          "citation": "Plutarch, Life of Alexander, 28",
+          "url": "https://scriptura.si/works/plutarch-alexander/3/"
+        },
+        {
+          "citation": "Athenaeus, The Learned Banqueters, VI.57, 250F–251A (Satyrus)",
+          "url": "https://www.digitalathenaeus.org/tools/KaibelText/cts_urn_retriever.php?URN=urn%3Acts%3AgreekLit%3Atlg0008.tlg001.perseus-grc2%3A6.57%40%E1%BC%80%CE%BB%CE%AD%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%B5%5B1%5D"
         }
       ],
       "diels": {
@@ -65981,6 +66177,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.59",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6428-L6433"
+        },
+        {
+          "citation": "Clement of Alexandria, Miscellanies, IV.57",
+          "url": "https://archive.org/details/diefragmentederv02dieluoft/page/148/mode/1up"
         }
       ],
       "diels": {
@@ -66109,6 +66309,14 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 9.60",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L6435-L6440"
+        },
+        {
+          "citation": "Plutarch, Life of Alexander, 28",
+          "url": "https://scriptura.si/works/plutarch-alexander/3/"
+        },
+        {
+          "citation": "Athenaeus, The Learned Banqueters, VI.57, 251A (Aristobulus)",
+          "url": "https://www.digitalathenaeus.org/tools/KaibelText/cts_urn_retriever.php?URN=urn%3Acts%3AgreekLit%3Atlg0008.tlg001.perseus-grc2%3A6.57%40%E1%BC%80%CE%BB%CE%AD%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%B5%5B1%5D"
         }
       ],
       "diels": {
@@ -68726,6 +68934,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.73",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L508-L520"
+        },
+        {
+          "citation": "Plato, Charmides, 165a",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0059.tlg018.perseus-grc2%3A165/"
         }
       ],
       "diels": {
@@ -68859,6 +69071,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.76",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L532-L534"
+        },
+        {
+          "citation": "Plato, Protagoras, 340b–c",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0059.tlg022.perseus-eng2%3A340/"
         }
       ],
       "diels": {
@@ -69011,6 +69227,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.77",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L536-L537"
+        },
+        {
+          "citation": "Aristotle, Nicomachean Ethics, V.1, 1130a1",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0086.tlg010.perseus-grc2%3A5/"
         }
       ],
       "diels": {
@@ -70037,6 +70257,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.10",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5552-L5553"
+        },
+        {
+          "citation": "Porphyry, Life of Pythagoras, 33",
+          "url": "https://www.tertullian.org/fathers/porphyry_life_of_pythagoras_02_text.htm"
         }
       ],
       "diels": {
@@ -70170,6 +70394,14 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.17",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5576-L5577"
+        },
+        {
+          "citation": "Porphyry, Life of Pythagoras, 42",
+          "url": "https://www.tertullian.org/fathers/porphyry_life_of_pythagoras_02_text.htm"
+        },
+        {
+          "citation": "Iamblichus, On the Pythagorean Life, 18.84",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L414-L416"
         }
       ],
       "diels": {
@@ -70550,6 +70782,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.36",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L291-L292"
+        },
+        {
+          "citation": "Plutarch, Dinner of the Seven Wise Men, 153C–D",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposium-seven-sages-okg-cb.grc.md?plain=1#L198-L204"
         }
       ],
       "diels": {
@@ -71310,6 +71546,14 @@
         {
           "citation": "Iamblichus, On the Pythagorean Life 23.105",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L498-L500"
+        },
+        {
+          "citation": "Iamblichus, On the Pythagorean Life, 18.84",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/iamblichus-chalcis-pythagorean-life-udw-ab.grc.md?plain=1#L414-L416"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.17",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5576-L5577"
         }
       ],
       "diels": {
@@ -72321,6 +72565,10 @@
         {
           "citation": "Plutarch, Life of Alexander 52.6",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-alexander-okg-ef.grc.md?plain=1#L1316-L1320"
+        },
+        {
+          "citation": "Arrian, Anabasis of Alexander, IV.9.7",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0074.tlg001.perseus-grc2/section%3A4.9.7/"
         }
       ],
       "diels": {
@@ -72397,6 +72645,10 @@
         {
           "citation": "Plutarch, Life of Alexander 28.4",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-alexander-okg-ef.grc.md?plain=1#L732-L734"
+        },
+        {
+          "citation": "Athenaeus, The Learned Banqueters, VI.57, 250F–251A (Satyrus)",
+          "url": "https://www.digitalathenaeus.org/tools/KaibelText/cts_urn_retriever.php?URN=urn%3Acts%3AgreekLit%3Atlg0008.tlg001.perseus-grc2%3A6.57%40%E1%BC%80%CE%BB%CE%AD%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%B5%5B1%5D"
         }
       ],
       "diels": {
@@ -72948,6 +73200,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 8.8",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L5546-L5547"
+        },
+        {
+          "citation": "Cicero, Tusculan Disputations, V.8–9",
+          "url": "https://www.attalus.org/cicero/tusc5A.html"
         }
       ],
       "diels": {
@@ -74202,6 +74458,10 @@
         {
           "citation": "Plutarch, Table Talk 3.6.3, 654B",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposiastic-problems-okg-bt.grc.md?plain=1#L1044-L1046"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, I.26",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L221-L222"
         }
       ],
       "diels": {
@@ -76987,6 +77247,10 @@
         {
           "citation": "Suidas s. v. ὡς:",
           "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg1562.tlg002.1st1K-grc1:22/"
+        },
+        {
+          "citation": "Plato, Parmenides, 135a",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-eng2.xml#L297"
         }
       ],
       "diels": {
@@ -79490,6 +79754,10 @@
         {
           "citation": "Plutarch, Solon 5.1",
           "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.102",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L728-L729"
         }
       ],
       "diels": {
@@ -79547,6 +79815,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.102",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L728-L729"
+        },
+        {
+          "citation": "Plutarch, Solon 5.1",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
         }
       ],
       "diels": {
@@ -79813,6 +80085,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        },
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430"
         }
       ],
       "diels": {
@@ -79946,6 +80222,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        },
+        {
+          "citation": "Plutarch, Solon 5.3",
+          "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
         }
       ],
       "diels": {
@@ -80079,6 +80359,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
+        },
+        {
+          "citation": "Stobaeus, Anthology 3.18",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464"
         }
       ],
       "diels": {
@@ -81143,6 +81427,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        },
+        {
+          "citation": "Plutarch, Table Talk 6.7.2, 692F",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposiastic-problems-okg-bt.grc.md?plain=1#L2000-L2002"
         }
       ],
       "diels": {
@@ -81409,6 +81697,10 @@
         {
           "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
+        },
+        {
+          "citation": "Stobaeus, Anthology 4.28",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384"
         }
       ],
       "diels": {
@@ -82112,6 +82404,10 @@
         {
           "citation": "Plutarch, Solon 5.2",
           "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, I.58",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L421-L423"
         }
       ],
       "diels": {
@@ -82169,6 +82465,10 @@
         {
           "citation": "Plutarch, Solon 5.3",
           "url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0007.tlg007.perseus-grc2%3A5/"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
         }
       ],
       "diels": {
@@ -82321,6 +82621,10 @@
         {
           "citation": "Plutarch, Table Talk 6.7.2, 692F",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposiastic-problems-okg-bt.grc.md?plain=1#L2000-L2002"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
         }
       ],
       "diels": {
@@ -82625,6 +82929,10 @@
         {
           "citation": "Athenaeus, Deipnosophists 10.50",
           "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-grc3.xml#L28942-L28946"
+        },
+        {
+          "citation": "Plutarch, Dinner of the Seven Wise Men 155F–156A",
+          "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposium-seven-sages-okg-cb.grc.md?plain=1#L258-L264"
         }
       ],
       "diels": {
@@ -82777,6 +83085,10 @@
         {
           "citation": "Stobaeus, Anthology 3.18",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10430"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
         }
       ],
       "diels": {
@@ -82816,6 +83128,10 @@
         {
           "citation": "Stobaeus, Anthology 3.18",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L10464"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.103",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L737-L738"
         }
       ],
       "diels": {
@@ -82873,6 +83189,10 @@
         {
           "citation": "Stobaeus, Anthology 4.26",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17134"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers, I.26",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L221-L222"
         }
       ],
       "diels": {
@@ -82930,6 +83250,10 @@
         {
           "citation": "Stobaeus, Anthology 4.28",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/john-stobaeus-anthologium-tni-aa.grc.md?plain=1#L17384"
+        },
+        {
+          "citation": "Diogenes Laertius, Lives of Eminent Philosophers 1.104",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml#L740-L741"
         }
       ],
       "diels": {
@@ -83278,6 +83602,10 @@
         {
           "citation": "Plutarch, Dinner of the Seven Wise Men 155F–156A",
           "url": "https://github.com/eulogikon/ancient-greek-texts/blob/3ed7f74a2078969fc238c94be3824c1c2d6387c4/grc/plutarch-chaeronea-symposium-seven-sages-okg-cb.grc.md?plain=1#L258-L264"
+        },
+        {
+          "citation": "Athenaeus, Deipnosophists 10.50",
+          "url": "https://github.com/PerseusDL/canonical-greekLit/blob/6d7829caf172d43a109e89f918dfb18fbf48e3d1/data/tlg0008/tlg001/tlg0008.tlg001.perseus-grc3.xml#L28942-L28946"
         }
       ],
       "diels": {
